@@ -1,0 +1,44 @@
+{
+  "units": "121645100408832000",
+  "won_and_abandoned": [
+    "30364072128452160",
+    "81550377946438560",
+    "9730650333941280",
+    "0"
+  ],
+  "open": "0",
+  "multiplicity": 1,
+  "capped": false,
+  "level_sizes": [
+    13,
+    147,
+    1235,
+    6989,
+    27785,
+    77177,
+    150083,
+    202433,
+    198957,
+    142025,
+    73187,
+    26956,
+    6382,
+    855,
+    42,
+    0
+  ],
+  "arcs": 6120774,
+  "cached_rows": 1161,
+  "mechanical_states": 1258,
+  "wall_s": 0.9838164990001133,
+  "cpu_s": 0.655314,
+  "peak_KiB": 56516,
+  "request": "19 25000000\nFigaro\nCaruso\nTristan\n9\n",
+  "lineup": [
+    "Figaro",
+    "Caruso",
+    "Tristan"
+  ],
+  "first": 9,
+  "cap": 25000000
+}

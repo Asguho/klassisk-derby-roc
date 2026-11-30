@@ -1,0 +1,11 @@
+budget,visited,lower,upper,exact_wealth,certified_primary_action
+1,1,"[0, 0, 0]","[6, 6, 6]",False,
+1000,1000,"[0, 0, 0]","[6, 6, 6]",False,
+10000,10000,"[0, 0, 0]","[6, 6, 6]",False,
+20000,20000,"[6, 0, 0]","[6, 0, 0]",False,seat-0 buy Toto share (slot 29)
+35000,35000,"[6, 0, 0]","[6, 0, 0]",False,seat-0 buy Toto share (slot 29)
+50000,50000,"[6, 0, 0]","[6, 0, 0]",False,seat-0 buy Toto share (slot 29)
+65000,65000,"[6, 0, 0]","[6, 0, 0]",False,seat-0 buy Toto share (slot 29)
+73000,73000,"[6, 0, 0]","[6, 0, 0]",True,seat-0 buy Toto share (slot 29)
+73778,73778,"[6, 0, 0]","[6, 0, 0]",True,seat-0 buy Toto share (slot 29)
+73779,73779,"[6, 0, 0]","[6, 0, 0]",True,seat-0 buy Toto share (slot 29)

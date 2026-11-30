@@ -1,0 +1,155 @@
+[
+  {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 290000,
+    "policies": "adaptive,cash,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 512,
+    "frontier": 16,
+    "utility_sixths_resolved": [
+      1821,
+      450,
+      705
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.5243973824437116,
+        0.6923994925562884
+      ],
+      [
+        0.07810831994371153,
+        0.24611043005628847
+      ],
+      [
+        0.16111613244371153,
+        0.32911824255628847
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "40487600",
+    "max_pot_resolved": 564000,
+    "pot_at_least_400000_resolved": 2,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      14
+    ],
+    "frontier_reasons": [
+      {
+        "reason": "Bankruptcy continuation requires a ruling for seat 2",
+        "count": 16
+      }
+    ]
+  },
+  {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 290000,
+    "policies": "shares,cash,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 512,
+    "frontier": 16,
+    "utility_sixths_resolved": [
+      1377,
+      639,
+      960
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.37986613244371153,
+        0.5478682425562884
+      ],
+      [
+        0.13963175744371153,
+        0.30763386755628847
+      ],
+      [
+        0.24412394494371153,
+        0.41212605505628847
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "44013100",
+    "max_pot_resolved": 460000,
+    "pot_at_least_400000_resolved": 1,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      12
+    ],
+    "frontier_reasons": [
+      {
+        "reason": "Bankruptcy continuation requires a ruling for seat 2",
+        "count": 16
+      }
+    ]
+  },
+  {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 290000,
+    "policies": "cash,cash,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 512,
+    "frontier": 14,
+    "utility_sixths_resolved": [
+      789,
+      873,
+      1326
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.18845988244371153,
+        0.35255574255628847
+      ],
+      [
+        0.21580363244371153,
+        0.37989949255628847
+      ],
+      [
+        0.36326456994371153,
+        0.5273604300562884
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "47555000",
+    "max_pot_resolved": 440000,
+    "pot_at_least_400000_resolved": 2,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      13
+    ],
+    "frontier_reasons": [
+      {
+        "reason": "Bankruptcy continuation requires a ruling for seat 2",
+        "count": 14
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+# Hypothesis ledger
+
+| Question | Test and present conclusion | Evidence |
+|---|---|---|
+| H1, forced movement | Deterministic programme allows skipping ordinary turns until the next event. The sampled ratio was about two ordinary movements per draw; sizeable random branching remains | MATCHUPS, DECK_GRAPH |
+| H2, reuse by lineup | Track-only projections can be reused under fixed racing policies and solvent stables. Same lineup and card can yield different economic choices, liquidity and terminal utility. Cash-dependent tax gives a differential counterexample | ADAPTIVE_BETTING, FINANCIAL_REPLAY |
+| H3, lazy decks | Factoring shared mechanical rows by posterior card counts solved all 60 ordered age-two trios. Six required replaying real returned queues. Independent complete integer checks cover one trio and every ordered age-two duel. Economic projections must additionally retain Chance | FACTORED_TRACK, OPENING_LINEUPS, DUEL, DECK_GRAPH, SUFFIX_VERIFICATION, FINANCIAL_SEARCH |
+| H4 and H7, bonuses and waits | Intervene on one card at matched gaps, retain subsequent draw dependence. The final eight fields coincide across lanes. Early and late effects can differ substantially; late penalties and subsequent deck composition matter | MATCHUPS and the controlled race-effects study |
+| H5 and H6, Figaro and turn order | Figaro is the most likely winner in all 36 fresh age-two opening trios containing it. The first mover is the favorite in all other 24. Moving from third to first helps the focal horse in all 60 matched comparisons. These are exact track probabilities under fixed entry and solvency | OPENING_LINEUPS, FACTORED_TRACK, DUEL, MATCHUPS |
+| H8 and H9, asset concentration and scarce purchases | A one-item purchase right can make access to a unique company or share valuable. A loan followed by a purchase unlocks moves unavailable in reverse order. There is no general asset dominance result | ECONOMY, INVESTMENTS, MANAGEMENT_ADVICE |
+| H10, early recurring income | Two reachable early-game states compare stable, trainer, insurer, shares and passing against specified rival purchases. Fees, interest, chance exposure and asset denial all affect results. No universal company ranking was certified | early-investment holdout CSVs and report |
+| H11, syndicate | The complete-game pot is endogenous. Matched runs with different strips produce materially different distributions. Exact positions exhibit both a buy/sell threshold and an additional share with no win advantage | TOTO_PATHS, CANCELLED_MANAGEMENT, INVESTMENTS |
+| H12 and H13, exact betting and diversification | Every marker allocation is affordable-filtered. Probability-optimal choices respond to lead, deficit and existing exposures. Exact finite-kernel enumeration and cash-dependent reruns give different scopes of advice | BETTING, ADAPTIVE_BETTING |
+| H14, certification | Actor-specific interval comparison rejects actions before resolving every opponent utility. Exact late decisions coexist with very wide verified intervals from a fresh, complete race | FINANCIAL_SEARCH, CANCELLED_MANAGEMENT |
+| H15, equivalent states | Common terminal-wealth translations can preserve rankings. Entire physical deck order may be irrelevant within a bounded draw horizon. Economic state can be retired only after posting outstanding effects. No unconditional coarse cash bucket was introduced | BETTING, TRACK_BOUNDS, FINANCIAL_SEARCH, TWO_RACES |
+| Additional question, physical value table | Programme eligibility alone bounds lifetime victories at 4,5,5,4 by age. The unreadable fifth-win price for the most expensive five-year-olds cannot affect legal opening play | WIN_RECORDS |
+| Additional question, source sensitivity | Paying a coupon on a canceled race can reverse the game winner in an exhaustively solved position | CANCELLED_MANAGEMENT |
+
+## Later tests
+
+The complete two-runner track distributions, public wagering best responses and lead-threshold experiment address H3, H5, H6, H12 and H13. They retain abandonment and separate the two unknown-odds terms. Three strategic bettors also admit mixed equilibria in the documented conditional kernels. [Race counts](DUEL.md) · [Bet sizes and financial leads](DUEL_BETTING.md) · [Mixed equilibria](THREE_MIXED.md)
+
+A new hypothesis concerned entry denial. After a stable has secured the largest estate, the right to withhold a second entrant can be more valuable than the opportunity to race. Public registration and cancellation timing make this testable by enumerating later entry capacity. The certified condition was reached in ordinary games and changed observed wins. [Entry decision](ENTRY_POLICY.md)

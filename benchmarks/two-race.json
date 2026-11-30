@@ -1,0 +1,86 @@
+{
+  "result": {
+    "status": "exact_conditional_two_races",
+    "race9_nodes": 6,
+    "cache_hits": 2,
+    "boundary_worlds": 2,
+    "mass_denominator": 6,
+    "value_denominator": 36,
+    "win_lower_numerators": [
+      24,
+      12,
+      0
+    ],
+    "win_upper_numerators": [
+      24,
+      12,
+      0
+    ],
+    "mean_wealth_numerators": [
+      1934400,
+      2032800,
+      2008800
+    ],
+    "branches": [
+      {
+        "mass": 4,
+        "pot_kr": 210000,
+        "win_low_sixths": [
+          6,
+          0,
+          0
+        ],
+        "win_high_sixths": [
+          6,
+          0,
+          0
+        ],
+        "wealth_sixths": [
+          484800,
+          442800,
+          472800
+        ],
+        "nodes": 106684,
+        "leaves": 104495,
+        "plans_merged": 504127,
+        "stranded": 0,
+        "line": [
+          "seat-1 repay to 0 then buy Toto share (slot 26)",
+          "seat-2 repay to 0 then buy Toto share (slot 27)",
+          "seat-0 repay to 0 then buy Toto share (slot 28)"
+        ]
+      },
+      {
+        "mass": 2,
+        "pot_kr": 10000,
+        "win_low_sixths": [
+          0,
+          6,
+          0
+        ],
+        "win_high_sixths": [
+          0,
+          6,
+          0
+        ],
+        "wealth_sixths": [
+          -2400,
+          130800,
+          58800
+        ],
+        "nodes": 29965,
+        "leaves": 27724,
+        "plans_merged": 52097,
+        "stranded": 0,
+        "line": [
+          "seat-1 repay to 0 then buy Toto share (slot 26)",
+          "seat-2 repay to 0",
+          "seat-0 sell Figaro (slot 2) then repay to 2000"
+        ]
+      }
+    ]
+  },
+  "wall_s": 2.3263088379999317,
+  "cpu_s": 2.323786,
+  "peak_rss_kib": 9628
+}

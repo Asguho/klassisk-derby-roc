@@ -1,0 +1,12 @@
+# Conditional state immediately before Isolde's finishing attempt.
+13 1 8 10000 grouped 15
+15
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 16 17 18 19 20
+Isolde|31|3|1
+Tristan|30|2|0
+Figaro|31|3|0
+---
+toto 10000 blue black
+seat 0 0 1 0 1 - - - -
+seat 0 0 0 0 1 - - - -
+seat 140000 0 0 0 1 - - - -

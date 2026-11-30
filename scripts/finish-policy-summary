@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Compute paired terminal-utility changes and conservative unresolved-game bounds."""
+import csv
+import gzip
+import itertools
+import json
+import math
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+with (gzip.open(path, "rt") if path.suffix == ".gz" else path.open()) as f:
+    rows = list(csv.DictReader(f))
+cases = []
+for _, pair in itertools.groupby(rows, lambda row: row["id"]):
+    base, finish = sorted(pair, key=lambda r: r["policy"])
+    assert (base["policy"], finish["policy"]) == ("adaptive", "finish-aware")
+    assert base["seed"] == finish["seed"]
+    cases.append((base, finish))
+
+
+def utility_bounds(row):
+    if row["utility_sixths"]:
+        value = int(row["utility_sixths"]) / 6
+        return value, value
+    return 0, 1
+
+
+def report(subset):
+    n = len(subset)
+    assert n > 0
+    totals = {}
+    for which, label in enumerate(("baseline", "finish_aware")):
+        sub = [pair[which] for pair in subset]
+        totals[label] = {
+            "games": n,
+            "played_finals": sum(int(s["ran_final"]) for s in sub),
+            "terminal": sum(s["status"] == "sampled-terminal" for s in sub),
+            "utility_sixths_resolved": sum(int(s["utility_sixths"] or 0) for s in sub),
+            "wall_seconds": round(sum(float(s["seconds"]) for s in sub), 3),
+            "cpu_seconds": round(sum(float(s["cpu_seconds"]) for s in sub), 3),
+            "searched_games": sum(int(s["searches"]) > 0 for s in sub),
+            "certified_games": sum(int(s["certified"]) > 0 for s in sub),
+            "changed_games": sum(int(s["changed"]) > 0 for s in sub),
+            **{k: sum(int(s[k]) for s in sub) for k in ("searches", "certified", "changed", "nodes")},
+        }
+    paired = [(p[0],p[1]) for p in subset if p[0]["utility_sixths"] and p[1]["utility_sixths"]]
+    both = len(paired)
+    point = lambda p: (int(p[1]["utility_sixths"]) - int(p[0]["utility_sixths"])) / 6
+    lo = hi = 0
+    for a, b in subset:
+        al, au = utility_bounds(a)
+        bl, bu = utility_bounds(b)
+        lo += bl - au
+        hi += bu - al
+    # Bounded differences in [-1,1]. Missing values replaced by respective
+    # conservative endpoint. Union bound for both tails under iid seeds.
+    width = math.sqrt(2 * math.log(40) / n)
+    return {**totals, "both_terminal":both, "terminal_pairs_won_more":sum(point(p)>0 for p in paired),
+            "terminal_pairs_won_less":sum(point(p)<0 for p in paired),
+            "terminal_pairs_wealth_changes":sum(p[0]["wealth_sixths"]!=p[1]["wealth_sixths"] for p in paired),
+            "utility_delta_both_terminal":sum(map(point,paired))/both if both else None,
+            "utility_delta_empirical_bounds":[lo/n, hi/n],
+            "utility_delta_marginal_95_bounds":[max(-1,lo/n-width),min(1,hi/n+width)]}
+
+
+print(json.dumps({k: report(subset) for k,subset in
+                  (("strict",[p for p in cases if p[0]["outside"]=="strict"]),
+                   ("conditional_multiplier_2",[p for p in cases if p[0]["outside"]=="2"]))}, indent=2))

@@ -1,0 +1,23 @@
+{
+  "scope": "correction for races surviving the fresh Galop deck, solvent age-two track winners",
+  "tail_wins_and_abandoned": [
+    "26893440",
+    "26412480",
+    "26925120",
+    "0"
+  ],
+  "cycle": "0",
+  "eligible_permutations": "80231040",
+  "viability_tests": 37109,
+  "prefix_nodes": 341275,
+  "tails": 111432,
+  "lineup": [
+    "Caruso",
+    "Rigoletto",
+    "Figaro"
+  ],
+  "request": "tail\nCaruso\nRigoletto\nFigaro\n",
+  "cpu_s": 0.672526,
+  "wall_s": 1.919958179999412,
+  "peak_KiB": 21832
+}

@@ -1,0 +1,11 @@
+# Final management. Seat 0 has a 1,000 kr lead. The 25,000 kr bond is still in the bank.
+management 2000000 grouped scheduled exclude-jockeys
+order 0 1 2
+used
+toto 0
+seat 26000 0 0
+seat 25000 0 0
+seat 1000 0 0
+companies - - - - - -
+bonds - -
+jockeys - - - - -

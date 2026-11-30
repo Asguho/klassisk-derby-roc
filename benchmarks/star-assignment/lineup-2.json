@@ -1,0 +1,39 @@
+{
+  "lineup": [
+    "Vitesse",
+    "Comet",
+    "Rusch"
+  ],
+  "race": 6,
+  "rows": [
+    {
+      "base_prizes": 413935000,
+      "base_wins": 10922,
+      "immune_wins": 11631,
+      "star_prizes": 444135000,
+      "star_wins": 12253,
+      "won_only_with": 1625,
+      "won_only_without": 294
+    },
+    {
+      "base_prizes": 418800000,
+      "base_wins": 11544,
+      "immune_wins": 12446,
+      "star_prizes": 448650000,
+      "star_wins": 12722,
+      "won_only_with": 1607,
+      "won_only_without": 429
+    },
+    {
+      "base_prizes": 405990000,
+      "base_wins": 10302,
+      "immune_wins": 11073,
+      "star_prizes": 440545000,
+      "star_wins": 11857,
+      "won_only_with": 1560,
+      "won_only_without": 5
+    }
+  ],
+  "seed": "84300917",
+  "trials": 32768
+}

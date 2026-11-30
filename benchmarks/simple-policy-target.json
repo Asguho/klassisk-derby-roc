@@ -1,0 +1,23 @@
+{
+  "cash/horses": {
+    "gain_over_cash_pp": 37.125,
+    "reference_gain_pp": 36.125,
+    "observed_gain_retention_pct": 102.7681660899654,
+    "target_margin_pp": 4.6125,
+    "simultaneous_95_lower_margin_pp": 0.5547515969006156
+  },
+  "shares/protect-lead": {
+    "gain_over_cash_pp": 16.458333333333332,
+    "reference_gain_pp": 14.083333333333334,
+    "observed_gain_retention_pct": 116.86390532544378,
+    "target_margin_pp": 3.783333333333333,
+    "simultaneous_95_lower_margin_pp": -1.3128087568700764
+  },
+  "equal mixture": {
+    "gain_over_cash_pp": 26.791666666666668,
+    "reference_gain_pp": 25.104166666666668,
+    "observed_gain_retention_pct": 106.72199170124482,
+    "target_margin_pp": 4.197916666666667,
+    "simultaneous_95_lower_margin_pp": 1.057992549251452
+  }
+}

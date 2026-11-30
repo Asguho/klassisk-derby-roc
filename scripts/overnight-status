@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Report only durable overnight checkpoints, grouped by algorithm digest."""
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+bench = root / "benchmarks"
+search = bench / "overnight-roots"
+summary = {"read_at_utc": datetime.now(timezone.utc).isoformat(), "public_search": []}
+for folder in sorted(search.glob("*")):
+    if not folder.is_dir():
+        continue
+    stages = []
+    for entry in sorted(folder.glob("*-summary.json")):
+        data = json.loads(entry.read_text())
+        stages.append({k:v for k,v in data.items() if k not in ("entries","solver_sha256")})
+    summary["public_search"].append({"native_digest_prefix": folder.name, "completed_stages": stages,
+                                      "opening_checkpoints": sum(1 for _ in folder.glob("deal-*.json")),
+                                      "prefix_checkpoints": sum(1 for _ in folder.glob("prefix-*.json"))})
+for name in ("joint-track", "joint-grid"):
+    file = bench / name / "progress.json"
+    if file.exists():
+        data = json.loads(file.read_text())
+        summary[name] = {k:v for k,v in data.items() if k != "records"}
+endings = []
+for tag in ("public-cancellation-pulse4-actions", "public-market-natural12-actions"):
+    file = bench / (tag + ".json")
+    if file.exists():
+        record = json.loads(file.read_text())
+        endings.append({"file":file.name, "status":record["status"], "actions":len(record["actions"]),
+                        "winner_numerators":record["win_lower_numerators"], "denominator":record["denominator"],
+                        "root_action":record["actions"][record["root_action_id"]]["label"]})
+summary["solved_selected_final_markets"] = endings
+print(json.dumps(summary, indent=2))

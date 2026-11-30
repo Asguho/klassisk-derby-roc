@@ -1,0 +1,330 @@
+[
+  {
+    "case": "bond",
+    "line": [
+      "seat-0 buy bond 25000 (slot 36)",
+      "seat-1 pass",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      6,
+      0,
+      0
+    ],
+    "wealth_sixths": [
+      171000,
+      150000,
+      6000
+    ],
+    "nodes": 4842,
+    "terminals": 3992
+  },
+  {
+    "case": "bond after first manager passes",
+    "line": [
+      "seat-1 buy bond 25000 (slot 36)",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      156000,
+      165000,
+      6000
+    ],
+    "nodes": 173,
+    "terminals": 143
+  },
+  {
+    "case": "bond rotated",
+    "line": [
+      "seat-1 buy bond 25000 (slot 36)",
+      "seat-2 pass",
+      "seat-0 pass"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      156000,
+      165000,
+      6000
+    ],
+    "nodes": 4165,
+    "terminals": 3992
+  },
+  {
+    "case": "bond action table",
+    "count": 165,
+    "winning": [
+      {
+        "plan": "borrow one step then buy bond 25000 (slot 36)",
+        "own_wealth": 28300
+      },
+      {
+        "plan": "buy bond 25000 (slot 36)",
+        "own_wealth": 28500
+      },
+      {
+        "plan": "buy bond 25000 (slot 36) then borrow one step",
+        "own_wealth": 28300
+      }
+    ]
+  },
+  {
+    "case": "bond, no coupons",
+    "line": [
+      "seat-0 pass",
+      "seat-1 pass",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      6,
+      0,
+      0
+    ],
+    "wealth_sixths": [
+      156000,
+      150000,
+      6000
+    ],
+    "nodes": 4842,
+    "terminals": 3992
+  },
+  {
+    "case": "horse",
+    "line": [
+      "seat-0 buy Cassiopeja (slot 15)",
+      "seat-1 buy Aldebaran (slot 17)",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      6,
+      0,
+      0
+    ],
+    "wealth_sixths": [
+      600000,
+      597000,
+      501000
+    ],
+    "nodes": 61891,
+    "terminals": 60186
+  },
+  {
+    "case": "horse after first manager passes",
+    "line": [
+      "seat-1 buy Cassiopeja (slot 15)",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      600000,
+      612000,
+      501000
+    ],
+    "nodes": 2227,
+    "terminals": 2167
+  },
+  {
+    "case": "horse rotated",
+    "line": [
+      "seat-1 buy Cassiopeja (slot 15)",
+      "seat-2 pass",
+      "seat-0 pass"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      600000,
+      612000,
+      501000
+    ],
+    "nodes": 67905,
+    "terminals": 65678
+  },
+  {
+    "case": "horse action table",
+    "count": 161,
+    "winning": [
+      {
+        "plan": "borrow one step then buy Cassiopeja (slot 15)",
+        "own_wealth": 99800
+      },
+      {
+        "plan": "buy Cassiopeja (slot 15)",
+        "own_wealth": 100000
+      },
+      {
+        "plan": "buy Cassiopeja (slot 15) then borrow one step",
+        "own_wealth": 99800
+      }
+    ]
+  },
+  {
+    "case": "no-coupon horse",
+    "line": [
+      "seat-0 buy Cassiopeja (slot 15)",
+      "seat-1 buy Aldebaran (slot 17)",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      6,
+      0,
+      0
+    ],
+    "wealth_sixths": [
+      411000,
+      405000,
+      6000
+    ],
+    "nodes": 11473,
+    "terminals": 9498
+  },
+  {
+    "case": "no-coupon horse after first manager passes",
+    "line": [
+      "seat-1 buy Cassiopeja (slot 15)",
+      "seat-2 pass"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      411000,
+      420000,
+      6000
+    ],
+    "nodes": 358,
+    "terminals": 297
+  },
+  {
+    "case": "no-coupon horse rotated",
+    "line": [
+      "seat-1 buy Cassiopeja (slot 15)",
+      "seat-2 pass",
+      "seat-0 pass"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      411000,
+      420000,
+      6000
+    ],
+    "nodes": 10114,
+    "terminals": 9756
+  },
+  {
+    "case": "no-coupon horse action table",
+    "count": 169,
+    "winning": [
+      {
+        "plan": "borrow one step then buy Cassiopeja (slot 15)",
+        "own_wealth": 68500
+      },
+      {
+        "plan": "buy Cassiopeja (slot 15)",
+        "own_wealth": 68500
+      },
+      {
+        "plan": "buy Cassiopeja (slot 15) then borrow one step",
+        "own_wealth": 68500
+      }
+    ]
+  },
+  {
+    "case": "three managers, Toto",
+    "line": [
+      "seat-0 buy Toto share (slot 29)",
+      "seat-1 sell Tristan (slot 1) then buy Toto share (slot 30)",
+      "seat-2 buy Toto share (slot 31)"
+    ],
+    "utility_sixths": [
+      6,
+      0,
+      0
+    ],
+    "wealth_sixths": [
+      236000,
+      206000,
+      198800
+    ],
+    "nodes": 73779,
+    "terminals": 72102
+  },
+  {
+    "case": "Toto after first manager passes",
+    "line": [
+      "seat-1 sell Tristan (slot 1) then buy Toto share (slot 29)",
+      "seat-2 buy Toto share (slot 30)"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      132000,
+      276000,
+      268800
+    ],
+    "nodes": 1706,
+    "terminals": 1668
+  },
+  {
+    "case": "last manager, Toto",
+    "line": [
+      "seat-2 buy Toto share (slot 29)"
+    ],
+    "utility_sixths": [
+      0,
+      0,
+      6
+    ],
+    "wealth_sixths": [
+      46200,
+      46200,
+      57600
+    ],
+    "nodes": 31,
+    "terminals": 30
+  },
+  {
+    "case": "private-bank interest disappears",
+    "line": [
+      "seat-0 pass",
+      "seat-1 buy Cassiopeja (slot 15)",
+      "seat-2 sell bond 25000 (slot 36) then repay to 0"
+    ],
+    "utility_sixths": [
+      0,
+      6,
+      0
+    ],
+    "wealth_sixths": [
+      393000,
+      420000,
+      366000
+    ],
+    "nodes": 99011,
+    "terminals": 97347
+  }
+]

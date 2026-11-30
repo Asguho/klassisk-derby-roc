@@ -1,0 +1,88 @@
+{
+  "result": {
+    "status": "certified_conditional_fixed_policies",
+    "scope": "partial_race_nine_and_played_final",
+    "mass_denominator_each_final": 1000000000000000000000000000000,
+    "utility_denominator_each_final": 6000000000000000000000000000000,
+    "joint_mass_denominator": 6000000000000000000000000000000,
+    "joint_utility_denominator": 36000000000000000000000000000000,
+    "joint_settled_mass": 1482031129978827084069834070460,
+    "win_lower_numerators": [
+      1120490385073157087276156395392,
+      872031795887244155390146296720,
+      6899664598912561261752701730648
+    ],
+    "win_upper_numerators": [
+      28228303605200194582857151972632,
+      27979845016014281650971141873960,
+      34007477819039598757333697307888
+    ],
+    "boundaries": [
+      {
+        "race_nine_mass_out_of_six": 4,
+        "final_entries": [
+          "Aldebaran",
+          "Figaro"
+        ],
+        "starting_pot": 210000,
+        "final": {
+          "paid_mass": 188549822912166664324526142806,
+          "lower": [
+            280084877540374762022508496632,
+            0,
+            851214059932625223924648360204
+          ],
+          "upper": [
+            5148785940067374776075351639796,
+            4868701062527000014052843143164,
+            5719915122459625237977491503368
+          ],
+          "red_states": 24155,
+          "blue_states": 90238,
+          "expanded": 114393,
+          "arcs": 1322206,
+          "merged": 131389,
+          "peak_layer": 86093,
+          "dropped_states": 477169,
+          "terminals": 599076,
+          "rule_or_step_frontiers": 0
+        }
+      },
+      {
+        "race_nine_mass_out_of_six": 2,
+        "final_entries": [
+          "Rigoletto",
+          "Aldebaran"
+        ],
+        "starting_pot": 110000,
+        "final": {
+          "paid_mass": 363915919165080213385864749618,
+          "lower": [
+            75437455829019593061204432,
+            436015897943622077695073148360,
+            1747404179591030183027054144916
+          ],
+          "upper": [
+            3816579922465347739277872706724,
+            4252520382953140797379884650652,
+            5563908664600548902711865647208
+          ],
+          "red_states": 15614,
+          "blue_states": 96593,
+          "expanded": 112207,
+          "arcs": 1230630,
+          "merged": 89351,
+          "peak_layer": 76417,
+          "dropped_states": 378658,
+          "terminals": 650043,
+          "rule_or_step_frontiers": 0
+        }
+      }
+    ]
+  },
+  "width": 8192,
+  "horizon": 19,
+  "elapsed_s": 37.169364508999934,
+  "cpu_s": 23.254974,
+  "peak_rss_kib": 226380
+}

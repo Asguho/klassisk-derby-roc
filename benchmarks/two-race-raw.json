@@ -1,0 +1,74 @@
+{
+  "result": {
+    "status": "bounded_conditional_two_races",
+    "race9_nodes": 6,
+    "cache_hits": 2,
+    "boundary_worlds": 2,
+    "mass_denominator": 6,
+    "value_denominator": 36,
+    "win_lower_numerators": [
+      0,
+      12,
+      0
+    ],
+    "win_upper_numerators": [
+      24,
+      36,
+      24
+    ],
+    "mean_wealth_numerators": null,
+    "branches": [
+      {
+        "mass": 4,
+        "pot_kr": 210000,
+        "win_low_sixths": [
+          0,
+          0,
+          0
+        ],
+        "win_high_sixths": [
+          6,
+          6,
+          6
+        ],
+        "wealth_sixths": null,
+        "nodes": 20000000,
+        "leaves": 19928296,
+        "plans_merged": 0,
+        "stranded": 0,
+        "line": []
+      },
+      {
+        "mass": 2,
+        "pot_kr": 10000,
+        "win_low_sixths": [
+          0,
+          6,
+          0
+        ],
+        "win_high_sixths": [
+          0,
+          6,
+          0
+        ],
+        "wealth_sixths": [
+          -2400,
+          130800,
+          58800
+        ],
+        "nodes": 2414364,
+        "leaves": 2339961,
+        "plans_merged": 0,
+        "stranded": 0,
+        "line": [
+          "seat-1 repay to 0 then buy Toto share (slot 26)",
+          "seat-2 repay to 0",
+          "seat-0 sell Figaro (slot 2) then repay to 2000"
+        ]
+      }
+    ]
+  },
+  "wall_s": 278.771866113,
+  "cpu_s": 254.12608899999998,
+  "peak_rss_kib": 11676
+}

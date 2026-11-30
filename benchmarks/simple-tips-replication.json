@@ -1,0 +1,69 @@
+{
+  "pass": {
+    "cases": 8192,
+    "primary_errors": 3559,
+    "secondary_errors_on_primary_ties": 1936,
+    "pass_pct": 46.2988523453001,
+    "rule_pct": 46.2988523453001,
+    "optimal_pct": 60.939745221819194,
+    "mean_regret_pp": 14.640892876519096,
+    "worst_regret_pp": 83.33333333333333,
+    "gain_retained_pct": 0.0
+  },
+  "take": {
+    "cases": 8192,
+    "primary_errors": 2697,
+    "secondary_errors_on_primary_ties": 0,
+    "pass_pct": 46.2988523453001,
+    "rule_pct": 50.79380580357143,
+    "optimal_pct": 60.939745221819194,
+    "mean_regret_pp": 10.145939418247767,
+    "worst_regret_pp": 83.33333333333333,
+    "gain_retained_pct": 30.70136156436392
+  },
+  "depth0": {
+    "cases": 8192,
+    "primary_errors": 1302,
+    "secondary_errors_on_primary_ties": 971,
+    "pass_pct": 46.2988523453001,
+    "rule_pct": 56.972377716548856,
+    "optimal_pct": 60.939745221819194,
+    "mean_regret_pp": 3.9673675052703374,
+    "worst_regret_pp": 50.0,
+    "gain_retained_pct": 72.90214784896652
+  },
+  "depth1": {
+    "cases": 8192,
+    "primary_errors": 1140,
+    "secondary_errors_on_primary_ties": 204,
+    "pass_pct": 46.2988523453001,
+    "rule_pct": 58.54671659923735,
+    "optimal_pct": 60.939745221819194,
+    "mean_regret_pp": 2.3930286225818453,
+    "worst_regret_pp": 37.5,
+    "gain_retained_pct": 83.65517292719382
+  },
+  "depth2": {
+    "cases": 8192,
+    "primary_errors": 86,
+    "secondary_errors_on_primary_ties": 25,
+    "pass_pct": 46.2988523453001,
+    "rule_pct": 60.749402727399556,
+    "optimal_pct": 60.939745221819194,
+    "mean_regret_pp": 0.19034249441964285,
+    "worst_regret_pp": 25.0,
+    "gain_retained_pct": 98.69992563961101,
+    "one_sided_95_lower_margin_vs_90_pp": 0.6655529947336859
+  },
+  "depth3": {
+    "cases": 8192,
+    "primary_errors": 2,
+    "secondary_errors_on_primary_ties": 61,
+    "pass_pct": 46.2988523453001,
+    "rule_pct": 60.93689691452753,
+    "optimal_pct": 60.939745221819194,
+    "mean_regret_pp": 0.0028483072916666665,
+    "worst_regret_pp": 20.0,
+    "gain_retained_pct": 99.98054553560573
+  }
+}

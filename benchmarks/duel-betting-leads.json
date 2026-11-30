@@ -1,0 +1,22 @@
+[
+  {
+    "order": [
+      "Figaro",
+      "Tristan"
+    ],
+    "ranges": 1431,
+    "wall_s": 87.44957685999998,
+    "cpu_s": 62.352558,
+    "peak_rss_kib": 11256
+  },
+  {
+    "order": [
+      "Tristan",
+      "Figaro"
+    ],
+    "ranges": 1431,
+    "wall_s": 49.69417834399974,
+    "cpu_s": 35.234021000000006,
+    "peak_rss_kib": 9460
+  }
+]

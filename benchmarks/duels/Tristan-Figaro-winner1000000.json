@@ -1,0 +1,46 @@
+{
+  "status": "exact-conditional",
+  "scope": "solvent-two-runner-winner-only",
+  "order": [
+    "Tristan",
+    "Figaro"
+  ],
+  "prefix": [],
+  "next": [
+    1,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "multiplicity": 1,
+  "units": "2432902008176640000",
+  "won": [
+    "1098606609455438880",
+    "1282439071904199840"
+  ],
+  "upper": [
+    "1098606609455438880",
+    "1282439071904199840"
+  ],
+  "abandoned": "51856326817001280",
+  "unresolved": "0",
+  "arcs": 5109672,
+  "merges": 853542,
+  "dropped_cells": 0,
+  "peak_layer": 145429,
+  "wall_s": 4.465399598999738,
+  "cpu_s": 4.456138,
+  "peak_KiB": 188096,
+  "depth": 18,
+  "width": 1000000
+}

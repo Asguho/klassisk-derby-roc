@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Check a proposed move against all actions in a Roc exact/interval table."""
+import argparse
+from fractions import Fraction
+import json
+import sys
+
+
+def check(table, choice, target=Fraction(9, 10)):
+    if table.get("status") not in {"exact-conditional", "bounded-conditional", "certified-conditional"}:
+        raise ValueError("this check requires a complete legal menu with certified probability bounds")
+    if not 0 <= target <= 1:
+        raise ValueError("target must lie between zero and one")
+    denominator = int(table["win_denominator"])
+    rows = table["actions"]
+    if denominator <= 0 or not rows or len(rows) != table["legal_action_count"]:
+        raise ValueError("invalid or incomplete certified menu")
+    bounds = {a["id"]: tuple(Fraction(int(a[k]), denominator) for k in
+              ("win_lower_numerator", "win_upper_numerator")) for a in rows}
+    if len(bounds) != len(rows) or any(not 0 <= lo <= hi <= 1 for lo, hi in bounds.values()):
+        raise ValueError("duplicate action or invalid probability bounds")
+    reference = table["reference_id"]
+    if choice not in bounds or reference not in bounds:
+        raise ValueError("unknown move or reference")
+    def margin(rival, gain):
+        terms = {}
+        for action, coefficient in [(choice, 1), (rival, -target),
+                                     (reference, target - 1 if gain else 0)]:
+            terms[action] = terms.get(action, 0) + coefficient
+        return tuple(sum(k * bounds[a][int((k < 0) != upper)] for a, k in terms.items())
+                     for upper in (False, True))
+    def verdict(gain):
+        checks = [margin(a, gain) for a in bounds]
+        if all(lo >= 0 for lo, _ in checks):
+            return "certified"
+        if any(hi < 0 for _, hi in checks):
+            return "below-target"
+        return "unresolved"
+    l, h = bounds[choice]
+    competitors = [a for a in bounds if a != choice]
+    regret = (max([Fraction(0)] + [bounds[a][0] - h for a in competitors]),
+              max([Fraction(0)] + [bounds[a][1] - l for a in competitors]))
+    no_gain = all(a == reference or bounds[a][1] <= bounds[reference][0] for a in bounds)
+    return {"scope": table.get("scope"), "opponent_model": table.get("model"),
+            "choice": choice, "label": next(a["label"] for a in rows if a["id"] == choice),
+            "reference_id": reference, "target": str(target),
+            "share_of_optimal_win_probability": verdict(False),
+            "share_of_improvement_over_reference": "no available improvement" if no_gain and regret[1] == 0 else verdict(True),
+            "win_probability": [str(l), str(h)],
+            "regret_percentage_points": [str(100 * x) for x in regret]}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("choice", type=int, help="proposed action ID")
+    parser.add_argument("--target", default="9/10", type=Fraction)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(check(json.load(sys.stdin), args.choice, args.target), indent=2))
+    except (ValueError, KeyError, TypeError, ZeroDivisionError) as err:
+        parser.exit(2, str(err) + "\n")

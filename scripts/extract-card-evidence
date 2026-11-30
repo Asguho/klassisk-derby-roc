@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Rebuild the secondary-source text record without importing game logic."""
+import hashlib
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+project = Path(__file__).resolve().parents[1]
+commit = '3e3818daba523b987df6eef723de264a57d2cbc2'
+path = 'src/Derby.Engine.Race/Ruleset/Variations/Derby2023'
+base = 'https://raw.githubusercontent.com/PolygeneLubricants/derby-simulator/'
+result = {'edition_label':'Derby2023','evidence':'Independent transcriptions, including spelling and omissions. Physical wording is only confirmed where recorded in the provenance register.',
+          'source_commit':commit,'license':'MIT-derby-simulator.txt','decks':{}}
+for name, count in [('Gallop',20),('Chance',30)]:
+    relative = f'{path}/Derby2023{name}Deck.cs'
+    url = base+commit+'/'+relative
+    raw = (Path(sys.argv[1])/relative).read_bytes() if len(sys.argv) > 1 else urllib.request.urlopen(url).read()
+    texts = re.findall(r'Title\s*=\s*"([^"]*)"\s*,\s*Description\s*=\s*"([^"]*)"',raw.decode('utf-8-sig'))
+    if len(texts) != count:
+        raise ValueError(f'Expected {count} cards in {name}, found {len(texts)}')
+    result['decks'][name] = {'source':url,'sha256':hashlib.sha256(raw).hexdigest(),'cards':[
+        {'id':i,'title':title,'printed_as_transcribed':description} for i,(title,description) in enumerate(texts,1)]}
+(project/'data'/'simulator-card-text.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

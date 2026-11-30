@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Interactive presentation and transcript storage. Roc executes every move and forecast."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+
+from action_view import score_table, summary, value
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def positive(text):
+    number = int(text)
+    if not 1 <= number <= 1_000_000:
+        raise argparse.ArgumentTypeError("samples must be in 1..1000000")
+    return number
+
+
+def seed_number(text):
+    number = int(text)
+    if not 0 <= number < 2**64:
+        raise argparse.ArgumentTypeError("seed must fit an unsigned 64-bit integer")
+    return number
+
+
+def options():
+    p = argparse.ArgumentParser(description="Play Klassisk Derby with per-move strategy advice.")
+    p.add_argument("file", type=Path, nargs="?", default=Path("derby-session.game"),
+                   help="saved transcript (default: derby-session.game)")
+    p.add_argument("--seat", choices=["0", "1", "2", "all"], default="0",
+                   help="your seat; use all for pass-and-play")
+    p.add_argument("--seed", type=seed_number, help="opening/gameplay seed for a new game")
+    p.add_argument("--analysis-seed", type=seed_number, help="independent seed for forecasts")
+    p.add_argument("--samples", type=positive, help="paired trials per move (default 16)")
+    p.add_argument("--engine", type=Path, help=argparse.SUPPRESS)
+    return p.parse_args()
+
+
+def save(path, old, new):
+    # An open session never overwrites another process's newer decision.
+    with path.open("r+", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if f.read() != old:
+            raise ValueError("The transcript was edited. Reopen it to use the updated history.")
+        if new.startswith(old):
+            f.write(new[len(old):])
+        else:
+            f.seek(0)
+            f.write(new)
+            f.truncate()
+        f.flush()
+        os.fsync(f.fileno())
+    return new
+
+
+def roll_back(text):
+    lines = text.splitlines(keepends=True)
+    answers = [i for i, s in enumerate(lines) if s.strip().startswith("answer ")]
+    # Rewind automatic replies as well as the most recent human choice.
+    for i in reversed(answers):
+        if i > 0 and lines[i-1].strip() == "# auto":
+            continue
+        return "".join(lines[:i])
+    return text
+
+
+def run():
+    args = options()
+    path = args.file
+    if path.exists():
+        text = path.read_text()
+        if any(x is not None for x in (args.seed, args.analysis_seed, args.samples)):
+            raise ValueError("Seeds and sample count are stored in this transcript. To start a new game, use a new filename.")
+    else:
+        gameplay = args.seed if args.seed is not None else secrets.randbits(63)
+        analysis = args.analysis_seed if args.analysis_seed is not None else secrets.randbits(63)
+        text = f"training {args.samples or 16} {analysis}\ngame {gameplay} 0 strict\npolicies cash shares horses\n"
+        with path.open("x", encoding="utf-8") as f:
+            f.write(text)
+    first = next((l for l in text.splitlines() if l.strip() and not l.lstrip().startswith("#")), "")
+    if not first.strip().startswith("training "):
+        raise ValueError("This file is not a training transcript. Use a new filename or an existing training save.")
+    engine = args.engine.resolve() if args.engine else ROOT / "derby"
+
+    def request(operation):
+        result = subprocess.run([engine, operation, path.resolve()], text=True, capture_output=True)
+        if result.returncode:
+            raise ValueError(result.stderr.strip() or "The Roc engine could not evaluate this position.")
+        return json.loads(result.stdout)
+
+    print(f"Klassisk Derby · saved at {path}")
+    print("Enter a move ID for feedback, 'play ID' to skip analysis, 'hint', 'table', 'best', 'undo' or 'quit'.")
+    while True:
+        menu = request("training-menu")
+        if menu["status"] == "terminal":
+            print("\nGame complete")
+            for i, (u,w) in enumerate(zip(menu["utility_sixths"],menu["wealth_sixths"])):
+                role = "out" if i not in menu["active_seats"] else "winner" if u else ""
+                print(f"Seat {i}  {w/6:,.2f} kr.  {role}")
+            return
+        if menu["status"] != "menu":
+            print(f"Play stopped at {menu.get('reason',menu['status'])}")
+            return
+        rows = {r["id"]:r for r in menu["actions"]}
+        seat = menu["seat"]
+        auto = args.seat != "all" and int(args.seat) != seat
+        heading = f"Race {menu['race']} · seat {seat} · {menu['phase']}"
+        if auto:
+            ident = menu["policy_action_id"]
+            print(f"{heading} — {rows[ident]['label']}")
+        else:
+            print("\n"+heading)
+            state = menu["state"]
+            player = state["seats"][seat]
+            print(f"Cash {player['cash']:,} kr.   Debt {player['debt']:,} kr.   Shares {player['shares']}   Toto {state['pot']:,} kr.")
+            if player["holdings"]:
+                print("Your stable: "+", ".join(player["holdings"]))
+            if state.get("positions"):
+                print("Fields: "+", ".join(f"{r['horse']} {r['field']} ({r['status']})" for r in state['positions']))
+            if state.get('event') and state['event'] != menu['phase']:
+                print(state['event'])
+            for row in list(rows.values())[:12]:
+                print(f"  {row['id']:>3}  {row['label']}")
+            if len(rows)>12:
+                print(f"{len(rows)} legal moves. Type 'list' for all, or 'find WORD' to filter.")
+            table = None
+            undo = False
+            while True:
+                try:
+                    command = input("Move > ").strip().lower()
+                except EOFError:
+                    print()
+                    return
+                if command in {"q","quit","exit"}:
+                    return
+                if command == "undo":
+                    previous = roll_back(text)
+                    if previous == text:
+                        print("There is no previous human move.")
+                        continue
+                    text = save(path,text,previous)
+                    undo = True
+                    break
+                if command == "list" or command.startswith("find "):
+                    term = "" if command=="list" else command[5:].strip()
+                    for row in rows.values():
+                        if term in row["label"].lower(): print(f"{row['id']:>4}  {row['label']}")
+                    continue
+                if command == "state":
+                    print(json.dumps(state,ensure_ascii=False,indent=2))
+                    continue
+                if command.startswith("play ") and command[5:].strip().isdecimal() and int(command[5:].strip()) in rows:
+                    ident = int(command[5:].strip())
+                    print(rows[ident]["label"])
+                    break
+                if command in {"table","hint","best"} or (command.isdecimal() and int(command) in rows):
+                    if table is None:
+                        print("Evaluating legal moves…",flush=True)
+                        table = request("actions")
+                    if command in {"table","hint"}:
+                        summary(table)
+                        if command=="table":
+                            score_table(table)
+                        else:
+                            show = {table.get("recommended_id"),table["reference_id"]}
+                            score_table(table,[r for r in table["actions"] if r["id"] in show])
+                            if table.get('recommended_id') is None:
+                                print("No move has a sufficient advantage to recommend in this table.")
+                        continue
+                    ident = table.get("recommended_id") if command=="best" else int(command)
+                    if ident is None:
+                        print("No recommendation is available. Select a move ID.")
+                        continue
+                    row = next(r for r in table["actions"] if r["id"]==ident)
+                    print(f"{row['label']}  ·  {value(row['win_probability'], row['win_interval'],100,'%')} win chance  ·  {value(row['delta_pp'],row['delta_interval_pp'],signed=True)} pp versus reference  ·  {table['status']}")
+                    preferred = next((r for r in table["actions"] if r["id"] == table.get("recommended_id")), None)
+                    if preferred:
+                        basis = table.get("selection_status", table["status"])
+                        print(f"Engine choice ({basis}): [{preferred['id']}] {preferred['label']}")
+                    if table.get("selection_status") == "empirical-ranking":
+                        print("The simulations leave the ordering uncertain.")
+                    break
+                print("Use a listed move ID, 'hint', 'table', 'list', 'find WORD', 'state', 'best', 'undo' or 'quit'.")
+            if undo: continue
+        prefix = "" if text.endswith("\n") else "\n"
+        marker = "# auto\n" if auto else ""
+        text = save(path,text,text+prefix+marker+f"answer {ident}\n")
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except (ValueError,OSError) as exc:
+        print(exc,file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,269 @@
+[
+  {
+    "result": {
+      "status": "certified_conditional_fixed_policies",
+      "scope": "partial_race_nine_and_played_final",
+      "mass_denominator_each_final": 1000000000000000000000000000000,
+      "utility_denominator_each_final": 6000000000000000000000000000000,
+      "joint_mass_denominator": 6000000000000000000000000000000,
+      "joint_utility_denominator": 36000000000000000000000000000000,
+      "joint_settled_mass": 631860230878776157343321135734,
+      "win_lower_numerators": [
+        433270276016874595810102058748,
+        440279212451796972598638598644,
+        2917611896803985375651186157012
+      ],
+      "win_upper_numerators": [
+        32642108890744217651750175244344,
+        32649117827179140028538711784240,
+        35126450511531328431591259342608
+      ],
+      "boundaries": [
+        {
+          "race_nine_mass_out_of_six": 4,
+          "final_entries": [
+            "Aldebaran",
+            "Figaro"
+          ],
+          "starting_pot": 210000,
+          "final": {
+            "paid_mass": 72642538630379612709225318347,
+            "lower": [
+              108308778434149120838799685584,
+              0,
+              327546453348128555416552224498
+            ],
+            "upper": [
+              5672453546651871444583447775502,
+              5564144768217722323744648089918,
+              5891691221565850879161200314416
+            ],
+            "red_states": 1277,
+            "blue_states": 5078,
+            "expanded": 6355,
+            "arcs": 79498,
+            "merged": 5659,
+            "peak_layer": 6082,
+            "dropped_states": 30299,
+            "terminals": 36870,
+            "rule_or_step_frontiers": 0
+          }
+        },
+        {
+          "race_nine_mass_out_of_six": 2,
+          "final_entries": [
+            "Rigoletto",
+            "Aldebaran"
+          ],
+          "starting_pot": 110000,
+          "final": {
+            "paid_mass": 170645038178628853253209931173,
+            "lower": [
+              17581140139056227451658206,
+              220139606225898486299319299322,
+              803713041705735576992488629510
+            ],
+            "upper": [
+              4976147352068365936708192071168,
+              5196269377154125366780059712284,
+              5779842812633962457473229042472
+            ],
+            "red_states": 640,
+            "blue_states": 5526,
+            "expanded": 6166,
+            "arcs": 72994,
+            "merged": 3278,
+            "peak_layer": 5177,
+            "dropped_states": 21291,
+            "terminals": 42146,
+            "rule_or_step_frontiers": 0
+          }
+        }
+      ]
+    },
+    "width": 512,
+    "horizon": 15,
+    "mode": "near-finish",
+    "elapsed_s": 1.6267994159998125,
+    "cpu_s": 1.117366,
+    "peak_rss_kib": 33948
+  },
+  {
+    "result": {
+      "status": "certified_conditional_fixed_policies",
+      "scope": "partial_race_nine_and_played_final",
+      "mass_denominator_each_final": 1000000000000000000000000000000,
+      "utility_denominator_each_final": 6000000000000000000000000000000,
+      "joint_mass_denominator": 6000000000000000000000000000000,
+      "joint_utility_denominator": 36000000000000000000000000000000,
+      "joint_settled_mass": 1049121557404454090049077728026,
+      "win_lower_numerators": [
+        792946852655731343322531468996,
+        671346476508436063536431751330,
+        4830436015262557133435503147830
+      ],
+      "win_upper_numerators": [
+        30498217508229006803028065100840,
+        30376617132081711523241965383174,
+        34535706670835832593141036779674
+      ],
+      "boundaries": [
+        {
+          "race_nine_mass_out_of_six": 4,
+          "final_entries": [
+            "Aldebaran",
+            "Figaro"
+          ],
+          "starting_pot": 210000,
+          "final": {
+            "paid_mass": 129375636341080384194705871713,
+            "lower": [
+              198213533930605387137182963940,
+              0,
+              578040284115876918031052266338
+            ],
+            "upper": [
+              5421959715884123081968947733662,
+              5223746181953517694831764769722,
+              5801786466069394612862817036060
+            ],
+            "red_states": 3962,
+            "blue_states": 20563,
+            "expanded": 24525,
+            "arcs": 302923,
+            "merged": 22185,
+            "peak_layer": 22150,
+            "dropped_states": 110168,
+            "terminals": 144406,
+            "rule_or_step_frontiers": 0
+          }
+        },
+        {
+          "race_nine_mass_out_of_six": 2,
+          "final_entries": [
+            "Rigoletto",
+            "Aldebaran"
+          ],
+          "starting_pot": 110000,
+          "final": {
+            "paid_mass": 265809506020066276635127120587,
+            "lower": [
+              46358466654897386899806618,
+              335673238254218031768215875665,
+              1259137439399524730655647041239
+            ],
+            "upper": [
+              4405189322346257237576137083096,
+              4740816202133820371957453152143,
+              5664280403279127070844884317717
+            ],
+            "red_states": 2380,
+            "blue_states": 21929,
+            "expanded": 24309,
+            "arcs": 281295,
+            "merged": 16385,
+            "peak_layer": 21508,
+            "dropped_states": 77895,
+            "terminals": 161967,
+            "rule_or_step_frontiers": 0
+          }
+        }
+      ]
+    },
+    "width": 2048,
+    "horizon": 15,
+    "mode": "near-finish",
+    "elapsed_s": 6.487814768000135,
+    "cpu_s": 4.4422559999999995,
+    "peak_rss_kib": 93864
+  },
+  {
+    "result": {
+      "status": "certified_conditional_fixed_policies",
+      "scope": "partial_race_nine_and_played_final",
+      "mass_denominator_each_final": 1000000000000000000000000000000,
+      "utility_denominator_each_final": 6000000000000000000000000000000,
+      "joint_mass_denominator": 6000000000000000000000000000000,
+      "joint_utility_denominator": 36000000000000000000000000000000,
+      "joint_settled_mass": 1660271427387059244219870459532,
+      "win_lower_numerators": [
+        1352392489649965619869667572128,
+        995371652103463697528056707084,
+        7613864422568926147921498477980
+      ],
+      "win_upper_numerators": [
+        27390763925327610154550444814936,
+        27033743087781108232208833949892,
+        33652235858246570682602275720788
+      ],
+      "boundaries": [
+        {
+          "race_nine_mass_out_of_six": 4,
+          "final_entries": [
+            "Aldebaran",
+            "Figaro"
+          ],
+          "starting_pot": 210000,
+          "final": {
+            "paid_mass": 216013869343088791738153561449,
+            "lower": [
+              338058962263550910131758184580,
+              0,
+              958024253794981840297163184114
+            ],
+            "upper": [
+              5041975746205018159702836815886,
+              4703916783941467249571078631306,
+              5661941037736449089868241815420
+            ],
+            "red_states": 14482,
+            "blue_states": 92995,
+            "expanded": 107477,
+            "arcs": 1252064,
+            "merged": 99831,
+            "peak_layer": 83997,
+            "dropped_states": 372867,
+            "terminals": 671890,
+            "rule_or_step_frontiers": 0
+          }
+        },
+        {
+          "race_nine_mass_out_of_six": 2,
+          "final_entries": [
+            "Rigoletto",
+            "Aldebaran"
+          ],
+          "starting_pot": 110000,
+          "final": {
+            "paid_mass": 398107975007352038633628106868,
+            "lower": [
+              78320297880989671317416904,
+              497685826051731848764028353542,
+              1890883703694499393366422870762
+            ],
+            "upper": [
+              3611430470253768757869548775696,
+              4109037976007619616962259712334,
+              5502235853650387161564654229554
+            ],
+            "red_states": 8547,
+            "blue_states": 95801,
+            "expanded": 104348,
+            "arcs": 1146521,
+            "merged": 70838,
+            "peak_layer": 67114,
+            "dropped_states": 271375,
+            "terminals": 699961,
+            "rule_or_step_frontiers": 0
+          }
+        }
+      ]
+    },
+    "width": 8192,
+    "horizon": 19,
+    "mode": "near-finish",
+    "elapsed_s": 27.752746343000126,
+    "cpu_s": 19.506539999999998,
+    "peak_rss_kib": 265948
+  }
+]

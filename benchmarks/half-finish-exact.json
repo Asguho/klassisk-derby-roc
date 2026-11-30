@@ -1,0 +1,1 @@
+{"status":"exact-conditional","scope":"race-suffix","units":"2","unresolved":"0","nodes":4,"expanded_draws":2,"terminal":[{"event":"10|Figaro@32,Caruso@31,Tristan@30|20|","weight":"1"},{"event":"10|Caruso@32,Tristan@30|10|Figaro","weight":"1"}],"frontier":[]}

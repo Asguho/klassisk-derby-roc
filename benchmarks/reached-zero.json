@@ -1,0 +1,251 @@
+{
+  "checkpoint": {
+    "blue_bottom": [
+      7,
+      10,
+      6,
+      17,
+      20
+    ],
+    "blue_held": [],
+    "blue_unknown": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      8,
+      9,
+      11,
+      12,
+      12,
+      12,
+      15,
+      16,
+      18,
+      19
+    ],
+    "cursor": 0,
+    "pending": "SelectRed(21)",
+    "personal_bets": [],
+    "phase": "Red",
+    "positions": [
+      {
+        "field": 29,
+        "horse": "Tristan",
+        "star": false,
+        "status": "Running"
+      },
+      {
+        "field": 33,
+        "horse": "Orkan",
+        "star": false,
+        "status": "Lame"
+      }
+    ],
+    "red_bottom": [
+      9,
+      20,
+      29,
+      26,
+      18,
+      5
+    ],
+    "red_held": [
+      21
+    ],
+    "red_unknown": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      10,
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29
+    ],
+    "round": 11,
+    "seats": [
+      {
+        "cash": 11700,
+        "debt": 50000,
+        "insured": false,
+        "shares": 3
+      },
+      {
+        "cash": 5000,
+        "debt": 0,
+        "insured": false,
+        "shares": 0
+      },
+      {
+        "cash": 5100,
+        "debt": 100000,
+        "insured": false,
+        "shares": 0
+      }
+    ],
+    "toto": 26900
+  },
+  "solution": {
+    "scope": "financial-race-continuation",
+    "status": "exact-conditional",
+    "denominator": "13974537376800",
+    "win_lower_numerators": [
+      "0",
+      "13974537376800",
+      "0"
+    ],
+    "win_upper_numerators": [
+      "0",
+      "13974537376800",
+      "0"
+    ],
+    "expected_wealth_lower_kr_numerators": [
+      "-243156950356320000",
+      "1393143642269280000",
+      "-1256310910174320000"
+    ],
+    "expected_wealth_upper_kr_numerators": [
+      "-243156950356320000",
+      "1393143642269280000",
+      "-1256310910174320000"
+    ],
+    "root_action": "RedChoice(Pass)",
+    "visited": 3119,
+    "memo_hits": 0,
+    "memo_entries": 394,
+    "projected_queue_keys": 0,
+    "blue_draws": 502,
+    "red_draws": 0,
+    "decisions": 1,
+    "excluded_actions": 1,
+    "budget_frontiers": 0,
+    "depth_frontiers": 0,
+    "rule_frontiers": 0,
+    "forced_cycle_frontiers": 0,
+    "terminal_evaluations": 2616
+  },
+  "alternatives": [
+    {
+      "action": "RedChoice(Pass)",
+      "solution": {
+        "scope": "financial-race-continuation",
+        "status": "exact-conditional",
+        "denominator": "13974537376800",
+        "win_lower_numerators": [
+          "0",
+          "13974537376800",
+          "0"
+        ],
+        "win_upper_numerators": [
+          "0",
+          "13974537376800",
+          "0"
+        ],
+        "expected_wealth_lower_kr_numerators": [
+          "-243156950356320000",
+          "1393143642269280000",
+          "-1256310910174320000"
+        ],
+        "expected_wealth_upper_kr_numerators": [
+          "-243156950356320000",
+          "1393143642269280000",
+          "-1256310910174320000"
+        ],
+        "root_action": "none",
+        "visited": 1559,
+        "memo_hits": 0,
+        "memo_entries": 197,
+        "projected_queue_keys": 0,
+        "blue_draws": 251,
+        "red_draws": 0,
+        "decisions": 0,
+        "excluded_actions": 0,
+        "budget_frontiers": 0,
+        "depth_frontiers": 0,
+        "rule_frontiers": 0,
+        "forced_cycle_frontiers": 0,
+        "terminal_evaluations": 1308
+      }
+    },
+    {
+      "action": "RedChoice(PlaceTip(Black))",
+      "solution": {
+        "scope": "financial-race-continuation",
+        "status": "exact-conditional",
+        "denominator": "13974537376800",
+        "win_lower_numerators": [
+          "0",
+          "13974537376800",
+          "0"
+        ],
+        "win_upper_numerators": [
+          "0",
+          "13974537376800",
+          "0"
+        ],
+        "expected_wealth_lower_kr_numerators": [
+          "-243156950356320000",
+          "1380718418682240000",
+          "-1256310910174320000"
+        ],
+        "expected_wealth_upper_kr_numerators": [
+          "-243156950356320000",
+          "1380718418682240000",
+          "-1256310910174320000"
+        ],
+        "root_action": "none",
+        "visited": 1559,
+        "memo_hits": 0,
+        "memo_entries": 197,
+        "projected_queue_keys": 0,
+        "blue_draws": 251,
+        "red_draws": 0,
+        "decisions": 0,
+        "excluded_actions": 0,
+        "budget_frontiers": 0,
+        "depth_frontiers": 0,
+        "rule_frontiers": 0,
+        "forced_cycle_frontiers": 0,
+        "terminal_evaluations": 1308
+      }
+    }
+  ],
+  "exact_check": {
+    "status": "exact-conditional",
+    "denominator": "202836117903280997114440581120000000",
+    "win_numerators": [
+      "0",
+      "202836117903280997114440581120000000",
+      "0"
+    ],
+    "expected_wealth_kr_numerators": [
+      "-3529348451517089349791266111488000000000",
+      "20221052079238516341638065815552000000000",
+      "-18234966999504961640588208242688000000000"
+    ],
+    "root_actor": 1,
+    "root_action": "RedChoice(Pass)",
+    "visited": 3119,
+    "terminals": 2616,
+    "blue": 502,
+    "red": 0,
+    "decisions": 1
+  }
+}

@@ -1,0 +1,107 @@
+# Klassisk Derby in Roc
+
+This project implements three-player racing, ownership, debt, betting and settlement across the ten-race programme and searches for strategies that maximize the probability of finishing richest. It can play a complete ten-race trajectory under named rules profiles, solve specific endgames exactly, and return bounds when the search encounters an unresolved rule, decision or computation. **The equilibrium from the 2023 Danish opening deal remains open.**
+
+All 60 ordered opening race lineups now have exact winner distributions under the solvent, one-runner-per-stable track profile. The financial game includes additional public decisions and red-card consequences. [Lineup census and move-order analysis](research/OPENING_LINEUPS.md)
+
+Start with the [coverage and findings](research/STATUS.md), the [rule provenance register](research/RULES.md) and the [strategic results](research/STRATEGY.md). The [release verification](research/VERIFICATION.md) records the independent checks. When using a number from this project, retain the position, information structure, opponents, rules profile and uncertainty attached to it.
+
+Bankrupt stables leave after exhausting credit and permitted sales. The failed bill remains unpaid while surviving stables play on. The fixed 256-game cohort now finishes every game. Three previously blocked replays involved loan interest, and one involved a mid-race stable fee. [Rules and conventions](research/BANKRUPTCY.md) · [Paired results](benchmarks/bankruptcy-cohort.json)
+
+For decisions at the table, use the [short strategy guide](research/SIMPLE_PLAY.md) and [how its 90% target is tested](research/RULE_VALUE.md).
+
+## Solve a public position
+
+Run `./derby solve-public data/decision-live-exact.game 100 12000` for a three-seat backward-induction search from the transcript. Each returned action has three lower and upper win-probability numerators with a common denominator. A point value for the actor may establish the value of a move while another move ties it. The solver also distinguishes an exact expected wealth from unresolved wealth. The game seed reconstructs the position and the solver then expands the public deck probabilities through subsequent races. [Search and tie rules](research/PUBLIC_TOURNAMENT_DP.md) · [Overnight research log](research/OVERNIGHT.md)
+
+For a management and buying table, run `./derby solve-market data/public-cancel-natural12.training 100 1000000`. The output gives a win interval for each legal first action, its change from passing, its selected second action when certifiable, and expected-wealth bounds. In this example all 22 first actions preserve the same certain win under optimal follow-up. Selling Tristan and buying a Toto share wins the wealth tiebreaker. [Management solver and differential](research/PUBLIC_MARKET_TURNS.md)
+
+## Play ten races in a browser
+
+The full game is in `game-web/`. Serve the directory over HTTP or open the private hosted Site. Select **Start new game** to manage seat 0 against two computer stables. The browser executes the same Roc engine as the native trainer, saves each move on the device, and settles the tournament after race ten. The game log records decisions, winners, gross betting odds and changes to the Toto balance. **Compare moves** evaluates legal choices without advancing the deal. Estimates use the three specified continuation policies. [Local play](game-web/README.txt) · [WebAssembly build](ports/browser/README.md)
+
+## Play with a move table
+
+Open `practice/index.html` in the release to practice decisions about entry, movement, betting and stable management. Pick a move before revealing the probabilities, the change versus the reference move, and the expected final wealth. The examples include a star jockey for whom accepting a fall wins the tournament.
+
+To play all ten races on Linux x86-64, run the commands below from the extracted directory. The first creates or resumes a game with two automatic opponents. Enter `table` at a decision to compare every legal move, `hint` to see the engine's recommendation, or `best` to play it. In positions with overlapping sampling intervals, the highest sample average can change on another run.
+
+```sh
+./derby train my-stable.game
+./derby --human actions data/played-final.game
+./derby --csv actions data/played-final.game > moves.csv
+```
+
+For pass-and-play use `./derby train my-stable.game --seat all`. For an exact practice position in the full trainer, copy `data/decision-live-exact.game` to your own save and open it with `--seat 2`. [Trainer guide and table definitions](research/ACTION_TABLES.md)
+
+## Run
+
+On x86-64 Linux, extract the release archive, enter the `klassisk-derby` directory, and run `./derby --human advise data/jockey.final` directly. The included native CLI runs offline. To regenerate it or run the developer tests from a source checkout, install the verified compiler and platform once. Python 3, curl, GNU tar, zstd and bash are used by the installation and verification scripts.
+
+```sh
+scripts/toolchain-install
+scripts/toolchain-smoke
+./derby validate
+./derby --human advise data/jockey.final
+./derby --human advise data/tip.financial
+./derby play data/three-stables.game
+```
+
+The pinned compiler is Roc nightly 2026-11-27 at commit `f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0`. Archive hashes and platform pins are in [toolchain/lock.json](toolchain/lock.json). For large experiments use an optimized binary.
+
+```sh
+mkdir -p .build
+scripts/roc build --opt=speed --output=.build/derby src/Main.roc
+.build/derby financial data/start.financial
+.build/derby certify data/start.financial
+scripts/solver-benchmark --binary .build/derby --verify
+```
+
+Three replay-derived examples use public information from actual tenth races in the implemented tournament. To inspect a guaranteed win by declining to enter Tristan, use `./derby --human advise data/entry-registration.game`. The exact decision to move Tristan before Caruso in a different race can be reproduced with `./derby --human advise data/played-final.game`. The comparable commands for `data/played-exact.game` and `data/played-ninths.game` return exact distributions from two other histories. [Explanation and benchmarks](research/REACHED_RACE.md)
+
+The default output is JSON. The shell launcher's `--human` flag renders recommendations and probabilities in the terminal. A zero-width certified interval is exact for the supplied model. A fixed-policy sampling interval and a deterministic optimality interval have different interpretations.
+
+| Command | Input and result |
+|---|---|
+| `play FILE`, `simulate FILE`, `replay FILE` | A game profile specifies a seed, opening pot, unmarked-odds convention and policies. Its trace records the deal, actions, cards and settlements. A strict run can finish at a named rule frontier. See [gameplay and overrides](research/GAMEPLAY.md). |
+| `simulate FILE`, `replay FILE` with a matchup file | Sample a specified horse order, or replay one conditional track trajectory. The output includes the joint outcome. See [matchups](research/MATCHUPS.md). |
+| `solve FILE`, `advise FILE` | Dispatch an economic continuation, forced-cancellation management state or terminal betting kernel to its solver. An opening game file returns the unresolved equilibrium status. |
+| `bound FILE` | Integer permutation counts for a partial race. Every unresolved draw or decision keeps its probability mass. |
+| `finale FILE` | Blue-card final-race continuation with full terminal payments and rational jockey decisions. An unresolved red draw contributes an interval. |
+| `financial FILE` | Joint red and blue draws, economic and jockey choices, emergency finance, actual race prizes, personal betting, Toto payments, and final wealth. Uses interval backward induction and memoization. |
+| `entry-advice FILE` | Check a public race-ten declaration for a guaranteed game win. `protect-lead` can execute that registration policy during a full game. [Example and proof](research/ENTRY_POLICY.md) |
+| `duel-bets FILE` | Solve three public betting decisions against exact two-runner track kernels and specified conditional nonbet wealth. [Assumptions and results](research/DUEL_BETTING.md) |
+| `played-final FILE` | Replay to a specified step inside a played final race. Search all legal future choices with fresh conditional probabilities. The optional `verify` flag also runs an arbitrary-precision exhaustive search. |
+| `duel FILE` | Solve a two-runner racing projection. Optional joint outcomes give order, finish round, odds, removals and runner-up position. [Duel results](research/DUEL.md) |
+| `played-boundary POT DEPTH WIDTH` | Bound a conditional played two-race continuation with fixed policies using a bounded number of retained economic states. |
+| `track-factor FILE` | Enumerate joint movement and deck-count states by reusing a graph of race transitions. |
+| `economic-bound DEPTH WIDTH FILE` | Certify economic winning and losing mass in a supported full-deck three-runner final using counted subsets of both decks. [Scope and benchmarks](research/ECONOMIC_BOUNDS.md) |
+| `envelope CASH0 CASH1 CASH2 POT CAP` | Check a conservative wealth certificate for the prescribed three-stable holdings and Figaro–Rigoletto final. [Holdings, credit and assumptions](research/FULL_RACE_ENVELOPE.md) |
+| `certify FILE` | Search for disjoint, completely forced continuations and sum their exact probabilities to obtain policy-independent win bounds. The header node field is the candidate count and depth is the per-candidate work limit. |
+| `prebet FILE` | Public betting immediately before a final race with fresh decks, one runner per seat, and insurance already fixed. Posts every candidate stake before searching the stochastic game. |
+| `cancelled FILE` | Enumerate the remaining players’ management plans when cancellation of the final race is certified. |
+| `sample-final FILE` | Estimate a financial continuation under three fixed decision policies. |
+| `trials FILE` | First line gives trial count, remaining lines are a game profile. Reports utility intervals including unresolved samples, frontier causes and endogenous pre-liquidation pot totals. |
+| `settle B0 B1 B2 POT S0 S1 S2` | Apply the historical final Toto distribution to three already-valued net estates. Returns whole-game tie utilities and wealth in sixths of a krone. |
+| `programme`, `openings` | Print the ten-race schedule or the 180 equally weighted conditional deals and starter choices. |
+| `validate`, `benchmark` | Run regression, differential and CLI checks, or the reproducible terminal-betting benchmark. |
+
+## Enter a position
+
+The examples in [data](data) are executable inputs. The suffix files begin with `round slot draw-depth node-budget grouped|physical [observed-galop-id]`. Rounds and slots are one-based. Two lines give the unseen physical galop IDs and then the known bottom queue, top first. Use `-` for an empty line of cards. These must partition 1–20. The following lines specify `horse name|field|last distance|star`, in movement order. This text interface accepts active runners without earlier held galop modifiers at the input boundary. An optional observed card conditions on the next legal draw. Internally the race engine also tracks waiting, steady speed, skips and held cards.
+
+For a final financial state, put `---` on a line after three runners. Supply `toto POT COLORS...` and three `seat CASH DEBT SHARES INSURED PRIOR_WINS CHIP100 CHIP200 CHIP500 CHIP1000` lines in the same order. Cash already reflects entry fees, premiums and posted stakes. Chip destinations are lowercase English colors or `-`. Optional rows describe companies (jockey service, stable, insurer, trainer, private bank, horse agency), bonds (small, large), reserve horses (`reserve id owner wins`) and pending `tip seat color`. An owner is 0, 1, 2 or `-` for the bank. Unlisted assets reside at the bank. The profile credits star service via the public bank, uses a bank-paid lameness claim, accrues coupons and interest on abandonment and applies historical Toto liquidation. The full game runner exposes other named conventions. [Worked final decisions](research/STRATEGY.md)
+
+A third section supplies the unknown and known-bottom physical Chance cards. Include every ID 1–30 exactly once across these rows and any outstanding tips. `sample-final` also reads `seed count event-budget policy0 policy1 policy2` in this section. Its policy names are `cash`, `shares` and `first`. For `prebet` a fourth section lists the seats still to commit, in public order. Each of these must have four unused markers. The analysis charges their cash immediately, so later half-cash, grant and liquidity effects see the actual chosen stake.
+
+Terminal betting kernels are a separate input format. They require joint outcome probabilities and conditional wealths that remain valid under the proposed commitments. For example, a kernel precomputed before staking may become invalid when card 2 subsequently taxes cash. Use the financial solver when the choices change the kernel. See [solver modes, input format and certificate interpretation](research/BETTING.md).
+
+## Repository
+
+The Roc sources are flat type modules under [src](src), consistent with the pinned compiler's module lookup. Market and ledger modules supply ownership and payments to the race simulator, sampling policies and solvers. Python scripts extract evidence, independently verify small games, time native Roc executables, and render JSON. Measurements, raw distributions and reproduction scripts are under [benchmarks](benchmarks). Research experiments record conditional states and failures alongside results. The independent simulator’s license and attributed, uncorrected card text are in [data](data).
+
+For tournament play use the `finish-aware` policy in any seat to try certified late-race changes to `adaptive`. The reported 2,016 paired trials place limits on how often this small search changes outcomes. [Policy study](research/FINISH_POLICY.md)
+
+For advice from a management position in races 2–10, use `./derby --human advise data/management-advice.txt`. The input carries actual holdings, remaining managers, already-used action types, previous wins, illness state, pot and named rollout policies. The output lists alternative plans, sampling intervals and the number of unevaluated plans. `./derby reachable data/reachable.game` replays nine races and solves a reachable final-management position; `./derby two-race 10000 1000000` solves the separate late-race-nine experiment. `track-bound data/opening.track` searches the explicitly solvent, fixed-lineup race projection.
+
+Use `invoice-order absolute` or `invoice-order drawer` in a tournament file to select the priority for global red-card invoices. The default absolute seat priority can change which stable first requires liquidation. [Counterexamples and reproduction](research/SEAT_SYMMETRY.md)

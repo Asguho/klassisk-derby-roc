@@ -1,0 +1,30 @@
+{
+  "seat": 1,
+  "race": 2,
+  "seed": 202311,
+  "samples_per_action": 32,
+  "legal_action_count": 40,
+  "distinct_evaluated_successors": 25,
+  "recommended_id": 26,
+  "recommendation_basis": "empirical_only",
+  "wall_s": 4.029250543000671,
+  "cpu_s": 1.632078,
+  "sampled_peak_rss_kib": 8560,
+  "sample_compatible_count": 40,
+  "recommended": {
+    "id": 26,
+    "label": "sell Tristan (slot 1) for 2000 kr, then buy Rusch (slot 9) for 4000 kr",
+    "win_probability": 0.5,
+    "win_interval": [
+      0.13949306525393995,
+      0.8605069347460601
+    ],
+    "delta_pp": 28.125,
+    "delta_interval_pp": [
+      -43.976386949212014,
+      100
+    ],
+    "paired_standard_error_pp": 12.077016795443292
+  },
+  "reference": 0.21875
+}

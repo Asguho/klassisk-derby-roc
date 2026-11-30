@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ ${1:-} == --rebuild-host ]]; then
+    shift
+    zig=${DERBY_ZIG:-zig}
+    if [[ $("$zig" version) != 0.15.2 ]]; then
+        echo 'The pinned browser host build uses Zig 0.15.2.' >&2
+        exit 1
+    fi
+    "$zig" build-obj ports/browser/host.zig -target wasm32-freestanding -O ReleaseSmall -femit-bin=ports/browser/targets/wasm32/host.wasm
+fi
+if [[ $# -gt 1 ]]; then
+    echo 'Usage: scripts/build-browser-engine [--rebuild-host] [output.wasm]' >&2
+    exit 1
+fi
+out=${1:-game-web/engine.wasm}
+mkdir -p "$(dirname "$out")"
+.toolchain/roc-bin/roc build --opt=speed --target=wasm32 --output="$out" src/WebMain.roc

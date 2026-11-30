@@ -1,0 +1,1645 @@
+{
+  "architecture": "x86_64",
+  "fixture": "tests/kernels/three-colors.txt",
+  "runs": {
+    "sequential": {
+      "wall_seconds": 0.070445,
+      "user_seconds": 0.063124,
+      "system_seconds": 0.004241,
+      "peak_rss_kib": 15588,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "public_sequential_backward_induction",
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          256,
+          256
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              56500,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              55800,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              51000,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              50300,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          }
+        ],
+        "first_two_profiles": 65536,
+        "cache_hits": 47499,
+        "last_reply_solves": 18037,
+        "last_candidates": 4617472,
+        "last_outcome_checks": 7120128,
+        "bound_cutoffs": 3841918
+      }
+    },
+    "sequential-raw": {
+      "wall_seconds": 0.230175,
+      "user_seconds": 0.229466,
+      "system_seconds": 0.0,
+      "peak_rss_kib": 10624,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "public_sequential_backward_induction",
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          256,
+          256
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              56500,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              55800,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              51000,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              50300,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          }
+        ],
+        "first_two_profiles": 65536,
+        "cache_hits": 0,
+        "last_reply_solves": 65536,
+        "last_candidates": 16777216,
+        "last_outcome_checks": 50331648,
+        "bound_cutoffs": 0
+      }
+    },
+    "simultaneous-pure": {
+      "wall_seconds": 0.149719,
+      "user_seconds": 0.141932,
+      "system_seconds": 0.007464999999999999,
+      "peak_rss_kib": 17604,
+      "output": {
+        "status": "exact_pure_equilibrium_census_conditional_kernel",
+        "mode": "simultaneous_pure",
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "pure_equilibria": 0,
+        "mixed_equilibria_examined": false,
+        "profiles_passing_seat2": 230744,
+        "examples": []
+      }
+    },
+    "best-response": {
+      "wall_seconds": 0.006506,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0062499999999999995,
+      "peak_rss_kib": 10624,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "best_response_fixed_opponents",
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          1,
+          1
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "win_numerators": [
+              48,
+              0,
+              12
+            ],
+            "wealth_numerators": [
+              58000,
+              56900,
+              52800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                0,
+                0,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "win_numerators": [
+              42,
+              18,
+              0
+            ],
+            "wealth_numerators": [
+              50500,
+              56900,
+              52800
+            ],
+            "seat0_gap_numerator": 6
+          },
+          {
+            "chips": [
+              [
+                -1,
+                2,
+                0,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "win_numerators": [
+              42,
+              18,
+              0
+            ],
+            "wealth_numerators": [
+              50300,
+              56900,
+              52800
+            ],
+            "seat0_gap_numerator": 6
+          },
+          {
+            "chips": [
+              [
+                -1,
+                2,
+                2,
+                0
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "win_numerators": [
+              42,
+              18,
+              0
+            ],
+            "wealth_numerators": [
+              49800,
+              56900,
+              52800
+            ],
+            "seat0_gap_numerator": 6
+          }
+        ],
+        "first_two_profiles": 256,
+        "cache_hits": 0,
+        "last_reply_solves": 256,
+        "last_candidates": 256,
+        "last_outcome_checks": 768,
+        "bound_cutoffs": 0
+      }
+    },
+    "simultaneous-mixed=0": {
+      "wall_seconds": 0.005955,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0057989999999999995,
+      "peak_rss_kib": 10624,
+      "output": {
+        "status": "certified_regret_conditional_kernel",
+        "mode": "simultaneous_independent_mixed",
+        "primary_equilibrium": false,
+        "lexicographic_equilibrium": false,
+        "win_denominator": 60,
+        "win_numerators": [
+          12,
+          48,
+          0
+        ],
+        "wealth_denominator": 10,
+        "wealth_numerators": [
+          49000,
+          56900,
+          52800
+        ],
+        "unilateral_win_gain_numerators": [
+          36,
+          0,
+          48
+        ],
+        "tie_wealth_gain_numerators_when_win_gain_zero": [
+          0,
+          9000,
+          0
+        ],
+        "best_response_chips": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "mix_denominator": 1,
+        "seat_mixtures": [
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            }
+          ],
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            }
+          ],
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            }
+          ]
+        ]
+      }
+    },
+    "simultaneous-mixed=64": {
+      "wall_seconds": 0.007688,
+      "user_seconds": 0.005598,
+      "system_seconds": 0.0,
+      "peak_rss_kib": 10624,
+      "output": {
+        "status": "certified_regret_conditional_kernel",
+        "mode": "simultaneous_independent_mixed",
+        "primary_equilibrium": false,
+        "lexicographic_equilibrium": false,
+        "win_denominator": 12960000,
+        "win_numerators": [
+          3014907,
+          6432801,
+          3512292
+        ],
+        "wealth_denominator": 600,
+        "wealth_numerators": [
+          3297000,
+          3927500,
+          3401100
+        ],
+        "unilateral_win_gain_numerators": [
+          542613,
+          293439,
+          548508
+        ],
+        "tie_wealth_gain_numerators_when_win_gain_zero": [
+          0,
+          0,
+          0
+        ],
+        "best_response_chips": [
+          [
+            1,
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        "mix_denominator": 60,
+        "seat_mixtures": [
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "count": 9
+            },
+            {
+              "chips": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                0,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                1,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                2,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                -1,
+                -1,
+                0
+              ],
+              "count": 3
+            },
+            {
+              "chips": [
+                0,
+                -1,
+                0,
+                0
+              ],
+              "count": 3
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "count": 7
+            },
+            {
+              "chips": [
+                0,
+                2,
+                2,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                1,
+                -1,
+                1,
+                1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "count": 9
+            },
+            {
+              "chips": [
+                1,
+                2,
+                1,
+                1
+              ],
+              "count": 11
+            },
+            {
+              "chips": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "count": 7
+            },
+            {
+              "chips": [
+                2,
+                2,
+                1,
+                1
+              ],
+              "count": 2
+            }
+          ],
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "count": 35
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "count": 3
+            },
+            {
+              "chips": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "count": 14
+            },
+            {
+              "chips": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "count": 5
+            }
+          ],
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                -1,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                0,
+                -1,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "count": 3
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                1,
+                0,
+                -1,
+                -1
+              ],
+              "count": 6
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "count": 10
+            },
+            {
+              "chips": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "count": 11
+            },
+            {
+              "chips": [
+                1,
+                2,
+                1,
+                1
+              ],
+              "count": 12
+            },
+            {
+              "chips": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                2,
+                2,
+                1,
+                1
+              ],
+              "count": 7
+            }
+          ]
+        ]
+      }
+    },
+    "simultaneous-mixed=999": {
+      "wall_seconds": 0.024256,
+      "user_seconds": 0.019489,
+      "system_seconds": 0.003961,
+      "peak_rss_kib": 10624,
+      "output": {
+        "status": "certified_regret_conditional_kernel",
+        "mode": "simultaneous_independent_mixed",
+        "primary_equilibrium": false,
+        "lexicographic_equilibrium": false,
+        "win_denominator": 56471520000,
+        "win_numerators": [
+          12699245381,
+          28094636339,
+          15677638280
+        ],
+        "wealth_denominator": 9800,
+        "wealth_numerators": [
+          51892000,
+          64328000,
+          51966900
+        ],
+        "unilateral_win_gain_numerators": [
+          524794259,
+          522964981,
+          388015240
+        ],
+        "tie_wealth_gain_numerators_when_win_gain_zero": [
+          0,
+          0,
+          0
+        ],
+        "best_response_chips": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            1,
+            2
+          ]
+        ],
+        "mix_denominator": 980,
+        "seat_mixtures": [
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "count": 9
+            },
+            {
+              "chips": [
+                -1,
+                -1,
+                0,
+                2
+              ],
+              "count": 70
+            },
+            {
+              "chips": [
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "count": 24
+            },
+            {
+              "chips": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                1,
+                2,
+                1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                0,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                1,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                2,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                -1,
+                -1,
+                0
+              ],
+              "count": 3
+            },
+            {
+              "chips": [
+                0,
+                -1,
+                0,
+                0
+              ],
+              "count": 3
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "count": 144
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                2
+              ],
+              "count": 47
+            },
+            {
+              "chips": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "count": 52
+            },
+            {
+              "chips": [
+                0,
+                2,
+                2,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                1,
+                -1,
+                1,
+                1
+              ],
+              "count": 13
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "count": 81
+            },
+            {
+              "chips": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "count": 29
+            },
+            {
+              "chips": [
+                1,
+                2,
+                0,
+                1
+              ],
+              "count": 8
+            },
+            {
+              "chips": [
+                1,
+                2,
+                1,
+                1
+              ],
+              "count": 183
+            },
+            {
+              "chips": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "count": 25
+            },
+            {
+              "chips": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "count": 36
+            },
+            {
+              "chips": [
+                2,
+                0,
+                0,
+                2
+              ],
+              "count": 117
+            },
+            {
+              "chips": [
+                2,
+                0,
+                2,
+                0
+              ],
+              "count": 51
+            },
+            {
+              "chips": [
+                2,
+                1,
+                2,
+                1
+              ],
+              "count": 11
+            },
+            {
+              "chips": [
+                2,
+                2,
+                1,
+                1
+              ],
+              "count": 17
+            },
+            {
+              "chips": [
+                2,
+                2,
+                2,
+                0
+              ],
+              "count": 48
+            }
+          ],
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "count": 484
+            },
+            {
+              "chips": [
+                -1,
+                0,
+                0,
+                1
+              ],
+              "count": 6
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "count": 24
+            },
+            {
+              "chips": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "count": 65
+            },
+            {
+              "chips": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "count": 58
+            },
+            {
+              "chips": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "count": 58
+            },
+            {
+              "chips": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "count": 35
+            },
+            {
+              "chips": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "count": 98
+            },
+            {
+              "chips": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "count": 25
+            },
+            {
+              "chips": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "count": 19
+            },
+            {
+              "chips": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "count": 21
+            },
+            {
+              "chips": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "count": 65
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "count": 19
+            }
+          ],
+          [
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                -1,
+                -1,
+                1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                -1,
+                1,
+                0,
+                -1
+              ],
+              "count": 19
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                -1,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                -1,
+                2,
+                1,
+                2
+              ],
+              "count": 7
+            },
+            {
+              "chips": [
+                0,
+                0,
+                -1,
+                0
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "count": 16
+            },
+            {
+              "chips": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "count": 1
+            },
+            {
+              "chips": [
+                0,
+                1,
+                1,
+                -1
+              ],
+              "count": 18
+            },
+            {
+              "chips": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "count": 77
+            },
+            {
+              "chips": [
+                1,
+                0,
+                -1,
+                -1
+              ],
+              "count": 17
+            },
+            {
+              "chips": [
+                1,
+                1,
+                0,
+                -1
+              ],
+              "count": 23
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "count": 17
+            },
+            {
+              "chips": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "count": 19
+            },
+            {
+              "chips": [
+                1,
+                2,
+                1,
+                1
+              ],
+              "count": 110
+            },
+            {
+              "chips": [
+                1,
+                2,
+                1,
+                2
+              ],
+              "count": 10
+            },
+            {
+              "chips": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "count": 28
+            },
+            {
+              "chips": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "count": 2
+            },
+            {
+              "chips": [
+                2,
+                1,
+                1,
+                2
+              ],
+              "count": 46
+            },
+            {
+              "chips": [
+                2,
+                1,
+                2,
+                1
+              ],
+              "count": 35
+            },
+            {
+              "chips": [
+                2,
+                2,
+                1,
+                1
+              ],
+              "count": 49
+            },
+            {
+              "chips": [
+                2,
+                2,
+                1,
+                2
+              ],
+              "count": 361
+            },
+            {
+              "chips": [
+                2,
+                2,
+                2,
+                1
+              ],
+              "count": 117
+            }
+          ]
+        ]
+      }
+    }
+  }
+}

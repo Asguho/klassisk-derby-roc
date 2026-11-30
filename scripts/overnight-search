@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Resume the tournament search through calibrated, progressively deeper stages."""
+import argparse
+import fcntl
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "benchmarks/overnight-roots"
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--solver", type=Path, default=ROOT / ".build/tournament-bound")
+    args = parser.parse_args()
+    OUT.mkdir(exist_ok=True)
+    lock = (OUT / "overnight.lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("Overnight tournament search already running.", flush=True)
+        return
+    os.nice(5)
+    digest = None
+    def run(task, nodes, answers=None):
+        nonlocal digest
+        cmd = [sys.executable, str(ROOT / "benchmarks/overnight_roots.py"), task, "--nodes",
+               str(nodes), "--depth", "180", "--solver", str(args.solver)]
+        if answers:
+            cmd.extend(["--answers", answers])
+        report = json.loads(subprocess.check_output(cmd))
+        print(json.dumps(report), flush=True)
+        digest = report["solver_sha256"][:16]
+        return report
+
+    # Test whether simple enlargement has opened any of the true initial roots.
+    opening = run("openings", 16384)
+    if opening["positive_information"]:
+        run("openings", 131072)
+    # Budget stages prioritize actual reached states. Keep low and high bounds
+    # from each run, even when they are incomparable at two different budgets.
+    trace = run("prefixes", 4096, "all")
+    directories = list((OUT / digest).glob("prefixes-d180-n4096-*-summary.json"))
+    complete_trace = next(json.loads(x.read_text()) for x in directories if json.loads(x.read_text())["count"] == trace["count"])
+    entries = complete_trace["entries"]
+    front = [int(r["case"].split("-")[1]) for r in entries if r["race"] >= 9]
+    def subset(entries):
+        return ",".join(map(str, sorted(set(entries))))
+    run("prefixes", 65536, subset(front))
+    # Target both late live decisions and the boundary that can precede a
+    # management certificate. These are actual histories in the seed-24 fixture.
+    target = [int(r["case"].split("-")[1]) for r in entries if r["race"] == 10]
+    target.extend(i for i in front if i in (165,164,163,160))
+    for nodes in (262144, 1048576, 4194304, 16777216):
+        if not target:
+            break
+        report = run("prefixes", nodes, subset(target))
+        # Primary and secondary point values plus an action certify a decision.
+        # A fragile primary-only certificate still deserves more search.
+        unresolved = []
+        for count in sorted(set(target)):
+            rows = list((OUT / digest).glob(f"prefix-{count:03d}-d180-n{nodes}-*.json"))
+            if len(rows) != 1:
+                raise ValueError(f"Ambiguous checkpoint for answer {count}")
+            r = json.loads(rows[0].read_text())
+            if r["root_action_id"] is None or r["status"] != "exact-conditional":
+                unresolved.append(count)
+        target = unresolved
+
+if __name__ == "__main__":
+    main()

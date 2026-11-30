@@ -1,0 +1,11 @@
+# Only seat 2 still manages. All 20 horses are in the bank with zero wins.
+management 100000 grouped scheduled exclude-jockeys
+order 2
+used buy
+toto 10000
+seat 6500 0 1
+seat 6500 0 1
+seat 8000 2000 1
+companies - - - - - -
+bonds - -
+jockeys - - - - -

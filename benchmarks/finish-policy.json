@@ -1,0 +1,92 @@
+{
+  "strict": {
+    "baseline": {
+      "games": 1008,
+      "played_finals": 218,
+      "terminal": 302,
+      "utility_sixths_resolved": 1305,
+      "wall_seconds": 22.009,
+      "cpu_seconds": 19.943,
+      "searched_games": 0,
+      "certified_games": 0,
+      "changed_games": 0,
+      "searches": 0,
+      "certified": 0,
+      "changed": 0,
+      "nodes": 0
+    },
+    "finish_aware": {
+      "games": 1008,
+      "played_finals": 218,
+      "terminal": 302,
+      "utility_sixths_resolved": 1305,
+      "wall_seconds": 21.892,
+      "cpu_seconds": 20.183,
+      "searched_games": 27,
+      "certified_games": 0,
+      "changed_games": 0,
+      "searches": 43,
+      "certified": 0,
+      "changed": 0,
+      "nodes": 11008
+    },
+    "both_terminal": 302,
+    "terminal_pairs_won_more": 0,
+    "terminal_pairs_won_less": 0,
+    "terminal_pairs_wealth_changes": 0,
+    "utility_delta_both_terminal": 0.0,
+    "utility_delta_empirical_bounds": [
+      -0.7003968253968254,
+      0.7003968253968254
+    ],
+    "utility_delta_marginal_95_bounds": [
+      -0.785949179345148,
+      0.785949179345148
+    ]
+  },
+  "conditional_multiplier_2": {
+    "baseline": {
+      "games": 1008,
+      "played_finals": 656,
+      "terminal": 977,
+      "utility_sixths_resolved": 3930,
+      "wall_seconds": 31.465,
+      "cpu_seconds": 29.129,
+      "searched_games": 0,
+      "certified_games": 0,
+      "changed_games": 0,
+      "searches": 0,
+      "certified": 0,
+      "changed": 0,
+      "nodes": 0
+    },
+    "finish_aware": {
+      "games": 1008,
+      "played_finals": 656,
+      "terminal": 977,
+      "utility_sixths_resolved": 3930,
+      "wall_seconds": 33.766,
+      "cpu_seconds": 31.393,
+      "searched_games": 91,
+      "certified_games": 2,
+      "changed_games": 0,
+      "searches": 179,
+      "certified": 2,
+      "changed": 0,
+      "nodes": 45497
+    },
+    "both_terminal": 977,
+    "terminal_pairs_won_more": 0,
+    "terminal_pairs_won_less": 0,
+    "terminal_pairs_wealth_changes": 0,
+    "utility_delta_both_terminal": 0.0,
+    "utility_delta_empirical_bounds": [
+      -0.030753968253968252,
+      0.030753968253968252
+    ],
+    "utility_delta_marginal_95_bounds": [
+      -0.11630632220229091,
+      0.11630632220229091
+    ]
+  }
+}

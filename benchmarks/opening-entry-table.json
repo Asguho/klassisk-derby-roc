@@ -1,0 +1,143 @@
+{
+  "race": 1,
+  "phase": "entry",
+  "seat": 0,
+  "status": "estimated-fixed-policy",
+  "selection_status": "empirical-ranking",
+  "reference_id": 0,
+  "recommended_id": 1,
+  "analysis_seed": "11813",
+  "paired_trials_per_action": 2048,
+  "continuation_policies": [
+    "cash",
+    "shares",
+    "horses"
+  ],
+  "simultaneous_confidence": 0.95,
+  "actions": [
+    {
+      "id": 0,
+      "label": "Enter no horses",
+      "win_probability": 0.22021484375,
+      "win_interval": [
+        0.18118882328368163,
+        0.25924086421631837
+      ],
+      "empirical_win_bounds": [
+        0.22021484375,
+        0.22021484375
+      ],
+      "delta_pp": 0,
+      "delta_interval_pp": [
+        0,
+        0
+      ],
+      "expected_final_wealth_kr": 8231.494140625,
+      "trials": 2048,
+      "unresolved": 0,
+      "frontier_reasons": [],
+      "paired_complete": 2048,
+      "paired_gains": 0,
+      "paired_losses": 0,
+      "paired_delta_pp_complete": 0,
+      "paired_standard_error_pp_complete": 0,
+      "seats": [
+        {
+          "seat": 0,
+          "win_probability": 0.22021484375,
+          "win_interval": [
+            0.18118882328368163,
+            0.25924086421631837
+          ],
+          "utility_sixths_sum_resolved": 2706,
+          "expected_final_wealth_kr": 8231.494140625,
+          "wealth_sixths_sum_resolved": "101148600"
+        },
+        {
+          "seat": 1,
+          "win_probability": 0.46240234375,
+          "win_interval": [
+            0.42337632328368163,
+            0.5014283642163184
+          ],
+          "utility_sixths_sum_resolved": 5682,
+          "expected_final_wealth_kr": 59617.138671875,
+          "wealth_sixths_sum_resolved": "732575400"
+        },
+        {
+          "seat": 2,
+          "win_probability": 0.3173828125,
+          "win_interval": [
+            0.27835679203368163,
+            0.35640883296631837
+          ],
+          "utility_sixths_sum_resolved": 3900,
+          "expected_final_wealth_kr": 17661.474609375,
+          "wealth_sixths_sum_resolved": "217024200"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Enter Isolde",
+      "win_probability": 0.234619140625,
+      "win_interval": [
+        0.19559312015868163,
+        0.27364516109131837
+      ],
+      "empirical_win_bounds": [
+        0.234619140625,
+        0.234619140625
+      ],
+      "delta_pp": 1.4404296875,
+      "delta_interval_pp": [
+        -6.364774405763674,
+        9.245633780763674
+      ],
+      "expected_final_wealth_kr": 11368.9453125,
+      "trials": 2048,
+      "unresolved": 0,
+      "frontier_reasons": [],
+      "paired_complete": 2048,
+      "paired_gains": 381,
+      "paired_losses": 352,
+      "paired_delta_pp_complete": 1.4404296875,
+      "paired_standard_error_pp_complete": 1.3158066768211643,
+      "seats": [
+        {
+          "seat": 0,
+          "win_probability": 0.234619140625,
+          "win_interval": [
+            0.19559312015868163,
+            0.27364516109131837
+          ],
+          "utility_sixths_sum_resolved": 2883,
+          "expected_final_wealth_kr": 11368.9453125,
+          "wealth_sixths_sum_resolved": "139701600"
+        },
+        {
+          "seat": 1,
+          "win_probability": 0.470947265625,
+          "win_interval": [
+            0.43192124515868163,
+            0.5099732860913184
+          ],
+          "utility_sixths_sum_resolved": 5787,
+          "expected_final_wealth_kr": 62796.97265625,
+          "wealth_sixths_sum_resolved": "771649200"
+        },
+        {
+          "seat": 2,
+          "win_probability": 0.29443359375,
+          "win_interval": [
+            0.25540757328368163,
+            0.33345961421631837
+          ],
+          "utility_sixths_sum_resolved": 3618,
+          "expected_final_wealth_kr": 17250.537109375,
+          "wealth_sixths_sum_resolved": "211974600"
+        }
+      ]
+    }
+  ]
+}

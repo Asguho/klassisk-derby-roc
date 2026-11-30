@@ -1,0 +1,21 @@
+# Race 9 starts with seat 1. Seats 1 and 2 already managed; seat 0 acts last.
+# advice RACE CURRENT_STARTER SEED TRIALS_PER_PLAN MAX_PLANS UNMARKED_MULTIPLIER
+advice 9 1 202311 128 0 2
+policies shares cash horses
+toto-strip as-laid
+order 0
+used
+illness-card auto
+toto 60000
+seat 12000 4000 1
+seat 28000 0 2
+seat 16000 2000 0
+companies - 2 - - - -
+bonds - -
+jockeys - - - - -
+horse 0 0 1 0
+horse 1 1 0 0
+horse 2 2 0 0
+horse 8 1 1 0
+horse 10 0 0 0
+horse 13 2 1 0

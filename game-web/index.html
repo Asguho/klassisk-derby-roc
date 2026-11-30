@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f34">
+<title>Klassisk Derby · Race day</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="view.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to game</a>
+<header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="silk-mark" aria-hidden="true"><i></i></span>Klassisk Derby</div><div class="nav-actions"><button id="log-open" type="button" aria-controls="journal" disabled>Game log</button><button id="new-game" type="button" hidden>New game</button></div></div></header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="headline"><div class="wrap hero-inner"><img class="engraving" src="assets/race-engraving.webp" alt=""><div class="hero-copy"><p id="eyebrow" class="eyebrow">Klassisk Derby · 2023</p><h1 id="headline">Race day</h1><p id="deck">Run your stable through ten races against two computer opponents.</p><div id="hero-controls"></div></div></div></section>
+<noscript><div class="wrap no-script"><h2>Open the game in a browser</h2><p>Klassisk Derby needs JavaScript to run. Open the playable game outside the attachment preview, or extract the download and follow its included instructions.</p></div></noscript>
+<div class="wrap" id="live-region" role="status" aria-live="polite"></div>
+<div class="wrap" id="site-content">
+<div id="progress" hidden></div>
+<section id="recap" aria-label="Last race result" hidden></section>
+<div id="workspace"><div id="play-column"><section id="decision" class="panel" aria-labelledby="decision-title"></section><section id="analysis" class="panel" aria-label="Move analysis" hidden></section><section id="race-panel" class="panel" hidden></section></div><aside id="side-column"><section id="stables" class="panel" hidden></section><section id="race-card" class="panel" hidden></section></aside></div>
+</div>
+</main>
+<dialog id="journal" aria-labelledby="log-title"><div class="dialog-head"><h2 id="log-title">Game log</h2><button class="quiet-button" type="button" data-close="journal" autofocus>Close</button></div><div id="log-body"></div></dialog>
+<dialog id="restart" aria-labelledby="restart-title"><div class="dialog-head"><h2 id="restart-title">Start a new game?</h2></div><p>This replaces the game saved on this device.</p><div class="dialog-actions"><button class="quiet-button" type="button" data-close="restart" autofocus>Keep playing</button><button class="primary" id="confirm-new" type="button">Start new game</button></div></dialog>
+<footer><div class="wrap footer-inner"><span>Klassisk Derby</span><span>Three stables · Ten races</span></div></footer>
+</body></html>

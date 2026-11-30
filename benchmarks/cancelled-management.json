@@ -1,0 +1,461 @@
+{
+  "terminal/grouped": {
+    "wall_seconds": 0.004145,
+    "user_seconds": 0.0,
+    "system_seconds": 0.003522,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        272000,
+        242000,
+        234800
+      ],
+      "principal_variation": [],
+      "nodes": 1,
+      "branches": 0,
+      "terminal_states": 1,
+      "equivalent_plans_removed": 0,
+      "insolvency_frontiers": 0
+    }
+  },
+  "terminal/raw": {
+    "wall_seconds": 0.004587,
+    "user_seconds": 0.004175,
+    "system_seconds": 0.0,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        272000,
+        242000,
+        234800
+      ],
+      "principal_variation": [],
+      "nodes": 1,
+      "branches": 0,
+      "terminal_states": 1,
+      "equivalent_plans_removed": 0,
+      "insolvency_frontiers": 0
+    }
+  },
+  "2/grouped": {
+    "wall_seconds": 0.005901,
+    "user_seconds": 0.002685,
+    "system_seconds": 0.002685,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        0,
+        0,
+        6
+      ],
+      "upper": [
+        0,
+        0,
+        6
+      ],
+      "wealth_sixths": [
+        132000,
+        102000,
+        478800
+      ],
+      "principal_variation": [
+        "seat-2 buy Toto share (slot 29)"
+      ],
+      "nodes": 47,
+      "branches": 46,
+      "terminal_states": 46,
+      "equivalent_plans_removed": 201,
+      "insolvency_frontiers": 0
+    }
+  },
+  "2/raw": {
+    "wall_seconds": 0.007716,
+    "user_seconds": 0.003668,
+    "system_seconds": 0.003688,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        0,
+        0,
+        6
+      ],
+      "upper": [
+        0,
+        0,
+        6
+      ],
+      "wealth_sixths": [
+        132000,
+        102000,
+        478800
+      ],
+      "principal_variation": [
+        "seat-2 buy Toto share (slot 29)"
+      ],
+      "nodes": 248,
+      "branches": 247,
+      "terminal_states": 247,
+      "equivalent_plans_removed": 0,
+      "insolvency_frontiers": 0
+    }
+  },
+  "1 2/grouped": {
+    "wall_seconds": 0.041068,
+    "user_seconds": 0.035445,
+    "system_seconds": 0.004536999999999999,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        0,
+        6,
+        0
+      ],
+      "upper": [
+        0,
+        6,
+        0
+      ],
+      "wealth_sixths": [
+        132000,
+        276000,
+        268800
+      ],
+      "principal_variation": [
+        "seat-1 sell Tristan (slot 1) then buy Toto share (slot 29)",
+        "seat-2 buy Toto share (slot 30)"
+      ],
+      "nodes": 1706,
+      "branches": 1705,
+      "terminal_states": 1668,
+      "equivalent_plans_removed": 7547,
+      "insolvency_frontiers": 0
+    }
+  },
+  "1 2/raw": {
+    "wall_seconds": 0.620585,
+    "user_seconds": 0.614401,
+    "system_seconds": 0.003826,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        0,
+        6,
+        0
+      ],
+      "upper": [
+        0,
+        6,
+        0
+      ],
+      "wealth_sixths": [
+        132000,
+        276000,
+        268800
+      ],
+      "principal_variation": [
+        "seat-1 sell Tristan (slot 1) then buy Toto share (slot 29)",
+        "seat-2 buy Toto share (slot 30)"
+      ],
+      "nodes": 45202,
+      "branches": 45201,
+      "terminal_states": 45017,
+      "equivalent_plans_removed": 0,
+      "insolvency_frontiers": 0
+    }
+  },
+  "0 1 2/grouped": {
+    "wall_seconds": 2.07411,
+    "user_seconds": 2.051114,
+    "system_seconds": 0.008007,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        236000,
+        206000,
+        198800
+      ],
+      "principal_variation": [
+        "seat-0 buy Toto share (slot 29)",
+        "seat-1 sell Tristan (slot 1) then buy Toto share (slot 30)",
+        "seat-2 buy Toto share (slot 31)"
+      ],
+      "nodes": 73779,
+      "branches": 73778,
+      "terminal_states": 72102,
+      "equivalent_plans_removed": 332155,
+      "insolvency_frontiers": 0
+    }
+  },
+  "budget_150": {
+    "wall_seconds": 0.010653,
+    "user_seconds": 0.006631,
+    "system_seconds": 0.003267,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "bounded_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        0,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        6,
+        6
+      ],
+      "wealth_sixths": null,
+      "principal_variation": [],
+      "nodes": 150,
+      "branches": 149,
+      "terminal_states": 144,
+      "equivalent_plans_removed": 1120,
+      "insolvency_frontiers": 0
+    }
+  },
+  "with_used_buy": {
+    "wall_seconds": 0.120021,
+    "user_seconds": 0.115856,
+    "system_seconds": 0.0037679999999999996,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        0,
+        6,
+        0
+      ],
+      "upper": [
+        0,
+        6,
+        0
+      ],
+      "wealth_sixths": [
+        132000,
+        276000,
+        268800
+      ],
+      "principal_variation": [
+        "seat-0 pass",
+        "seat-1 sell Tristan (slot 1) then buy Toto share (slot 29)",
+        "seat-2 buy Toto share (slot 30)"
+      ],
+      "nodes": 6825,
+      "branches": 6824,
+      "terminal_states": 6672,
+      "equivalent_plans_removed": 30865,
+      "insolvency_frontiers": 0
+    }
+  },
+  "zero_pot": {
+    "wall_seconds": 1.269455,
+    "user_seconds": 1.266759,
+    "system_seconds": 0.0,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        108000,
+        78000,
+        72000
+      ],
+      "principal_variation": [
+        "seat-0 sell Toto share (slot 26)",
+        "seat-1 sell Toto share (slot 27)",
+        "seat-2 repay to 0 then sell Toto share (slot 28)"
+      ],
+      "nodes": 73779,
+      "branches": 73778,
+      "terminal_states": 72102,
+      "equivalent_plans_removed": 332155,
+      "insolvency_frontiers": 0
+    }
+  },
+  "no_income": {
+    "wall_seconds": 1.402791,
+    "user_seconds": 1.389021,
+    "system_seconds": 0.008158,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "none",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        236000,
+        206000,
+        200000
+      ],
+      "principal_variation": [
+        "seat-0 buy Toto share (slot 29)",
+        "seat-1 borrow one step then buy Toto share (slot 30)",
+        "seat-2 buy Toto share (slot 31)"
+      ],
+      "nodes": 73779,
+      "branches": 73778,
+      "terminal_states": 72102,
+      "equivalent_plans_removed": 332155,
+      "insolvency_frontiers": 0
+    }
+  },
+  "seat2_then0_then1": {
+    "wall_seconds": 1.437702,
+    "user_seconds": 1.410472,
+    "system_seconds": 0.023537,
+    "peak_rss_kib": 10624,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        236000,
+        206000,
+        198800
+      ],
+      "principal_variation": [
+        "seat-2 buy Toto share (slot 29)",
+        "seat-0 buy Toto share (slot 30)",
+        "seat-1 sell Tristan (slot 1) then buy Toto share (slot 31)"
+      ],
+      "nodes": 74177,
+      "branches": 74176,
+      "terminal_states": 72102,
+      "equivalent_plans_removed": 300874,
+      "insolvency_frontiers": 0
+    }
+  },
+  "0 1 2/raw": {
+    "wall_seconds": 104.329845,
+    "user_seconds": 101.001982,
+    "system_seconds": 0.091573,
+    "peak_rss_kib": 10752,
+    "output": {
+      "status": "exact_conditional_management",
+      "cancellation_income": "interest_and_coupons",
+      "terminal_jockeys": "expired",
+      "win_denominator": 6,
+      "lower": [
+        6,
+        0,
+        0
+      ],
+      "upper": [
+        6,
+        0,
+        0
+      ],
+      "wealth_sixths": [
+        236000,
+        206000,
+        198800
+      ],
+      "principal_variation": [
+        "seat-0 buy Toto share (slot 29)",
+        "seat-1 sell Tristan (slot 1) then buy Toto share (slot 30)",
+        "seat-2 buy Toto share (slot 31)"
+      ],
+      "nodes": 10359602,
+      "branches": 10359601,
+      "terminal_states": 10316842,
+      "equivalent_plans_removed": 0,
+      "insolvency_frontiers": 0
+    }
+  }
+}

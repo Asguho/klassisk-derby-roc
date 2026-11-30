@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Bundle Roc action tables, their public positions, fonts and art in one HTML."""
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "practice"
+sys.path.insert(0, str(SOURCE))
+from market_exercises import exercises
+import phone
+CASE_INFO = {
+    "played-final.game": ("Movement order", "Who moves first?",
+        "You own Caruso and Tristan. Both stand two fields from home, with 10,000 kr. of Toto money on each color. Caruso's next programme move is one field and Tristan's is four. Play stops as soon as a horse finishes.",
+        "Both horses can earn you a prize. The runner-up's field also sets the syndicate payout. Seat 0 holds four shares, so the order of your moves can change who wins the game."),
+    "missing-runner.game": ("A stable tip", "Take the tip on black?",
+        "Chance card 21 offers a 1,000 kr. tip on black. Tristan is the only horse still racing. If he finishes without a runner-up, the winning-color ticket pays zero, including its stake.",
+        "The win chances coincide in this position. The risk to your stake still matters because expected final wealth breaks a tie in winning probability."),
+    "jockey.final": ("Star jockey", "Should Isolde accept the fall?",
+        "Your star jockey can ignore Galop card 15 or wait for the other horses to catch up. You hold the only issued Toto share. The syndicate has 10,000 kr. riding on each of black and blue.",
+        "If Isolde accepts the fall, black Tristan wins the race and the syndicate pays your stable. If she ignores it, red Isolde wins the race and Figaro's owner wins the game."),
+}
+def registered_horses(advice):
+    """Pair each race-ten public entry menu with its committed choice."""
+    order, entries = [], []
+    prior = None
+    for row in advice["opening_through_entry"]:
+        if row.get("phase") == "entry" and row.get("race") == 10:
+            if prior is None or prior.get("menu") != "entry" or prior["seat"] != row["seat"]:
+                raise ValueError("Missing registered entry menu")
+            order.append(row["seat"])
+            entries.append([HORSES[i]["name"] for i in prior["options"][row["choice"]]])
+        prior = row
+    if sorted(order) != [0, 1, 2]:
+        raise ValueError("Incomplete entry order")
+    return order, entries
+
+
+def collect(item):
+    name, meta = item
+    state = ROOT / "data" / name
+    table = json.loads(subprocess.check_output([BINARY, "actions", state]))
+    if len(table.get("actions", [])) < 2:
+        raise ValueError(f"No decision table for {name}")
+    if name.endswith(".game"):
+        advice = json.loads(subprocess.check_output([BINARY, "advise", state]))
+        cp = dict(advice["checkpoint"], toto_colors=["Blue","Black"], scheduled_stake_per_color_kr=10000)
+        cp["seat_order"], cp["entries"] = registered_horses(advice)
+        if name == "played-final.game":
+            menu = json.loads(subprocess.check_output([BINARY, "training-menu", ROOT/"data"/"decision-live-exact.game"]))
+            live = menu["state"]
+            if (table["seat"] != menu["seat"] or table["race"] != menu["race"]
+                    or cp["toto"] != live["pot"] or cp["entries"] != live["entries"]
+                    or cp["seat_order"] != live["seat_order"]
+                    or any(any(row[k] != full[k] for k in row) for row, full in zip(cp["seats"], live["seats"]))
+                    or any(any(row[k] != full[k] for k in row) for row, full in zip(cp["positions"], live["positions"]))
+                    or (cp["round"], cp["cursor"]) != (live["race_state"]["round"], live["race_state"]["current_slot"])
+                    or [a["label"] for a in table["actions"]] != [a["label"] for a in menu["actions"]]):
+                raise ValueError("Reached a different financial race decision")
+            cp.update(live)
+        meta_detail = f"Replayed game, seed {advice['seed']} · {advice['replay_steps']} replay steps"
+    else:
+        lines = [s for s in state.read_text().splitlines() if s.strip() and not s.startswith("#")]
+        sep = lines.index("---")
+        seats = [l.split()[1:] for l in lines[sep+1:] if l.startswith("seat ")]
+        positions = [l.split("|") for l in lines[3:sep]]
+        unknown = [int(card) for card in lines[1].split()]
+        observed = int(lines[0].split()[5])
+        unknown.remove(observed)
+        cp = dict(round=int(lines[0].split()[0]), toto=int(lines[sep+1].split()[1]),
+                  seats=[dict(cash=int(x[0]),debt=int(x[1]),shares=int(x[2]),insured=x[3]=="1") for x in seats],
+                  positions=[dict(horse=n,field=int(f),last_move=int(move),status="Running",star=s=="1") for n,f,move,s in positions],
+                  pending="Isolde's star jockey chooses whether to ignore Galop 15.",personal_bets=[],
+                  blue_unknown=unknown, blue_bottom=[int(card) for card in lines[2].split()], blue_held=[observed],
+                  toto_colors=["Blue","Black"], scheduled_stake_per_color_kr=10000, horse_owners={"Isolde":0,"Tristan":1,"Figaro":2})
+        meta_detail = "Constructed final-race position · Known remaining deck"
+    table["practice"] = dict(source="data/"+name, short=meta[0], title=meta[1], prompt=meta[2], explanation=meta[3],
+                             provenance=meta_detail, context=cp)
+    return table
+
+def asset(name, mime):
+    return "data:" + mime + ";base64," + base64.b64encode((SOURCE/"assets"/name).read_bytes()).decode()
+
+def opening(binary):
+    path=ROOT/"benchmarks"/"opening-entry-table.json"
+    table=json.loads(path.read_text())
+    menu=json.loads(subprocess.check_output([binary,"training-menu",ROOT/"data"/"practice-game.training"]))
+    if table["seat"]!=menu["seat"] or table["race"]!=menu["race"] or table["phase"]!=menu["phase"] or [a["label"] for a in table["actions"]]!=[a["label"] for a in menu["actions"]]:
+        raise ValueError("Opening table does not match the replayed public menu")
+    table["state"]=menu["state"]
+    table["legal_action_count"]=len(menu["actions"])
+    table["practice"]=dict(short="Opening entry",title="Enter Isolde in the opener?",
+        prompt="You own red Isolde. Entry costs 200 kr. and each stable starts with 2,000 kr. of borrowed cash. Seat 1 owns Tristan, seat 2 Caruso. The entry choice is yours before they register.",
+        explanation="Entering Isolde had a higher sample win rate. The paired interval includes zero, so these trials do not establish which action is better. All later decisions follow the listed policies.",
+        provenance="Replayed opening, seed 3 · 2,048 paired continuations per action",source="benchmarks/opening-entry-table.json")
+    return table
+
+def render(tables, output, phone_only=False):
+    source=(SOURCE/"trainer.html").read_text()
+    if phone_only:
+        start = source.index('<div id="practice-view"')
+        source = source[:start] + source[source.index("</main>",start):]
+        source = source[:source.index('<script type="application/json"')] + '<template>@@LICENSES@@</template></body></html>'
+    data=json.dumps(tables, ensure_ascii=False, separators=(",",":")).replace("<","\\u003c").replace("\u2028","\\u2028").replace("\u2029","\\u2029")
+    substitutions={"PHONE_CARDS":phone.cards(tables),"PHONE_STYLE":phone.style,"CASES":data, "HORSES":json.dumps([dict(name=h["name"], age=h["age"], color=h["color"], movement=h["movement"]) for h in HORSES], ensure_ascii=True, separators=(",", ":")).replace("<","\\u003c"), "JS":(SOURCE/"trainer.js").read_text(),
+                   "HERO":asset("race-engraving.webp","image/webp"),
+                   "SANS":asset("DM-Sans.ttf","font/ttf"),"SERIF":asset("DM-Serif-Text.ttf","font/ttf"),
+                   "LICENSES":"\n".join(p.read_text() for p in sorted((SOURCE/"assets").glob("OFL-*.txt")))}
+    for k,v in substitutions.items():
+        source=source.replace("@@"+k+"@@",v)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(source)
+    print(f"{output} ({len(tables)} Roc positions, {output.stat().st_size} bytes)")
+
+if __name__ == "__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("binary", type=Path)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("--phone-only", action="store_true", help="Export tap-to-reveal cards without scripts")
+    args=cli.parse_args()
+    BINARY=str(args.binary.resolve())
+    HORSES=sorted(json.loads(subprocess.check_output([BINARY,"horses"])),key=lambda h:h["id"])
+    if [h["id"] for h in HORSES] != list(range(20)):
+        raise ValueError("Incomplete Roc horse catalogue")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        tables=list(pool.map(collect, CASE_INFO.items()))
+    tables.append(opening(BINARY))
+    tables.extend(exercises(ROOT, BINARY))
+    render(tables,args.output,args.phone_only)

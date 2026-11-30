@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Exercise 0..3 remaining managers, raw/compressed equality and frontier bounds."""
+import argparse,json,os,subprocess,sys,tempfile,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+
+def run(bin,src,tmp):
+    inp=tmp/'input';inp.write_text(src)
+    out=tmp/'out';start=time.perf_counter()
+    with out.open('w') as sink:
+        proc=subprocess.Popen([bin,'cancelled',inp],stdout=sink)
+        _,status,r=os.wait4(proc.pid,0);proc.returncode=os.waitstatus_to_exitcode(status)
+        if proc.returncode: raise RuntimeError('management invocation failed')
+    return dict(wall_seconds=round(time.perf_counter()-start,6),user_seconds=r.ru_utime,system_seconds=r.ru_stime,peak_rss_kib=r.ru_maxrss,output=json.loads(out.read_text()))
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--binary',type=Path)
+    parser.add_argument('--full-raw',action='store_true')
+    parser.add_argument('--scan', choices=['budgets','shares'])
+    args=parser.parse_args()
+    base=(ROOT/'data/cancelled-management.txt').read_text();results={}
+    with tempfile.TemporaryDirectory() as d:
+        tmp=Path(d);bin=args.binary.resolve() if args.binary else tmp/'derby'
+        if not args.binary:
+            subprocess.run([ROOT/'scripts/roc','build','--opt=speed',f'--output={bin}',ROOT/'src/Main.roc'],check=True,stdout=sys.stderr)
+        if args.scan == 'budgets':
+            import csv
+            writer = csv.writer(sys.stdout)
+            writer.writerow(['budget','visited','lower','upper','exact_wealth','certified_primary_action'])
+            for n in [1,1000,10000,20000,35000,50000,65000,73000,73778,73779]:
+                v = run(bin,base.replace('1000000 grouped',f'{n} grouped'),tmp)['output']
+                assert all(l<=x<=h for l,x,h in zip(v['lower'],[6,0,0],v['upper']))
+                writer.writerow([n,v['nodes'],v['lower'],v['upper'],v['wealth_sixths'] is not None,v['certified_primary_action'] or ''])
+            return
+        if args.scan == 'shares':
+            import csv
+            writer = csv.writer(sys.stdout)
+            writer.writerow(['pot','utility2_sixths','wealth2_sixths','chosen_plan','leaves'])
+            contest = (ROOT/'data/cancelled-share-contest.txt').read_text()
+            for pot in [0,5000,6000,9000,9999,10000,10999,11000,11001,11500,12000,12500,13000,15000,20000,400000]:
+                v = run(bin,contest.replace('toto 12000',f'toto {pot}'),tmp)['output']
+                expected = 'sell' if pot<11000 else 'buy'
+                assert v['lower'][2]==6 and f'{expected} Toto share' in v['principal_variation'][0]
+                writer.writerow([pot,v['lower'][2],v['wealth_sixths'][2],v['principal_variation'][0],v['terminal_states']])
+            return
+        for order in ['', '2', '1 2', '0 1 2']:
+            for mode in ['grouped','raw']:
+                if order=='0 1 2' and mode=='raw' and not args.full_raw: continue
+                source=base.replace('order 0 1 2','order '+order).replace('grouped',mode).replace('1000000 ', '100000000 ')
+                key=f'{order or "terminal"}/{mode}';results[key]=run(bin,source,tmp)
+                result=results[key]['output']
+                assert result['status']=='exact_conditional_management'
+                if mode=='raw':
+                    reference=results[f'{order or "terminal"}/grouped']['output']
+                    assert all(result[k]==reference[k] for k in ['lower','upper','wealth_sixths','principal_variation'])
+        for label,src in [('budget_150',base.replace('1000000 ','150 ')),('with_used_buy',base.replace('used\n','used buy\n')),('zero_pot',base.replace('toto 100000','toto 0')),('no_income',base.replace('scheduled','none')),('seat2_then0_then1',base.replace('order 0 1 2','order 2 0 1'))]:
+            results[label]=run(bin,src,tmp)
+        coupon = (ROOT/'data/cancelled-coupon.txt').read_text()
+        for label, winner in [('scheduled',2),('none',0)]:
+            result = run(bin,coupon.replace('grouped scheduled',f'grouped {label}'),tmp)
+            assert result['output']['lower'][winner]==6
+            results['coupon_'+label]=result
+        limited=results['budget_150']['output'];truth=results['0 1 2/grouped']['output']
+        assert all(l<=u<=h for l,u,h in zip(limited['lower'],truth['lower'],limited['upper']))
+    print(json.dumps(results,indent=2))
+
+if __name__=='__main__':main()

@@ -1,0 +1,643 @@
+{
+  "architecture": "x86_64",
+  "fixture": "tests/kernels/three-colors.txt",
+  "translated_copies": 1,
+  "runs": {
+    "sequential": {
+      "wall_seconds": 0.182222,
+      "user_seconds": 0.067748,
+      "system_seconds": 0.0,
+      "peak_rss_kib": 15612,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "public_sequential_backward_induction",
+        "source_rows": 3,
+        "value_rows": 3,
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          256,
+          256
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              56500,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              55800,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              51000,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              50300,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          }
+        ],
+        "first_two_profiles": 65536,
+        "cache_hits": 47499,
+        "last_reply_solves": 18037,
+        "last_candidates": 4617472,
+        "last_outcome_checks": 7120128,
+        "bound_cutoffs": 3841918
+      }
+    },
+    "sequential-no-memo": {
+      "wall_seconds": 0.362814,
+      "user_seconds": 0.14149799999999998,
+      "system_seconds": 0.0,
+      "peak_rss_kib": 10752,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "public_sequential_backward_induction",
+        "source_rows": 3,
+        "value_rows": 3,
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          256,
+          256
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              56500,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              55800,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              51000,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              50300,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          }
+        ],
+        "first_two_profiles": 65536,
+        "cache_hits": 0,
+        "last_reply_solves": 65536,
+        "last_candidates": 16777216,
+        "last_outcome_checks": 25428135,
+        "bound_cutoffs": 13851779
+      }
+    },
+    "sequential-no-bounds": {
+      "wall_seconds": 0.358165,
+      "user_seconds": 0.12482499999999999,
+      "system_seconds": 0.008043,
+      "peak_rss_kib": 15596,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "public_sequential_backward_induction",
+        "source_rows": 3,
+        "value_rows": 3,
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          256,
+          256
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              56500,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              55800,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              51000,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              50300,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          }
+        ],
+        "first_two_profiles": 65536,
+        "cache_hits": 47499,
+        "last_reply_solves": 18037,
+        "last_candidates": 4617472,
+        "last_outcome_checks": 13852416,
+        "bound_cutoffs": 0
+      }
+    },
+    "sequential-raw": {
+      "wall_seconds": 0.978334,
+      "user_seconds": 0.336562,
+      "system_seconds": 0.0042569999999999995,
+      "peak_rss_kib": 10752,
+      "output": {
+        "status": "exact_conditional_kernel",
+        "mode": "public_sequential_backward_induction",
+        "source_rows": 3,
+        "value_rows": 3,
+        "win_denominator": 60,
+        "wealth_denominator": 10,
+        "seat_action_counts": [
+          256,
+          256,
+          256
+        ],
+        "ranked_root_actions": [
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              56500,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              55800,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                -1,
+                -1,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              51000,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          },
+          {
+            "chips": [
+              [
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "win_numerators": [
+              12,
+              30,
+              18
+            ],
+            "wealth_numerators": [
+              50300,
+              65900,
+              61800
+            ],
+            "seat0_gap_numerator": 0
+          }
+        ],
+        "first_two_profiles": 65536,
+        "cache_hits": 0,
+        "last_reply_solves": 65536,
+        "last_candidates": 16777216,
+        "last_outcome_checks": 50331648,
+        "bound_cutoffs": 0
+      }
+    }
+  }
+}

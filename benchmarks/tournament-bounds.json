@@ -1,0 +1,1100 @@
+[
+  {
+    "prefix_answers": 165,
+    "race": 9,
+    "phase": "order-11",
+    "seat": 2,
+    "node_limit": 10000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 2,
+      "budget_cuts": 153566,
+      "chance": 2,
+      "decision": 9998,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 0,
+      "forced": 103,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 0,
+      "visited": 10000
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "0",
+      "0",
+      "0"
+    ],
+    "upper": [
+      "1",
+      "1",
+      "1"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 1,
+        "label": "Move Vitesse first",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      }
+    ],
+    "wall_seconds": 1.3578,
+    "cpu_seconds": 0.2714,
+    "peak_child_rss_kib_so_far": 10880
+  },
+  {
+    "prefix_answers": 169,
+    "race": 10,
+    "phase": "manage1",
+    "seat": 2,
+    "node_limit": 10000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 604557,
+      "chance": 0,
+      "decision": 8099,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 1204,
+      "forced": 52232,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 1901,
+      "visited": 10000
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "0",
+      "0",
+      "1"
+    ],
+    "upper": [
+      "0",
+      "0",
+      "1"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Finish management",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 1,
+        "label": "borrow 2000 kr (debt 4000 kr)",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 2,
+        "label": "repay 2000 kr (debt 0 kr)",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 3,
+        "label": "sell Caruso (slot 0) for 4000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 4,
+        "label": "sell Tristan (slot 1) for 6000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 5,
+        "label": "sell Figaro (slot 2) for 4000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 6,
+        "label": "sell Rigoletto (slot 3) for 4000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 7,
+        "label": "sell Orkan (slot 5) for 6000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 8,
+        "label": "sell Vitesse (slot 7) for 3000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 9,
+        "label": "sell Comet (slot 8) for 4000 kr",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 10,
+        "label": "buy Avalon (slot 10) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 11,
+        "label": "buy Whispering (slot 11) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 12,
+        "label": "buy Solitude (slot 12) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 13,
+        "label": "buy Sweet Sue (slot 13) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 14,
+        "label": "buy Rose Room (slot 14) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 15,
+        "label": "buy Cassiopeja (slot 15) for 10000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 16,
+        "label": "buy Castor (slot 16) for 10000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 17,
+        "label": "buy Aldebaran (slot 17) for 15000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 18,
+        "label": "buy Rigel (slot 18) for 15000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 19,
+        "label": "buy Pollux (slot 19) for 10000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 20,
+        "label": "buy Jockey-tjenesten (slot 20) for 2000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 21,
+        "label": "buy Galopstald (slot 21) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 22,
+        "label": "buy Galopforsikringen (slot 22) for 10000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 23,
+        "label": "buy Traenertjenesten (slot 23) for 10000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 24,
+        "label": "buy Toto share (slot 30) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 25,
+        "label": "buy Toto share (slot 31) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 26,
+        "label": "buy Toto share (slot 32) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 27,
+        "label": "buy Toto share (slot 33) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 28,
+        "label": "buy Toto share (slot 34) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 29,
+        "label": "buy Toto share (slot 35) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 30,
+        "label": "buy bond 25000 (slot 36) for 25000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 31,
+        "label": "buy star jockey (slot 38) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 32,
+        "label": "buy star jockey (slot 39) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 33,
+        "label": "buy star jockey (slot 40) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 34,
+        "label": "buy star jockey (slot 41) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 35,
+        "label": "buy star jockey (slot 42) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      }
+    ],
+    "wall_seconds": 0.8471,
+    "cpu_seconds": 0.3328,
+    "peak_child_rss_kib_so_far": 12360
+  },
+  {
+    "prefix_answers": 170,
+    "race": 10,
+    "phase": "manage2",
+    "seat": 2,
+    "node_limit": 10000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 747200,
+      "chance": 0,
+      "decision": 9928,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 50,
+      "forced": 2017,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 72,
+      "visited": 10000
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "0",
+      "0",
+      "1"
+    ],
+    "upper": [
+      "0",
+      "0",
+      "1"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Finish management",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 1,
+        "label": "borrow 2000 kr (debt 4000 kr)",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 2,
+        "label": "repay 2000 kr (debt 0 kr)",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 3,
+        "label": "sell Caruso (slot 0) for 4000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 4,
+        "label": "sell Tristan (slot 1) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 5,
+        "label": "sell Figaro (slot 2) for 4000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 6,
+        "label": "sell Rigoletto (slot 3) for 4000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 7,
+        "label": "sell Orkan (slot 5) for 6000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 8,
+        "label": "sell Vitesse (slot 7) for 3000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 9,
+        "label": "sell Comet (slot 8) for 4000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 10,
+        "label": "sell Avalon (slot 10) for 5000 kr",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      }
+    ],
+    "wall_seconds": 0.8909,
+    "cpu_seconds": 0.3259,
+    "peak_child_rss_kib_so_far": 12360
+  },
+  {
+    "prefix_answers": 171,
+    "race": 10,
+    "phase": "entry",
+    "seat": 0,
+    "node_limit": 10000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 1015180,
+      "chance": 0,
+      "decision": 9993,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 5,
+      "forced": 782,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 7,
+      "visited": 10000
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "0",
+      "0",
+      "1"
+    ],
+    "upper": [
+      "0",
+      "0",
+      "1"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Enter no horses",
+        "actor_lower": "0",
+        "actor_upper": "0"
+      },
+      {
+        "id": 1,
+        "label": "Enter Isolde",
+        "actor_lower": "0",
+        "actor_upper": "0"
+      }
+    ],
+    "wall_seconds": 1.381,
+    "cpu_seconds": 0.3485,
+    "peak_child_rss_kib_so_far": 12360
+  },
+  {
+    "prefix_answers": 172,
+    "race": 10,
+    "phase": "entry",
+    "seat": 2,
+    "node_limit": 10000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 495495,
+      "chance": 0,
+      "decision": 8567,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 5,
+      "forced": 4700,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 6,
+      "visited": 8573
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "0",
+      "0",
+      "1"
+    ],
+    "upper": [
+      "0",
+      "0",
+      "1"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Enter no horses",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 1,
+        "label": "Enter Caruso",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 2,
+        "label": "Enter Caruso and Tristan",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 3,
+        "label": "Enter Caruso and Figaro",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 4,
+        "label": "Enter Caruso and Rigoletto",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 5,
+        "label": "Enter Caruso and Orkan",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 6,
+        "label": "Enter Tristan",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 7,
+        "label": "Enter Tristan and Figaro",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 8,
+        "label": "Enter Tristan and Rigoletto",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 9,
+        "label": "Enter Tristan and Orkan",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 10,
+        "label": "Enter Figaro",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 11,
+        "label": "Enter Figaro and Rigoletto",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 12,
+        "label": "Enter Figaro and Orkan",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 13,
+        "label": "Enter Rigoletto",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      },
+      {
+        "id": 14,
+        "label": "Enter Rigoletto and Orkan",
+        "actor_lower": "0",
+        "actor_upper": "1"
+      },
+      {
+        "id": 15,
+        "label": "Enter Orkan",
+        "actor_lower": "1",
+        "actor_upper": "1"
+      }
+    ],
+    "wall_seconds": 0.9776,
+    "cpu_seconds": 0.2026,
+    "peak_child_rss_kib_so_far": 12360
+  },
+  {
+    "prefix_answers": 178,
+    "race": 10,
+    "phase": "insurance",
+    "seat": 2,
+    "node_limit": 10000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 94863,
+      "chance": 5664,
+      "decision": 2559,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 0,
+      "forced": 4866,
+      "memo_hits": 1772,
+      "memo_slots": 5,
+      "rule_cuts": 0,
+      "terminal": 5,
+      "visited": 10000
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "0",
+      "0",
+      "137/698726868840"
+    ],
+    "upper": [
+      "698726868703/698726868840",
+      "698726868703/698726868840",
+      "1"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Decline insurance",
+        "actor_lower": "137/698726868840",
+        "actor_upper": "1"
+      },
+      {
+        "id": 1,
+        "label": "Insure the stable for 500 kr.",
+        "actor_lower": "137/698726868840",
+        "actor_upper": "1"
+      }
+    ],
+    "wall_seconds": 0.524,
+    "cpu_seconds": 0.0916,
+    "peak_child_rss_kib_so_far": 12360
+  },
+  {
+    "prefix_answers": 193,
+    "race": 10,
+    "phase": "order-13",
+    "seat": 2,
+    "node_limit": 100000,
+    "depth": 48,
+    "memo": false,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 587,
+      "decision": 38,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 38,
+      "forced": 10682,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 4921,
+      "visited": 5546
+    },
+    "status": "exact-conditional",
+    "action": 1,
+    "lower": [
+      "449/14560",
+      "0",
+      "14111/14560"
+    ],
+    "upper": [
+      "449/14560",
+      "0",
+      "14111/14560"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "4291/18720",
+        "actor_upper": "4291/18720"
+      },
+      {
+        "id": 1,
+        "label": "Move Tristan first",
+        "actor_lower": "14111/14560",
+        "actor_upper": "14111/14560"
+      }
+    ],
+    "wall_seconds": 0.5108,
+    "cpu_seconds": 0.1265,
+    "peak_child_rss_kib_so_far": 12360
+  },
+  {
+    "prefix_answers": 193,
+    "race": 10,
+    "phase": "order-13",
+    "seat": 2,
+    "node_limit": 100000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 368,
+      "decision": 28,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 28,
+      "forced": 6709,
+      "memo_hits": 60,
+      "memo_slots": 1174,
+      "rule_cuts": 0,
+      "terminal": 3082,
+      "visited": 3538
+    },
+    "status": "exact-conditional",
+    "action": 1,
+    "lower": [
+      "449/14560",
+      "0",
+      "14111/14560"
+    ],
+    "upper": [
+      "449/14560",
+      "0",
+      "14111/14560"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "4291/18720",
+        "actor_upper": "4291/18720"
+      },
+      {
+        "id": 1,
+        "label": "Move Tristan first",
+        "actor_lower": "14111/14560",
+        "actor_upper": "14111/14560"
+      }
+    ],
+    "wall_seconds": 0.4076,
+    "cpu_seconds": 0.0917,
+    "peak_child_rss_kib_so_far": 16544
+  },
+  {
+    "prefix_answers": 192,
+    "race": 10,
+    "phase": "order-12",
+    "seat": 2,
+    "node_limit": 100000,
+    "depth": 48,
+    "memo": false,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 3536,
+      "decision": 206,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 206,
+      "forced": 63381,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 29083,
+      "visited": 32825
+    },
+    "status": "exact-conditional",
+    "action": 1,
+    "lower": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "upper": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "183887/185640",
+        "actor_upper": "183887/185640"
+      },
+      {
+        "id": 1,
+        "label": "Move Tristan first",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      }
+    ],
+    "wall_seconds": 0.9639,
+    "cpu_seconds": 0.3601,
+    "peak_child_rss_kib_so_far": 16544
+  },
+  {
+    "prefix_answers": 192,
+    "race": 10,
+    "phase": "order-12",
+    "seat": 2,
+    "node_limit": 100000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 1638,
+      "decision": 96,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 96,
+      "forced": 29352,
+      "memo_hits": 224,
+      "memo_slots": 3833,
+      "rule_cuts": 0,
+      "terminal": 13388,
+      "visited": 15346
+    },
+    "status": "exact-conditional",
+    "action": 1,
+    "lower": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "upper": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "183887/185640",
+        "actor_upper": "183887/185640"
+      },
+      {
+        "id": 1,
+        "label": "Move Tristan first",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      }
+    ],
+    "wall_seconds": 0.5321,
+    "cpu_seconds": 0.1956,
+    "peak_child_rss_kib_so_far": 24908
+  },
+  {
+    "prefix_answers": 191,
+    "race": 10,
+    "phase": "order-11",
+    "seat": 2,
+    "node_limit": 1000000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 1638,
+      "decision": 98,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 98,
+      "forced": 29356,
+      "memo_hits": 226,
+      "memo_slots": 3834,
+      "rule_cuts": 0,
+      "terminal": 13388,
+      "visited": 15350
+    },
+    "status": "exact-conditional",
+    "action": 0,
+    "lower": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "upper": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      },
+      {
+        "id": 1,
+        "label": "Move Tristan first",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      }
+    ],
+    "wall_seconds": 0.5709,
+    "cpu_seconds": 0.1954,
+    "peak_child_rss_kib_so_far": 24940
+  },
+  {
+    "prefix_answers": 190,
+    "race": 10,
+    "phase": "card-2",
+    "seat": 2,
+    "node_limit": 1000000,
+    "depth": 48,
+    "memo": false,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 49504,
+      "decision": 2893,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 2897,
+      "forced": 887369,
+      "memo_hits": 0,
+      "memo_slots": 0,
+      "rule_cuts": 0,
+      "terminal": 407162,
+      "visited": 459559
+    },
+    "status": "exact-conditional",
+    "action": 0,
+    "lower": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "upper": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Pass",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      },
+      {
+        "id": 1,
+        "label": "Use the special sale",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      }
+    ],
+    "wall_seconds": 12.4024,
+    "cpu_seconds": 4.7766,
+    "peak_child_rss_kib_so_far": 24940
+  },
+  {
+    "prefix_answers": 190,
+    "race": 10,
+    "phase": "card-2",
+    "seat": 2,
+    "node_limit": 1000000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 0,
+      "chance": 11727,
+      "decision": 716,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 720,
+      "forced": 209702,
+      "memo_hits": 1855,
+      "memo_slots": 7824,
+      "rule_cuts": 0,
+      "terminal": 95655,
+      "visited": 109953
+    },
+    "status": "exact-conditional",
+    "action": 0,
+    "lower": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "upper": [
+      "1347/247520",
+      "0",
+      "246173/247520"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Pass",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      },
+      {
+        "id": 1,
+        "label": "Use the special sale",
+        "actor_lower": "246173/247520",
+        "actor_upper": "246173/247520"
+      }
+    ],
+    "wall_seconds": 4.7894,
+    "cpu_seconds": 1.4707,
+    "peak_child_rss_kib_so_far": 33780
+  },
+  {
+    "prefix_answers": 189,
+    "race": 10,
+    "phase": "order-10",
+    "seat": 2,
+    "node_limit": 1000000,
+    "depth": 48,
+    "memo": true,
+    "stats": {
+      "boundaries": 0,
+      "budget_cuts": 15616,
+      "chance": 107957,
+      "decision": 7323,
+      "depth_cuts": 0,
+      "endgame_calls": 0,
+      "endgame_nodes": 0,
+      "excluded": 6983,
+      "forced": 1869419,
+      "memo_hits": 33316,
+      "memo_slots": 8192,
+      "rule_cuts": 0,
+      "terminal": 851404,
+      "visited": 1000000
+    },
+    "status": "bounded-conditional",
+    "action": null,
+    "lower": [
+      "263522494/145568097675",
+      "0",
+      "7824391/20049120"
+    ],
+    "upper": [
+      "12224729/20049120",
+      "653501640347/1074964413600",
+      "145304575181/145568097675"
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "label": "Move Caruso first",
+        "actor_lower": "246173/668304",
+        "actor_upper": "6974186588119/6987268688400"
+      },
+      {
+        "id": 1,
+        "label": "Move Tristan first",
+        "actor_lower": "7824391/20049120",
+        "actor_upper": "145304575181/145568097675"
+      }
+    ],
+    "wall_seconds": 28.615,
+    "cpu_seconds": 12.6418,
+    "peak_child_rss_kib_so_far": 33792
+  }
+]

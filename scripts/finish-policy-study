@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Compare fixed full-game policies on paired, disjoint actual tournament seeds."""
+import argparse
+import csv
+import gzip
+import json
+import resource
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("binary", type=Path)
+parser.add_argument("--count", type=int, default=2016)
+parser.add_argument("--first", type=int, default=0)
+parser.add_argument("--pilot", action="store_true")
+parser.add_argument("--output", type=Path, default=ROOT / "benchmarks/finish-policy.csv.gz")
+args = parser.parse_args()
+exe = args.binary.resolve()
+
+
+def seed_for(i):
+    # SplitMix64 permutation of separate pilot and holdout counter ranges.
+    x = (0xCCE116AF0000 if args.pilot else 0xD18E36BE0000) + i
+    mask = (1 << 64) - 1
+    x = ((x ^ (x >> 30)) * 0xBF58476D1CE4E5B9) & mask
+    x = ((x ^ (x >> 27)) * 0x94D049BB133111EB) & mask
+    return x ^ (x >> 31)
+
+
+fields = ["id", "seed", "seat", "outside", "policy", "first", "race10", "ran_final", "status",
+          "frontier", "reason", "utility_sixths", "wealth_sixths", "searches", "certified", "changed", "nodes", "seconds", "cpu_seconds"]
+output = gzip.open(args.output, "wt", newline="") if args.output.suffix == ".gz" else args.output.open("w", newline="")
+with tempfile.TemporaryDirectory() as tmp, output as f:
+    profile = Path(tmp) / "profile.txt"
+    writer = csv.DictWriter(f, fieldnames=fields)
+    writer.writeheader()
+    for i in range(args.first, args.first + args.count):
+        seed = seed_for(i)
+        seat = i % 3
+        outside = "strict" if i % 2 == 0 else "2"
+        paired = {}
+        for policy in (("adaptive", "finish-aware") if i % 4 < 2 else ("finish-aware", "adaptive")):
+            seats = [None] * 3
+            seats[seat] = policy
+            seats[(seat + 1) % 3] = "cash"
+            seats[(seat + 2) % 3] = "horses"
+            profile.write_text(f"game {seed} 0 {outside}\npolicies {' '.join(seats)}\n")
+            used = resource.getrusage(resource.RUSAGE_CHILDREN)
+            started = time.perf_counter()
+            r = subprocess.run([exe, "play", profile], text=True, capture_output=True, check=True)
+            seconds = time.perf_counter() - started
+            end = resource.getrusage(resource.RUSAGE_CHILDREN)
+            cpu = end.ru_utime + end.ru_stime - used.ru_utime - used.ru_stime
+            game = json.loads(r.stdout)
+            search = next((ev for ev in game["history"] if "finish_searches" in ev), {})
+            ten = [e for e in game["history"] if e.get("race") == 10]
+            is_terminal = game["status"] == "sampled-terminal"
+            paired[policy] = (game, search)
+            writer.writerow(dict(id=i, seed=seed, seat=seat, outside=outside, policy=policy,
+                                 first=game["first"], race10=int(bool(ten)), ran_final=int(any(e.get("phase") == "bet" for e in ten)), status=game["status"],
+                                 frontier=game.get("race", ""), reason=game.get("reason", ""),
+                                 utility_sixths=game["utility_sixths"][seat] if is_terminal else "",
+                                 wealth_sixths=game["wealth_sixths"][seat] if is_terminal else "",
+                                 searches=search.get("finish_searches",0), certified=search.get("certified",0),
+                                 changed=search.get("changed",0), nodes=search.get("nodes",0), seconds=f"{seconds:.5f}", cpu_seconds=f"{cpu:.5f}"))
+        old, _ = paired["adaptive"]
+        new, intervention = paired["finish-aware"]
+        if intervention.get("changed", 0) == 0:
+            filtered = [e for e in new["history"] if "finish_searches" not in e]
+            assert old["history"] == filtered
+            for key in ["wealth_sixths", "utility_sixths", "status", "reason", "completed_races"]:
+                assert old.get(key) == new.get(key)
+        f.flush()
+print(args.output)

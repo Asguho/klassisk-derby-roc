@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+if [[ "$#" != 15 ]]; then
+    echo 'Usage: scripts/simple-bet-guide A100 A200 A500 A1000 B100 B200 B500 B1000 ESTATE_A ESTATE_B ESTATE_YOU FIRST_PRIZE SECOND_PRIZE LAME_LOSS CASH' >&2
+    echo 'Opponent A owns the first runner, B the second. Marker destinations: -1 unused, 0 first runner, 1 second runner. CASH must be 1800.' >&2
+    exit 1
+fi
+study_input=$(mktemp)
+trap 'rm -f "$study_input"' EXIT
+cat "$root/data/simple-bet-pooled.bets" > "$study_input"
+printf '\n---\nguide\n%s\n' "$*" >> "$study_input"
+"$root/scripts/roc" run "$root/src/SimpleBetStudy.roc" "$study_input"

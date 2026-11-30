@@ -1,0 +1,14 @@
+# Public partial state, just before Caruso moves in shared round 1 modulo 12
+1 1 8 10000 grouped
+1 2 18
+3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19 20
+Caruso|31|3|0
+Tristan|31|3|0
+Figaro|30|3|0
+---
+# Pot and active colors from the printed strip oriented blue/black in race 10.
+toto 400000 blue black
+# Net cash on hand after bets, debt, shares, insured, prior wins, then four markers.
+seat 20000 0 0 0 1 - - - -
+seat 30000 0 0 0 1 - - - -
+seat 35000 0 1 0 1 - - - -

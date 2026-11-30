@@ -1,0 +1,4 @@
+profile,unmarked_ceiling,status,analytical_margin,minimum_net_cash,independently_sampled,smallest_realized_margin_sixths
+credit,20,exact-primary,2400,-84800,512,1527000
+cash,20,exact-primary,12400,200,512,2097000
+all-cli,100,exact-primary,3400,-84800,512,2877000

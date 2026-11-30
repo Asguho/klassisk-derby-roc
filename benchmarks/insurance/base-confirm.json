@@ -1,0 +1,29 @@
+{
+  "analysis_seed": "491220173",
+  "covered_utility_sixths": 7332,
+  "covered_wealth_sixths": 1705669800,
+  "declined_utility_sixths": 7281,
+  "declined_wealth_sixths": 1615650000,
+  "lame_claims": 1141,
+  "race": 3,
+  "seat": 0,
+  "sick_cards": 407,
+  "sick_horse_claims": 412,
+  "trials": 8192,
+  "unresolved_pairs": 0,
+  "utility_delta_sixths_histogram": [
+    316,
+    0,
+    0,
+    1,
+    0,
+    0,
+    7550,
+    0,
+    0,
+    0,
+    0,
+    0,
+    325
+  ]
+}

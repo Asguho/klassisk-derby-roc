@@ -1,0 +1,1 @@
+{"status":"sampled","order":["Figaro","Tristan"],"seed":23231132,"n":100000,"wins":[59481,38394],"abandoned":2125,"censored":0,"wall_s":2.498402131000148,"cpu_s":1.4044389999999998,"peak_KiB":5288,"request":"sample 23231132 100000\nFigaro\nTristan\n"}

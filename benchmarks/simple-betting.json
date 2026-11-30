@@ -1,0 +1,2084 @@
+{
+  "train": [
+    [
+      "Isolde",
+      "Rigoletto"
+    ],
+    [
+      "Figaro",
+      "Rigoletto"
+    ],
+    [
+      "Figaro",
+      "Tristan"
+    ],
+    [
+      "Figaro",
+      "Isolde"
+    ],
+    [
+      "Rigoletto",
+      "Tristan"
+    ],
+    [
+      "Caruso",
+      "Tristan"
+    ]
+  ],
+  "holdout": [
+    [
+      "Caruso",
+      "Rigoletto"
+    ],
+    [
+      "Caruso",
+      "Isolde"
+    ],
+    [
+      "Caruso",
+      "Figaro"
+    ],
+    [
+      "Isolde",
+      "Tristan"
+    ]
+  ],
+  "selected": [
+    [
+      0,
+      0
+    ],
+    [
+      1100,
+      0
+    ],
+    [
+      1200,
+      600
+    ],
+    [
+      1800,
+      0
+    ]
+  ],
+  "selection": [
+    {
+      "added": [
+        1800,
+        0
+      ],
+      "n_actions": 3,
+      "n": 3744,
+      "positive": 2887,
+      "no_gain": 857,
+      "exact_win_actions": 2654,
+      "lost_vs_pass": 16,
+      "no_gain_lost": 0,
+      "within_90_positive": 1883,
+      "pass_mean_p": 0.27775510188239405,
+      "optimal_mean_p": 0.4431979981240155,
+      "pass_gain_capture": 0.7652169626540161,
+      "gain_capture_fraction": "505776122597096821/660957803186829794",
+      "mean_regret_pp": 3.8843185686924344,
+      "worst_regret_pp": 54.88644324933732
+    },
+    {
+      "added": [
+        1200,
+        600
+      ],
+      "n_actions": 5,
+      "n": 3744,
+      "positive": 2887,
+      "no_gain": 857,
+      "exact_win_actions": 2821,
+      "lost_vs_pass": 26,
+      "no_gain_lost": 0,
+      "within_90_positive": 2172,
+      "pass_mean_p": 0.27775510188239405,
+      "optimal_mean_p": 0.4431979981240155,
+      "pass_gain_capture": 0.8571094575571632,
+      "gain_capture_fraction": "5381875249497560081/6279099130274883043",
+      "mean_regret_pp": 2.3640225187279253,
+      "worst_regret_pp": 50.97269437940095
+    },
+    {
+      "added": [
+        1100,
+        0
+      ],
+      "n_actions": 7,
+      "n": 3744,
+      "positive": 2887,
+      "no_gain": 857,
+      "exact_win_actions": 2899,
+      "lost_vs_pass": 16,
+      "no_gain_lost": 0,
+      "within_90_positive": 2252,
+      "pass_mean_p": 0.27775510188239405,
+      "optimal_mean_p": 0.4431979981240155,
+      "pass_gain_capture": 0.900321201053838,
+      "gain_capture_fraction": "5653206070505191856/6279099130274883043",
+      "mean_regret_pp": 1.6491149191539332,
+      "worst_regret_pp": 37.547092008470294
+    }
+  ],
+  "heldout": {
+    "main": {
+      "metrics": {
+        "pass": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 645,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 0,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.0,
+          "gain_capture_fraction": "0",
+          "mean_regret_pp": 15.834711343705397,
+          "worst_regret_pp": 66.70404944422805
+        },
+        "ahead_pass_else_back_first": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 792,
+          "lost_vs_pass": 233,
+          "no_gain_lost": 133,
+          "within_90_positive": 290,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.09634363437000916,
+          "gain_capture_fraction": "193001700970275133/2003263653403910641",
+          "mean_regret_pp": 14.309137703652807,
+          "worst_regret_pp": 72.48043891421156
+        },
+        "max_expected_wealth": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 1157,
+          "lost_vs_pass": 419,
+          "no_gain_lost": 197,
+          "within_90_positive": 746,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.31958868286309783,
+          "gain_capture_fraction": "640220392418873154/2003263653403910641",
+          "mean_regret_pp": 10.774116801853236,
+          "worst_regret_pp": 75.34588067172238
+        },
+        "three_known": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 1927,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1297,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.8069991167592476,
+          "gain_capture_fraction": "1616631998932859425/2003263653403910641",
+          "mean_regret_pp": 3.0561132751975024,
+          "worst_regret_pp": 58.07810857003664
+        },
+        "five_known": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 2199,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1573,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.8965572710275582,
+          "gain_capture_fraction": "3592081188489012623/4006527306807821282",
+          "mean_regret_pp": 1.6379857538837672,
+          "worst_regret_pp": 58.07810857003664
+        },
+        "selected_known": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 2144,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1602,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.9333034388242238,
+          "gain_capture_fraction": "7478611426373791553/8013054613615642564",
+          "mean_regret_pp": 1.0561207938362036,
+          "worst_regret_pp": 29.232853494691867
+        },
+        "selected_blind": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 1958,
+          "lost_vs_pass": 22,
+          "no_gain_lost": 1,
+          "within_90_positive": 1435,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.9027272334126505,
+          "gain_capture_fraction": "3616801311266861947/4006527306807821282",
+          "mean_regret_pp": 1.5402861805143109,
+          "worst_regret_pp": 34.62929837819268
+        },
+        "selected_plus_copy_blind": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 2022,
+          "lost_vs_pass": 23,
+          "no_gain_lost": 1,
+          "within_90_positive": 1496,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.924606631795444,
+          "gain_capture_fraction": "3704461718344051315/4006527306807821282",
+          "mean_regret_pp": 1.1938322227488398,
+          "worst_regret_pp": 34.62929837819268
+        },
+        "selected_plus_copy_known": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 2208,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1660,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.9539058423206151,
+          "gain_capture_fraction": "1910924902690530170/2003263653403910641",
+          "mean_regret_pp": 0.7298876814843009,
+          "worst_regret_pp": 29.232853494691867
+        },
+        "all81_blind": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 2237,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 1676,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.9747321534222594,
+          "gain_capture_fraction": "7810581979019745823/8013054613615642564",
+          "mean_regret_pp": 0.4001090568355571,
+          "worst_regret_pp": 10.301925501152583
+        },
+        "three_blind": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 1793,
+          "lost_vs_pass": 4,
+          "no_gain_lost": 1,
+          "within_90_positive": 1185,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.7806969902047345,
+          "gain_capture_fraction": "6255767619195893959/8013054613615642564",
+          "mean_regret_pp": 3.4725998569138263,
+          "worst_regret_pp": 60.266396434821786
+        },
+        "five_blind": {
+          "n": 2496,
+          "positive": 1851,
+          "no_gain": 645,
+          "exact_win_actions": 2014,
+          "lost_vs_pass": 7,
+          "no_gain_lost": 1,
+          "within_90_positive": 1442,
+          "pass_mean_p": 0.2917208619267966,
+          "optimal_mean_p": 0.4500679753638505,
+          "pass_gain_capture": 0.8713440746180764,
+          "gain_capture_fraction": "3491063828582515067/4006527306807821282",
+          "mean_regret_pp": 2.03722944108006,
+          "worst_regret_pp": 60.266396434821786
+        }
+      },
+      "selected_lex_opt": 1095,
+      "by_lead": {
+        "ahead": {
+          "n": 1152,
+          "positive": 912,
+          "no_gain": 240,
+          "exact_win_actions": 942,
+          "lost_vs_pass": 4,
+          "no_gain_lost": 0,
+          "within_90_positive": 738,
+          "pass_mean_p": 0.5166640100531878,
+          "optimal_mean_p": 0.700311666820405,
+          "pass_gain_capture": 0.9173190091712906,
+          "gain_capture_fraction": "1311536495082496272/1429749609426870113",
+          "mean_regret_pp": 1.5184170224884246,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "behind": {
+          "n": 1152,
+          "positive": 803,
+          "no_gain": 349,
+          "exact_win_actions": 882,
+          "lost_vs_pass": 14,
+          "no_gain_lost": 1,
+          "within_90_positive": 605,
+          "pass_mean_p": 0.07271286904978506,
+          "optimal_mean_p": 0.20934603837359483,
+          "pass_gain_capture": 0.8915846223750977,
+          "gain_capture_fraction": "2845211540470304262/3191185075501782379",
+          "mean_regret_pp": 1.4813136648328054,
+          "worst_regret_pp": 34.62929837819268
+        },
+        "level": {
+          "n": 192,
+          "positive": 136,
+          "no_gain": 56,
+          "exact_win_actions": 134,
+          "lost_vs_pass": 4,
+          "no_gain_lost": 0,
+          "within_90_positive": 92,
+          "pass_mean_p": 0.2561099304305178,
+          "optimal_mean_p": 0.3929374485660579,
+          "pass_gain_capture": 0.8519788818538401,
+          "gain_capture_fraction": "226890798407965408/266310354916624923",
+          "mean_regret_pp": 2.025336222758662,
+          "worst_regret_pp": 20.95418062444999
+        }
+      },
+      "by_lineup": {
+        "Caruso / Figaro": {
+          "n": 312,
+          "positive": 231,
+          "no_gain": 81,
+          "exact_win_actions": 238,
+          "lost_vs_pass": 5,
+          "no_gain_lost": 0,
+          "within_90_positive": 165,
+          "pass_mean_p": 0.29777082198808874,
+          "optimal_mean_p": 0.44880919043573586,
+          "pass_gain_capture": 0.8700459741157339,
+          "gain_capture_fraction": "831241949563445199/955400029760810077",
+          "mean_regret_pp": 1.9628044042762844,
+          "worst_regret_pp": 31.975344836490297
+        },
+        "Caruso / Isolde": {
+          "n": 312,
+          "positive": 231,
+          "no_gain": 81,
+          "exact_win_actions": 236,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 184,
+          "pass_mean_p": 0.29013055067565746,
+          "optimal_mean_p": 0.4516223830513585,
+          "pass_gain_capture": 0.920870847929495,
+          "gain_capture_fraction": "940691569435275287/1021523888556517592",
+          "mean_regret_pp": 1.2778711762201351,
+          "worst_regret_pp": 24.510103948603074
+        },
+        "Caruso / Rigoletto": {
+          "n": 312,
+          "positive": 231,
+          "no_gain": 81,
+          "exact_win_actions": 253,
+          "lost_vs_pass": 5,
+          "no_gain_lost": 0,
+          "within_90_positive": 180,
+          "pass_mean_p": 0.30547064760278453,
+          "optimal_mean_p": 0.44015287978058476,
+          "pass_gain_capture": 0.9003513798125939,
+          "gain_capture_fraction": "767044049134823659/851938550140815187",
+          "mean_regret_pp": 1.3420898600277664,
+          "worst_regret_pp": 30.73486079850762
+        },
+        "Figaro / Caruso": {
+          "n": 312,
+          "positive": 230,
+          "no_gain": 82,
+          "exact_win_actions": 243,
+          "lost_vs_pass": 6,
+          "no_gain_lost": 1,
+          "within_90_positive": 172,
+          "pass_mean_p": 0.30422879814486636,
+          "optimal_mean_p": 0.441102604966394,
+          "pass_gain_capture": 0.882592466102834,
+          "gain_capture_fraction": "764149841019798883/865801454655477427",
+          "mean_regret_pp": 1.6070016114032641,
+          "worst_regret_pp": 34.62929837819268
+        },
+        "Isolde / Caruso": {
+          "n": 312,
+          "positive": 231,
+          "no_gain": 81,
+          "exact_win_actions": 244,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 0,
+          "within_90_positive": 176,
+          "pass_mean_p": 0.2926630162909927,
+          "optimal_mean_p": 0.4498593849483561,
+          "pass_gain_capture": 0.8955162781197935,
+          "gain_capture_fraction": "445229531786690536/497176369279947397",
+          "mean_regret_pp": 1.642446166337437,
+          "worst_regret_pp": 27.46866170525404
+        },
+        "Isolde / Tristan": {
+          "n": 312,
+          "positive": 233,
+          "no_gain": 79,
+          "exact_win_actions": 250,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 184,
+          "pass_mean_p": 0.27356290702734765,
+          "optimal_mean_p": 0.4609838045256949,
+          "pass_gain_capture": 0.903637755454934,
+          "gain_capture_fraction": "44637422023517213/49397473438949687",
+          "mean_regret_pp": 1.8060298357591489,
+          "worst_regret_pp": 26.968397871978535
+        },
+        "Rigoletto / Caruso": {
+          "n": 312,
+          "positive": 231,
+          "no_gain": 81,
+          "exact_win_actions": 259,
+          "lost_vs_pass": 5,
+          "no_gain_lost": 0,
+          "within_90_positive": 198,
+          "pass_mean_p": 0.30317048209943204,
+          "optimal_mean_p": 0.4379562812183471,
+          "pass_gain_capture": 0.9094687056279087,
+          "gain_capture_fraction": "775407259217111714/852593667510264399",
+          "mean_regret_pp": 1.2202332857212066,
+          "worst_regret_pp": 30.080366009774238
+        },
+        "Tristan / Isolde": {
+          "n": 312,
+          "positive": 233,
+          "no_gain": 79,
+          "exact_win_actions": 235,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 176,
+          "pass_mean_p": 0.2667696715852031,
+          "optimal_mean_p": 0.47005727398433317,
+          "pass_gain_capture": 0.9279929967644939,
+          "gain_capture_fraction": "49721281751061457/53579371745711275",
+          "mean_regret_pp": 1.4638131043692446,
+          "worst_regret_pp": 26.961116082757407
+        }
+      },
+      "by_rivals": {
+        "follow leader": {
+          "n": 416,
+          "positive": 344,
+          "no_gain": 72,
+          "exact_win_actions": 408,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 336,
+          "pass_mean_p": 0.29138720739036694,
+          "optimal_mean_p": 0.4479487443632669,
+          "pass_gain_capture": 0.9785128568281966,
+          "gain_capture_fraction": "215346126080437077/220074907118207354",
+          "mean_regret_pp": 0.3364060160134308,
+          "worst_regret_pp": 25.499281372226527
+        },
+        "opposed": {
+          "n": 416,
+          "positive": 159,
+          "no_gain": 257,
+          "exact_win_actions": 362,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 107,
+          "pass_mean_p": 0.23724414738922509,
+          "optimal_mean_p": 0.32629732762859764,
+          "pass_gain_capture": 0.8965264286360555,
+          "gain_capture_fraction": "224454324279274079/250359963867156916",
+          "mean_regret_pp": 0.9214650600684933,
+          "worst_regret_pp": 20.376773844340413
+        },
+        "partial": {
+          "n": 416,
+          "positive": 384,
+          "no_gain": 32,
+          "exact_win_actions": 306,
+          "lost_vs_pass": 21,
+          "no_gain_lost": 0,
+          "within_90_positive": 300,
+          "pass_mean_p": 0.28522137591230556,
+          "optimal_mean_p": 0.47972761304205314,
+          "pass_gain_capture": 0.8436786267246368,
+          "gain_capture_fraction": "115336305199043548/136706444309021799",
+          "mean_regret_pp": 3.040548209874559,
+          "worst_regret_pp": 34.62929837819268
+        },
+        "pass": {
+          "n": 416,
+          "positive": 272,
+          "no_gain": 144,
+          "exact_win_actions": 221,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 144,
+          "pass_mean_p": 0.32863995634871845,
+          "optimal_mean_p": 0.5203645023013657,
+          "pass_gain_capture": 0.8854009616730112,
+          "gain_capture_fraction": "715853929211458847/808508190299246565",
+          "mean_regret_pp": 2.1971448589851947,
+          "worst_regret_pp": 15.008329508670684
+        },
+        "same color": {
+          "n": 416,
+          "positive": 346,
+          "no_gain": 70,
+          "exact_win_actions": 414,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 344,
+          "pass_mean_p": 0.34810081164522705,
+          "optimal_mean_p": 0.5020850422138154,
+          "pass_gain_capture": 0.9986665632917388,
+          "gain_capture_fraction": "648490267231070777/649356142548279581",
+          "mean_regret_pp": 0.020532822553352065,
+          "worst_regret_pp": 4.389955946211633
+        },
+        "split": {
+          "n": 416,
+          "positive": 346,
+          "no_gain": 70,
+          "exact_win_actions": 247,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 204,
+          "pass_mean_p": 0.2597316728749364,
+          "optimal_mean_p": 0.4239846226340044,
+          "pass_gain_capture": 0.8340595940840715,
+          "gain_capture_fraction": "128382093104410819/153924364655734868",
+          "mean_regret_pp": 2.7256201155908357,
+          "worst_regret_pp": 26.458761400151303
+        }
+      },
+      "counterexamples": [
+        {
+          "rule": "selected_blind",
+          "order": [
+            "Figaro",
+            "Caruso"
+          ],
+          "opponent_bets": "partial",
+          "rival_markers": [
+            -1,
+            1,
+            -1,
+            0,
+            1,
+            -1,
+            0,
+            -1
+          ],
+          "gap": -800,
+          "second_rival_behind": 3000,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            1200,
+            600
+          ],
+          "optimum": [
+            0,
+            300
+          ],
+          "pass_p": "1540418818515299/3379030566912000",
+          "selected_p": "1114961393616349/3379030566912000",
+          "best_p": "134417410054273/198766503936000"
+        },
+        {
+          "rule": "three_known",
+          "order": [
+            "Isolde",
+            "Tristan"
+          ],
+          "opponent_bets": "partial",
+          "rival_markers": [
+            -1,
+            1,
+            -1,
+            0,
+            1,
+            -1,
+            0,
+            -1
+          ],
+          "gap": 100,
+          "second_rival_behind": 3000,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            1800,
+            0
+          ],
+          "optimum": [
+            1000,
+            200
+          ],
+          "pass_p": "2744412713/6907032000",
+          "selected_p": "118046127137177/281585880576000",
+          "best_p": "1"
+        },
+        {
+          "rule": "ahead_pass_else_back_first",
+          "order": [
+            "Caruso",
+            "Figaro"
+          ],
+          "opponent_bets": "follow leader",
+          "rival_markers": [
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "gap": -800,
+          "second_rival_behind": 3000,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            1800,
+            0
+          ],
+          "optimum": [
+            800,
+            0
+          ],
+          "pass_p": "2449136185943189/3379030566912000",
+          "selected_p": "0",
+          "best_p": "2449136185943189/3379030566912000"
+        }
+      ]
+    },
+    "stress": {
+      "metrics": {
+        "pass": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 269,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 0,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.0,
+          "gain_capture_fraction": "0",
+          "mean_regret_pp": 13.527503727322665,
+          "worst_regret_pp": 61.951734404666176
+        },
+        "ahead_pass_else_back_first": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 278,
+          "lost_vs_pass": 75,
+          "no_gain_lost": 13,
+          "within_90_positive": 30,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.016595016624252105,
+          "gain_capture_fraction": "12622366801749382/760611880514957925",
+          "mean_regret_pp": 13.303014578083113,
+          "worst_regret_pp": 61.951734404666176
+        },
+        "max_expected_wealth": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 399,
+          "lost_vs_pass": 110,
+          "no_gain_lost": 13,
+          "within_90_positive": 156,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.33550455513358074,
+          "gain_capture_fraction": "85062916867162406/253537293504985975",
+          "mean_regret_pp": 8.988964607219419,
+          "worst_regret_pp": 57.56348468271586
+        },
+        "three_known": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 600,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 339,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.6573869814081014,
+          "gain_capture_fraction": "500016348154867627/760611880514957925",
+          "mean_regret_pp": 4.634698886031179,
+          "worst_regret_pp": 35.88817922494057
+        },
+        "five_known": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 608,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 350,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.6904051159224819,
+          "gain_capture_fraction": "525130333538946499/760611880514957925",
+          "mean_regret_pp": 4.1880459483186545,
+          "worst_regret_pp": 35.88817922494057
+        },
+        "selected_known": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 681,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 426,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.8541034288594362,
+          "gain_capture_fraction": "649641215179049387/760611880514957925",
+          "mean_regret_pp": 1.9736164099075726,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "selected_blind": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 662,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 414,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.8376088283126899,
+          "gain_capture_fraction": "127419045207769118/152122376102991585",
+          "mean_regret_pp": 2.1967471802843823,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "selected_plus_copy_blind": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 742,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 489,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.9257357653442875,
+          "gain_capture_fraction": "234708540446157434/253537293504985975",
+          "mean_regret_pp": 1.0046097111119163,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "selected_plus_copy_known": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 765,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 501,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.9386953453705,
+          "gain_capture_fraction": "47598855458192927/50707458700997195",
+          "mean_regret_pp": 0.82929894400279,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "all81_blind": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 800,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 545,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.9882743298887708,
+          "gain_capture_fraction": "751693196521357907/760611880514957925",
+          "mean_regret_pp": 0.1586190461350079,
+          "worst_regret_pp": 8.80466273289241
+        },
+        "three_blind": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 582,
+          "lost_vs_pass": 14,
+          "no_gain_lost": 1,
+          "within_90_positive": 328,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.6370008717003013,
+          "gain_capture_fraction": "484510430913633614/760611880514957925",
+          "mean_regret_pp": 4.910472061089052,
+          "worst_regret_pp": 39.73565157224952
+        },
+        "five_blind": {
+          "n": 832,
+          "positive": 563,
+          "no_gain": 269,
+          "exact_win_actions": 590,
+          "lost_vs_pass": 10,
+          "no_gain_lost": 1,
+          "within_90_positive": 339,
+          "pass_mean_p": 0.23412945658616807,
+          "optimal_mean_p": 0.3694044938593947,
+          "pass_gain_capture": 0.6680611679496009,
+          "gain_capture_fraction": "169378420417721702/253537293504985975",
+          "mean_regret_pp": 4.490303787804906,
+          "worst_regret_pp": 39.73565157224952
+        }
+      },
+      "selected_lex_opt": 383,
+      "by_lead": {
+        "ahead": {
+          "n": 384,
+          "positive": 328,
+          "no_gain": 56,
+          "exact_win_actions": 291,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 246,
+          "pass_mean_p": 0.3946990378965306,
+          "optimal_mean_p": 0.5852228202842994,
+          "pass_gain_capture": 0.865010177105496,
+          "gain_capture_fraction": "213842368854210503/247213702814192970",
+          "mean_regret_pp": 2.571877164171594,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "behind": {
+          "n": 384,
+          "positive": 193,
+          "no_gain": 191,
+          "exact_win_actions": 323,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 141,
+          "pass_mean_p": 0.07278115547460207,
+          "optimal_mean_p": 0.15699065560772504,
+          "pass_gain_capture": 0.7794366818468198,
+          "gain_capture_fraction": "170331617498958096/218531692780187645",
+          "mean_regret_pp": 1.857352676938227,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "level": {
+          "n": 64,
+          "positive": 42,
+          "no_gain": 22,
+          "exact_win_actions": 48,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 27,
+          "pass_mean_p": 0.23880177539338893,
+          "optimal_mean_p": 0.3489775648199849,
+          "pass_gain_capture": 0.820075326225934,
+          "gain_capture_fraction": "9769717707866622/11913195526596085",
+          "mean_regret_pp": 1.9823342970380466,
+          "worst_regret_pp": 12.92122471850284
+        }
+      },
+      "by_lineup": {
+        "Caruso / Figaro": {
+          "n": 104,
+          "positive": 70,
+          "no_gain": 34,
+          "exact_win_actions": 88,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 55,
+          "pass_mean_p": 0.24947271860682094,
+          "optimal_mean_p": 0.37243630003827294,
+          "pass_gain_capture": 0.8332817952488507,
+          "gain_capture_fraction": "216045441834120238/259270564970881885",
+          "mean_regret_pp": 2.050026754602344,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "Caruso / Isolde": {
+          "n": 104,
+          "positive": 70,
+          "no_gain": 34,
+          "exact_win_actions": 81,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 50,
+          "pass_mean_p": 0.23296898712025196,
+          "optimal_mean_p": 0.36538805214593123,
+          "pass_gain_capture": 0.8293043074016321,
+          "gain_capture_fraction": "231548060909903758/279207594658935043",
+          "mean_regret_pp": 2.260336401778664,
+          "worst_regret_pp": 24.510103948603074
+        },
+        "Caruso / Rigoletto": {
+          "n": 104,
+          "positive": 70,
+          "no_gain": 34,
+          "exact_win_actions": 84,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 52,
+          "pass_mean_p": 0.2514919586240477,
+          "optimal_mean_p": 0.36781442719299157,
+          "pass_gain_capture": 0.8397407772454732,
+          "gain_capture_fraction": "102980635443796106/122633839196893949",
+          "mean_regret_pp": 1.864174840174681,
+          "worst_regret_pp": 23.118123688953002
+        },
+        "Figaro / Caruso": {
+          "n": 104,
+          "positive": 69,
+          "no_gain": 35,
+          "exact_win_actions": 84,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 51,
+          "pass_mean_p": 0.24910103878281858,
+          "optimal_mean_p": 0.37494728811949735,
+          "pass_gain_capture": 0.8563090771523224,
+          "gain_capture_fraction": "113610256076719324/132674356850838385",
+          "mean_regret_pp": 1.8082963704106307,
+          "worst_regret_pp": 22.148057869089772
+        },
+        "Isolde / Caruso": {
+          "n": 104,
+          "positive": 70,
+          "no_gain": 34,
+          "exact_win_actions": 85,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 55,
+          "pass_mean_p": 0.2359277713450555,
+          "optimal_mean_p": 0.37650856644464786,
+          "pass_gain_capture": 0.870749567270615,
+          "gain_capture_fraction": "258104735502419189/296416725547684802",
+          "mean_regret_pp": 1.8170128600063324,
+          "worst_regret_pp": 27.158873343448473
+        },
+        "Isolde / Tristan": {
+          "n": 104,
+          "positive": 72,
+          "no_gain": 32,
+          "exact_win_actions": 80,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 52,
+          "pass_mean_p": 0.20387792392639678,
+          "optimal_mean_p": 0.3767836520560762,
+          "pass_gain_capture": 0.8474113136489468,
+          "gain_capture_fraction": "25745367948508493/30381194508306869",
+          "mean_regret_pp": 2.6383457917880127,
+          "worst_regret_pp": 26.968397871978535
+        },
+        "Rigoletto / Caruso": {
+          "n": 104,
+          "positive": 70,
+          "no_gain": 34,
+          "exact_win_actions": 82,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 51,
+          "pass_mean_p": 0.2502530509854851,
+          "optimal_mean_p": 0.3612186735308051,
+          "pass_gain_capture": 0.8237249686926501,
+          "gain_capture_fraction": "192729144937275821/233972687805202721",
+          "mean_regret_pp": 1.956046858821585,
+          "worst_regret_pp": 24.682469961866182
+        },
+        "Tristan / Isolde": {
+          "n": 104,
+          "positive": 72,
+          "no_gain": 32,
+          "exact_win_actions": 78,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 48,
+          "pass_mean_p": 0.19994220329846796,
+          "optimal_mean_p": 0.36013899134693544,
+          "pass_gain_capture": 0.8015105294289183,
+          "gain_capture_fraction": "22561008042473749/28148111863918519",
+          "mean_regret_pp": 3.1797375646928097,
+          "worst_regret_pp": 26.961116082757407
+        }
+      },
+      "by_rivals": {
+        "opposed medium": {
+          "n": 416,
+          "positive": 260,
+          "no_gain": 156,
+          "exact_win_actions": 361,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 213,
+          "pass_mean_p": 0.2277743529692748,
+          "optimal_mean_p": 0.35764808822598504,
+          "pass_gain_capture": 0.890911648786874,
+          "gain_capture_fraction": "108430175515212331/121706990432618365",
+          "mean_regret_pp": 1.4167711645044543,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "uneven split": {
+          "n": 416,
+          "positive": 303,
+          "no_gain": 113,
+          "exact_win_actions": 301,
+          "lost_vs_pass": 1,
+          "no_gain_lost": 1,
+          "within_90_positive": 201,
+          "pass_mean_p": 0.2404845602030613,
+          "optimal_mean_p": 0.3811608994928044,
+          "pass_gain_capture": 0.7883991571650637,
+          "gain_capture_fraction": "311804699493208597/395490909217102830",
+          "mean_regret_pp": 2.9767231960643104,
+          "worst_regret_pp": 30.459641928345466
+        }
+      },
+      "counterexamples": [
+        {
+          "rule": "selected_blind",
+          "order": [
+            "Caruso",
+            "Figaro"
+          ],
+          "opponent_bets": "opposed medium",
+          "rival_markers": [
+            -1,
+            0,
+            -1,
+            0,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "gap": 100,
+          "second_rival_behind": 0,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            0,
+            0
+          ],
+          "optimum": [
+            0,
+            600
+          ],
+          "pass_p": "250775198713621/563171761152000",
+          "selected_p": "250775198713621/563171761152000",
+          "best_p": "361984543373209/482718652416000"
+        },
+        {
+          "rule": "three_known",
+          "order": [
+            "Tristan",
+            "Isolde"
+          ],
+          "opponent_bets": "opposed medium",
+          "rival_markers": [
+            -1,
+            0,
+            -1,
+            0,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "gap": 100,
+          "second_rival_behind": 3000,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            0,
+            0
+          ],
+          "optimum": [
+            1200,
+            0
+          ],
+          "pass_p": "354453556357/838053216000",
+          "selected_p": "354453556357/838053216000",
+          "best_p": "1209628793567/1547175168000"
+        },
+        {
+          "rule": "ahead_pass_else_back_first",
+          "order": [
+            "Tristan",
+            "Isolde"
+          ],
+          "opponent_bets": "opposed medium",
+          "rival_markers": [
+            -1,
+            0,
+            -1,
+            0,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "gap": 1800,
+          "second_rival_behind": 0,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            0,
+            0
+          ],
+          "optimum": [
+            1200,
+            600
+          ],
+          "pass_p": "347852414677/914239872000",
+          "selected_p": "347852414677/914239872000",
+          "best_p": "1"
+        }
+      ]
+    },
+    "new_random": {
+      "metrics": {
+        "pass": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 398,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 0,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.0,
+          "gain_capture_fraction": "0",
+          "mean_regret_pp": 15.6326711711319,
+          "worst_regret_pp": 60.868490504704816
+        },
+        "ahead_pass_else_back_first": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 810,
+          "lost_vs_pass": 25,
+          "no_gain_lost": 6,
+          "within_90_positive": 441,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.21031821308559223,
+          "gain_capture_fraction": "533265433928148046/2535517139027457627",
+          "mean_regret_pp": 12.344835704664785,
+          "worst_regret_pp": 60.868490504704816
+        },
+        "max_expected_wealth": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 1257,
+          "lost_vs_pass": 134,
+          "no_gain_lost": 14,
+          "within_90_positive": 932,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.6080459701057508,
+          "gain_capture_fraction": "513903659506569464/845172379675819209",
+          "mean_regret_pp": 6.127288463536799,
+          "worst_regret_pp": 75.34588067172238
+        },
+        "three_known": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 1898,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1524,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.8155156201419229,
+          "gain_capture_fraction": "2067753832014451165/2535517139027457627",
+          "mean_regret_pp": 2.883983646531509,
+          "worst_regret_pp": 52.17008312081143
+        },
+        "five_known": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 2157,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1785,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.9195223206322661,
+          "gain_capture_fraction": "2331464603681411858/2535517139027457627",
+          "mean_regret_pp": 1.2580810981715704,
+          "worst_regret_pp": 47.26035674161373
+        },
+        "selected_known": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 2161,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1795,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.9372608080029837,
+          "gain_capture_fraction": "2376440842430288465/2535517139027457627",
+          "mean_regret_pp": 0.980781158031866,
+          "worst_regret_pp": 31.342569931770655
+        },
+        "selected_blind": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 1975,
+          "lost_vs_pass": 19,
+          "no_gain_lost": 0,
+          "within_90_positive": 1646,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.9083817906864003,
+          "gain_capture_fraction": "255913066562868973/281724126558606403",
+          "mean_regret_pp": 1.4322373394874368,
+          "worst_regret_pp": 40.8936723859296
+        },
+        "selected_plus_copy_blind": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 2045,
+          "lost_vs_pass": 14,
+          "no_gain_lost": 0,
+          "within_90_positive": 1708,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.9360643913418314,
+          "gain_capture_fraction": "263711923053390971/281724126558606403",
+          "mean_regret_pp": 0.9994843462793239,
+          "worst_regret_pp": 40.8936723859296
+        },
+        "selected_plus_copy_known": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 2232,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 1857,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.963536914586717,
+          "gain_capture_fraction": "2443064361020256397/2535517139027457627",
+          "mean_regret_pp": 0.5700154241507498,
+          "worst_regret_pp": 31.342569931770655
+        },
+        "all81_blind": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 2160,
+          "lost_vs_pass": 5,
+          "no_gain_lost": 2,
+          "within_90_positive": 1829,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.9729272508678123,
+          "gain_capture_fraction": "2466873719602204841/2535517139027457627",
+          "mean_regret_pp": 0.4232193848820377,
+          "worst_regret_pp": 16.465537605608457
+        },
+        "three_blind": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 1732,
+          "lost_vs_pass": 20,
+          "no_gain_lost": 0,
+          "within_90_positive": 1389,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.7853411489786324,
+          "gain_capture_fraction": "663748647739612769/845172379675819209",
+          "mean_regret_pp": 3.355691231990031,
+          "worst_regret_pp": 52.17008312081143
+        },
+        "five_blind": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 1970,
+          "lost_vs_pass": 15,
+          "no_gain_lost": 0,
+          "within_90_positive": 1638,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.8923550733111183,
+          "gain_capture_fraction": "2262581582478443875/2535517139027457627",
+          "mean_regret_pp": 1.6827777421678878,
+          "worst_regret_pp": 47.26035674161373
+        }
+      },
+      "selected_lex_opt": 1083,
+      "by_lead": {
+        "ahead": {
+          "n": 1168,
+          "positive": 1128,
+          "no_gain": 40,
+          "exact_win_actions": 893,
+          "lost_vs_pass": 10,
+          "no_gain_lost": 0,
+          "within_90_positive": 898,
+          "pass_mean_p": 0.3238093152405476,
+          "optimal_mean_p": 0.5353470791337721,
+          "pass_gain_capture": 0.9113604318751535,
+          "gain_capture_fraction": "1521749042667531197/1669755444107314947",
+          "mean_regret_pp": 1.8750616033591174,
+          "worst_regret_pp": 30.459641928345466
+        },
+        "behind": {
+          "n": 1232,
+          "positive": 874,
+          "no_gain": 358,
+          "exact_win_actions": 1082,
+          "lost_vs_pass": 9,
+          "no_gain_lost": 0,
+          "within_90_positive": 748,
+          "pass_mean_p": 0.012453444496934401,
+          "optimal_mean_p": 0.11643721063320016,
+          "pass_gain_capture": 0.9026370200755668,
+          "gain_capture_fraction": "19536713909957239/21644042373003567",
+          "mean_regret_pp": 1.01241693347922,
+          "worst_regret_pp": 40.8936723859296
+        }
+      },
+      "by_lineup": {
+        "Caruso / Figaro": {
+          "n": 300,
+          "positive": 250,
+          "no_gain": 50,
+          "exact_win_actions": 249,
+          "lost_vs_pass": 2,
+          "no_gain_lost": 0,
+          "within_90_positive": 215,
+          "pass_mean_p": 0.1694539701002163,
+          "optimal_mean_p": 0.3169600684831413,
+          "pass_gain_capture": 0.9117907117707097,
+          "gain_capture_fraction": "136338501020258307/149528284572549683",
+          "mean_regret_pp": 1.3011407947837481,
+          "worst_regret_pp": 31.975344836490297
+        },
+        "Caruso / Isolde": {
+          "n": 300,
+          "positive": 250,
+          "no_gain": 50,
+          "exact_win_actions": 255,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 219,
+          "pass_mean_p": 0.16192064859003832,
+          "optimal_mean_p": 0.327393800185281,
+          "pass_gain_capture": 0.9348673727690393,
+          "gain_capture_fraction": "313632393472229279/335483302346152949",
+          "mean_regret_pp": 1.0777701099585195,
+          "worst_regret_pp": 28.320367144532373
+        },
+        "Caruso / Rigoletto": {
+          "n": 300,
+          "positive": 249,
+          "no_gain": 51,
+          "exact_win_actions": 247,
+          "lost_vs_pass": 4,
+          "no_gain_lost": 0,
+          "within_90_positive": 199,
+          "pass_mean_p": 0.17501019795367145,
+          "optimal_mean_p": 0.302563217369883,
+          "pass_gain_capture": 0.900479775678161,
+          "gain_capture_fraction": "232867069403481139/258603330905579163",
+          "mean_regret_pp": 1.269410510522927,
+          "worst_regret_pp": 33.83110744416632
+        },
+        "Figaro / Caruso": {
+          "n": 300,
+          "positive": 249,
+          "no_gain": 51,
+          "exact_win_actions": 230,
+          "lost_vs_pass": 6,
+          "no_gain_lost": 0,
+          "within_90_positive": 184,
+          "pass_mean_p": 0.17340490870437195,
+          "optimal_mean_p": 0.30320851021349376,
+          "pass_gain_capture": 0.8715930457332142,
+          "gain_capture_fraction": "114686915905650723/131583101158376194",
+          "mean_regret_pp": 1.6667685122645906,
+          "worst_regret_pp": 40.8936723859296
+        },
+        "Isolde / Caruso": {
+          "n": 300,
+          "positive": 250,
+          "no_gain": 50,
+          "exact_win_actions": 231,
+          "lost_vs_pass": 3,
+          "no_gain_lost": 0,
+          "within_90_positive": 193,
+          "pass_mean_p": 0.1645329512184162,
+          "optimal_mean_p": 0.317284709329768,
+          "pass_gain_capture": 0.8906102469043526,
+          "gain_capture_fraction": "275814615548290499/309691715884683381",
+          "mean_regret_pp": 1.6709477104726815,
+          "worst_regret_pp": 30.99938827982042
+        },
+        "Isolde / Tristan": {
+          "n": 300,
+          "positive": 252,
+          "no_gain": 48,
+          "exact_win_actions": 241,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 200,
+          "pass_mean_p": 0.1511372049550912,
+          "optimal_mean_p": 0.3356206861738845,
+          "pass_gain_capture": 0.8835642771260349,
+          "gain_capture_fraction": "20369532761642/23053821084639",
+          "mean_regret_pp": 2.1480467494015767,
+          "worst_regret_pp": 30.20568537974463
+        },
+        "Rigoletto / Caruso": {
+          "n": 300,
+          "positive": 250,
+          "no_gain": 50,
+          "exact_win_actions": 268,
+          "lost_vs_pass": 4,
+          "no_gain_lost": 0,
+          "within_90_positive": 224,
+          "pass_mean_p": 0.1736637095587164,
+          "optimal_mean_p": 0.3038484840227969,
+          "pass_gain_capture": 0.9235453416949213,
+          "gain_capture_fraction": "60939908336806363/65984749839100921",
+          "mean_regret_pp": 0.9953232448175011,
+          "worst_regret_pp": 30.080366009774238
+        },
+        "Tristan / Isolde": {
+          "n": 300,
+          "positive": 252,
+          "no_gain": 48,
+          "exact_win_actions": 254,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 212,
+          "pass_mean_p": 0.14271615499008752,
+          "optimal_mean_p": 0.3555739639829128,
+          "pass_gain_capture": 0.9375878625283262,
+          "gain_capture_fraction": "3371814615982471/3596265214963363",
+          "mean_regret_pp": 1.3284910836779498,
+          "worst_regret_pp": 35.55052014212325
+        }
+      },
+      "by_rivals": {
+        "random public markers": {
+          "n": 2400,
+          "positive": 2002,
+          "no_gain": 398,
+          "exact_win_actions": 1975,
+          "lost_vs_pass": 19,
+          "no_gain_lost": 0,
+          "within_90_positive": 1646,
+          "pass_mean_p": 0.16397996825882616,
+          "optimal_mean_p": 0.32030667997014517,
+          "pass_gain_capture": 0.9083817906864003,
+          "gain_capture_fraction": "255913066562868973/281724126558606403",
+          "mean_regret_pp": 1.4322373394874368,
+          "worst_regret_pp": 40.8936723859296
+        }
+      },
+      "counterexamples": [
+        {
+          "rule": "selected_blind",
+          "order": [
+            "Figaro",
+            "Caruso"
+          ],
+          "opponent_bets": "random public markers",
+          "rival_markers": [
+            1,
+            0,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "gap": -400,
+          "second_rival_behind": 2000,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            600,
+            1200
+          ],
+          "optimum": [
+            200,
+            100
+          ],
+          "pass_p": "122868325475663/259925428224000",
+          "selected_p": "11759097464173/34131621888000",
+          "best_p": "127298016940327/168951528345600"
+        },
+        {
+          "rule": "three_known",
+          "order": [
+            "Tristan",
+            "Isolde"
+          ],
+          "opponent_bets": "random public markers",
+          "rival_markers": [
+            0,
+            0,
+            1,
+            -1,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "gap": 800,
+          "second_rival_behind": 500,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            0,
+            0
+          ],
+          "optimum": [
+            500,
+            1000
+          ],
+          "pass_p": "218640085427/457119936000",
+          "selected_p": "218640085427/457119936000",
+          "best_p": "1"
+        },
+        {
+          "rule": "ahead_pass_else_back_first",
+          "order": [
+            "Tristan",
+            "Isolde"
+          ],
+          "opponent_bets": "random public markers",
+          "rival_markers": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "gap": 899,
+          "second_rival_behind": 1000,
+          "exposure": [
+            0,
+            0,
+            0
+          ],
+          "selected": [
+            0,
+            0
+          ],
+          "optimum": [
+            1200,
+            600
+          ],
+          "pass_p": "17568368239/44895708000",
+          "selected_p": "17568368239/44895708000",
+          "best_p": "1"
+        }
+      ]
+    }
+  },
+  "neutral": {
+    "one_cut_with_odds_card": {
+      "n": 1120016,
+      "positive": 547216,
+      "no_gain": 572800,
+      "exact_win_actions": 988808,
+      "lost_vs_pass": 0,
+      "no_gain_lost": 0,
+      "within_90_positive": 462839,
+      "pass_mean_p": 0.4999988095408161,
+      "optimal_mean_p": 0.6024780103956358,
+      "pass_gain_capture": 0.9438449316259059,
+      "gain_capture_fraction": "2196362275831753620692/2327037209436734638329",
+      "mean_regret_pp": 0.5754726530924921,
+      "worst_regret_pp": 15.008329508670684
+    },
+    "staircases_with_odds_card": [
+      {
+        "steps": 2,
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 978994,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 466631,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.9479935575349018,
+          "gain_capture_fraction": "735338760896673457645/775679069812244879443",
+          "mean_regret_pp": 0.5329578663125422,
+          "worst_regret_pp": 13.129162243568473
+        }
+      },
+      {
+        "steps": 3,
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 1004808,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 482839,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.9652135436156968,
+          "gain_capture_fraction": "748695943682004348845/775679069812244879443",
+          "mean_regret_pp": 0.356488825083443,
+          "worst_regret_pp": 7.386545289505816
+        }
+      },
+      {
+        "steps": 4,
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 1009002,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 498626,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.9699537434661814,
+          "gain_capture_fraction": "752372817492752373035/775679069812244879443",
+          "mean_regret_pp": 0.3079116358264634,
+          "worst_regret_pp": 7.906510126670355
+        }
+      }
+    ],
+    "staircase": [
+      {
+        "steps": [
+          [
+            35000,
+            [
+              1800,
+              0
+            ]
+          ]
+        ],
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 768808,
+          "lost_vs_pass": 14,
+          "no_gain_lost": 0,
+          "within_90_positive": 206007,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.7389010896162727,
+          "gain_capture_fraction": "1719450329630413793885/2327037209436734638329",
+          "mean_regret_pp": 2.675720768018854,
+          "worst_regret_pp": 29.906620165106983
+        }
+      },
+      {
+        "steps": [
+          [
+            10199,
+            [
+              1200,
+              600
+            ]
+          ],
+          [
+            35000,
+            [
+              1800,
+              0
+            ]
+          ]
+        ],
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 822986,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 302624,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.8661076580136279,
+          "gain_capture_fraction": "2015464747575818214290/2327037209436734638329",
+          "mean_regret_pp": 1.3721180207343633,
+          "worst_regret_pp": 13.129162243568473
+        }
+      },
+      {
+        "steps": [
+          [
+            6200,
+            [
+              1000,
+              800
+            ]
+          ],
+          [
+            10199,
+            [
+              1200,
+              600
+            ]
+          ],
+          [
+            35000,
+            [
+              1800,
+              0
+            ]
+          ]
+        ],
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 848800,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 318832,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.8833276440944229,
+          "gain_capture_fraction": "2055536295931810887890/2327037209436734638329",
+          "mean_regret_pp": 1.195648979505264,
+          "worst_regret_pp": 10.301925501152583
+        }
+      },
+      {
+        "steps": [
+          [
+            4199,
+            [
+              1200,
+              600
+            ]
+          ],
+          [
+            6200,
+            [
+              1000,
+              800
+            ]
+          ],
+          [
+            10199,
+            [
+              1200,
+              600
+            ]
+          ],
+          [
+            35000,
+            [
+              1800,
+              0
+            ]
+          ]
+        ],
+        "results": {
+          "n": 1120016,
+          "positive": 547216,
+          "no_gain": 572800,
+          "exact_win_actions": 852994,
+          "lost_vs_pass": 0,
+          "no_gain_lost": 0,
+          "within_90_positive": 334619,
+          "pass_mean_p": 0.4999988095408161,
+          "optimal_mean_p": 0.6024780103956358,
+          "pass_gain_capture": 0.8880678439449075,
+          "gain_capture_fraction": "2066566917364054960460/2327037209436734638329",
+          "mean_regret_pp": 1.1470717902482845,
+          "worst_regret_pp": 10.301925501152583
+        }
+      }
+    ],
+    "deficit_cut": 8200,
+    "close": [
+      1000,
+      800
+    ],
+    "far": [
+      1800,
+      0
+    ],
+    "gaps": [
+      -35000,
+      35000
+    ],
+    "strata_per_tie_pattern": 285,
+    "results": {
+      "n": 1120016,
+      "positive": 547216,
+      "no_gain": 572800,
+      "exact_win_actions": 832800,
+      "lost_vs_pass": 0,
+      "no_gain_lost": 0,
+      "within_90_positive": 298832,
+      "pass_mean_p": 0.4999988095408161,
+      "optimal_mean_p": 0.6024780103956358,
+      "pass_gain_capture": 0.8604614660119251,
+      "gain_capture_fraction": "2002325848696231812619/2327037209436734638329",
+      "mean_regret_pp": 1.4299797451551006,
+      "worst_regret_pp": 15.008329508670684
+    },
+    "by_lineup": {
+      "Caruso / Rigoletto": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 94998,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 24405,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.5779284775149213,
+        "pass_gain_capture": 0.862113239335295,
+        "gain_capture_fraction": "190697390892156772521/221197613249957657156",
+        "mean_regret_pp": 1.0745469476625364,
+        "worst_regret_pp": 8.572415694331847
+      },
+      "Rigoletto / Caruso": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 125602,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 62404,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.5791983579918991,
+        "pass_gain_capture": 0.9605915296159605,
+        "gain_capture_fraction": "23993663263470832774/24978008366431644157",
+        "mean_regret_pp": 0.31211330595638054,
+        "worst_regret_pp": 7.302171399924418
+      },
+      "Caruso / Isolde": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 117801,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 50405,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.6119082904889749,
+        "pass_gain_capture": 0.9404864986851443,
+        "gain_capture_fraction": "149371265962357330412/158823402750796728249",
+        "mean_regret_pp": 0.666012504155307,
+        "worst_regret_pp": 10.071714831189455
+      },
+      "Isolde / Caruso": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 82999,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 16402,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.6001539956968793,
+        "pass_gain_capture": 0.7808564207861889,
+        "gain_capture_fraction": "221984289353554157897/284283106912348800753",
+        "mean_regret_pp": 2.194836597106524,
+        "worst_regret_pp": 12.193909109704116
+      },
+      "Caruso / Figaro": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 111000,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 48403,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.5982968596509202,
+        "pass_gain_capture": 0.8910645456012507,
+        "gain_capture_fraction": "248617490043912205763/279011763256898718095",
+        "mean_regret_pp": 1.070814275525521,
+        "worst_regret_pp": 13.375595567978552
+      },
+      "Figaro / Caruso": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 81202,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 12402,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.5868771897451631,
+        "pass_gain_capture": 0.751268806882906,
+        "gain_capture_fraction": "92630644809270873112/123298936360216058731",
+        "mean_regret_pp": 2.160936316430775,
+        "worst_regret_pp": 10.684439651885821
+      },
+      "Isolde / Tristan": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 92398,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 26006,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.6216062735112604,
+        "pass_gain_capture": 0.7299094059259386,
+        "gain_capture_fraction": "20995467844103138293/28764484569792594565",
+        "mean_regret_pp": 3.284503218761733,
+        "worst_regret_pp": 15.008329508670684
+      },
+      "Tristan / Isolde": {
+        "n": 140002,
+        "positive": 68402,
+        "no_gain": 71600,
+        "exact_win_actions": 126800,
+        "lost_vs_pass": 0,
+        "no_gain_lost": 0,
+        "within_90_positive": 58405,
+        "pass_mean_p": 0.4999988095408161,
+        "optimal_mean_p": 0.6438546385650674,
+        "pass_gain_capture": 0.9530033089220142,
+        "gain_capture_fraction": "32427856113573092909/34027013138342329681",
+        "mean_regret_pp": 0.6760747956420278,
+        "worst_regret_pp": 11.821379078693454
+      }
+    },
+    "worst": {
+      "ordered": [
+        "Isolde",
+        "Tristan"
+      ],
+      "gap": -8201,
+      "runner_gap": 0,
+      "chosen": [
+        1800,
+        0
+      ],
+      "optimal": [
+        1000,
+        500
+      ],
+      "regret_pp": 15.008329508670684
+    }
+  },
+  "sequential_transfer": {
+    "blind": {
+      "n": 208,
+      "positive": 162,
+      "no_gain": 46,
+      "exact_win_actions": 152,
+      "lost_vs_pass": 0,
+      "no_gain_lost": 0,
+      "within_90_positive": 113,
+      "pass_mean_p": 0.3107302413350835,
+      "optimal_mean_p": 0.46211030278100157,
+      "pass_gain_capture": 0.8491209341342141,
+      "gain_capture_fraction": "542056967379809902/638374282848773935",
+      "mean_regret_pp": 2.2840082261665398,
+      "worst_regret_pp": 27.227261168590488
+    },
+    "known": {
+      "n": 208,
+      "positive": 162,
+      "no_gain": 46,
+      "exact_win_actions": 169,
+      "lost_vs_pass": 0,
+      "no_gain_lost": 0,
+      "within_90_positive": 131,
+      "pass_mean_p": 0.3107302413350835,
+      "optimal_mean_p": 0.46211030278100157,
+      "pass_gain_capture": 0.9141506236289239,
+      "gain_capture_fraction": "583570248774873718/638374282848773935",
+      "mean_regret_pp": 1.2995883870147256,
+      "worst_regret_pp": 23.334704901282965
+    }
+  },
+  "pooled_band_percent": {
+    "-1/0": 2.259032001449346,
+    "0/0": 20.518462346968608,
+    "0/10": 9.146908959464152,
+    "0/2": 2.7550830211663033,
+    "0/20": 8.758203316680046,
+    "0/3": 2.3403697130717176,
+    "0/4": 4.519277459605427,
+    "0/5": 4.842924139529433,
+    "1/0": 18.117777436297565,
+    "1/10": 9.099895373261088,
+    "1/2": 1.5191485400055231,
+    "1/20": 7.6215226873379756,
+    "1/3": 1.6312233199846282,
+    "1/4": 3.314754526776007,
+    "1/5": 3.5554171584021788
+  }
+}

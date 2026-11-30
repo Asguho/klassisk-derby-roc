@@ -1,0 +1,697 @@
+{
+  "design": {
+    "independent_seed_blocks": [
+      [
+        "pilot",
+        2791104000,
+        120
+      ],
+      [
+        "holdout",
+        7340616000,
+        1200
+      ]
+    ],
+    "opponents_clockwise": [
+      [
+        "cash",
+        "horses"
+      ],
+      [
+        "shares",
+        "protect-lead"
+      ]
+    ],
+    "selected_reference": "protect-lead",
+    "selected_candidate": "company-shares",
+    "pilot_mean_lower": {
+      "protect-lead": 0.55,
+      "finish-aware": 0.5291666666666667,
+      "adaptive": 0.5291666666666667,
+      "shares": 0.34375,
+      "horses": 0.3333333333333333,
+      "cash": 0.29374999999999996,
+      "company-shares": 0.5166666666666666,
+      "company-no-bets": 0.35416666666666663
+    }
+  },
+  "holdout": {
+    "cash/horses": {
+      "protect-lead": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.64,
+          0.64
+        ],
+        "absolute_simultaneous_95": [
+          0.5881128300365683,
+          0.6918871699634317
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.6075,
+            0.6075
+          ],
+          "1": [
+            0.64,
+            0.64
+          ],
+          "2": [
+            0.6725,
+            0.6725
+          ]
+        },
+        "mean_wealth_kr_resolved": 87845.75,
+        "paired_change_bounds": [
+          0.0,
+          0.0
+        ],
+        "paired_simultaneous_95": [
+          0,
+          0
+        ]
+      },
+      "finish-aware": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.625,
+          0.625
+        ],
+        "absolute_simultaneous_95": [
+          0.5731128300365683,
+          0.6768871699634317
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.5875,
+            0.5875
+          ],
+          "1": [
+            0.63,
+            0.63
+          ],
+          "2": [
+            0.6575,
+            0.6575
+          ]
+        },
+        "mean_wealth_kr_resolved": 96657.66666666667,
+        "paired_change_bounds": [
+          -0.015,
+          -0.015
+        ],
+        "paired_simultaneous_95": [
+          -0.04437695532371322,
+          0.014357189723170904
+        ]
+      },
+      "adaptive": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.625,
+          0.625
+        ],
+        "absolute_simultaneous_95": [
+          0.5731128300365683,
+          0.6768871699634317
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.5875,
+            0.5875
+          ],
+          "1": [
+            0.63,
+            0.63
+          ],
+          "2": [
+            0.6575,
+            0.6575
+          ]
+        },
+        "mean_wealth_kr_resolved": 96657.66666666667,
+        "paired_change_bounds": [
+          -0.015,
+          -0.015
+        ],
+        "paired_simultaneous_95": [
+          -0.04437695532371322,
+          0.014357189723170904
+        ]
+      },
+      "shares": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.46416666666666667,
+          0.46416666666666667
+        ],
+        "absolute_simultaneous_95": [
+          0.412279496703235,
+          0.5160538366300984
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.4175,
+            0.4175
+          ],
+          "1": [
+            0.47,
+            0.47
+          ],
+          "2": [
+            0.505,
+            0.505
+          ]
+        },
+        "mean_wealth_kr_resolved": 53830.333333333336,
+        "paired_change_bounds": [
+          -0.17583333333333334,
+          -0.17583333333333334
+        ],
+        "paired_simultaneous_95": [
+          -0.24295520048272579,
+          -0.10989853802925609
+        ]
+      },
+      "horses": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.405,
+          0.405
+        ],
+        "absolute_simultaneous_95": [
+          0.35311283003656835,
+          0.4568871699634317
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.41,
+            0.41
+          ],
+          "1": [
+            0.425,
+            0.425
+          ],
+          "2": [
+            0.38,
+            0.38
+          ]
+        },
+        "mean_wealth_kr_resolved": 12447.5,
+        "paired_change_bounds": [
+          -0.235,
+          -0.235
+        ],
+        "paired_simultaneous_95": [
+          -0.31663864247514084,
+          -0.1550349844108041
+        ]
+      },
+      "cash": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.29541666666666666,
+          0.29541666666666666
+        ],
+        "absolute_simultaneous_95": [
+          0.24352949670323495,
+          0.34730383663009834
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.26625,
+            0.26625
+          ],
+          "1": [
+            0.295,
+            0.295
+          ],
+          "2": [
+            0.325,
+            0.325
+          ]
+        },
+        "mean_wealth_kr_resolved": 9705.666666666666,
+        "paired_change_bounds": [
+          -0.34458333333333335,
+          -0.34458333333333335
+        ],
+        "paired_simultaneous_95": [
+          -0.41371161440926585,
+          -0.27833564064829375
+        ]
+      },
+      "company-shares": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.6616666666666666,
+          0.6616666666666666
+        ],
+        "absolute_simultaneous_95": [
+          0.609779496703235,
+          0.7135538366300983
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.64,
+            0.64
+          ],
+          "1": [
+            0.665,
+            0.665
+          ],
+          "2": [
+            0.68,
+            0.68
+          ]
+        },
+        "mean_wealth_kr_resolved": 98708.33333333333,
+        "paired_change_bounds": [
+          0.021666666666666667,
+          0.021666666666666667
+        ],
+        "paired_simultaneous_95": [
+          -0.019350688234027302,
+          0.06326837085745751
+        ]
+      },
+      "company-no-bets": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.4666666666666667,
+          0.4666666666666667
+        ],
+        "absolute_simultaneous_95": [
+          0.414779496703235,
+          0.5185538366300984
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.435,
+            0.435
+          ],
+          "1": [
+            0.4725,
+            0.4725
+          ],
+          "2": [
+            0.4925,
+            0.4925
+          ]
+        },
+        "mean_wealth_kr_resolved": 51098.916666666664,
+        "paired_change_bounds": [
+          -0.17333333333333334,
+          -0.17333333333333334
+        ],
+        "paired_simultaneous_95": [
+          -0.24234888025452506,
+          -0.10647442202719049
+        ]
+      }
+    },
+    "shares/protect-lead": {
+      "protect-lead": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.3729166666666667,
+          0.3729166666666667
+        ],
+        "absolute_simultaneous_95": [
+          0.321029496703235,
+          0.42480383663009835
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.3975,
+            0.3975
+          ],
+          "1": [
+            0.36375,
+            0.36375
+          ],
+          "2": [
+            0.3575,
+            0.3575
+          ]
+        },
+        "mean_wealth_kr_resolved": 15852.597222222223,
+        "paired_change_bounds": [
+          0.0,
+          0.0
+        ],
+        "paired_simultaneous_95": [
+          0,
+          0
+        ]
+      },
+      "finish-aware": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.34541666666666665,
+          0.34541666666666665
+        ],
+        "absolute_simultaneous_95": [
+          0.29352949670323497,
+          0.39730383663009833
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.3675,
+            0.3675
+          ],
+          "1": [
+            0.34875,
+            0.34875
+          ],
+          "2": [
+            0.32,
+            0.32
+          ]
+        },
+        "mean_wealth_kr_resolved": 23556.180555555555,
+        "paired_change_bounds": [
+          -0.0275,
+          -0.0275
+        ],
+        "paired_simultaneous_95": [
+          -0.05774313640381479,
+          0.003196840126150846
+        ]
+      },
+      "adaptive": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.34541666666666665,
+          0.34541666666666665
+        ],
+        "absolute_simultaneous_95": [
+          0.29352949670323497,
+          0.39730383663009833
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.3675,
+            0.3675
+          ],
+          "1": [
+            0.34875,
+            0.34875
+          ],
+          "2": [
+            0.32,
+            0.32
+          ]
+        },
+        "mean_wealth_kr_resolved": 23556.180555555555,
+        "paired_change_bounds": [
+          -0.0275,
+          -0.0275
+        ],
+        "paired_simultaneous_95": [
+          -0.05774313640381479,
+          0.003196840126150846
+        ]
+      },
+      "shares": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.23833333333333334,
+          0.23833333333333334
+        ],
+        "absolute_simultaneous_95": [
+          0.18644616336990164,
+          0.290220503296765
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.2725,
+            0.2725
+          ],
+          "1": [
+            0.2025,
+            0.2025
+          ],
+          "2": [
+            0.24,
+            0.24
+          ]
+        },
+        "mean_wealth_kr_resolved": 6525.888888888889,
+        "paired_change_bounds": [
+          -0.13458333333333333,
+          -0.13458333333333333
+        ],
+        "paired_simultaneous_95": [
+          -0.19927356922690365,
+          -0.06895290578523827
+        ]
+      },
+      "horses": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.25333333333333335,
+          0.25333333333333335
+        ],
+        "absolute_simultaneous_95": [
+          0.20144616336990165,
+          0.30522050329676503
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.2675,
+            0.2675
+          ],
+          "1": [
+            0.2375,
+            0.2375
+          ],
+          "2": [
+            0.255,
+            0.255
+          ]
+        },
+        "mean_wealth_kr_resolved": 18466.583333333332,
+        "paired_change_bounds": [
+          -0.11958333333333333,
+          -0.11958333333333333
+        ],
+        "paired_simultaneous_95": [
+          -0.1904410555161462,
+          -0.04966081355652818
+        ]
+      },
+      "cash": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.23708333333333334,
+          0.23708333333333334
+        ],
+        "absolute_simultaneous_95": [
+          0.18519616336990163,
+          0.28897050329676505
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.2625,
+            0.2625
+          ],
+          "1": [
+            0.21375,
+            0.21375
+          ],
+          "2": [
+            0.235,
+            0.235
+          ]
+        },
+        "mean_wealth_kr_resolved": 9318.416666666666,
+        "paired_change_bounds": [
+          -0.13583333333333333,
+          -0.13583333333333333
+        ],
+        "paired_simultaneous_95": [
+          -0.20323116576929579,
+          -0.07012049894473193
+        ]
+      },
+      "company-shares": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.34791666666666665,
+          0.34791666666666665
+        ],
+        "absolute_simultaneous_95": [
+          0.296029496703235,
+          0.39980383663009833
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.3975,
+            0.3975
+          ],
+          "1": [
+            0.29875,
+            0.29875
+          ],
+          "2": [
+            0.3475,
+            0.3475
+          ]
+        },
+        "mean_wealth_kr_resolved": 17642.25,
+        "paired_change_bounds": [
+          -0.025,
+          -0.025
+        ],
+        "paired_simultaneous_95": [
+          -0.06752411337470221,
+          0.018262938640049242
+        ]
+      },
+      "company-no-bets": {
+        "games": 1200,
+        "unresolved": 0,
+        "empirical_win_bounds": [
+          0.2520833333333333,
+          0.2520833333333333
+        ],
+        "absolute_simultaneous_95": [
+          0.20019616336990162,
+          0.303970503296765
+        ],
+        "seat_empirical_win_bounds": {
+          "0": [
+            0.28,
+            0.28
+          ],
+          "1": [
+            0.21875,
+            0.21875
+          ],
+          "2": [
+            0.2575,
+            0.2575
+          ]
+        },
+        "mean_wealth_kr_resolved": 4991.625,
+        "paired_change_bounds": [
+          -0.12083333333333333,
+          -0.12083333333333333
+        ],
+        "paired_simultaneous_95": [
+          -0.187143157948924,
+          -0.05455478703228778
+        ]
+      }
+    }
+  },
+  "selected_vs_each_control_balanced": {
+    "protect-lead": {
+      "empirical_difference_bounds": [
+        -0.0016666666666666668,
+        -0.0016666666666666668
+      ],
+      "simultaneous_95": [
+        -0.03333171623620501,
+        0.0302851074933983
+      ]
+    },
+    "finish-aware": {
+      "empirical_difference_bounds": [
+        0.019583333333333335,
+        0.019583333333333335
+      ],
+      "simultaneous_95": [
+        -0.01319329292675775,
+        0.052066907670592855
+      ]
+    },
+    "adaptive": {
+      "empirical_difference_bounds": [
+        0.019583333333333335,
+        0.019583333333333335
+      ],
+      "simultaneous_95": [
+        -0.01319329292675775,
+        0.052066907670592855
+      ]
+    },
+    "shares": {
+      "empirical_difference_bounds": [
+        0.15354166666666666,
+        0.15354166666666666
+      ],
+      "simultaneous_95": [
+        0.10852453640237059,
+        0.19682327608506966
+      ]
+    },
+    "horses": {
+      "empirical_difference_bounds": [
+        0.175625,
+        0.175625
+      ],
+      "simultaneous_95": [
+        0.1255078833126504,
+        0.22451875181712921
+      ]
+    },
+    "cash": {
+      "empirical_difference_bounds": [
+        0.23854166666666668,
+        0.23854166666666668
+      ],
+      "simultaneous_95": [
+        0.19241902025092372,
+        0.28314018511332506
+      ]
+    }
+  },
+  "adaptive_personal_bet_ablation": {
+    "cash/horses": {
+      "empirical_difference_bounds": [
+        0.195,
+        0.195
+      ],
+      "simultaneous_95": [
+        0.13776620559582398,
+        0.2541418419246497
+      ]
+    },
+    "shares/protect-lead": {
+      "empirical_difference_bounds": [
+        0.09583333333333334,
+        0.09583333333333334
+      ],
+      "simultaneous_95": [
+        0.04142915666642466,
+        0.1499648229483057
+      ]
+    }
+  },
+  "selected_balanced_paired_bounds": [
+    -0.0016666666666666668,
+    -0.0016666666666666668
+  ],
+  "selected_balanced_paired_95": [
+    -0.027118859771917414,
+    0.024042264590519835
+  ],
+  "engine_sha256": "d38f27ef43ce8aa701b308130f5c8cbe86a2d22a37156ba44cfd36456930704d"
+}

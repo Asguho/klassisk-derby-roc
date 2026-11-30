@@ -1,0 +1,36 @@
+{
+  "result": {
+    "status": "sampled_fixed_policy",
+    "seed": 183041,
+    "samples": 65536,
+    "first_boundary_samples": 43349,
+    "rule_or_step_frontiers": 0,
+    "utility_sixths_sum": [
+      84855,
+      33135,
+      275226
+    ],
+    "wealth_sixths_sum_resolved": [
+      53328832800,
+      14067550800,
+      83532298200
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.20975377779127047,
+        0.22184107084154203
+      ],
+      [
+        0.07822301607252047,
+        0.09031030912279203
+      ],
+      [
+        0.6938922665608017,
+        0.7059795596110733
+      ]
+    ]
+  },
+  "elapsed_s": 4.173535691999859,
+  "cpu_s": 4.131573,
+  "peak_rss_kib": 5832
+}

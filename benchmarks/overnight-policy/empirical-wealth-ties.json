@@ -1,0 +1,14 @@
+{
+  "status": "exact only for the empirical payoff table",
+  "pure_primary_equilibria": [],
+  "pure_lexicographic_equilibria": [],
+  "selected_is_lexicographic_equilibrium": false,
+  "selected_profitable_deviations": [
+    {
+      "seat": 1,
+      "alternative": "split-markers",
+      "win_gain": "0",
+      "wealth_gain_kr": "29525/32"
+    }
+  ]
+}

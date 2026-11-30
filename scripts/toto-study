@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Build the Roc tournament and measure conditional Toto distributions."""
+import csv
+import gzip
+import io
+import json
+import statistics
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEST = ROOT / "benchmarks" / "toto"
+COUNT = 512
+SEED = 46155
+CAP = 20 * sum([1000, 1000, 1000, 2000, 3000, 2000, 3000, 5000, 10000, 10000])
+
+
+def summarize(policy, odds, strip, data):
+    settled = [row for row in data if row["status"] == "terminal"]
+    pots = sorted(int(row["toto"]) for row in settled)
+    missing = len(data) - len(settled)
+    high = sum(p >= 400000 for p in pots)
+    return {
+        "policy": policy, "unmarked_multiplier": odds, "strip": strip, "trials": len(data),
+        "completed": len(settled), "unresolved": missing,
+        "mean_completed": round(statistics.mean(pots), 1),
+        "mean_lower_all_trials": round(sum(pots) / len(data), 1),
+        "mean_upper_all_trials": round((sum(pots) + missing * CAP) / len(data), 1),
+        "median_completed": statistics.median(pots),
+        "maximum_completed": max(pots), "completed_at_least_400000": high,
+        "maximum_shares_sold_completed": max(int(r["shares"]) for r in settled),
+    }
+
+
+def store(policy, odds, strip, raw):
+    rows = list(csv.DictReader(io.StringIO(raw)))
+    if len(rows) != COUNT or any(int(r["toto"]) < 0 or int(r["toto"]) > CAP for r in rows):
+        raise ValueError("Unexpected number of trials or Toto balance")
+    with (DEST / f"{policy}-{odds}-{strip}.csv.gz").open("wb") as out:
+        out.write(gzip.compress(raw.encode(), mtime=0))
+    return summarize(policy, odds, strip, rows)
+
+
+def main():
+    DEST.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        app = Path(tmp) / "toto-study"
+        subprocess.run([ROOT / "scripts/roc", "build", "--opt=dev",
+                        ROOT / "src/TotoStudy.roc", f"--output={app}"], check=True)
+        rows = []
+        for policy in ("cash", "shares", "horses"):
+            cells = [(odds, "as-laid") for odds in (0, 2, 20)]
+            for odds, strip in cells + [(2, "upright"), (2, "historical")]:
+                raw = subprocess.check_output([app, str(COUNT), str(SEED), str(odds), policy, strip], text=True)
+                rows.append(store(policy, odds, strip, raw))
+        (DEST / "summary.json").write_text(json.dumps(rows, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

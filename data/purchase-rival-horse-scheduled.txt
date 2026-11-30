@@ -1,0 +1,12 @@
+# Cassiopeja alone has won a race. Seat 1 owns the horse agency.
+management 2000000 grouped scheduled exclude-jockeys
+order 0 1 2
+used
+toto 0
+seat 100000 0 0
+seat 42000 0 0
+seat 1000 0 0
+companies - - - - - 1
+bonds 2 2
+jockeys - - - - -
+horse 15 - 1 0

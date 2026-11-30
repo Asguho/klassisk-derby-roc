@@ -1,0 +1,491 @@
+{
+  "status": "out-of-class-unilateral-policy-challenge",
+  "deals": 1024,
+  "binary_sha256": "e066de017e32cba89daa4a881acb53585a86fcae99c79bf3f0b637664e4af9df",
+  "manifest_sha256": "e95bd46546f5edece07af1ffecc300fc8e7f80925fac75e49cae173c121ff7bd",
+  "discovery_weights": [
+    [
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      0
+    ]
+  ],
+  "policies": [
+    "split-markers",
+    "protect-lead",
+    "company-shares",
+    "horses",
+    "trial-three",
+    "trial-four",
+    "trial-both",
+    "star-early",
+    "fund-share"
+  ],
+  "distinct_profiles": 29,
+  "unresolved": 0,
+  "all_comparisons": [
+    {
+      "seat": 0,
+      "purchase": "trial-three",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.050537109375,
+        0.050537109375
+      ],
+      "simultaneous_95_gain": [
+        -0.0305186295349813,
+        0.13249772518065583
+      ],
+      "changed_utility_deals": 568,
+      "mean_wealth_gain_kr": 24969.331868489582
+    },
+    {
+      "seat": 0,
+      "purchase": "trial-three",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.0657958984375,
+        0.0657958984375
+      ],
+      "simultaneous_95_gain": [
+        -0.004582168116030516,
+        0.1363606644840729
+      ],
+      "changed_utility_deals": 444,
+      "mean_wealth_gain_kr": 26257.735188802082
+    },
+    {
+      "seat": 0,
+      "purchase": "trial-four",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.0538330078125,
+        0.0538330078125
+      ],
+      "simultaneous_95_gain": [
+        -0.026671706597426237,
+        0.13484519294752317
+      ],
+      "changed_utility_deals": 586,
+      "mean_wealth_gain_kr": 19173.486328125
+    },
+    {
+      "seat": 0,
+      "purchase": "trial-four",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.069091796875,
+        0.069091796875
+      ],
+      "simultaneous_95_gain": [
+        -0.0020471995067055104,
+        0.1401470857736058
+      ],
+      "changed_utility_deals": 458,
+      "mean_wealth_gain_kr": 20461.8896484375
+    },
+    {
+      "seat": 0,
+      "purchase": "trial-both",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.1431884765625,
+        0.1431884765625
+      ],
+      "simultaneous_95_gain": [
+        0.05921528284534361,
+        0.22833490891844122
+      ],
+      "changed_utility_deals": 617,
+      "mean_wealth_gain_kr": 45302.457682291664
+    },
+    {
+      "seat": 0,
+      "purchase": "trial-both",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.158447265625,
+        0.158447265625
+      ],
+      "simultaneous_95_gain": [
+        0.08142617775774852,
+        0.23626912484996865
+      ],
+      "changed_utility_deals": 537,
+      "mean_wealth_gain_kr": 46590.861002604164
+    },
+    {
+      "seat": 0,
+      "purchase": "star-early",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        -0.1043701171875,
+        -0.1043701171875
+      ],
+      "simultaneous_95_gain": [
+        -0.1719762142233776,
+        -0.03623413910554518
+      ],
+      "changed_utility_deals": 442,
+      "mean_wealth_gain_kr": -7212.471516927083
+    },
+    {
+      "seat": 0,
+      "purchase": "star-early",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        -0.089111328125,
+        -0.089111328125
+      ],
+      "simultaneous_95_gain": [
+        -0.14250513967181178,
+        -0.038591572018958686
+      ],
+      "changed_utility_deals": 277,
+      "mean_wealth_gain_kr": -5924.068196614583
+    },
+    {
+      "seat": 0,
+      "purchase": "fund-share",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        -0.125732421875,
+        -0.125732421875
+      ],
+      "simultaneous_95_gain": [
+        -0.196329418437017,
+        -0.054976041754798644
+      ],
+      "changed_utility_deals": 473,
+      "mean_wealth_gain_kr": -22143.505859375
+    },
+    {
+      "seat": 0,
+      "purchase": "fund-share",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        -0.1104736328125,
+        -0.1104736328125
+      ],
+      "simultaneous_95_gain": [
+        -0.16623297375554102,
+        -0.05723922151628358
+      ],
+      "changed_utility_deals": 293,
+      "mean_wealth_gain_kr": -20855.1025390625
+    },
+    {
+      "seat": 1,
+      "purchase": "trial-three",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.10107421875,
+        0.10107421875
+      ],
+      "simultaneous_95_gain": [
+        0.022845353935736057,
+        0.18096263450888728
+      ],
+      "changed_utility_deals": 523,
+      "mean_wealth_gain_kr": 26218.8720703125
+    },
+    {
+      "seat": 1,
+      "purchase": "trial-three",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.111328125,
+        0.111328125
+      ],
+      "simultaneous_95_gain": [
+        0.03405654390098789,
+        0.19002363811796386
+      ],
+      "changed_utility_deals": 326,
+      "mean_wealth_gain_kr": 27582.71484375
+    },
+    {
+      "seat": 1,
+      "purchase": "trial-four",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.07080078125,
+        0.07080078125
+      ],
+      "simultaneous_95_gain": [
+        -0.005136009840953193,
+        0.14828178546167692
+      ],
+      "changed_utility_deals": 502,
+      "mean_wealth_gain_kr": 22393.221028645832
+    },
+    {
+      "seat": 1,
+      "purchase": "trial-four",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.0810546875,
+        0.0810546875
+      ],
+      "simultaneous_95_gain": [
+        0.004921541113162675,
+        0.15817799769956764
+      ],
+      "changed_utility_deals": 311,
+      "mean_wealth_gain_kr": 23757.063802083332
+    },
+    {
+      "seat": 1,
+      "purchase": "trial-both",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.16455078125,
+        0.16455078125
+      ],
+      "simultaneous_95_gain": [
+        0.08161305975227151,
+        0.24944645103369112
+      ],
+      "changed_utility_deals": 580,
+      "mean_wealth_gain_kr": 48643.9208984375
+    },
+    {
+      "seat": 1,
+      "purchase": "trial-both",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.1748046875,
+        0.1748046875
+      ],
+      "simultaneous_95_gain": [
+        0.09204147981336064,
+        0.2595816381549412
+      ],
+      "changed_utility_deals": 389,
+      "mean_wealth_gain_kr": 50007.763671875
+    },
+    {
+      "seat": 1,
+      "purchase": "star-early",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        -0.06689453125,
+        -0.06689453125
+      ],
+      "simultaneous_95_gain": [
+        -0.12715083383227466,
+        -0.005140593217674905
+      ],
+      "changed_utility_deals": 377,
+      "mean_wealth_gain_kr": -5999.4384765625
+    },
+    {
+      "seat": 1,
+      "purchase": "star-early",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        -0.056640625,
+        -0.056640625
+      ],
+      "simultaneous_95_gain": [
+        -0.11607514799470664,
+        0.0025334614788334875
+      ],
+      "changed_utility_deals": 177,
+      "mean_wealth_gain_kr": -4635.595703125
+    },
+    {
+      "seat": 1,
+      "purchase": "fund-share",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        -0.10791015625,
+        -0.10791015625
+      ],
+      "simultaneous_95_gain": [
+        -0.1714683253280782,
+        -0.04286608287611671
+      ],
+      "changed_utility_deals": 406,
+      "mean_wealth_gain_kr": -22679.1748046875
+    },
+    {
+      "seat": 1,
+      "purchase": "fund-share",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        -0.09765625,
+        -0.09765625
+      ],
+      "simultaneous_95_gain": [
+        -0.15994168207043913,
+        -0.035769151534623234
+      ],
+      "changed_utility_deals": 202,
+      "mean_wealth_gain_kr": -21315.33203125
+    },
+    {
+      "seat": 2,
+      "purchase": "trial-three",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.0714111328125,
+        0.0714111328125
+      ],
+      "simultaneous_95_gain": [
+        0.0022319926001728163,
+        0.1405300758501653
+      ],
+      "changed_utility_deals": 470,
+      "mean_wealth_gain_kr": 26034.012858072918
+    },
+    {
+      "seat": 2,
+      "purchase": "trial-three",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.0714111328125,
+        0.0714111328125
+      ],
+      "simultaneous_95_gain": [
+        0.0022319926001728163,
+        0.1405300758501653
+      ],
+      "changed_utility_deals": 470,
+      "mean_wealth_gain_kr": 26034.012858072918
+    },
+    {
+      "seat": 2,
+      "purchase": "trial-four",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.0577392578125,
+        0.0577392578125
+      ],
+      "simultaneous_95_gain": [
+        -0.008429014878856833,
+        0.1238748092860078
+      ],
+      "changed_utility_deals": 425,
+      "mean_wealth_gain_kr": 22127.933756510418
+    },
+    {
+      "seat": 2,
+      "purchase": "trial-four",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.0577392578125,
+        0.0577392578125
+      ],
+      "simultaneous_95_gain": [
+        -0.008429014878856833,
+        0.1238748092860078
+      ],
+      "changed_utility_deals": 425,
+      "mean_wealth_gain_kr": 22127.933756510418
+    },
+    {
+      "seat": 2,
+      "purchase": "trial-both",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        0.12841796875,
+        0.12841796875
+      ],
+      "simultaneous_95_gain": [
+        0.05460316448397862,
+        0.2025341186258629
+      ],
+      "changed_utility_deals": 524,
+      "mean_wealth_gain_kr": 46152.205403645836
+    },
+    {
+      "seat": 2,
+      "purchase": "trial-both",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        0.12841796875,
+        0.12841796875
+      ],
+      "simultaneous_95_gain": [
+        0.05460316448397862,
+        0.2025341186258629
+      ],
+      "changed_utility_deals": 524,
+      "mean_wealth_gain_kr": 46152.205403645836
+    },
+    {
+      "seat": 2,
+      "purchase": "star-early",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        -0.0635986328125,
+        -0.0635986328125
+      ],
+      "simultaneous_95_gain": [
+        -0.11884421034028492,
+        -0.009232584632172802
+      ],
+      "changed_utility_deals": 312,
+      "mean_wealth_gain_kr": -5238.003743489583
+    },
+    {
+      "seat": 2,
+      "purchase": "star-early",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        -0.0635986328125,
+        -0.0635986328125
+      ],
+      "simultaneous_95_gain": [
+        -0.11884421034028492,
+        -0.009232584632172802
+      ],
+      "changed_utility_deals": 312,
+      "mean_wealth_gain_kr": -5238.003743489583
+    },
+    {
+      "seat": 2,
+      "purchase": "fund-share",
+      "compared_to": "incumbent",
+      "observed_gain": [
+        -0.131591796875,
+        -0.131591796875
+      ],
+      "simultaneous_95_gain": [
+        -0.1888226930464043,
+        -0.07653883511193271
+      ],
+      "changed_utility_deals": 306,
+      "mean_wealth_gain_kr": -24853.776041666668
+    },
+    {
+      "seat": 2,
+      "purchase": "fund-share",
+      "compared_to": "split-markers",
+      "observed_gain": [
+        -0.131591796875,
+        -0.131591796875
+      ],
+      "simultaneous_95_gain": [
+        -0.1888226930464043,
+        -0.07653883511193271
+      ],
+      "changed_utility_deals": 306,
+      "mean_wealth_gain_kr": -24853.776041666668
+    }
+  ]
+}

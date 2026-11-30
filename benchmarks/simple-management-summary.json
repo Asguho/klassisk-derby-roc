@@ -1,0 +1,57 @@
+{
+  "states": 11,
+  "trials_per_state": 512,
+  "holdout_paths": 28672,
+  "pilot_paths": 3584,
+  "pool": "equal weight per selected state",
+  "rates": {
+    "pass": 0.5940163352272727,
+    "aggressive": 0.5194424715909091,
+    "cautious": 0.607421875,
+    "pilot_pick": 0.6238458806818182,
+    "best_tested": 0.6441761363636364
+  },
+  "gains": {
+    "pass": 0.0,
+    "aggressive": -0.07457386363636365,
+    "cautious": 0.013405539772727293,
+    "pilot_pick": 0.029829545454545525,
+    "best_tested": 0.050159801136363646
+  },
+  "simultaneous_fixed_gain_intervals": {
+    "aggressive": [
+      -0.09381330152973533,
+      -0.05571974953636527
+    ],
+    "cautious": [
+      0.0011724550700323148,
+      0.025951305827633896
+    ],
+    "pilot_pick": [
+      0.014339908322488718,
+      0.04535979929972778
+    ]
+  },
+  "population_best_tested_gain_interval": [
+    0.014339908322488718,
+    0.1034761674024842
+  ],
+  "retention": {
+    "aggressive": {
+      "vs_holdout_best": -1.486725663716814,
+      "vs_independent_lookup": -2.4999999999999942,
+      "simultaneous_interval_vs_true_best": [
+        -6.542113060974845,
+        -0.5384790617498999
+      ]
+    },
+    "cautious": {
+      "vs_holdout_best": 0.26725663716814196,
+      "vs_independent_lookup": 0.44940476190476153,
+      "simultaneous_interval_vs_true_best": [
+        0.011330677386531877,
+        1
+      ]
+    }
+  }
+}

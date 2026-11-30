@@ -1,0 +1,11 @@
+# The small bond exactly exhausts seat 2's cash. Only seat 2 still manages.
+management 10000 grouped scheduled exclude-jockeys
+order 2
+used
+toto 0
+seat 26000 0 0
+seat 1000 0 0
+seat 25000 0 0
+companies - - - - - -
+bonds - -
+jockeys - - - - -

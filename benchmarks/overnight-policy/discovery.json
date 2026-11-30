@@ -1,0 +1,429 @@
+{
+  "status": "empirical-policy-class-primary",
+  "initial_pot": 0,
+  "odds": "strict",
+  "binary_sha256": "8b4d08b11c061761d04269f3c9b4079be07d402b6db561687dc5a65efdb01e7a",
+  "fit_sha256": "e758fe0f20f5a968bffdea5455896b8e8af02a897825ff25f35b1823237696d0",
+  "training_seed": 23753000000,
+  "holdout_manifest_sha256": "8f9a14915ca3bb902f88ef3730b30975e47ada2fb965cd57a328d14189eaf63c",
+  "discovery": {
+    "denominator": 36864,
+    "grid": 4,
+    "scored": 42875,
+    "upper_regret": 0,
+    "weights": [
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "zero_primary_regret": 2,
+    "arms": [
+      "split-markers",
+      "protect-lead",
+      "company-shares",
+      "horses"
+    ],
+    "training_deals_per_triple": 96,
+    "per_profile": {
+      "split-markers/split-markers/split-markers": [
+        156,
+        228,
+        192,
+        0
+      ],
+      "split-markers/split-markers/protect-lead": [
+        147,
+        195,
+        234,
+        0
+      ],
+      "split-markers/split-markers/company-shares": [
+        138,
+        198,
+        240,
+        0
+      ],
+      "split-markers/split-markers/horses": [
+        204,
+        192,
+        180,
+        0
+      ],
+      "split-markers/protect-lead/split-markers": [
+        186,
+        210,
+        180,
+        0
+      ],
+      "split-markers/protect-lead/protect-lead": [
+        192,
+        180,
+        204,
+        0
+      ],
+      "split-markers/protect-lead/company-shares": [
+        168,
+        210,
+        198,
+        0
+      ],
+      "split-markers/protect-lead/horses": [
+        246,
+        174,
+        156,
+        0
+      ],
+      "split-markers/company-shares/split-markers": [
+        144,
+        240,
+        192,
+        0
+      ],
+      "split-markers/company-shares/protect-lead": [
+        180,
+        216,
+        180,
+        0
+      ],
+      "split-markers/company-shares/company-shares": [
+        198,
+        204,
+        174,
+        0
+      ],
+      "split-markers/company-shares/horses": [
+        234,
+        228,
+        114,
+        0
+      ],
+      "split-markers/horses/split-markers": [
+        198,
+        180,
+        198,
+        0
+      ],
+      "split-markers/horses/protect-lead": [
+        222,
+        186,
+        168,
+        0
+      ],
+      "split-markers/horses/company-shares": [
+        216,
+        186,
+        174,
+        0
+      ],
+      "split-markers/horses/horses": [
+        450,
+        78,
+        48,
+        0
+      ],
+      "protect-lead/split-markers/split-markers": [
+        216,
+        198,
+        162,
+        0
+      ],
+      "protect-lead/split-markers/protect-lead": [
+        162,
+        270,
+        144,
+        0
+      ],
+      "protect-lead/split-markers/company-shares": [
+        141,
+        255,
+        180,
+        0
+      ],
+      "protect-lead/split-markers/horses": [
+        198,
+        228,
+        150,
+        0
+      ],
+      "protect-lead/protect-lead/split-markers": [
+        174,
+        198,
+        204,
+        0
+      ],
+      "protect-lead/protect-lead/protect-lead": [
+        204,
+        192,
+        180,
+        0
+      ],
+      "protect-lead/protect-lead/company-shares": [
+        156,
+        234,
+        186,
+        0
+      ],
+      "protect-lead/protect-lead/horses": [
+        222,
+        192,
+        162,
+        0
+      ],
+      "protect-lead/company-shares/split-markers": [
+        180,
+        192,
+        204,
+        0
+      ],
+      "protect-lead/company-shares/protect-lead": [
+        189,
+        219,
+        168,
+        0
+      ],
+      "protect-lead/company-shares/company-shares": [
+        189,
+        237,
+        150,
+        0
+      ],
+      "protect-lead/company-shares/horses": [
+        219,
+        201,
+        156,
+        0
+      ],
+      "protect-lead/horses/split-markers": [
+        240,
+        126,
+        210,
+        0
+      ],
+      "protect-lead/horses/protect-lead": [
+        180,
+        222,
+        174,
+        0
+      ],
+      "protect-lead/horses/company-shares": [
+        162,
+        204,
+        210,
+        0
+      ],
+      "protect-lead/horses/horses": [
+        432,
+        90,
+        54,
+        0
+      ],
+      "company-shares/split-markers/split-markers": [
+        177,
+        222,
+        177,
+        0
+      ],
+      "company-shares/split-markers/protect-lead": [
+        186,
+        222,
+        168,
+        0
+      ],
+      "company-shares/split-markers/company-shares": [
+        186,
+        222,
+        168,
+        0
+      ],
+      "company-shares/split-markers/horses": [
+        246,
+        192,
+        138,
+        0
+      ],
+      "company-shares/protect-lead/split-markers": [
+        147,
+        186,
+        243,
+        0
+      ],
+      "company-shares/protect-lead/protect-lead": [
+        210,
+        192,
+        174,
+        0
+      ],
+      "company-shares/protect-lead/company-shares": [
+        168,
+        222,
+        186,
+        0
+      ],
+      "company-shares/protect-lead/horses": [
+        228,
+        180,
+        168,
+        0
+      ],
+      "company-shares/company-shares/split-markers": [
+        168,
+        180,
+        228,
+        0
+      ],
+      "company-shares/company-shares/protect-lead": [
+        168,
+        240,
+        168,
+        0
+      ],
+      "company-shares/company-shares/company-shares": [
+        168,
+        228,
+        180,
+        0
+      ],
+      "company-shares/company-shares/horses": [
+        228,
+        192,
+        156,
+        0
+      ],
+      "company-shares/horses/split-markers": [
+        198,
+        138,
+        240,
+        0
+      ],
+      "company-shares/horses/protect-lead": [
+        210,
+        180,
+        186,
+        0
+      ],
+      "company-shares/horses/company-shares": [
+        204,
+        180,
+        192,
+        0
+      ],
+      "company-shares/horses/horses": [
+        426,
+        108,
+        42,
+        0
+      ],
+      "horses/split-markers/split-markers": [
+        156,
+        234,
+        186,
+        0
+      ],
+      "horses/split-markers/protect-lead": [
+        120,
+        258,
+        198,
+        0
+      ],
+      "horses/split-markers/company-shares": [
+        132,
+        240,
+        204,
+        0
+      ],
+      "horses/split-markers/horses": [
+        90,
+        432,
+        54,
+        0
+      ],
+      "horses/protect-lead/split-markers": [
+        144,
+        234,
+        198,
+        0
+      ],
+      "horses/protect-lead/protect-lead": [
+        162,
+        222,
+        192,
+        0
+      ],
+      "horses/protect-lead/company-shares": [
+        150,
+        240,
+        186,
+        0
+      ],
+      "horses/protect-lead/horses": [
+        72,
+        426,
+        78,
+        0
+      ],
+      "horses/company-shares/split-markers": [
+        156,
+        222,
+        198,
+        0
+      ],
+      "horses/company-shares/protect-lead": [
+        192,
+        270,
+        114,
+        0
+      ],
+      "horses/company-shares/company-shares": [
+        174,
+        276,
+        126,
+        0
+      ],
+      "horses/company-shares/horses": [
+        72,
+        426,
+        78,
+        0
+      ],
+      "horses/horses/split-markers": [
+        108,
+        120,
+        348,
+        0
+      ],
+      "horses/horses/protect-lead": [
+        114,
+        114,
+        348,
+        0
+      ],
+      "horses/horses/company-shares": [
+        84,
+        126,
+        366,
+        0
+      ],
+      "horses/horses/horses": [
+        228,
+        174,
+        174,
+        0
+      ]
+    }
+  }
+}

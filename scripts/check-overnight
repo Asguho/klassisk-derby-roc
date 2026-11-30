@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+for module in RaceHorizon SurvivorCertificate PublicMarketSolve TournamentBound PolicyClassFit; do
+    scripts/roc test "src/$module.roc"
+done

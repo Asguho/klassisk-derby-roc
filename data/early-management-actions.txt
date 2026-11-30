@@ -1,0 +1,15 @@
+# Conditional start of race two. Seat 1 acts first. Fees and obligations from race one are settled.
+advice 2 1 202311 32 0 strict
+policies shares cash horses
+order 1 2 0
+used
+toto 0
+seat 3100 2000 0
+seat 2600 2000 0
+seat 2100 2000 0
+companies - - - - - -
+bonds - -
+jockeys - - - - -
+horse 0 0 1 0
+horse 1 1 0 0
+horse 2 2 0 0

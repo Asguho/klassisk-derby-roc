@@ -1,0 +1,270 @@
+{
+  "edition_label": "Derby2023",
+  "evidence": "Independent transcriptions, including spelling and omissions. Physical wording is only confirmed where recorded in the provenance register.",
+  "source_commit": "3e3818daba523b987df6eef723de264a57d2cbc2",
+  "license": "MIT-derby-simulator.txt",
+  "decks": {
+    "Gallop": {
+      "source": "https://raw.githubusercontent.com/PolygeneLubricants/derby-simulator/3e3818daba523b987df6eef723de264a57d2cbc2/src/Derby.Engine.Race/Ruleset/Variations/Derby2023/Derby2023GallopDeck.cs",
+      "sha256": "effbc661fbcf2c2cda062bd6f942f82270c07aa239bd3105c60d5d31613230d3",
+      "cards": [
+        {
+          "id": 1,
+          "title": "Fin galop",
+          "printed_as_transcribed": "Ryk to felter ekstra frem."
+        },
+        {
+          "id": 2,
+          "title": "Fin galop",
+          "printed_as_transcribed": "Ryk to felter ekstra frem."
+        },
+        {
+          "id": 3,
+          "title": "Fin galop",
+          "printed_as_transcribed": "Ryk to felter ekstra frem."
+        },
+        {
+          "id": 4,
+          "title": "Fin galop",
+          "printed_as_transcribed": "Ryk to felter ekstra frem."
+        },
+        {
+          "id": 5,
+          "title": "Fin galop",
+          "printed_as_transcribed": "Ryk to felter ekstra frem."
+        },
+        {
+          "id": 6,
+          "title": "Godt redet!",
+          "printed_as_transcribed": "Ryk fire felter ekstra frem."
+        },
+        {
+          "id": 7,
+          "title": "Hesten går udemærket",
+          "printed_as_transcribed": "Ryk fem felter ekstra frem."
+        },
+        {
+          "id": 8,
+          "title": "Svag slutspurt",
+          "printed_as_transcribed": "(Gælder kun i opløbet) I denne omgang flyttes højst to felter."
+        },
+        {
+          "id": 9,
+          "title": "Jævn fart",
+          "printed_as_transcribed": "Fra og med næste omgang rykker hesten fire felter frem hver omgang og trækker ikke galopkort, hvis den lander på blå felter. I opløbet: ryk antal felter jf. hestens program, men maksimalt 4 felter. Gem kortet til løbet er slut."
+        },
+        {
+          "id": 10,
+          "title": "Stærkt tempo!",
+          "printed_as_transcribed": "Hvis hesten ikke fører, rykker den samme antal felter, som den senest har rykket. I opløbet: Flyt i mål."
+        },
+        {
+          "id": 11,
+          "title": "Pres ikke hesten for hårdt",
+          "printed_as_transcribed": "(Gælder kun i opløbet) Vent en omgang."
+        },
+        {
+          "id": 12,
+          "title": "Hesten kan ikke følge med",
+          "printed_as_transcribed": "Vent en omgang."
+        },
+        {
+          "id": 13,
+          "title": "Hesten kan ikke følge med",
+          "printed_as_transcribed": "Vent en omgang."
+        },
+        {
+          "id": 14,
+          "title": "Hesten kan ikke følge med",
+          "printed_as_transcribed": "Vent en omgang."
+        },
+        {
+          "id": 15,
+          "title": "Styrt!",
+          "printed_as_transcribed": "Lad hesten stå, indtil alle andre heste har passeret eller står på linje med hesten. Rider en anden hest i mål, placerer hesten sidst. Du må ignorere dette kort, hvis hesten rides af en stjernejockey. Gem kortet til det ikke længere er gældende."
+        },
+        {
+          "id": 16,
+          "title": "Stærk fremrykning!",
+          "printed_as_transcribed": "Hvis hesten ikke fører, rykker den frem til feltet bag den førende hest. I opløbet: flyt i mål."
+        },
+        {
+          "id": 17,
+          "title": "Hesten presses!",
+          "printed_as_transcribed": "Din jockey råber og skriver og presser hesten voldsomt. Ryk ét ekstra felt frem."
+        },
+        {
+          "id": 18,
+          "title": "Protest!",
+          "printed_as_transcribed": "(Gælder kun i opløbet) Hesten diskvalificeres og tages ud af løbet. Gælder ikke hvis hesten rides af en stjernejockey."
+        },
+        {
+          "id": 19,
+          "title": "Omplacering i feltet",
+          "printed_as_transcribed": "Afvent den nærmeste bagvedliggende hest. I opløbet: Flyt i nål, hvis hesten ikke fører. Hvis hesten fører, bliver den stående indtil næste omgang. Gem kortet til det ikke gælder længere."
+        },
+        {
+          "id": 20,
+          "title": "Hesten er halt!",
+          "printed_as_transcribed": "Hesten tages ud af løbet og gives tilbage til banken. Hvis du har en forsikring, modtager du 10.000 kr, af banken."
+        }
+      ]
+    },
+    "Chance": {
+      "source": "https://raw.githubusercontent.com/PolygeneLubricants/derby-simulator/3e3818daba523b987df6eef723de264a57d2cbc2/src/Derby.Engine.Race/Ruleset/Variations/Derby2023/Derby2023ChanceDeck.cs",
+      "sha256": "fb73b9444f14d4e2817305c380d204e405d7e72aac4cd6c4fe163fa862c2cca4",
+      "cards": [
+        {
+          "id": 1,
+          "title": "Banen skal repareres",
+          "printed_as_transcribed": "Alle spillere skal betale et beløb til banen. Under løb 1-6: 2.000 kr. Under løb 7-10: 10.000 kr."
+        },
+        {
+          "id": 2,
+          "title": "Banen skal bygges om",
+          "printed_as_transcribed": "Alle spillere skal betale halvdelen af deres kontanter til banken."
+        },
+        {
+          "id": 3,
+          "title": "Dårligt regnskab",
+          "printed_as_transcribed": "Dine selskaber lider. Betal 10.000 kr, til banken for hvert selskab, du ejer."
+        },
+        {
+          "id": 4,
+          "title": "Ekstra-afgifter til Grand Prix og Derby",
+          "printed_as_transcribed": "Hver spiller skal betale et beløb til banen. Under løb 1-5: Betal 1.000 kr, pr. 3-åring spilleren ejer. Under løb 6-7: Betal 2.000 kr, pr. 4-åring spilleren ejer."
+        },
+        {
+          "id": 5,
+          "title": "Enestående chance!",
+          "printed_as_transcribed": "Du må købe en hest til halv pris, hvis du har kontanter til det."
+        },
+        {
+          "id": 6,
+          "title": "Fine regnskaber",
+          "printed_as_transcribed": "Dine selskaber nyder store overskud. Modtag 10.000 kr, fra banken for hvert selskab du ejer."
+        },
+        {
+          "id": 7,
+          "title": "Forkølelse i stalden",
+          "printed_as_transcribed": "Alle dine heste, som ikke er på banen, er forkølede og kan ikke starte i næste løb. De må heller ikke sælges, før næste løb er startet. Gem kortet indtil da. Hvis du har betalt forsikring, får du 2.000 kr af banken for hver syg hest."
+        },
+        {
+          "id": 8,
+          "title": "Formueskat",
+          "printed_as_transcribed": "Gælder kun i løb 9 og 10. Du skal betale 20.000 kr til banken."
+        },
+        {
+          "id": 9,
+          "title": "Forsikringsafgifter",
+          "printed_as_transcribed": "Alle spillere betaler 2.000 kr pr. hest de ejer, til A/S Galopforsikringen. Ejer ingen spillere selskabet, betales der til banken."
+        },
+        {
+          "id": 10,
+          "title": "Gør en forretning",
+          "printed_as_transcribed": "Du må foretage en valgfri handel, tage et lån eller betale lån tilbage."
+        },
+        {
+          "id": 11,
+          "title": "Gør en forretning",
+          "printed_as_transcribed": "Du må foretage en valgfri handel, tage et lån eller betale lån tilbage."
+        },
+        {
+          "id": 12,
+          "title": "Gør en forretning",
+          "printed_as_transcribed": "Du må foretage en valgfri handel, tage et lån eller betale lån tilbage."
+        },
+        {
+          "id": 13,
+          "title": "Køb en hest",
+          "printed_as_transcribed": "Køb en hest, hvis ud har kontanter til det."
+        },
+        {
+          "id": 14,
+          "title": "Lotterigevinst",
+          "printed_as_transcribed": "Modtag en valgfri 3-åring. Hvis alle 3-åringer er solgt, modtag 3.000 kr fra banken."
+        },
+        {
+          "id": 15,
+          "title": "Ombygning af banen billigere end beregnet",
+          "printed_as_transcribed": "Alle spillere modtager fra banken et beløb svarende til hvor mange kontanter de har, dog ikke mere end 25.000 kr."
+        },
+        {
+          "id": 16,
+          "title": "Overskud fra følauktionen",
+          "printed_as_transcribed": "Modtag 5.000 kr fra banken."
+        },
+        {
+          "id": 17,
+          "title": "Sælg en hest til banken",
+          "printed_as_transcribed": "Du må sælge en af dine heste til banken, til hestens fulde værdi. Heste der er syge eller deltager i løbet må ikke sælges."
+        },
+        {
+          "id": 18,
+          "title": "Sælg en hest til A/S Hesteagenturet",
+          "printed_as_transcribed": "A/S Hesteagenturet køber den af dine heste, som er dyrest, og som ikke er med i igangværende løb, for 10.000 kr. Syge heste kan ikke sælges."
+        },
+        {
+          "id": 19,
+          "title": "Staldleje",
+          "printed_as_transcribed": "Alle spillere skal betale 2.000 kr pr. hest de ejer til A/S GAlopstalden. Hvis en spiller ikke har kontanter nok, er de tvunget til at tage et lån i banken. Hvis A/S Galopstalden ikke ejes af en spiller, betales der til banken."
+        },
+        {
+          "id": 20,
+          "title": "Staldtips",
+          "printed_as_transcribed": "Du må spille 1.000 kr på en blå hest, hvis der er en sådan med i løbet, og du har kontanter. Gem kortet til løbet er slut."
+        },
+        {
+          "id": 21,
+          "title": "Staldtips",
+          "printed_as_transcribed": "Du må spille 1.000 kr på en sort hest, hvis der er en sådan med i løbet, og du har kontanter. Gem kortet til løbet er slut."
+        },
+        {
+          "id": 22,
+          "title": "Staldtips",
+          "printed_as_transcribed": "Du må spille 1.000 kr på en hvid hest, hvis der er en sådan med i løbet, og du har kontanter. Gem kortet til løbet er slut."
+        },
+        {
+          "id": 23,
+          "title": "Staldtips",
+          "printed_as_transcribed": "Du må spille 1.000 kr på en gul hest, hvis der er en sådan med i løbet, og du har kontanter. Gem kortet til løbet er slut."
+        },
+        {
+          "id": 24,
+          "title": "Staldtips",
+          "printed_as_transcribed": "Du må spille 1.000 kr på en rød hest, hvis der er en sådan med i løbet, og du har kontanter. Gem kortet til løbet er slut."
+        },
+        {
+          "id": 25,
+          "title": "Tag et lån",
+          "printed_as_transcribed": "Medmindre du skylder 80.000 kr eller mere, må du tage et lån i banken."
+        },
+        {
+          "id": 26,
+          "title": "Totosyndikatet giver udbetaling",
+          "printed_as_transcribed": "Totosyndikatets aktionærer modtager en kontant udbetaling fra syndikatets beholdning, svarende til deres andel. Hvis totosyndikatets totale beholdning er mindre end 10.000 kr, sker der ikke noget."
+        },
+        {
+          "id": 27,
+          "title": "Totosyndikatet giver udbetaling",
+          "printed_as_transcribed": "Totosyndikatets aktionærer modtager en kontant udbetaling fra syndikatets beholdning, svarende til deres andel. Hvis totosyndikatets totale beholdning er mindre end 10.000 kr, sker der ikke noget."
+        },
+        {
+          "id": 28,
+          "title": "Trænerafgifter",
+          "printed_as_transcribed": "Alle spillere skal betale 3.000 kr pr. hest de ejer til A/S Trænertjenesten. Hvis A/S Trænertjenesten ikke ejes af en spiller, betales der til banken."
+        },
+        {
+          "id": 29,
+          "title": "Vil du sælge?",
+          "printed_as_transcribed": "Du må sælge et af dine kort, dog ikke syge heste eller heste, der deltager i løbet."
+        },
+        {
+          "id": 30,
+          "title": "Vil du sælge?",
+          "printed_as_transcribed": "Du må sælge et af dine kort, dog ikke syge heste eller heste, der deltager i løbet."
+        }
+      ]
+    }
+  }
+}

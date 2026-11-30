@@ -1,0 +1,39 @@
+{
+  "lineup": [
+    "Caruso",
+    "Rusch",
+    "Rose Room"
+  ],
+  "race": 10,
+  "rows": [
+    {
+      "base_prizes": 1294070000,
+      "base_wins": 9190,
+      "immune_wins": 9841,
+      "star_prizes": 1418225000,
+      "star_wins": 10513,
+      "won_only_with": 1358,
+      "won_only_without": 35
+    },
+    {
+      "base_prizes": 1461535000,
+      "base_wins": 11251,
+      "immune_wins": 12086,
+      "star_prizes": 1635325000,
+      "star_wins": 13078,
+      "won_only_with": 1963,
+      "won_only_without": 136
+    },
+    {
+      "base_prizes": 1513070000,
+      "base_wins": 12327,
+      "immune_wins": 13154,
+      "star_prizes": 1644850000,
+      "star_wins": 13713,
+      "won_only_with": 1406,
+      "won_only_without": 20
+    }
+  ],
+  "seed": "84300917",
+  "trials": 32768
+}

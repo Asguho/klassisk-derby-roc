@@ -1,0 +1,15 @@
+# Collision of three shares with a 70,000 kr residual. All other horse
+# cards default to zero wins and bank ownership. Horse 0 alone qualifies.
+management 1000000 grouped scheduled exclude-jockeys
+order 0 1 2
+used
+toto 100000
+seat 8000 0 1
+seat 5000 0 1
+seat 6000 2000 1
+companies - - - - - -
+bonds - -
+jockeys - - - - -
+horse 0 0 1 0
+horse 1 1 0 0
+horse 2 2 0 0

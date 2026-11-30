@@ -1,0 +1,42 @@
+[
+  {
+    "names": [
+      "Figaro",
+      "Caruso",
+      "Tristan"
+    ],
+    "seed": 20231123,
+    "n": 100000,
+    "second_place_changed": 2607,
+    "base_second": [
+      27939,
+      30175,
+      38902
+    ],
+    "cyclic_second": [
+      25332,
+      30175,
+      41509
+    ]
+  },
+  {
+    "names": [
+      "Figaro",
+      "Rose Room",
+      "Castor"
+    ],
+    "seed": 20231124,
+    "n": 100000,
+    "second_place_changed": 1740,
+    "base_second": [
+      36197,
+      28813,
+      31765
+    ],
+    "cyclic_second": [
+      34457,
+      28813,
+      33505
+    ]
+  }
+]

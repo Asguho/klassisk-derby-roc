@@ -1,0 +1,318 @@
+{
+  "all": {
+    "pass": {
+      "cases": 1024,
+      "primary_errors": 474,
+      "secondary_errors_on_primary_ties": 223,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 46.21547154017857,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 15.471017020089286,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 0.0
+    },
+    "take": {
+      "cases": 1024,
+      "primary_errors": 327,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 51.813557942708336,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 9.872930617559524,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 36.18434648000571
+    },
+    "exact_cash": {
+      "cases": 1024,
+      "primary_errors": 327,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 51.813557942708336,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 9.872930617559524,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 36.18434648000571
+    },
+    "depth0": {
+      "cases": 1024,
+      "primary_errors": 165,
+      "secondary_errors_on_primary_ties": 105,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 57.692948598710316,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 3.9935399615575395,
+      "worst_regret_pp": 50.0,
+      "gain_retained_pct": 74.18695903202818
+    },
+    "depth1": {
+      "cases": 1024,
+      "primary_errors": 143,
+      "secondary_errors_on_primary_ties": 23,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 59.301002139136905,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 2.3854864211309526,
+      "worst_regret_pp": 33.333333333333336,
+      "gain_retained_pct": 84.58093337992342
+    },
+    "depth2": {
+      "cases": 1024,
+      "primary_errors": 12,
+      "secondary_errors_on_primary_ties": 3,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 61.485711960565474,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 0.20077659970238096,
+      "worst_regret_pp": 25.0,
+      "gain_retained_pct": 98.70224045748466
+    },
+    "depth3": {
+      "cases": 1024,
+      "primary_errors": 0,
+      "secondary_errors_on_primary_ties": 5,
+      "pass_pct": 46.21547154017857,
+      "rule_pct": 61.686488560267854,
+      "optimal_pct": 61.686488560267854,
+      "mean_regret_pp": 0.0,
+      "worst_regret_pp": 0.0,
+      "gain_retained_pct": 100.0
+    }
+  },
+  "crossing": {
+    "pass": {
+      "cases": 512,
+      "primary_errors": 263,
+      "secondary_errors_on_primary_ties": 46,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 45.48022073412698,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 19.398018973214285,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 0.0
+    },
+    "take": {
+      "cases": 512,
+      "primary_errors": 203,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 49.88645523313492,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 14.99178447420635,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 22.71486848781969
+    },
+    "exact_cash": {
+      "cases": 512,
+      "primary_errors": 203,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 49.88645523313492,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 14.99178447420635,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 22.71486848781969
+    },
+    "depth0": {
+      "cases": 512,
+      "primary_errors": 69,
+      "secondary_errors_on_primary_ties": 23,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 60.949978298611114,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 3.9282614087301586,
+      "worst_regret_pp": 50.0,
+      "gain_retained_pct": 79.74916194197722
+    },
+    "depth1": {
+      "cases": 512,
+      "primary_errors": 97,
+      "secondary_errors_on_primary_ties": 16,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 61.16590711805556,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 3.7123325892857144,
+      "worst_regret_pp": 33.333333333333336,
+      "gain_retained_pct": 80.86231076270272
+    },
+    "depth2": {
+      "cases": 512,
+      "primary_errors": 7,
+      "secondary_errors_on_primary_ties": 2,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 64.57225012400794,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 0.3059895833333333,
+      "worst_regret_pp": 25.0,
+      "gain_retained_pct": 98.42257302791663
+    },
+    "depth3": {
+      "cases": 512,
+      "primary_errors": 0,
+      "secondary_errors_on_primary_ties": 4,
+      "pass_pct": 45.48022073412698,
+      "rule_pct": 64.87823970734127,
+      "optimal_pct": 64.87823970734127,
+      "mean_regret_pp": 0.0,
+      "worst_regret_pp": 0.0,
+      "gain_retained_pct": 100.0
+    }
+  },
+  "broad": {
+    "pass": {
+      "cases": 256,
+      "primary_errors": 89,
+      "secondary_errors_on_primary_ties": 161,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 48.71543278769841,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 13.520585317460318,
+      "worst_regret_pp": 83.33333333333333,
+      "gain_retained_pct": 0.0
+    },
+    "take": {
+      "cases": 256,
+      "primary_errors": 6,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 61.77749875992063,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 0.45851934523809523,
+      "worst_regret_pp": 30.0,
+      "gain_retained_pct": 96.60873154177749
+    },
+    "exact_cash": {
+      "cases": 256,
+      "primary_errors": 6,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 61.77749875992063,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 0.45851934523809523,
+      "worst_regret_pp": 30.0,
+      "gain_retained_pct": 96.60873154177749
+    },
+    "depth0": {
+      "cases": 256,
+      "primary_errors": 47,
+      "secondary_errors_on_primary_ties": 77,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 57.02830481150794,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 5.2077132936507935,
+      "worst_regret_pp": 50.0,
+      "gain_retained_pct": 61.483078051912315
+    },
+    "depth1": {
+      "cases": 256,
+      "primary_errors": 0,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 62.23601810515873,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 0.0,
+      "worst_regret_pp": 0.0,
+      "gain_retained_pct": 100.0
+    },
+    "depth2": {
+      "cases": 256,
+      "primary_errors": 0,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 62.23601810515873,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 0.0,
+      "worst_regret_pp": 0.0,
+      "gain_retained_pct": 100.0
+    },
+    "depth3": {
+      "cases": 256,
+      "primary_errors": 0,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 48.71543278769841,
+      "rule_pct": 62.23601810515873,
+      "optimal_pct": 62.23601810515873,
+      "mean_regret_pp": 0.0,
+      "worst_regret_pp": 0.0,
+      "gain_retained_pct": 100.0
+    }
+  },
+  "tie": {
+    "pass": {
+      "cases": 256,
+      "primary_errors": 122,
+      "secondary_errors_on_primary_ties": 16,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 45.186011904761905,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 9.567444816468255,
+      "worst_regret_pp": 40.0,
+      "gain_retained_pct": 0.0
+    },
+    "take": {
+      "cases": 256,
+      "primary_errors": 118,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 45.703822544642854,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 9.049634176587302,
+      "worst_regret_pp": 40.0,
+      "gain_retained_pct": 5.4122145443646055
+    },
+    "exact_cash": {
+      "cases": 256,
+      "primary_errors": 118,
+      "secondary_errors_on_primary_ties": 0,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 45.703822544642854,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 9.049634176587302,
+      "worst_regret_pp": 40.0,
+      "gain_retained_pct": 5.4122145443646055
+    },
+    "depth0": {
+      "cases": 256,
+      "primary_errors": 49,
+      "secondary_errors_on_primary_ties": 5,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 51.843532986111114,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 2.9099237351190474,
+      "worst_regret_pp": 25.0,
+      "gain_retained_pct": 69.5851526615523
+    },
+    "depth1": {
+      "cases": 256,
+      "primary_errors": 46,
+      "secondary_errors_on_primary_ties": 7,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 52.63617621527778,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 2.117280505952381,
+      "worst_regret_pp": 25.0,
+      "gain_retained_pct": 77.86994807319978
+    },
+    "depth2": {
+      "cases": 256,
+      "primary_errors": 5,
+      "secondary_errors_on_primary_ties": 1,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 54.562329489087304,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 0.19112723214285715,
+      "worst_regret_pp": 12.5,
+      "gain_retained_pct": 98.00231685879312
+    },
+    "depth3": {
+      "cases": 256,
+      "primary_errors": 0,
+      "secondary_errors_on_primary_ties": 1,
+      "pass_pct": 45.186011904761905,
+      "rule_pct": 54.75345672123016,
+      "optimal_pct": 54.75345672123016,
+      "mean_regret_pp": 0.0,
+      "worst_regret_pp": 0.0,
+      "gain_retained_pct": 100.0
+    }
+  }
+}

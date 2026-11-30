@@ -1,0 +1,9 @@
+{
+  "samples": 512,
+  "paired_gain_pp": 9.1796875,
+  "lower_pp": -0.36,
+  "upper_pp": 18.22,
+  "improvements": 137,
+  "losses": 89,
+  "unresolved": 0
+}

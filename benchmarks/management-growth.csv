@@ -1,0 +1,4 @@
+scenario,cash,debt,raw_first_actions,representative_first_actions,raw_plans,retired_exact_slots,representative_plans,retired_representatives
+opening,2000,2000,6,6,40,25,40,25
+intermediate,6000,8000,33,20,203,104,125,65
+capitalized,100000,30000,44,36,1125,562,791,394

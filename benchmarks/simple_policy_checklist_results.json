@@ -1,0 +1,287 @@
+{
+  "seed_start": 9814530000,
+  "n": 1200,
+  "profiles": {
+    "cash/horses": {
+      "games_per_arm": 1200,
+      "unresolved": {
+        "split-markers": 0,
+        "protect-lead": 0,
+        "shares": 0,
+        "cash": 0
+      },
+      "empirical_win_bounds": {
+        "split-markers": [
+          0.65375,
+          0.65375
+        ],
+        "protect-lead": [
+          0.64375,
+          0.64375
+        ],
+        "shares": [
+          0.47041666666666665,
+          0.47041666666666665
+        ],
+        "cash": [
+          0.2825,
+          0.2825
+        ]
+      },
+      "mean_wealth_kr_resolved": {
+        "split-markers": 87454.91666666667,
+        "protect-lead": 88868.16666666667,
+        "shares": 53909.5,
+        "cash": 8340.75
+      },
+      "seat_empirical_win_bounds": {
+        "split-markers": [
+          [
+            0.67,
+            0.67
+          ],
+          [
+            0.63375,
+            0.63375
+          ],
+          [
+            0.6575,
+            0.6575
+          ]
+        ],
+        "protect-lead": [
+          [
+            0.655,
+            0.655
+          ],
+          [
+            0.66125,
+            0.66125
+          ],
+          [
+            0.615,
+            0.615
+          ]
+        ],
+        "shares": [
+          [
+            0.4775,
+            0.4775
+          ],
+          [
+            0.45,
+            0.45
+          ],
+          [
+            0.48375,
+            0.48375
+          ]
+        ],
+        "cash": [
+          [
+            0.27,
+            0.27
+          ],
+          [
+            0.27125,
+            0.27125
+          ],
+          [
+            0.30625,
+            0.30625
+          ]
+        ]
+      },
+      "split_absolute_95": [
+        0.6047248321616261,
+        0.702775167838374
+      ],
+      "paired_comparisons": {
+        "protect-lead": {
+          "split_minus_reference": [
+            0.01,
+            0.01
+          ],
+          "simultaneous_95": [
+            -0.04113779590113609,
+            0.05989752269843507
+          ]
+        },
+        "shares": {
+          "split_minus_reference": [
+            0.18333333333333332,
+            0.18333333333333332
+          ],
+          "simultaneous_95": [
+            0.12249317970400853,
+            0.2465599973036774
+          ]
+        },
+        "cash": {
+          "split_minus_reference": [
+            0.37125,
+            0.37125
+          ],
+          "simultaneous_95": [
+            0.30789580847093134,
+            0.4360667409369512
+          ]
+        }
+      },
+      "best_control_observed": "protect-lead",
+      "regret_in_tested_class": [
+        0,
+        0
+      ],
+      "regret_in_tested_class_95": [
+        0,
+        0.04113779590113609
+      ],
+      "regret_to_unrestricted_best_response_95": [
+        0,
+        0.3952751678383739
+      ]
+    },
+    "shares/protect-lead": {
+      "games_per_arm": 1200,
+      "unresolved": {
+        "split-markers": 0,
+        "protect-lead": 0,
+        "shares": 0,
+        "cash": 0
+      },
+      "empirical_win_bounds": {
+        "split-markers": [
+          0.395,
+          0.395
+        ],
+        "protect-lead": [
+          0.37125,
+          0.37125
+        ],
+        "shares": [
+          0.22833333333333333,
+          0.22833333333333333
+        ],
+        "cash": [
+          0.23041666666666666,
+          0.23041666666666666
+        ]
+      },
+      "mean_wealth_kr_resolved": {
+        "split-markers": 18948.805555555555,
+        "protect-lead": 17442.694444444445,
+        "shares": 5045.236111111111,
+        "cash": 7083.416666666667
+      },
+      "seat_empirical_win_bounds": {
+        "split-markers": [
+          [
+            0.4125,
+            0.4125
+          ],
+          [
+            0.365,
+            0.365
+          ],
+          [
+            0.4075,
+            0.4075
+          ]
+        ],
+        "protect-lead": [
+          [
+            0.38,
+            0.38
+          ],
+          [
+            0.37125,
+            0.37125
+          ],
+          [
+            0.3625,
+            0.3625
+          ]
+        ],
+        "shares": [
+          [
+            0.2475,
+            0.2475
+          ],
+          [
+            0.19,
+            0.19
+          ],
+          [
+            0.2475,
+            0.2475
+          ]
+        ],
+        "cash": [
+          [
+            0.24875,
+            0.24875
+          ],
+          [
+            0.20625,
+            0.20625
+          ],
+          [
+            0.23625,
+            0.23625
+          ]
+        ]
+      },
+      "split_absolute_95": [
+        0.34597483216162606,
+        0.444025167838374
+      ],
+      "paired_comparisons": {
+        "protect-lead": {
+          "split_minus_reference": [
+            0.02375,
+            0.02375
+          ],
+          "simultaneous_95": [
+            -0.039324115379372415,
+            0.08720897743006617
+          ]
+        },
+        "shares": {
+          "split_minus_reference": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "simultaneous_95": [
+            0.10868556013525676,
+            0.22624495267413636
+          ]
+        },
+        "cash": {
+          "split_minus_reference": [
+            0.16458333333333333,
+            0.16458333333333333
+          ],
+          "simultaneous_95": [
+            0.1024411900925486,
+            0.22733313209172934
+          ]
+        }
+      },
+      "best_control_observed": "protect-lead",
+      "regret_in_tested_class": [
+        0,
+        0
+      ],
+      "regret_in_tested_class_95": [
+        0,
+        0.039324115379372415
+      ],
+      "regret_to_unrestricted_best_response_95": [
+        0,
+        0.6540251678383739
+      ]
+    }
+  },
+  "engine_sha256": "b2c8f98a7f04ee47856f5bfce9017f6201c9e819e8938e03f6554c7523e5436f"
+}

@@ -1,0 +1,39 @@
+{
+  "lineup": [
+    "Rose Room",
+    "Sweet Sue",
+    "Whispering"
+  ],
+  "race": 8,
+  "rows": [
+    {
+      "base_prizes": 807830000,
+      "base_wins": 16446,
+      "immune_wins": 17723,
+      "star_prizes": 899805000,
+      "star_wins": 19176,
+      "won_only_with": 2837,
+      "won_only_without": 107
+    },
+    {
+      "base_prizes": 645590000,
+      "base_wins": 10193,
+      "immune_wins": 10946,
+      "star_prizes": 702055000,
+      "star_wins": 11783,
+      "won_only_with": 1744,
+      "won_only_without": 154
+    },
+    {
+      "base_prizes": 518900000,
+      "base_wins": 6129,
+      "immune_wins": 6553,
+      "star_prizes": 542405000,
+      "star_wins": 6779,
+      "won_only_with": 666,
+      "won_only_without": 16
+    }
+  ],
+  "seed": "84300917",
+  "trials": 32768
+}

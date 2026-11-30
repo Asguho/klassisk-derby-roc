@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if [[ "${1:-}" == "--human" ]]; then
+    shift
+    "$project/derby" "$@" | "$project/scripts/display"
+    exit
+fi
+if [[ "${1:-}" == "--csv" ]]; then
+    shift
+    if [[ "${1:-}" != "actions" && "${1:-}" != "action-table" ]]; then
+        echo "Use ./derby --csv actions FILE." >&2
+        exit 2
+    fi
+    "$project/derby" "$@" | python3 "$project/scripts/action-csv"
+    exit
+fi
+case "${1:-}" in
+  solve-market)
+    shift
+    if [[ ! -x "$project/.toolchain/roc-bin/roc" && -x "$project/bin/public-market-linux-x64" ]]; then
+        exec "$project/bin/public-market-linux-x64" "$@"
+    fi
+    exec "$project/scripts/roc" run "$project/src/PublicMarketBench.roc" "$@" ;;
+  solve-public)
+    shift
+    if [[ ! -x "$project/.toolchain/roc-bin/roc" && -x "$project/bin/tournament-bound-linux-x64" ]]; then
+        exec "$project/bin/tournament-bound-linux-x64" "$@"
+    fi
+    exec "$project/scripts/roc" run "$project/src/TournamentBoundBench.roc" "$@" ;;
+  train) shift; exec python3 "$project/scripts/train" "$@" ;;
+  validate) exec "$project/scripts/test" ;;
+  benchmark) exec "$project/scripts/benchmarks" ;;
+  *)
+    if [[ ! -x "$project/.toolchain/roc-bin/roc" && -x "$project/bin/derby-linux-x64" ]]; then
+        exec "$project/bin/derby-linux-x64" "$@"
+    fi
+    exec "$project/scripts/roc" run "$project/src/Main.roc" "$@" ;;
+esac

@@ -1,0 +1,602 @@
+{
+  "actions": [
+    {
+      "id": 0,
+      "label": "Finish management",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 1,
+      "label": "borrow 6000 kr (debt 24000 kr)",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-83847224260800000",
+        "-202630791963600000",
+        "-230579866717200000"
+      ],
+      "wealth_upper_numerators": [
+        "-83847224260800000",
+        "-202630791963600000",
+        "-230579866717200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 2,
+      "label": "buy Caruso (slot 0) for 2000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 3,
+      "label": "sell Tristan (slot 1) for 6000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-69872686884000000",
+        "-202630791963600000",
+        "-230579866717200000"
+      ],
+      "wealth_upper_numerators": [
+        "-69872686884000000",
+        "-202630791963600000",
+        "-230579866717200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 4,
+      "label": "buy Figaro (slot 2) for 2000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 5,
+      "label": "buy Rigoletto (slot 3) for 2000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 6,
+      "label": "buy Orkan (slot 5) for 3000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 7,
+      "label": "buy Rapid (slot 6) for 3000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 8,
+      "label": "buy Vitesse (slot 7) for 3000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 9,
+      "label": "buy Comet (slot 8) for 4000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 10,
+      "label": "buy Rusch (slot 9) for 4000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 11,
+      "label": "buy Avalon (slot 10) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 12,
+      "label": "buy Whispering (slot 11) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 13,
+      "label": "buy Solitude (slot 12) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 14,
+      "label": "buy Sweet Sue (slot 13) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 15,
+      "label": "buy Rose Room (slot 14) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 16,
+      "label": "buy Jockey-tjenesten (slot 20) for 2000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 17,
+      "label": "buy star jockey (slot 38) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 18,
+      "label": "buy star jockey (slot 39) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 19,
+      "label": "buy star jockey (slot 40) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 20,
+      "label": "buy star jockey (slot 41) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": 21,
+      "label": "buy star jockey (slot 42) for 5000 kr",
+      "wealth_bounds_known": true,
+      "wealth_lower_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "wealth_upper_numerators": [
+        "-125770836391200000",
+        "-132758105079600000",
+        "-160707179833200000"
+      ],
+      "win_lower_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ],
+      "win_upper_numerators": [
+        "13974537376800",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "denominator": "13974537376800",
+  "depth_limit": 100,
+  "memo_enabled": true,
+  "node_limit": 1000000,
+  "phase": "manage1",
+  "primary_vector_exact": true,
+  "race": 10,
+  "scope": "tournament-public-continuation",
+  "stats": {
+    "boundaries": 0,
+    "budget_cuts": 0,
+    "chance": 0,
+    "decision": 1,
+    "depth_cuts": 0,
+    "endgame_calls": 22,
+    "endgame_nodes": 61501,
+    "excluded": 21,
+    "forced": 0,
+    "memo_hits": 0,
+    "memo_slots": 0,
+    "rule_cuts": 0,
+    "terminal": 58172,
+    "visited": 61524
+  },
+  "status": "exact-conditional",
+  "wealth_bounds_known": true,
+  "wealth_lower_numerators": [
+    "-69872686884000000",
+    "-202630791963600000",
+    "-230579866717200000"
+  ],
+  "wealth_upper_numerators": [
+    "-69872686884000000",
+    "-202630791963600000",
+    "-230579866717200000"
+  ],
+  "win_lower_numerators": [
+    "13974537376800",
+    "0",
+    "0"
+  ],
+  "win_upper_numerators": [
+    "13974537376800",
+    "0",
+    "0"
+  ],
+  "seat": 0,
+  "root_action_id": 3
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+import json
+import sys
+from action_view import export_csv
+export_csv(json.load(sys.stdin))

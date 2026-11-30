@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Run Roc's sampled policy and exact oracle; summarize their paired action values."""
+import argparse
+import csv
+from fractions import Fraction
+import gzip
+import io
+import json
+import math
+from pathlib import Path
+import statistics
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "benchmarks" / "calibration"
+CASES, REPLICATES = 128, 4
+BUDGETS = (1, 4, 8, 32, 128)
+
+
+def metrics(rows, method):
+    primary_regret = []
+    selected_value_error = []
+    tie_losses = []
+    one_bit = []
+    strict_error = lex_error = 0
+    misses = 0
+    for row in rows:
+        den, n = int(row["exact_den"]), int(row["n"])
+        up, ub, wp, wb = (int(row[k]) for k in ("pass_u", "bet_u", "pass_w", "bet_w"))
+        if method == "pass":
+            au, bu, aw, bw = 0, 0, 0, 0
+            bet = False
+        else:
+            au, bu, aw, bw = (int(row[f"{method}_{k}"]) for k in ("pass_u", "bet_u", "pass_w", "bet_w"))
+            field = "ordinary_choice" if method=="sample" else "stratified_choice"
+            bet = bool(int(row[field]))
+            assert bet == ((bu, bw) > (au, aw))
+            assert bool(int(row["exact_choice"])) == ((ub, wb) > (up, wp))
+        chosen_u = ub if bet else up
+        chosen_w = wb if bet else wp
+        opt = max(up, ub)
+        best_w = max(w for u, w in ((up, wp), (ub, wb)) if u == opt)
+        regret = Fraction(opt - chosen_u, den)
+        strict_error += regret > 0
+        lex_error += (chosen_u, chosen_w) < (opt, best_w)
+        primary_regret.append(float(regret))
+        if chosen_u == opt:
+            tie_losses.append(float(Fraction(best_w - chosen_w, den)))
+        if up != ub:
+            one_bit.append(int(regret > 0))
+        if method != "pass":
+            delta = (bu if bet else au) / (6*n) - chosen_u / den
+            selected_value_error.append(delta)
+            # Simultaneous bound over both actions in one fixed position.
+            misses += abs(delta) > math.sqrt(math.log(80)/(2*n))
+    num = len(rows)
+    return {
+        "case_replicates": num,
+        "strict_mistakes": strict_error,
+        "strict_disagreement_rate": strict_error/num,
+        "strict_disagreement_among_non_primary_ties": statistics.mean(one_bit) if one_bit else None,
+        "lexicographic_mistakes": lex_error,
+        "mean_win_regret": statistics.mean(primary_regret),
+        "max_win_regret": max(primary_regret),
+        "mean_secondary_regret_when_primary_optimal_kr": statistics.mean(tie_losses) if tie_losses else None,
+        "selected_value_mae": statistics.mean(map(abs, selected_value_error)) if selected_value_error else None,
+        "selected_value_bias": statistics.mean(selected_value_error) if selected_value_error else None,
+        "iid_simultaneous95_misses": misses if method == "sample" else None,
+    }
+
+
+def analyze(raw):
+    rows = list(csv.DictReader(io.StringIO(raw)))
+    assert len(rows) == CASES * REPLICATES * len(BUDGETS)
+    assert len({(r["id"],r["replicate"],r["n"]) for r in rows}) == len(rows)
+    states = {r["id"]: r for r in rows}
+    for r in rows:
+        den = 6*math.factorial(int(r["unknown_finishes"])+int(r["unknown_waits"]))
+        assert den == int(r["exact_den"]) and all(0 <= int(r[k]) <= den for k in ("pass_u","bet_u"))
+        assert len({r["horse0"],r["horse1"],r["horse2"]}) == 3
+        assert 0 <= sum(int(r[f"shares{i}"]) for i in range(3)) <= 10
+    distribution = {
+        "states": len(states),
+        "strictly_prefer_stake": sum(int(r["bet_u"])>int(r["pass_u"]) for r in states.values()),
+        "strictly_prefer_pass": sum(int(r["bet_u"])<int(r["pass_u"]) for r in states.values()),
+        "primary_ties": sum(r["bet_u"]==r["pass_u"] for r in states.values()),
+        "total_exhaustive_leaves": sum(int(r["leaves"]) for r in states.values()),
+        "total_dynamic_programming_nodes": sum(int(r["dp_nodes"]) for r in states.values()),
+        "ordered_lineups":len({(r["horse0"],r["horse1"],r["horse2"]) for r in states.values()}),
+    }
+    summary = {"generator_seed":0x613B6DAA2CE1,"planner_seed":0x6B186247,
+               "distribution":distribution,"metrics":[]}
+    for cohort in ("all","crossing","broad","tie"):
+        sample = [r for r in rows if r["cohort"]==cohort or cohort=="all"]
+        baseline = [r for r in sample if r["n"]=="1" and r["replicate"]=="0"]
+        summary["metrics"].append({"cohort":cohort,"policy":"pass","draws":0,**metrics(baseline,"pass")})
+        for n in BUDGETS:
+            at_n = [r for r in sample if int(r["n"])==n]
+            for method in ("sample","strat"):
+                summary["metrics"].append({"cohort":cohort,"policy":method,"draws":n,**metrics(at_n,method)})
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        exe = args.binary or Path(folder)/"calibration"
+        if args.binary is None:
+            subprocess.run([ROOT/"scripts/roc","build","--opt=speed",f"--output={exe}",ROOT/"src/CalibrationBench.roc"],check=True)
+        raw = subprocess.check_output([exe,str(CASES),str(REPLICATES)],text=True)
+    summary = analyze(raw)
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/"state-and-rollout-values.csv.gz").write_bytes(gzip.compress(raw.encode(),mtime=0))
+    (OUT/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    print(json.dumps(summary["distribution"]))
+    for m in summary["metrics"]:
+        if m["cohort"]=="all":
+            print(m["policy"],m["draws"],round(m["mean_win_regret"],6),m["strict_mistakes"])
+
+if __name__ == "__main__":
+    main()

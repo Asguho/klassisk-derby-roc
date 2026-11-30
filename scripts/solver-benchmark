@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Benchmark a compiled Roc executable on a fixed joint terminal kernel."""
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def measured_run(binary, kernel, scratch):
+    stdout = scratch / 'result.json'
+    with stdout.open('wb') as output:
+        start = time.perf_counter()
+        child = subprocess.Popen([binary,'advise',kernel],stdout=output)
+        _, status, metrics = os.wait4(child.pid,0)
+        child.returncode = os.waitstatus_to_exitcode(status)
+        if child.returncode:
+            raise RuntimeError(f'Roc CLI exited {child.returncode}')
+        duration = time.perf_counter() - start
+    return dict(wall_seconds=round(duration,6),user_seconds=metrics.ru_utime,
+                system_seconds=metrics.ru_stime,peak_rss_kib=metrics.ru_maxrss,
+                output=json.loads(stdout.read_text()))
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fixture',choices=['three-colors','five-colors'],default='three-colors')
+    parser.add_argument('--translated-copies',type=int,default=1,help='repeat each outcome at distinct common wealth offsets')
+    parser.add_argument('--ablation',action='store_true',help='toggle one sequential reduction at a time')
+    parser.add_argument('--binary',type=Path,help='already compiled derby executable')
+    parser.add_argument('--verify',action='store_true',help='also compare 48 small games with exhaustive Python oracle')
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d)
+        binary = args.binary.resolve() if args.binary else tmp/'derby'
+        if not args.binary:
+            subprocess.run([ROOT/'scripts/roc','build','--opt=speed',f'--output={binary}',ROOT/'src/Main.roc'],check=True,stdout=sys.stderr)
+        if args.verify:
+            subprocess.run(['python3',ROOT/'tests/verify_endgame.py',binary],check=True,stdout=sys.stderr)
+        fixture_file = Path('tests/kernels')/(args.fixture+'.txt')
+        fixture = (ROOT/fixture_file).read_text()
+        if not 1 <= args.translated_copies <= 1000:
+            parser.error('translated copies must be 1..1000')
+        if args.translated_copies > 1:
+            lines = fixture.splitlines();rows = []
+            for shift in range(args.translated_copies):
+                for row in lines[3:]:
+                    weight, winner, odds, *base = map(int,row.split())
+                    rows.append(' '.join(map(str,[weight,winner,odds,*[x+shift for x in base]])))
+            fixture = '\n'.join(lines[:3]+rows)+'\n'
+        results = {}
+        modes = ['sequential','sequential-raw','simultaneous-pure','best-response','simultaneous-mixed=0','simultaneous-mixed=64','simultaneous-mixed=999'] if args.fixture == 'three-colors' else ['sequential','sequential-raw','simultaneous-mixed=999']
+        if args.translated_copies > 1: modes = ['sequential','sequential-unmerged-rows','sequential-raw']
+        elif args.ablation: modes = ['sequential','sequential-no-memo','sequential-no-bounds','sequential-raw']
+        for mode in modes:
+            path = tmp/'input.txt'
+            path.write_text(fixture.replace('sequential\n',mode+'\n',1))
+            results[mode] = measured_run(binary,path,tmp)
+        assert all(results['sequential']['output']['ranked_root_actions'] == v['output']['ranked_root_actions'] for name,v in results.items() if name.startswith('sequential'))
+        print(json.dumps(dict(architecture=platform.machine(),fixture=str(fixture_file),translated_copies=args.translated_copies,runs=results),indent=2))
+
+if __name__=='__main__':
+    main()

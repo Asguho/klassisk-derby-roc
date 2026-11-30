@@ -1,0 +1,65 @@
+{
+  "retrieved_utc_date": "2026-11-29",
+  "references": [
+    {
+      "id": "GP",
+      "url": "https://gameplaypublishing.com/derby/",
+      "sha256": "e98a6ec232eb0d0ba06503d858a56d5c0525f7da638d266a42bae84861152804",
+      "bytes": 2745
+    },
+    {
+      "id": "H15",
+      "url": "https://spilregler.dk/derby/",
+      "sha256": "09fa6ba629db26abfc896a799d1138d85400b27315c1fcb451abd42f43589777",
+      "bytes": 86824
+    },
+    {
+      "id": "B23",
+      "url": "https://cf.geekdo-images.com/vGr-c3FSEAa2ssmYPb6cLw__original/img/a0sN4FelpAPH01ScfiLpYJwQieY=/0x0/filters:format(jpeg)/pic7708320.jpg",
+      "sha256": "0d8f43fce90d3318da6895365b4ca4cc5a34207afb331b2b1efe21ac8f0f6a10",
+      "bytes": 407214
+    },
+    {
+      "id": "B23-detail",
+      "url": "https://cf.geekdo-images.com/ads7yQn0yZfdpVjluPafvA__original/img/7s7qcNff0EV2t-PaaXDn4Z34wLg=/0x0/filters:format(jpeg)/pic7708322.jpg",
+      "sha256": "e093565e1c074c47bb219c0944ed1b96b6f85e092b2255cb39797a046fc3be8f",
+      "bytes": 242785
+    },
+    {
+      "id": "BOX",
+      "url": "https://cdn.shopify.com/s/files/1/0633/9929/7245/files/202355_prod_3.jpg?v=1756123283",
+      "sha256": "65819ffd4938f2d4558ecf0071aa02c427c7657e0df8cd1b91d1f1a0deaeabff",
+      "bytes": 265079
+    },
+    {
+      "id": "SE",
+      "url": "https://algaspel.se/wp-content/uploads/2023/10/jagersro_se.pdf",
+      "sha256": "aa3b18f4835ff0c622041a187392cbc2609c9c152ee155bfd182abc9dc794967",
+      "bytes": 616802
+    },
+    {
+      "id": "SC-horses",
+      "url": "https://cdn.steamusercontent.com/ugc/1016066330811787151/290B1A95D984EA84BDA59E31F9D65226D2E15B28/",
+      "sha256": "7d2acc5eb71fe4e15fbd5967b0649980ba5c471e10501a082a2398b2785466dc",
+      "bytes": 5048569
+    },
+    {
+      "id": "SC-companies",
+      "url": "https://cdn.steamusercontent.com/ugc/1016066330811575793/BE84CEA9F7D3A9855E34F9329751560BD3E97F81/",
+      "sha256": "bb7c165b71625f390e135503031aceb2dd92b052a9967b7cf3a4398d0ddf5c66",
+      "bytes": 1764861
+    },
+    {
+      "id": "HD-board",
+      "url": "https://cf.geekdo-images.com/jukI_6OMwTS5oHPpNNBdSQ__original/img/a7a4TghRBArSM_G7pdFqfPjNFsw=/0x0/filters:format(jpeg)/pic2009227.jpg",
+      "sha256": "e1cc3fad0d89185900f1a392142236bceabb45f847fe7315f97e2ce6a8e99ae6",
+      "bytes": 324616
+    },
+    {
+      "id": "HD-programme",
+      "url": "https://cf.geekdo-images.com/NzWrzTseIRTAbsgAH7mB0A__original/img/9tSao7F6MEdrX7Pr1zG_0PpdsT0=/0x0/filters:format(jpeg)/pic2009229.jpg",
+      "sha256": "cde471449708e03205676c275cc27e9c40adefec68344ed8db75bc71b51329f0",
+      "bytes": 230810
+    }
+  ]
+}

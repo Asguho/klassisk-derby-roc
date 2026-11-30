@@ -1,0 +1,95 @@
+{
+  "deals": 2048,
+  "threshold": "9/10",
+  "quantity": "V(incumbent) - (9/10) V(unilateral alternative)",
+  "all_seats_all_policies_pass": false,
+  "seats_passing": [
+    2
+  ],
+  "rows": [
+    {
+      "seat": 0,
+      "alternative": "split-markers",
+      "mean_margin_lower": 0.039117431640625006,
+      "simultaneous_95_lower_margin": -0.0034662448328162815,
+      "ninety_percent_class_pair_certified": false
+    },
+    {
+      "seat": 0,
+      "alternative": "protect-lead",
+      "mean_margin_lower": 0.0335693359375,
+      "simultaneous_95_lower_margin": 0.02979062197250642,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 0,
+      "alternative": "company-shares",
+      "mean_margin_lower": 0.035455322265625006,
+      "simultaneous_95_lower_margin": 0.009275678019162119,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 0,
+      "alternative": "horses",
+      "mean_margin_lower": 0.135906982421875,
+      "simultaneous_95_lower_margin": 0.0865104443927521,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 1,
+      "alternative": "split-markers",
+      "mean_margin_lower": 0.0192626953125,
+      "simultaneous_95_lower_margin": -0.015042305519136753,
+      "ninety_percent_class_pair_certified": false
+    },
+    {
+      "seat": 1,
+      "alternative": "protect-lead",
+      "mean_margin_lower": 0.0355224609375,
+      "simultaneous_95_lower_margin": 0.025323415228194788,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 1,
+      "alternative": "company-shares",
+      "mean_margin_lower": 0.0322265625,
+      "simultaneous_95_lower_margin": 0.003496177656438712,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 1,
+      "alternative": "horses",
+      "mean_margin_lower": 0.11770019531249999,
+      "simultaneous_95_lower_margin": 0.06912233095365536,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 2,
+      "alternative": "split-markers",
+      "mean_margin_lower": 0.03497314453125,
+      "simultaneous_95_lower_margin": 0.031127159137122364,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 2,
+      "alternative": "protect-lead",
+      "mean_margin_lower": 0.051177978515625,
+      "simultaneous_95_lower_margin": 0.008276484696125415,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 2,
+      "alternative": "company-shares",
+      "mean_margin_lower": 0.044970703125,
+      "simultaneous_95_lower_margin": 0.0003100352507090093,
+      "ninety_percent_class_pair_certified": true
+    },
+    {
+      "seat": 2,
+      "alternative": "horses",
+      "mean_margin_lower": 0.1379150390625,
+      "simultaneous_95_lower_margin": 0.08923531395059855,
+      "ninety_percent_class_pair_certified": true
+    }
+  ]
+}

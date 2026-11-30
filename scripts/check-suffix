@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+python3 "$root/tests/suffix_weights.py" >&2
+if [[ $# -gt 0 ]]; then
+    exec python3 "$root/tests/suffix_oracle.py" "$@"
+fi
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+"$root/scripts/roc" build --output="$work/derby" "$root/src/Main.roc" >&2
+python3 "$root/tests/suffix_oracle.py" "$work/derby"

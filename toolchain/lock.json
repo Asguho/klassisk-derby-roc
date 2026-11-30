@@ -1,0 +1,24 @@
+{
+  "compiler_version": "nightly-2026-11-27-f79ae91",
+  "compiler_commit": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+  "artifacts": [
+    {
+      "directory": "roc-bin",
+      "url": "https://github.com/roc-lang/nightlies/releases/download/nightly-2026-11-27-f79ae91/roc_nightly-linux_x86_64-2026-11-27-f79ae91.tar.gz",
+      "sha256": "7861378b69e7cc927df86d82bc5053b99c6a419212d7914343eefea1f952ac1f",
+      "strip": 1
+    },
+    {
+      "directory": "basic-cli",
+      "url": "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst",
+      "sha256": "aabb4b24baca04f86607b644be9f4ec8ff373de131b9aea909e2ec722e908356",
+      "strip": 0
+    },
+    {
+      "directory": "http",
+      "url": "https://github.com/roc-lang/http/releases/download/1.0.0/6ZUwqYhCS8PU9Mo6MF7oV82ET2o7KYb57CLKDq4cq4sS.tar.zst",
+      "sha256": "e9efaa950e72f6f76cdf6eaf00424572fa69b04ba612732357ac0453678f02b4",
+      "strip": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+game,race,seat1_policy,cash,debt,pot,shares,pass,pass_rate,aggressive,aggressive_rate,cautious,cautious_rate,pilot_pick,pilot_pick_rate,best_tested,best_tested_rate,guarded,guarded_rate
+462,2,horses,8100,8000,10000,"0,0,0",Pass,0.5234375,Stable,0.478515625,Stable,0.478515625,Repay,0.51171875,Share,0.572265625,Stable,0.478515625
+462,2,shares,8100,8000,10000,"0,0,0",Pass,0.8134765625,Stable,0.6796875,Stable,0.6796875,Share,0.7919921875,Repay,0.8388671875,Stable,0.6796875
+401,4,horses,1100,18000,30000,"0,0,0",Pass,0.4873046875,Stable,0.48828125,Pass,0.4873046875,Pass,0.4873046875,Stable,0.48828125,Pass,0.4873046875
+401,4,shares,100,12000,10000,"0,0,0",Pass,0.0,Stable,0.0,Pass,0.0,Pass,0.0,Pass,0.0,Pass,0.0
+446,5,shares,19700,12000,20000,"0,0,0",Pass,0.697265625,Share,0.76171875,Share,0.76171875,Share,0.76171875,Trainer,0.77734375,Share,0.76171875
+966,6,shares,7300,12000,20700,"1,0,0",Pass,0.802734375,Repay,0.810546875,Repay,0.810546875,Repay,0.810546875,Repay,0.810546875,Repay,0.810546875
+434,7,horses,8500,24000,85000,"1,0,0",Pass,0.8896484375,Share,0.892578125,Share,0.892578125,Repay,0.8837890625,Stable,0.939453125,Share,0.892578125
+432,8,shares,6700,8000,28000,"0,1,0",Pass,0.1494140625,Share,0.2890625,Repay,0.0,Share,0.2890625,Share,0.2890625,Repay,0.0
+405,9,shares,7200,0,78000,"1,2,0",Pass,0.0,Share,0.0,Pass,0.0,Pass,0.0,Pass,0.0,Share,0.0
+403,10,horses,18800,60000,2000,"3,0,0",Pass,0.919921875,Repay,0.91796875,Repay,0.91796875,Trainer,0.92578125,Insurer,0.92578125,Repay,0.91796875
+408,10,shares,3300,18000,20000,"0,1,0",Pass,0.0,Share,0.0,Pass,0.0,Pass,0.0,Pass,0.0,Pass,0.0

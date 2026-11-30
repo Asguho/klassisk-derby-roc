@@ -1,0 +1,18 @@
+# Conditional beginning of race ten, after entries and stakes.
+1 1 30 1500 grouped
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+-
+Caruso|0|0|0
+Tristan|0|0|0
+Figaro|0|0|0
+---
+toto 0 blue black
+seat 90000 0 0 0 1 - - - -
+seat 100 0 0 0 1 - - - -
+seat 100 0 0 0 1 - - - -
+---
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+-
+2023 1000 100 cash cash cash
+---
+2

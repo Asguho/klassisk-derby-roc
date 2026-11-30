@@ -1,0 +1,584 @@
+[
+  {
+    "count": 180,
+    "counts": {
+      "frontiers": 216,
+      "pairs": 360,
+      "phase_mismatches": 0,
+      "result_mismatches": 0,
+      "stream_mismatches": 0,
+      "terminals": 144,
+      "utility_mismatches": 0,
+      "wealth_mismatches": 0,
+      "wins_mismatches": 0,
+      "world_mismatches": 2
+    },
+    "cpu_seconds": 12.576,
+    "examples": [
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          0,
+          4,
+          1
+        ],
+        "mismatch_result": false,
+        "nonce": 16107416851779296162,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 69
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          0,
+          4,
+          1
+        ],
+        "mismatch_result": false,
+        "nonce": 16107416851779296162,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 69
+      }
+    ],
+    "invoices": "absolute",
+    "outside": "strict",
+    "profile": "shares cash horses",
+    "result_examples": [],
+    "seed": 27,
+    "start": 0,
+    "wall_seconds": 31.153
+  },
+  {
+    "count": 180,
+    "counts": {
+      "frontiers": 2,
+      "pairs": 360,
+      "phase_mismatches": 0,
+      "result_mismatches": 0,
+      "stream_mismatches": 0,
+      "terminals": 358,
+      "utility_mismatches": 0,
+      "wealth_mismatches": 0,
+      "wins_mismatches": 0,
+      "world_mismatches": 2
+    },
+    "cpu_seconds": 15.612,
+    "examples": [
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          0,
+          4,
+          1
+        ],
+        "mismatch_result": false,
+        "nonce": 16107416851779296162,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 69
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          0,
+          4,
+          1
+        ],
+        "mismatch_result": false,
+        "nonce": 16107416851779296162,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 69
+      }
+    ],
+    "invoices": "absolute",
+    "outside": "1",
+    "profile": "shares cash horses",
+    "result_examples": [],
+    "seed": 27,
+    "start": 0,
+    "wall_seconds": 30.069
+  },
+  {
+    "count": 180,
+    "counts": {
+      "frontiers": 0,
+      "pairs": 360,
+      "phase_mismatches": 0,
+      "result_mismatches": 0,
+      "stream_mismatches": 0,
+      "terminals": 360,
+      "utility_mismatches": 0,
+      "wealth_mismatches": 0,
+      "wins_mismatches": 0,
+      "world_mismatches": 0
+    },
+    "cpu_seconds": 9.229,
+    "examples": [],
+    "invoices": "absolute",
+    "outside": "1",
+    "profile": "cash cash cash",
+    "result_examples": [],
+    "seed": 27,
+    "start": 0,
+    "wall_seconds": 13.028
+  },
+  {
+    "count": 180,
+    "counts": {
+      "frontiers": 72,
+      "pairs": 360,
+      "phase_mismatches": 0,
+      "result_mismatches": 4,
+      "stream_mismatches": 0,
+      "terminals": 288,
+      "utility_mismatches": 0,
+      "wealth_mismatches": 0,
+      "wins_mismatches": 0,
+      "world_mismatches": 65
+    },
+    "cpu_seconds": 21.405,
+    "examples": [
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          0,
+          1,
+          2
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 0
+      },
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          0,
+          1,
+          2
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 0
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          0,
+          3,
+          4
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 1,
+        "sample": 8
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          0,
+          3,
+          4
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "rotation": 2,
+        "sample": 8
+      },
+      {
+        "expected": "Frontier({ race: 7, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          0,
+          4,
+          1
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 7, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "rotation": 1,
+        "sample": 9
+      },
+      {
+        "expected": "Frontier({ race: 7, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          0,
+          4,
+          1
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 7, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 2,
+        "sample": 9
+      }
+    ],
+    "invoices": "absolute",
+    "outside": "1",
+    "profile": "horses horses horses",
+    "result_examples": [
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          3,
+          2,
+          4
+        ],
+        "nonce": 3508150947665015618,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 164
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          3,
+          2,
+          4
+        ],
+        "nonce": 3508150947665015618,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 164
+      }
+    ],
+    "seed": 107,
+    "start": 0,
+    "wall_seconds": 25.604
+  },
+  {
+    "count": 180,
+    "counts": {
+      "frontiers": 234,
+      "pairs": 360,
+      "phase_mismatches": 0,
+      "result_mismatches": 4,
+      "stream_mismatches": 0,
+      "terminals": 126,
+      "utility_mismatches": 0,
+      "wealth_mismatches": 0,
+      "wins_mismatches": 0,
+      "world_mismatches": 45
+    },
+    "cpu_seconds": 18.909,
+    "examples": [
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          0,
+          1,
+          2
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 0
+      },
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          0,
+          1,
+          2
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 0
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          1,
+          0,
+          3
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "rotation": 1,
+        "sample": 13
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          1,
+          0,
+          3
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 2,
+        "sample": 13
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          1,
+          3,
+          0
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "rotation": 1,
+        "sample": 18
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          1,
+          3,
+          0
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 2,
+        "sample": 18
+      }
+    ],
+    "invoices": "absolute",
+    "outside": "strict",
+    "profile": "horses horses horses",
+    "result_examples": [
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          3,
+          2,
+          4
+        ],
+        "nonce": 3508150947665015618,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 164
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          3,
+          2,
+          4
+        ],
+        "nonce": 3508150947665015618,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 164
+      }
+    ],
+    "seed": 107,
+    "start": 0,
+    "wall_seconds": 27.112
+  },
+  {
+    "count": 180,
+    "counts": {
+      "frontiers": 234,
+      "pairs": 360,
+      "phase_mismatches": 0,
+      "result_mismatches": 4,
+      "stream_mismatches": 0,
+      "terminals": 126,
+      "utility_mismatches": 0,
+      "wealth_mismatches": 0,
+      "wins_mismatches": 0,
+      "world_mismatches": 15
+    },
+    "cpu_seconds": 19.879,
+    "examples": [
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "mismatch_result": true,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "horses": [
+          3,
+          4,
+          2
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 47
+      },
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          3,
+          4,
+          2
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 47
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          4,
+          2,
+          3
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 1,
+        "sample": 56
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          4,
+          2,
+          3
+        ],
+        "mismatch_result": false,
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "rotation": 2,
+        "sample": 56
+      },
+      {
+        "expected": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "mismatch_result": false,
+        "nonce": 17490553006566635193,
+        "observed": "Frontier({ race: 9, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 1,
+        "sample": 89
+      }
+    ],
+    "invoices": "drawer",
+    "outside": "strict",
+    "profile": "horses horses horses",
+    "result_examples": [
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          2,
+          1,
+          4
+        ],
+        "nonce": 9657906943860655261,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 29
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "horses": [
+          3,
+          2,
+          4
+        ],
+        "nonce": 3508150947665015618,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 0\" })",
+        "rotation": 1,
+        "sample": 164
+      },
+      {
+        "expected": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 2\" })",
+        "horses": [
+          3,
+          2,
+          4
+        ],
+        "nonce": 3508150947665015618,
+        "observed": "Frontier({ race: 10, reason: \"Bankruptcy continuation requires a ruling for seat 1\" })",
+        "rotation": 2,
+        "sample": 164
+      }
+    ],
+    "seed": 107,
+    "start": 0,
+    "wall_seconds": 25.518
+  }
+]

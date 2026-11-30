@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+bin="$root/.toolchain/roc-bin/roc"
+if [[ ! -x "$bin" ]]; then
+    echo 'Run scripts/toolchain-install to install the pinned nightly.' >&2
+    exit 1
+fi
+cli_url='https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst'
+http_url='https://github.com/roc-lang/http/releases/download/1.0.0/6ZUwqYhCS8PU9Mo6MF7oV82ET2o7KYb57CLKDq4cq4sS.tar.zst'
+deps=(--replace-dep "$cli_url" "$root/.toolchain/basic-cli/main.roc" --replace-dep "$http_url" "$root/.toolchain/http/main.roc")
+case "${1-}" in
+    check|run|test|build|deps)
+        command="$1"
+        shift
+        exec "$bin" "$command" "${deps[@]}" "$@"
+        ;;
+    *.roc) exec "$bin" run "${deps[@]}" "$@" ;;
+    *) exec "$bin" "$@" ;;
+esac

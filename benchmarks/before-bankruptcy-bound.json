@@ -1,0 +1,44 @@
+{
+  "seed": 8304875017485290932,
+  "steps": 45,
+  "event_depth": 60,
+  "node_budget": 500000,
+  "wall_seconds": 10.47,
+  "peak_rss_kib": 26304,
+  "solution": {
+    "scope": "financial-race-continuation",
+    "status": "bounded-conditional",
+    "denominator": "13974537376800",
+    "win_lower_numerators": [
+      "0",
+      "1461375914169",
+      "0"
+    ],
+    "win_upper_numerators": [
+      "12513161462631",
+      "13974537376800",
+      "11371705047332"
+    ],
+    "expected_wealth_lower_kr_numerators": null,
+    "expected_wealth_upper_kr_numerators": null,
+    "root_action": "none",
+    "visited": 500000,
+    "memo_hits": 1215,
+    "memo_entries": 8192,
+    "projected_queue_keys": 0,
+    "blue_draws": 53152,
+    "red_draws": 232,
+    "decisions": 1332,
+    "excluded_actions": 1818,
+    "budget_frontiers": 80,
+    "depth_frontiers": 0,
+    "rule_frontiers": 0,
+    "forced_cycle_frontiers": 0,
+    "terminal_evaluations": 444069
+  },
+  "exact_check": {
+    "reason": "node budget",
+    "status": "unresolved",
+    "visited": 500000
+  }
+}

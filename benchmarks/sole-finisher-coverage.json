@@ -1,0 +1,359 @@
+{
+  "previous": {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 2023,
+    "policies": "cash,shares,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": null,
+    "samples": 256,
+    "frontier": 170,
+    "utility_sixths_resolved": [
+      75,
+      309,
+      132
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0,
+        0.8095889694021726
+      ],
+      [
+        0.10447353059782741,
+        0.9619327194021726
+      ],
+      [
+        0,
+        0.8466983444021726
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "8707100",
+    "max_pot_resolved": 464600,
+    "pot_at_least_400000_resolved": 1,
+    "frontiers_by_race": [
+      42,
+      28,
+      36,
+      5,
+      27,
+      7,
+      7,
+      0,
+      9,
+      9
+    ],
+    "frontier_reasons": [
+      {
+        "reason": "No printed odds for runner-up at finish of race 10 won by Caruso",
+        "count": 6
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Tristan",
+        "count": 8
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Isolde",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Rigoletto",
+        "count": 7
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Figaro",
+        "count": 15
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Rigoletto",
+        "count": 4
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Caruso",
+        "count": 13
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Caruso",
+        "count": 8
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 6 won by Rapid",
+        "count": 6
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Orkan",
+        "count": 3
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Figaro",
+        "count": 11
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Rigoletto",
+        "count": 8
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 7 won by Caruso",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Isolde",
+        "count": 8
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Tristan",
+        "count": 10
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 10 won by Tristan",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Isolde",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 9 won by Figaro",
+        "count": 3
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 9 won by Rigoletto",
+        "count": 6
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Tristan",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 6 won by Vitesse",
+        "count": 1
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Rigoletto",
+        "count": 6
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 4 won by Rapid",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Caruso",
+        "count": 7
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 7 won by Isolde",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Orkan",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Figaro",
+        "count": 8
+      },
+      {
+        "reason": "Bankruptcy continuation requires a ruling for seat 2",
+        "count": 1
+      }
+    ]
+  },
+  "confirmed": {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 2023,
+    "policies": "cash,shares,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": null,
+    "samples": 256,
+    "frontier": 93,
+    "utility_sixths_resolved": [
+      141,
+      489,
+      348
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0,
+        0.5517764694021726
+      ],
+      [
+        0.2216610305978274,
+        0.7783389694021726
+      ],
+      [
+        0.1298641555978274,
+        0.6865420944021726
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "14784000",
+    "max_pot_resolved": 464600,
+    "pot_at_least_400000_resolved": 1,
+    "frontiers_by_race": [
+      34,
+      14,
+      15,
+      2,
+      10,
+      0,
+      6,
+      0,
+      6,
+      6
+    ],
+    "frontier_reasons": [
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Isolde",
+        "count": 1
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Rigoletto",
+        "count": 6
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Figaro",
+        "count": 13
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Rigoletto",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 10 won by Caruso",
+        "count": 3
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Orkan",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Figaro",
+        "count": 9
+      },
+      {
+        "reason": "Bankruptcy continuation requires a ruling for seat 2",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Rigoletto",
+        "count": 4
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 7 won by Caruso",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Isolde",
+        "count": 7
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Tristan",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Caruso",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 10 won by Tristan",
+        "count": 1
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 9 won by Rigoletto",
+        "count": 4
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 4 won by Rapid",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Caruso",
+        "count": 5
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Caruso",
+        "count": 4
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 1 won by Tristan",
+        "count": 3
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 2 won by Tristan",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 9 won by Figaro",
+        "count": 2
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 5 won by Rigoletto",
+        "count": 1
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Figaro",
+        "count": 6
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 3 won by Isolde",
+        "count": 1
+      },
+      {
+        "reason": "No printed odds for runner-up at finish of race 7 won by Isolde",
+        "count": 1
+      }
+    ]
+  },
+  "both_zero_rulings": {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 2023,
+    "policies": "cash,shares,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 256,
+    "frontier": 4,
+    "utility_sixths_resolved": [
+      267,
+      699,
+      546
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.07712978059782741,
+        0.2861514694021726
+      ],
+      [
+        0.3583797805978274,
+        0.5674014694021726
+      ],
+      [
+        0.2587704055978274,
+        0.4677920944021726
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "20541100",
+    "max_pot_resolved": 464600,
+    "pot_at_least_400000_resolved": 1,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "frontier_reasons": [
+      {
+        "reason": "Bankruptcy continuation requires a ruling for seat 2",
+        "count": 4
+      }
+    ]
+  }
+}

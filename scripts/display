@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Present machine results from the Roc CLI. No rule transitions or search occur here."""
+import json
+import sys
+from fractions import Fraction
+
+v = json.load(sys.stdin)
+if isinstance(v,dict) and v.get('status') == 'menu':
+    print(f"Race {v['race']}, seat {v['seat']}: {v['phase']}")
+    for row in v['actions']:
+        print(f"[{row['id']}] {row['label']}")
+    sys.exit()
+if isinstance(v,dict) and v.get("status") == "terminal" and 'answers_consumed' in v:
+    print("Game complete")
+    for i, (u, w) in enumerate(zip(v['utility_sixths'], v['wealth_sixths'])):
+        print(f"Seat {i}: {w/6:,.2f} kr., winning utility {u}/6")
+    sys.exit()
+if isinstance(v,dict) and 'legal_action_count' in v and 'actions' in v:
+    from action_view import summary, score_table
+    summary(v)
+    score_table(v)
+    sys.exit()
+if not isinstance(v, dict):
+    print(json.dumps(v, ensure_ascii=False, indent=2))
+    sys.exit()
+if v.get("scope") == "reachable-played-final-race":
+    checkpoint = v["checkpoint"]
+    print(f"Race ten, round {checkpoint['round']}, after {v['replay_steps']} replay steps")
+    print(", ".join(f"{row['horse']} on {row['field']}" for row in checkpoint["positions"]))
+    prefix = v
+    def action_label(action):
+        if checkpoint["pending"].startswith("ChooseOrder(") and action in ("HorseOrder(True)", "HorseOrder(False)"):
+            index = checkpoint["cursor"] + (action == "HorseOrder(True)")
+            return "Move " + checkpoint["positions"][index]["horse"] + " first"
+        return action
+    v = {**prefix["solution"], "alternatives": [
+        {"action": action_label(a["action"]), **a["solution"]} for a in prefix["alternatives"]
+    ]}
+    exact = prefix.get("exact_check")
+    if exact and exact["status"] == "exact-conditional":
+        v = {**v, "status":exact["status"], "denominator":exact["denominator"],
+             "win_lower_numerators":exact["win_numerators"], "win_upper_numerators":exact["win_numerators"],
+             "expected_wealth_kr_numerators":exact["expected_wealth_kr_numerators"],
+             "root_action":exact["root_action"]}
+    v["root_action"] = action_label(v.get("root_action","none"))
+status = v.get("status")
+if status:
+    print(status.replace("_"," ").replace("-"," ").capitalize())
+if "scope" in v:
+    print(v["scope"].replace("-"," "))
+
+def fractions(nums, den):
+    return ", ".join(str(Fraction(int(x),int(den))) for x in nums)
+
+def cash(nums, den):
+    return ", ".join(f"{float(Fraction(int(x),int(den))):,.2f} kr." for x in nums)
+
+def allocation(dest, colors=None):
+    c = colors or []
+    return ", ".join(f"{chip:,} on {c[n] if n < len(c) else 'color '+str(n)}" for chip,n in zip((100,200,500,1000),dest) if n >= 0) or "pass"
+
+if v.get("scope") == "public-final-registration":
+    print(f"Seat {v['seat']}, {len(v['registered_horse_ids'])} already entered")
+    if v['withdrawal_certifies_unique_win']:
+        print("Register no horse. This guarantees a unique game win.")
+        if v.get("both_income_rules_certify_win"):
+            print("The same seat wins with or without scheduled interest and coupons on cancellation.")
+    else:
+        print("Entry options   " + str(v["entry_options"]))
+        print("Options guaranteeing cancellation   " + str(v["guaranteed_cancellation_options"]))
+    score=v.get("hypothetical_cancellation")
+    if score:
+        print("Final wealth if cancelled   "+cash([score["wealth_sixths"]["p"+str(i)] for i in range(3)],6))
+elif "ranked_root_actions" in v:
+    print(v["mode"].replace("_"," "))
+    for i, row in enumerate(v["ranked_root_actions"],1):
+        print(f"{i}. Seat 0 {allocation(row['chips'][0])}")
+        print("   Win probabilities for seats 0, 1, 2   "+fractions(row["win_numerators"],v["win_denominator"]))
+        print("   Expected final wealth                 "+cash(row["wealth_numerators"],v["wealth_denominator"]))
+elif "win_lower_numerators" in v and "denominator" in v:
+    if v.get("root_action") not in (None, "none"):
+        print("Action   "+v["root_action"])
+    if "root_chips" in v:
+        chips = v["root_chips"]
+        print("Bet      "+(allocation(json.loads(chips),v.get("colors")) if chips.startswith("[") else chips))
+    den = v["denominator"]
+    print("Win probability by seat")
+    for i,(a,b) in enumerate(zip(v["win_lower_numerators"],v["win_upper_numerators"])):
+        lo,hi = Fraction(int(a),int(den)), Fraction(int(b),int(den))
+        print(f"  Seat {i}   {lo}" + ("" if lo == hi else f" to {hi}"))
+    wealth = v.get("expected_wealth_kr_numerators")
+    if wealth or (v.get("expected_wealth_lower_kr_numerators") is not None and v.get("expected_wealth_lower_kr_numerators")==v.get("expected_wealth_upper_kr_numerators")):
+        wealth = wealth or v["expected_wealth_lower_kr_numerators"]
+        print("Expected final wealth   "+cash(wealth,den))
+    for action in v.get("alternatives",[]):
+        action_den = action.get("denominator",den)
+        bounds = fractions(action["win_lower_numerators"],action_den)
+        if action["win_lower_numerators"] != action["win_upper_numerators"]:
+            bounds += " to "+fractions(action["win_upper_numerators"],action_den)
+        print(f"  {action['action']}   "+bounds)
+elif "recommended" in v and "evaluated_plans" in v:
+    print(f"Seat {v['seat']} in race {v['race']}. Evaluated {v['evaluated_plans']} of {v['distinct_representatives']} plans.")
+    best = v["recommended"]
+    if best:
+        print("Plan   "+" then ".join(best["actions"]) if best["actions"] else "Plan   pass")
+        print("Estimated win probability   "+str(best["estimated_win_probability"]))
+        print("Simultaneous 95% interval   "+str(best["simultaneous_95_interval"]))
+        print("Estimated final wealth      "+str(best["estimated_final_wealth_kr"])+" kr.")
+elif "principal_variation" in v:
+    if v["principal_variation"]:
+        print("Decisions   "+" / ".join(v["principal_variation"]))
+    elif v.get("certified_primary_action"):
+        print("Win-optimal action   "+v["certified_primary_action"])
+    print("Lower win probabilities   "+fractions(v["lower"],6))
+    print("Upper win probabilities   "+fractions(v["upper"],6))
+    if v.get("wealth_sixths"):
+        print("Final wealth by seat   "+cash(v["wealth_sixths"],6))
+elif "wealth_sixths" in v:
+    print("Final wealth by seat   "+cash(v["wealth_sixths"],6))
+    print("Win utility by seat    "+fractions(v["utility_sixths"],6))
+elif v.get("status") == "frontier":
+    print(f"Stopped in race {v['race']} after {v['completed_races']} settlements. {v['reason']}")
+else:
+    print(json.dumps(v,ensure_ascii=False,indent=2))

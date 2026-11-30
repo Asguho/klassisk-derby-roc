@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+html=$(realpath "${1:?pass the standalone trainer HTML}")
+binary=$(realpath "${2:?pass the native derby binary}")
+cd "$root"
+python3 tests/verify_practice.py "$html"
+python3 tests/verify_practice_state.py "$html" "$binary"
+python3 tests/verify_practice_csv.py "$html"
+python3 tests/verify_practice_navigation.py "$html"
+python3 tests/verify_practice_markets.py "$html"

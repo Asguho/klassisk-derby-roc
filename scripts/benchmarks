@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project=$(cd -- "$(dirname "$0")/.." && pwd)
+cd "$project"
+# Standard deterministic financial decision benchmark. See research/ for
+# command lines and checkpoints for the other individual experiments.
+exec python3 scripts/solver-benchmark "$@"

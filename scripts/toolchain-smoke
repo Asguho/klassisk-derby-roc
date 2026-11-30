@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+printf 'Klassisk Derby – 2023\n' > "$work/in.txt"
+"$root/scripts/roc" test "$root/toolchain/Smoke.roc"
+"$root/scripts/roc" build --output="$work/smoke" "$root/toolchain/Smoke.roc"
+"$work/smoke" "$work/in.txt" > "$work/out.txt"
+cmp "$work/in.txt" "$work/out.txt"
+echo 'CLI arguments, native build, file I/O, and Unicode stdout passed.'

@@ -1,0 +1,39 @@
+{
+  "lineup": [
+    "Tristan",
+    "Rigoletto",
+    "Caruso"
+  ],
+  "race": 3,
+  "rows": [
+    {
+      "base_prizes": 54221500,
+      "base_wins": 12978,
+      "immune_wins": 13905,
+      "star_prizes": 57468500,
+      "star_wins": 14618,
+      "won_only_with": 1707,
+      "won_only_without": 67
+    },
+    {
+      "base_prizes": 48510000,
+      "base_wins": 10121,
+      "immune_wins": 10820,
+      "star_prizes": 51249000,
+      "star_wins": 11494,
+      "won_only_with": 1598,
+      "won_only_without": 225
+    },
+    {
+      "base_prizes": 46525500,
+      "base_wins": 9669,
+      "immune_wins": 10376,
+      "star_prizes": 49024500,
+      "star_wins": 10917,
+      "won_only_with": 1276,
+      "won_only_without": 28
+    }
+  ],
+  "seed": "84300917",
+  "trials": 32768
+}

@@ -1,0 +1,280 @@
+{
+  "fixed_policy_profile": "game 2023 0 strict; policies cash shares horses; absolute invoice order",
+  "seed_generation": "Matchups.mix(2023 + zero_based_trial)",
+  "sample_count": 256,
+  "r4_scored": 252,
+  "current_scored": 256,
+  "identical_complete_public_histories_and_estates": 252,
+  "r4_utility_sixths_scored": [
+    267,
+    699,
+    546
+  ],
+  "current_utility_sixths": [
+    267,
+    723,
+    546
+  ],
+  "r4_final_toto_sum_scored": 20541100,
+  "current_final_toto_sum": 20932000,
+  "r4_executable_sha256": "8e7cb0d441d7f84084872518c93da2b36870aeb8abb710d8213d43b60b546e43",
+  "current_executable_sha256": "64dba7a0d17c54d6b32b2882e86a33cdca06750aabab0534a5d7d351f3500878",
+  "r4_probe_source_sha256": "b45bb03134fb355554bef82c285e28f3c6d599b068d09efbb3e9035fd956c7f1",
+  "bankrupt_games": [
+    {
+      "zero_based_trial": 32,
+      "seed": 16345094376826261024,
+      "race": 10,
+      "seat": 2,
+      "first_unpaid": {
+        "cause": "debt interest",
+        "creditor": "Bank",
+        "unpaid_checked_by_residual_estate": true,
+        "amount_kr": 11000,
+        "cash_kr": 5100,
+        "debt_kr": 100000,
+        "available_credit_kr": 0,
+        "toto_kr": 158400,
+        "owned_lot_indices": [],
+        "racing_horse_ids": [],
+        "sick_horse_ids": []
+      },
+      "r4_observation": {
+        "last_choice": {
+          "phase": "sale-1",
+          "race": 10,
+          "seat": 2,
+          "choice": 0,
+          "count": 1
+        },
+        "forced_sale_menu": "[Sell(7)]"
+      },
+      "pre_stop_public_prefix_rows": 254,
+      "current_race_10": {
+        "result": "finished",
+        "winner": "Orkan",
+        "round": 12,
+        "odds": 10,
+        "entries": [
+          5,
+          0
+        ]
+      },
+      "current": {
+        "eliminated_seats": [
+          2
+        ],
+        "final_toto": 158400,
+        "wealth_sixths": [
+          379200,
+          778800,
+          -569400
+        ],
+        "utility_sixths": [
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    {
+      "zero_based_trial": 55,
+      "seed": 4909103979001675082,
+      "race": 10,
+      "seat": 2,
+      "first_unpaid": {
+        "cause": "debt interest",
+        "creditor": "Bank",
+        "unpaid_checked_by_residual_estate": true,
+        "amount_kr": 11000,
+        "cash_kr": 5800,
+        "debt_kr": 100000,
+        "available_credit_kr": 0,
+        "toto_kr": 36000,
+        "owned_lot_indices": [],
+        "racing_horse_ids": [],
+        "sick_horse_ids": []
+      },
+      "r4_observation": {
+        "last_choice": {
+          "phase": "sale-1",
+          "race": 10,
+          "seat": 2,
+          "choice": 0,
+          "count": 1
+        },
+        "forced_sale_menu": "[Sell(7)]"
+      },
+      "pre_stop_public_prefix_rows": 230,
+      "current_race_10": {
+        "result": "finished",
+        "winner": "Rigoletto",
+        "round": 12,
+        "odds": 20,
+        "entries": [
+          4,
+          3
+        ]
+      },
+      "current": {
+        "eliminated_seats": [
+          2
+        ],
+        "final_toto": 36000,
+        "wealth_sixths": [
+          -158400,
+          505200,
+          -565200
+        ],
+        "utility_sixths": [
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    {
+      "zero_based_trial": 124,
+      "seed": 6472161563119262343,
+      "race": 10,
+      "seat": 2,
+      "first_unpaid": {
+        "cause": "debt interest",
+        "creditor": "Bank",
+        "unpaid_checked_by_residual_estate": true,
+        "amount_kr": 11000,
+        "cash_kr": 100,
+        "debt_kr": 100000,
+        "available_credit_kr": 0,
+        "toto_kr": 77500,
+        "owned_lot_indices": [],
+        "racing_horse_ids": [],
+        "sick_horse_ids": []
+      },
+      "r4_observation": {
+        "last_choice": {
+          "phase": "insurance",
+          "race": 10,
+          "seat": 0,
+          "choice": 0,
+          "count": 2
+        },
+        "forced_sale_menu": null
+      },
+      "pre_stop_public_prefix_rows": 232,
+      "current_race_10": {
+        "result": "finished",
+        "winner": "Figaro",
+        "round": 11,
+        "odds": 5,
+        "entries": [
+          2,
+          1
+        ]
+      },
+      "current": {
+        "eliminated_seats": [
+          2
+        ],
+        "final_toto": 77500,
+        "wealth_sixths": [
+          -115800,
+          676200,
+          -599400
+        ],
+        "utility_sixths": [
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    {
+      "zero_based_trial": 171,
+      "seed": 8304875017485290932,
+      "race": 10,
+      "seat": 2,
+      "first_unpaid": {
+        "cause": "stable fees (chance 19)",
+        "creditor": "Bank",
+        "unpaid_checked_by_residual_estate": true,
+        "amount_kr": 16000,
+        "cash_kr": 2400,
+        "debt_kr": 90000,
+        "available_credit_kr": 10000,
+        "toto_kr": 119000,
+        "owned_lot_indices": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "racing_horse_ids": [
+          0
+        ],
+        "sick_horse_ids": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "r4_observation": {
+        "round": 10,
+        "positions": [
+          {
+            "name": "Tristan",
+            "position": 29,
+            "status": "Running"
+          },
+          {
+            "name": "Caruso",
+            "position": 16,
+            "status": "Running"
+          },
+          {
+            "name": "Figaro",
+            "position": 17,
+            "status": "Lame"
+          }
+        ],
+        "event_before_stop": "RedCard(19)"
+      },
+      "pre_stop_public_prefix_rows": 251,
+      "current_race_10": {
+        "result": "finished",
+        "winner": "Tristan",
+        "round": 12,
+        "odds": 0,
+        "entries": [
+          1,
+          0,
+          2
+        ]
+      },
+      "current": {
+        "eliminated_seats": [
+          2
+        ],
+        "final_toto": 119000,
+        "wealth_sixths": [
+          -77400,
+          1072800,
+          -525600
+        ],
+        "utility_sixths": [
+          0,
+          6,
+          0
+        ]
+      }
+    }
+  ]
+}

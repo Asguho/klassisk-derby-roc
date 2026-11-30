@@ -1,0 +1,19 @@
+race,lineup,horse,trials,baseline_pct,star_pct,delta_pp,family_lower_pp,family_upper_pp,only_immunity_delta_pp,additional_ignore_fall_pp,baseline_prize_kr,starred_gross_prize_kr,gross_prize_change_kr,owner_prize_change_after_commission_kr
+3,Tristan / Rigoletto / Caruso,Tristan,32768,39.606,44.611,5.005,4.43,5.57,2.829,2.176,1654.71,1753.8,99.09,-251.67
+3,Tristan / Rigoletto / Caruso,Rigoletto,32768,30.887,35.077,4.19,3.56,4.82,2.133,2.057,1480.41,1564.0,83.59,-229.21
+3,Tristan / Rigoletto / Caruso,Caruso,32768,29.507,33.316,3.809,3.33,4.28,2.158,1.651,1419.85,1496.11,76.26,-222.96
+6,Rusch / Comet / Vitesse,Rusch,32768,40.228,47.818,7.59,6.91,8.26,3.256,4.333,13918.15,15525.51,1607.36,-1497.74
+6,Rusch / Comet / Vitesse,Comet,32768,34.351,38.876,4.526,4.0,5.05,2.524,2.002,12823.49,13808.75,985.26,-1776.49
+6,Rusch / Comet / Vitesse,Vitesse,32768,25.421,27.878,2.457,2.05,2.86,1.599,0.858,11126.71,11699.83,573.12,-1766.85
+6,Vitesse / Comet / Rusch,Vitesse,32768,33.331,37.393,4.062,3.4,4.72,2.164,1.898,12632.29,13553.92,921.63,-1789.15
+6,Vitesse / Comet / Rusch,Comet,32768,35.229,38.824,3.595,2.89,4.29,2.753,0.842,12780.76,13691.71,910.95,-1827.39
+6,Vitesse / Comet / Rusch,Rusch,32768,31.439,36.185,4.745,4.26,5.23,2.353,2.393,12389.83,13444.37,1054.53,-1634.34
+8,Rose Room / Sweet Sue / Whispering,Rose Room,32768,50.189,58.521,8.331,7.61,9.05,3.897,4.434,24653.02,27459.87,2806.85,-2685.12
+8,Rose Room / Sweet Sue / Whispering,Sweet Sue,32768,31.107,35.959,4.852,4.23,5.47,2.298,2.554,19701.84,21425.02,1723.18,-2561.83
+8,Rose Room / Sweet Sue / Whispering,Whispering,32768,18.704,20.688,1.984,1.63,2.33,1.294,0.69,15835.57,16552.89,717.32,-2593.26
+8,Whispering / Sweet Sue / Rose Room,Whispering,32768,29.059,32.562,3.503,2.97,4.04,2.029,1.474,18833.77,20083.31,1249.54,-2767.12
+8,Whispering / Sweet Sue / Rose Room,Sweet Sue,32768,33.472,38.477,5.005,4.33,5.67,2.548,2.457,20024.57,21811.37,1786.8,-2575.47
+8,Whispering / Sweet Sue / Rose Room,Rose Room,32768,37.469,42.38,4.91,4.39,5.43,2.771,2.139,21262.51,22990.11,1727.6,-2870.42
+10,Caruso / Rusch / Rose Room,Caruso,32768,28.046,32.083,4.037,3.54,4.53,1.987,2.051,39491.88,43280.79,3788.91,-4867.25
+10,Caruso / Rusch / Rose Room,Rusch,32768,34.335,39.911,5.576,4.93,6.21,2.548,3.027,44602.51,49906.16,5303.65,-4677.58
+10,Caruso / Rusch / Rose Room,Rose Room,32768,37.619,41.849,4.23,3.74,4.71,2.524,1.706,46175.23,50196.84,4021.61,-6017.76

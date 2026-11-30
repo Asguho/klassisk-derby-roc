@@ -1,0 +1,140 @@
+[
+  {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 290000,
+    "policies": "adaptive,cash,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 512,
+    "frontier": 0,
+    "utility_sixths_resolved": [
+      1905,
+      462,
+      705
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.5517411324437116,
+        0.6884932425562884
+      ],
+      [
+        0.08201456994371153,
+        0.21876668005628847
+      ],
+      [
+        0.16111613244371153,
+        0.29786824255628847
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "41833500",
+    "max_pot_resolved": 564000,
+    "pot_at_least_400000_resolved": 2,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frontier_reasons": []
+  },
+  {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 290000,
+    "policies": "shares,cash,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 512,
+    "frontier": 0,
+    "utility_sixths_resolved": [
+      1443,
+      669,
+      960
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.40135050744371153,
+        0.5381026175562884
+      ],
+      [
+        0.14939738244371153,
+        0.28614949255628847
+      ],
+      [
+        0.24412394494371153,
+        0.38087605505628847
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "45148900",
+    "max_pot_resolved": 460000,
+    "pot_at_least_400000_resolved": 1,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frontier_reasons": []
+  },
+  {
+    "invoice_order": "absolute",
+    "status": "sampled-fixed-policies",
+    "scope": "ten-race-profile",
+    "seed": 290000,
+    "policies": "cash,cash,horses",
+    "initial_toto": 0,
+    "unmarked_multiplier": 0,
+    "samples": 512,
+    "frontier": 0,
+    "utility_sixths_resolved": [
+      825,
+      921,
+      1326
+    ],
+    "simultaneous_95pct_intervals": [
+      [
+        0.20017863244371153,
+        0.33693074255628847
+      ],
+      [
+        0.23142863244371153,
+        0.36818074255628847
+      ],
+      [
+        0.36326456994371153,
+        0.5000166800562884
+      ]
+    ],
+    "preliquidation_pot_sum_resolved": "49208000",
+    "max_pot_resolved": 440000,
+    "pot_at_least_400000_resolved": 2,
+    "frontiers_by_race": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frontier_reasons": []
+  }
+]
