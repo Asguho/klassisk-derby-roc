@@ -47,7 +47,7 @@ scripts/toolchain-smoke
 ./derby play data/three-stables.game
 ```
 
-The pinned compiler is Roc nightly 2026-11-27 at commit `f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0`. Archive hashes and platform pins are in [toolchain/lock.json](toolchain/lock.json). For large experiments use an optimized binary.
+The pinned compiler is Roc 0.1.0 at commit `ee835686f9eae076bee7422c26e7cf8deb20aa0e`. Archive hashes and platform pins are in [toolchain/lock.json](toolchain/lock.json). For large experiments use an optimized binary.
 
 ```sh
 mkdir -p .build

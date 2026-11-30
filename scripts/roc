@@ -3,7 +3,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 bin="$root/.toolchain/roc-bin/roc"
 if [[ ! -x "$bin" ]]; then
-    echo 'Run scripts/toolchain-install to install the pinned nightly.' >&2
+    echo 'Run scripts/toolchain-install to install the pinned compiler.' >&2
     exit 1
 fi
 cli_url='https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst'

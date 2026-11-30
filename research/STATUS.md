@@ -16,7 +16,7 @@ The [purchase guide](PURCHASE_CHOICES.md) compares taking a scarce horse, a fee 
 
 | Layer | Delivered result | Scope limit |
 |---|---|---|
-| Reproducible execution | Pinned nightly, basic-cli, HTTP dependency, native CLI, UTF-8 file I/O and offline operation after installation | Installer and bundled binary target Linux x86-64 |
+| Reproducible execution | Pinned Roc 0.1.0, basic-cli, HTTP dependency, native CLI, UTF-8 file I/O and offline operation after installation | Installer and bundled binary target Linux x86-64 |
 | Components | Four lanes, 48 card squares, 20 complete repeating programmes, all programmatically reachable horse valuation tiers, 20 galop and 30 chance IDs, ten race programmes, all printed debt brackets and six odds bands | The evidence comes from multiple editions. Geometry inside bends is reconstructed. The source register identifies historical corroboration |
 | Ten-race game | Deterministic seed and action replay, management, entry, jockeys, insurance, bets, racing, financial cards, emergency finance, resumption after paid obligations, settlement and scoring | The engine resumes after a failed payment with the surviving seats. An all-seats-eliminated result remains unresolved. A named assumed payout enables sensitivity runs. Historical trading, scoring and deck conventions are explicit |
 | Exact post-race settlement | Joint personal and syndicate payouts, endogenous pot, company liabilities, horse appreciation, debt, coupons and utility vector | The treatment of residual titles, outstanding cards and some company contracts uses documented conventions |

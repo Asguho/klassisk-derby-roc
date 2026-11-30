@@ -1,11 +1,11 @@
 {
-  "compiler_version": "nightly-2026-11-27-f79ae91",
-  "compiler_commit": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+  "compiler_version": "0.1.0",
+  "compiler_commit": "ee835686f9eae076bee7422c26e7cf8deb20aa0e",
   "artifacts": [
     {
       "directory": "roc-bin",
-      "url": "https://github.com/roc-lang/nightlies/releases/download/nightly-2026-11-27-f79ae91/roc_nightly-linux_x86_64-2026-11-27-f79ae91.tar.gz",
-      "sha256": "7861378b69e7cc927df86d82bc5053b99c6a419212d7914343eefea1f952ac1f",
+      "url": "https://github.com/roc-lang/roc/releases/download/0.1.0/roc-linux_x86_64-0.1.0.tar.gz",
+      "sha256": "40f3e43f762dbf18597201739a6f645badcd05edbf9ea353805c5453a9336cfd",
       "strip": 1
     },
     {

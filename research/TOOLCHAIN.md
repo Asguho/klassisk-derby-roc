@@ -1,6 +1,6 @@
 # Reproducing the Roc environment
 
-As of 2026-11-29, the latest standard release reported by the official nightly repository was `nightly-2026-11-27-f79ae91` (published 2026-11-27 at 19:38 UTC). Its binary reported the identical version. GitHub resolved the source commit to `f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0`. The project pins the x86-64 Linux release, basic-cli 0.28.1 and its HTTP 1.0.0 dependency. Each archive's SHA-256 is in `toolchain/lock.json`. [Nightly release](https://github.com/roc-lang/nightlies/releases/tag/nightly-2026-11-27-f79ae91) · [Compiler commit](https://github.com/roc-lang/roc/commit/f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0) · [Platform release](https://github.com/roc-lang/basic-cli/releases/tag/0.28.1) · [HTTP release](https://github.com/roc-lang/http/releases/tag/1.0.0)
+The project pins Roc 0.1.0, the first numbered release (published 2026-11-30 at 02:25 UTC). Its binary reports `Roc compiler version 0.1.0`, and the `0.1.0` tag resolves to commit `ee835686f9eae076bee7422c26e7cf8deb20aa0e`. The project pins the x86-64 Linux release, basic-cli 0.28.1 and its HTTP 1.0.0 dependency. Each archive's SHA-256 is in `toolchain/lock.json`. [Compiler release](https://github.com/roc-lang/roc/releases/tag/0.1.0) · [Compiler commit](https://github.com/roc-lang/roc/commit/ee835686f9eae076bee7422c26e7cf8deb20aa0e) · [Platform release](https://github.com/roc-lang/basic-cli/releases/tag/0.28.1) · [HTTP release](https://github.com/roc-lang/http/releases/tag/1.0.0)
 
 From the project root on x86-64 Linux with Python 3, bash, curl, GNU tar and zstd installed, run:
 
@@ -10,7 +10,7 @@ scripts/toolchain-smoke
 scripts/roc test src/Board.roc
 ```
 
-The SHA-verified installation occupies about 353 MiB. The initial `roc check` failed with `DownloadFailed` when the compiler fetched the platform, and the same error recurred on the HTTP package after replacing the platform. Curl downloaded both artifacts. The wrapper uses the compiler's own `--replace-dep` on both pinned URLs. The unmodified package trees reside under `.toolchain/`. Run the installer once for each checkout, then the wrapper works offline.
+The SHA-verified installation occupies about 362 MiB. The initial `roc check` failed with `DownloadFailed` when the compiler fetched the platform, and the same error recurred on the HTTP package after replacing the platform. Curl downloaded both artifacts. The wrapper uses the compiler's own `--replace-dep` on both pinned URLs. The unmodified package trees reside under `.toolchain/`. Run the installer once for each checkout, then the wrapper works offline.
 
 The smoke test compiles a native program, passes its input filename as a CLI argument, reads a Danish UTF-8 string through the platform, and compares the stdout bytes with the input file. It also runs one project-defined top-level expectation. `roc test` recursively includes platform and package tests, yielding 759 expectations at this entry point. Platform expectations must be separated from Derby-specific coverage claims.
 
@@ -22,7 +22,7 @@ A board field can be checked against six marked positions by scanning a short li
 python3 benchmarks/membership.py > /tmp/membership.csv
 ```
 
-Measurements on an Intel Xeon Platinum 8573C with 5 visible CPUs, x86-64 Linux, nightly above, `--opt=speed`. Each process executes 32 million probes and the expected answer is six million hits. Five repetitions rotate the execution order. Medians include process startup. OS-reported CPU time and 2 ms samples of the process's Linux VmHWM accompany wall time. The executable's runtime and libraries contribute to the RSS. Full observations are in `benchmarks/membership-linux-x64.csv`.
+Measurements on an Intel Xeon Platinum 8573C with 5 visible CPUs, x86-64 Linux, Roc nightly `nightly-2026-11-27-f79ae91`, `--opt=speed`. Each process executes 32 million probes and the expected answer is six million hits. Five repetitions rotate the execution order. Medians include process startup. OS-reported CPU time and 2 ms samples of the process's Linux VmHWM accompany wall time. The executable's runtime and libraries contribute to the RSS. Full observations are in `benchmarks/membership-linux-x64.csv`.
 
 | Representation | Wall s | CPU s | Peak RSS KiB (sampled) | Million lookups/s |
 |---|---:|---:|---:|---:|

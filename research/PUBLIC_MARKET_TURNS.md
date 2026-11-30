@@ -8,7 +8,7 @@ The optional solver visits each distinct endpoint once and restores every origin
 
 The 43 management decisions along the played seed-24 history generated 4,932 legal paths and 2,865 distinct resulting worlds within their respective decisions. Reusing the world removes 41.91% of successor evaluations in this sample. At the reached race-ten seat-2 management turn, 566 legal paths end at 283 different worlds, with 36 different paths leading to the most common world. These counts measure structural duplication. They do not imply that the whole-game search runs 41.91% faster. [Per-position census](../benchmarks/public-market-census.json)
 
-Reproduce the reduced solver on a saved public management position with the pinned Roc nightly.
+Reproduce the reduced solver on a saved public management position with the pinned Roc compiler.
 
 ```sh
 scripts/roc build --output=.build/public-market-advice src/PublicMarketBench.roc
