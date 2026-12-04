@@ -7,3 +7,5 @@ __pycache__/
 benchmarks/management-solver/raw-*/
 benchmarks/management-solver/tournament-*/tournament-*/
 benchmarks/management-solver/tournament-*/tournament-games.csv.gz
+benchmarks/backward/*/
+.venv/

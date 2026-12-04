@@ -5,6 +5,7 @@ import pf.Path
 import pf.Stderr
 import pf.Stdout
 import Game
+import Backward
 import ManagementAdvice
 import ManagementSolver
 import LiveTable
@@ -197,6 +198,13 @@ main! = |args| {
 			else {
 				result!(Endgame.run(contents))
 			}
+		}
+		["bi", _] => {
+			file = args.last() ?? return Err(MissingFile)
+			contents = Path.from_os_str(file).read_utf8!()?
+			models = contents.split_on("\n").map(Str.trim).find_first(|l| l.starts_with("models ")).map_ok(|l| l.drop_prefix("models ").trim()).ok_or("none")
+			bundle = if models == "none" { "" } else { Path.from_os_str(OsStr.from_str(models)).read_utf8!()? }
+			result!(Backward.run(contents, bundle))
 		}
 		["envelope", cash0, cash1, cash2, pot, ceiling] => {
 			f = { cash0: I64.from_str(cash0) ?? return Err(InvalidCash), cash1: I64.from_str(cash1) ?? return Err(InvalidCash), cash2: I64.from_str(cash2) ?? return Err(InvalidCash), pot: I64.from_str(pot) ?? return Err(InvalidPot), cap: U64.from_str(ceiling) ?? return Err(InvalidOdds) }

@@ -1,0 +1,34 @@
+# Backward-induction advice: derby bi data/bi-advice.txt
+# Your position at the start of your management turn. Seat numbers are clockwise.
+#   race R            the race about to be run (2..10)
+#   starter S         the seat that manages first this race
+#   order A B ...     the seats still to manage this race, you first
+#   toto POT          the Toto pot in kr.
+#   seat CASH DEBT SHARES        one row per seat 0, 1, 2
+#   exited S ...      bankrupt seats (omit the row if none)
+#   companies J S I T B A        owner of Jockey service, Stable, Insurer, Trainer, Private bank, Agency (- = bank)
+#   bonds B25 B50     owners of the 25k and 50k bonds
+#   jockeys a b c d e owners of the five star jockeys
+#   horse ID OWNER WINS SICK     every horse that is owned or has won (others: bank, 0 wins)
+#   illness-card held|auto       held = the illness card is out (auto infers it from sick horses)
+# Horse ids are the order of `derby horses`.
+bi-advice
+models benchmarks/backward/pass2/bundle.txt
+lookahead 128
+race 9
+starter 1
+order 0
+toto 60000
+seat 12000 4000 1
+seat 28000 0 2
+seat 16000 2000 0
+companies - 2 - - - -
+bonds - -
+jockeys - - - - -
+horse 0 0 1 0
+horse 1 1 0 0
+horse 2 2 0 0
+horse 8 1 1 0
+horse 10 0 0 0
+horse 13 2 1 0
+illness-card auto
