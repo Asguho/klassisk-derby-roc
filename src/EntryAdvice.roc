@@ -124,5 +124,5 @@ EntryAdvice := {}.{
 
 expect {
 	t = EntryAdvice.action_table("registration 2\ngame 6161334104521223021 0 strict\npolicies cash horses protect-lead") ?? crash "verified registration fixture"
-	t.contains("\"legal_action_count\":2") and t.contains("\"horse_ids_by_action_id\":[[],[1]]") and t.contains("Enter Tristan") and t.contains("\"forced_cancellation_ids\":[0]") and t.contains("\"primary_optimal_ids\":[0]")
+	t.contains("\"legal_action_count\":2") and t.contains("\"horse_ids_by_action_id\":[[],[1]]") and t.contains("Enter Tristan") and t.contains("\"forced_cancellation_ids\":[0,1]") and t.contains("\"primary_optimal_ids\":[0,1]")
 }

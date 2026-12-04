@@ -73,7 +73,7 @@ PlayedBoundary := {}.{
 		race = { ..e.state.race, runners: rs }
 		state = RaceFinance.start(race, world, Chance.fresh_deck({}), [], Game.race_rules) ?? return Err("race nine")
 		bets = [{ seat: 2, color: White, amount: 500 }, { seat: 1, color: Yellow, amount: 100 }]
-		Ok({ state, terms: { bets, toto_colors: [White, Yellow] } })
+		Ok({ state, terms: { bets, toto_colors: [Black, White, Yellow, Red] } })
 	}
 
 	start_final : Market.World -> Try(RaceFinance.State, Str)
@@ -117,7 +117,7 @@ PlayedBoundary := {}.{
 		}
 		quote = TournamentSettlement.quote(s.race, Strict) ?? return Err("terminal rule frontier")
 		t : FinancialRaceEnd.Terms
-		t = { bets: [], tips: [], toto_colors: [Blue, Black], odds: quote.odds, jockey_rule: ServiceDeductedFromPrize, abandoned: InterestAndCoupons }
+		t = { bets: [], tips: [], toto_colors: [Blue, Black, White, Yellow, Red], odds: quote.odds, jockey_rule: ServiceDeductedFromPrize, abandoned: InterestAndCoupons }
 		pending = FinancialRaceEnd.prepare(s.world, s.race, t) ?? return Err("terminal rule frontier")
 		var $end = FinancialRaceEnd.resume(pending) ?? return Err("terminal rule frontier")
 		for _ in (0.U64).until(45) {

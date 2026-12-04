@@ -15,7 +15,7 @@ EarlyInvestment := {}.{
 	arms = [Pass, Stable, Trainer, Insurer, Share, ThreeYearOld, JockeyService]
 
 	policy : U64 -> GameInput.Config
-	policy = |seed| { seed, pot: 0, strip: AsLaid, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, outside: Multiplier(2), policies: [Cash, Cash, Cash], overrides: [] }
+	policy = |seed| { seed, pot: 0, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, outside: Multiplier(2), policies: [Cash, Cash, Cash], overrides: [] }
 	before : U64 -> Try(Game.Frame, Str)
 	before = |seed| {
 		cfg = policy(seed)
@@ -201,9 +201,9 @@ check_funding = || {
 	second = EarlyInvestment.before(194) ?? return False
 	trainer2 = EarlyInvestment.profile(second, Trainer, True) ?? return False
 	first.world.last_settled == 1 and first.world.context.pot == 5000
-		and second.world.last_settled == 1 and second.world.context.pot == 20000
-		and stable.cash == 2100 and stable.borrowed == 0 and !stable.rival_bought
-		and trainer.cash == 2100 and trainer.borrowed == 4000 and trainer.rival_bought
-		and trainer2.cash == 0 and trainer2.borrowed == 0 and trainer2.rival_bought
+		and second.world.last_settled == 1 and second.world.context.pot == 0
+		and stable.cash == 1100 and stable.borrowed == 0 and !stable.rival_bought
+		and trainer.cash == 1100 and trainer.borrowed == 4000 and trainer.rival_bought
+		and trainer2.cash == 1000 and trainer2.borrowed == 2000 and !trainer2.rival_bought
 }
 expect check_funding()

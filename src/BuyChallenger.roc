@@ -99,7 +99,7 @@ BuyChallenger := {}.{
 # Exercise live quotes and legal menus, including the fee retained after a
 # classic purchase or a one-step loan. All inventories come from a real deal.
 purchase_checks = || {
-	cfg = { seed: 1.U64, pot: 0.I64, outside: Strict, policies: [Shares, Shares, Shares], strip: AsLaid, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
+	cfg = { seed: 1.U64, pot: 0.I64, outside: Strict, policies: [Shares, Shares, Shares], cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
 	start = TrainingPlay.start(cfg) ?? return False
 	state_at = |cash, debt, race| {
 		c = start.f.world.context

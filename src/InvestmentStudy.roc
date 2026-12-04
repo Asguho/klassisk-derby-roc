@@ -72,7 +72,7 @@ InvestmentStudy := {}.{
 		places = Race.placing(s.race)
 		odd = Race.finish_odds(places) ?? return Err("missing odds")
 		terms : FinancialRaceEnd.Terms
-		terms = { odds: odd.to_i64_wrap(), bets: [], toto_colors: [Blue, Black], tips: [], jockey_rule: ServicePaidByBank, abandoned: InterestAndCoupons }
+		terms = { odds: odd.to_i64_wrap(), bets: [], toto_colors: [Blue, Black, White, Yellow, Red], tips: [], jockey_rule: ServicePaidByBank, abandoned: InterestAndCoupons }
 		result = FinancialRaceEnd.settle(s.world, s.race, terms).map_err(|_| "unsettled finance")?
 		FinancialRaceEnd.score(result).map_err(|_| "missing score")
 	}

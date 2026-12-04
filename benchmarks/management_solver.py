@@ -673,10 +673,9 @@ def check_scan(text, start, count):
     return parsed
 
 
-def scan_block(binary, cache, arm, o1, o2, start, count, name, strip="as-laid"):
+def scan_block(binary, cache, arm, o1, o2, start, count, name):
     stdout = cache / (name + ".out.part")
-    extra = [] if strip == "as-laid" else [strip]
-    code, wall, cpu, stderr = run_child([binary, "scan", arm, o1, o2, start, count] + extra, stdout)
+    code, wall, cpu, stderr = run_child([binary, "scan", arm, o1, o2, start, count], stdout)
     try:
         if code != 0:
             raise ValueError(f"exit {code}: {stderr}")
@@ -761,7 +760,7 @@ def tournament(args):
         raise SystemExit(f"--block must be in 1..{SCAN_BLOCK_LIMIT}")
     fields = [tuple(f) for f in args.field] if args.field else list(DEFAULT_FIELDS)
     digest = sha256_file(args.binary)
-    cache = args.out / (f"tournament-{digest[:16]}" + ("" if args.strip == "as-laid" else f"-{args.strip}"))
+    cache = args.out / f"tournament-{digest[:16]}"
     blocks = [(s, min(args.block, end - s)) for s in range(args.start, end, args.block)]
     data = {f"{o1}/{o2}": {arm: [] for arm in args.arms} for _, o1, o2 in fields}
     begin = time.monotonic()
@@ -784,7 +783,7 @@ def tournament(args):
                         else:
                             data[f"{o1}/{o2}"][arm].extend(rows)
                             continue
-                    todo.append((args.binary, cache, arm, o1, o2, start, count, name, args.strip))
+                    todo.append((args.binary, cache, arm, o1, o2, start, count, name))
 
         def describe(task, result):
             return f"{task[7]} " + ("FAILED " + result["failed"][:200] if "failed" in result else "ok")
@@ -815,7 +814,7 @@ def tournament(args):
         "arms": {"candidate": args.arms[0], "baseline": args.arms[1]},
         "indices": [args.start, end - 1],
         "block": args.block,
-        "toto_strip": args.strip,
+        "toto_strip": "race-10-all",
         "seat_rotation": "focal seat = index % 3; game seed = Matchups.mix(index)",
         "scoring": "win share in [0, 1] (split wins 1/k); frontiers score 0, upper bound reported",
         "fields": report,
@@ -870,7 +869,6 @@ def parser():
     tour.add_argument("--start", type=int, default=0)
     tour.add_argument("--count", type=int, default=30_000)
     tour.add_argument("--block", type=int, default=1_000)
-    tour.add_argument("--strip", choices=["as-laid", "upright"], default="as-laid", help="Toto colour strip orientation")
     tour.set_defaults(run=tournament)
     return top
 

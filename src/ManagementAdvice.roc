@@ -42,7 +42,7 @@ ManagementAdvice := {}.{
 				["policies", _, _, _] => {
 					$game = $game.append(line)
 				}
-				["toto-strip", _] | ["invoice-order", _] | ["cancel-income", _] => {
+				["invoice-order", _] | ["cancel-income", _] => {
 					$game = $game.append(line)
 				}
 				["illness-card", v] => {

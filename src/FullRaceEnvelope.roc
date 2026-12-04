@@ -170,7 +170,7 @@ FullRaceEnvelope := {}.{
 		w.context.horses.count_if(|h| h.owner != Bank) == 2 and w.last_settled == 9 and w.wins.map(|v| v.wins).sum() == 9
 	}
 	expect primary_sixths(modest) == Ok({ p0: 0, p1: 0, p2: 6 })
-	expect Game.row_for(AsLaid, 10) == Ok([Blue, Black])
+	expect Game.row_for(10) == Ok([Blue, Black, White, Yellow, Red])
 	expect bounds(all_cli_odds).map_ok(|b| (b.racer_upper, b.passive_lower, b.margin)) == Ok((638500, 641900, 3400))
 	all_odds_check = || {
 		for m in (0.U64).until(101) {

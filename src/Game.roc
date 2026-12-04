@@ -18,6 +18,7 @@ import Matchups
 import Programme
 import Race
 import RaceFinance
+import RaceTable
 import Setup
 import SolverPolicy
 import SolverRules
@@ -37,29 +38,15 @@ Game := {}.{
 			PreserveCash
 		},
 	)
-	# The color strip in the supplied photograph, as physically aligned top-to-bottom.
+	# Toto strip colours by race: race 1 bets Blue and Black, race 10 all five colours.
 	chart : List(List(Chance.Color))
-	chart = [[Blue, Black, White, Yellow, Red], [Black, White, Yellow, Red], [Blue, White, Yellow, Red], [Black, White, Red], [Blue, Black, Yellow], [Black, White], [Red, Blue], [Yellow, Red], [White, Yellow], [Blue, Black]]
-	historic_chart : List(List(Chance.Color))
-	historic_chart = [[Blue, Yellow], [Red, White], [Blue, Black], [Black, White], [Yellow, Red], [Blue, White, Red], [Blue, Black, White, Yellow, Red], [Blue, Black, White, Yellow, Red], [Blue, Black, White, Yellow, Red], [Blue, Black, White, Yellow, Red]]
-	row_for : GameInput.Strip, I64 -> Try(List(Chance.Color), Str)
-	row_for = |strip, number| {
+	chart = [[Blue, Black], [White, Yellow], [Yellow, Red], [Red, Blue], [Black, White], [Blue, Black, Yellow], [Black, White, Red], [Blue, White, Yellow, Red], [Black, White, Yellow, Red], [Blue, Black, White, Yellow, Red]]
+	row_for : I64 -> Try(List(Chance.Color), Str)
+	row_for = |number| {
 		if number < 1 or number > 10 {
 			return Err("Missing Toto row")
 		}
-		i = (
-			if strip == Upright {
-				10 - number
-			} else {
-				number - 1
-			}
-		).to_u64_try().ok_or(10)
-		table = if strip == Historical {
-			historic_chart
-		} else {
-			chart
-		}
-		table.get(i).map_err(|_| "Missing Toto row")
+		chart.get((number - 1).to_u64_try().ok_or(10)).map_err(|_| "Missing Toto row")
 	}
 
 	rotation : U64 -> List(U8)
@@ -320,6 +307,56 @@ Game := {}.{
 		}
 	}
 
+	# Every seat insures whenever it has a runner (or owns the insurer, which makes it free); insurance cannot pay a stable without a runner.
+	can_insure : Market.World, U8 -> Bool
+	can_insure = |w, p| match w.context.players.get(p.to_u64()) {
+		Ok(player) => player.cash >= 500 or w.context.companies.insurer == Player(p)
+		Err(_) => False
+	}
+	insure_default : Market.World, U8, Bool -> U64
+	insure_default = |w, p, has_runner| if can_insure(w, p) and (has_runner or w.context.companies.insurer == Player(p)) {
+		1
+	} else {
+		0
+	}
+
+	star_trials : U64
+	star_trials = 256
+
+	# Jockey index (0 = no star, k = the seat's k-th runner) that maximises the
+	# chance that one of the seat's horses wins this race. Rivals' later stars are
+	# not known yet and are left off; every option sees the same race streams.
+	best_star : List(Race.Runner), List(Race.Runner), List(Race.Runner), List(U8), U64 -> Try(U64, Str)
+	best_star = |before, own, after, owners, seed| {
+		if own.len() <= 1 {
+			return Ok(own.len())
+		}
+		names = own.map(|r| r.horse.name)
+		var $best = 1.U64
+		var $best_wins = 0.U64
+		for k in (1.U64).until(own.len() + 1) {
+			field = before.concat(own.map_with_index(|r, j| { ..r, star: j + 1 == k })).concat(after)
+			initial = Race.start(field) ?? return Err("Invalid star lineup")
+			var $wins = 0.U64
+			for t in (0.U64).until(star_trials) {
+				end = RaceTable.one(initial, owners, Matchups.race_seed(seed, t)).end
+				if end.phase == Won {
+					match Race.placing(end) {
+						[first, ..] if names.contains(first.horse.name) => {
+							$wins = $wins + 1
+						}
+						_ => {}
+					}
+				}
+			}
+			if $wins > $best_wins {
+				$best = k
+				$best_wins = $wins
+			}
+		}
+		Ok($best)
+	}
+
 	bet_default : Frame, GameInput.Config, U8, Programme.RaceSpec, List(Race.Runner), List(Chance.Color), List(FinancialRaceEnd.Bet) -> Try(U64, Str)
 	bet_default = |f, cfg, p, spec, rs, colors, bets| {
 		policy = cfg.policies.get(p.to_u64()) ?? return Err("Unknown betting seat")
@@ -328,7 +365,7 @@ Game := {}.{
 		} else if GameInput.adaptive(policy) {
 			track = Race.start(rs) ?? return Err("Invalid forecast lineup")
 			projected = RaceFinance.start(track, f.world, f.deck, f.held, configured_rules(cfg)).map_err(|e| Str.inspect(e))?
-			row = row_for(cfg.strip, spec.number)?
+			row = row_for(spec.number)?
 			AdaptiveBet.pick(projected, p, colors, bets, row, cfg.outside, financial_policies(cfg))
 		} else if GameInput.checklist_like(policy) {
 			Checklist.bet(f.world, p, spec.number, rs, colors)
@@ -350,18 +387,21 @@ Game := {}.{
 			} else {
 				1
 			}
-			pick_star = pick(
-				$f,
-				cfg,
-				p,
-				"jockey",
-				n,
-				if n > 1 {
-					1
-				} else {
-					0
-				},
-			)?
+			default_star = if n > 2 {
+				var $after = []
+				var $owners = []
+				for (j, other) in stables.iter().with_index() {
+					q = order.get(j) ?? return Err("Missing seat")
+					$owners = $owners.concat(List.repeat(q, other.len()))
+					if j > i {
+						$after = $after.concat(runners($f, other, spec)?)
+					}
+				}
+				best_star($rs, current, $after, $owners, Matchups.mix($f.seed.bitwise_xor(0x57A2_0000_0000_0000 + spec.number.to_u64_wrap())))?
+			} else {
+				n - 1
+			}
+			pick_star = pick($f, cfg, p, "jockey", n, default_star)?
 			$f = pick_star.f
 			$rs = $rs.concat(current.map_with_index(|r, k| { ..r, star: k + 1 == pick_star.i }))
 		}
@@ -386,21 +426,20 @@ Game := {}.{
 			}
 		}
 		# Danish printed between-race checklist places all bets before optional insurance.
-		for p in order {
+		for (i, p) in order.iter().with_index() {
 			w = $f.world
-			player = w.context.players.get(p.to_u64()) ?? return Err("Missing seat")
-			can_insure = player.cash >= 500 or w.context.companies.insurer == Player(p)
+			has_runner = !(stables.get(i) ?? []).is_empty()
 			cover = pick(
 				$f,
 				cfg,
 				p,
 				"insurance",
-				if can_insure {
+				if can_insure(w, p) {
 					2
 				} else {
 					1
 				},
-				0,
+				insure_default(w, p, has_runner),
 			)?
 			$f = cover.f
 			if cover.i == 1 {
@@ -429,7 +468,7 @@ Game := {}.{
 		if s.world.context.race != 10 or !cfg.policies.any(|p| p == FinishAware or p == ProtectLead) {
 			return FinancialReplay.play_choices(s, seed, budget, profiles, record, orders, cards)
 		}
-		row = row_for(cfg.strip, 10)?
+		row = row_for(10)?
 		chooser = |observed, seat, menu, default| {
 			if cfg.policies.get(seat.to_u64()) == Ok(FinishAware) or cfg.policies.get(seat.to_u64()) == Ok(ProtectLead) {
 				FinishPolicy.choose(observed, menu, default, |leaf| TournamentSettlement.payoff(leaf, bets, row, cfg))
@@ -451,7 +490,7 @@ Game := {}.{
 				_ => {}
 			}
 		}
-		colors = row_for(cfg.strip, s.world.context.race.to_i64())?
+		colors = row_for(s.world.context.race.to_i64())?
 		q = TournamentSettlement.quote(s.race, cfg.outside)?
 		terms = { odds: q.odds, bets: bets, toto_colors: colors, tips: $tips, jockey_rule: ServiceDeductedFromPrize, abandoned: InterestAndCoupons }
 		pending = FinancialRaceEnd.prepare_in(s.world, s.race, terms, cfg.outside).map_err(|e| Str.inspect(e))?
@@ -609,7 +648,7 @@ Game := {}.{
 		Ok({ f: $f, entries: $entries })
 	}
 
-	assumptions = "bank-only trades, clockwise public management and entries, personal betting before insurance, public per-round owner order with keep-current default, racing evidence profile, illness expires at next scheduled start or cancellation, selected global red invoice priority (2023 priority unverified), selected Toto color strip and historical paid stakes, reinsured claims, star service deducted from prizes, selected pre-start cancellation income rule, no fees before cancellation, net debt and historical Toto liquidation, clockwise rotation among survivors, failed installments unpaid, residual restricted assets returned to the bank, only surviving seats eligible, tied winners split"
+	assumptions = "bank-only trades, clockwise public management and entries, personal betting before insurance, public per-round owner order with keep-current default, racing evidence profile, illness expires at next scheduled start or cancellation, selected global red invoice priority (2023 priority unverified), Toto strip with all colours in race 10 and historical paid stakes, reinsured claims, star service deducted from prizes, selected pre-start cancellation income rule, no fees before cancellation, net debt and historical Toto liquidation, clockwise rotation among survivors, failed installments unpaid, residual restricted assets returned to the bank, only surviving seats eligible, tied winners split"
 	TerminalData : { wealth_sixths : Scoring.Seats, utility_sixths : Scoring.Seats, toto : I64 }
 	Outcome : [Terminal(TerminalData), Frontier({ race : U8, reason : Str })]
 	Report : { f : Frame, result : Outcome }
@@ -702,12 +741,7 @@ Game := {}.{
 		}
 
 		ps = Str.join_with(cfg.policies.map(GameInput.policy_name), ",")
-		strip = match cfg.strip {
-			AsLaid => "as-laid"
-			Upright => "upright"
-			Historical => "historical"
-		}
-		header = "\"cancel_income\":\"${GameInput.cancel_name(cfg.cancel_income)}\",\"invoice_order\":\"${GameInput.invoice_name(cfg.invoice_order)}\",\"toto_strip\":\"${strip}\",\"model\":\"conditional-three-seat-fixed-policy\",\"assumptions\":\"${assumptions}\",\"initial_toto\":${cfg.pot.to_str()},\"unmarked_odds\":${outside},\"policies\":\"${ps}\",\"seed\":${cfg.seed.to_str()},\"opening_deal\":${Str.inspect(deal.horses)},\"first\":${deal.first.to_str()}"
+		header = "\"cancel_income\":\"${GameInput.cancel_name(cfg.cancel_income)}\",\"invoice_order\":\"${GameInput.invoice_name(cfg.invoice_order)}\",\"toto_strip\":\"race-10-all\",\"model\":\"conditional-three-seat-fixed-policy\",\"assumptions\":\"${assumptions}\",\"initial_toto\":${cfg.pot.to_str()},\"unmarked_odds\":${outside},\"policies\":\"${ps}\",\"seed\":${cfg.seed.to_str()},\"opening_deal\":${Str.inspect(deal.horses)},\"first\":${deal.first.to_str()}"
 		history = Str.join_with(f.log, ",")
 		eliminated = Chance.seats.keep_if(|seat| !Chance.active(f.world.context, seat))
 		match report.result {
@@ -720,8 +754,7 @@ Game := {}.{
 		}
 	}
 
-	expect row_for(Upright, 10) == row_for(AsLaid, 1)
-	expect row_for(Historical, 7) == row_for(AsLaid, 1) and row_for(Historical, 2) == Ok([Red, White])
+	expect row_for(1) == Ok([Blue, Black]) and row_for(10) == Ok([Blue, Black, White, Yellow, Red])
 	expect rotation(2) == [2, 0, 1]
 	expect GameInput.parse("game 0 0 strict\npolicies cash xyz horses").is_err()
 	expect GameInput.parse("game 0 0 2\npolicies cash shares horses\nchoose 2 bet 2 0").is_ok()

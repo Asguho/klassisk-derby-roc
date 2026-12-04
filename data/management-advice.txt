@@ -2,7 +2,6 @@
 # advice RACE CURRENT_STARTER SEED TRIALS_PER_PLAN MAX_PLANS UNMARKED_MULTIPLIER
 advice 9 1 202311 128 0 2
 policies shares cash horses
-toto-strip as-laid
 order 0
 used
 illness-card auto

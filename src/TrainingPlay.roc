@@ -317,9 +317,22 @@ TrainingPlay := {}.{
 				choice = Game.select_entries(s.f, cfg, p, s.spec, prior, s.order.drop_first(i + 1))?
 				m.actions.find_first_index(|a| a == Register(choice.ids)).map_err(|_| "Missing policy registration")
 			}
-			Jockey(_) => Ok(1)
+			Jockey(i) => {
+				own = Game.runners(s.f, entries_at(s, i)?, s.spec)?
+				var $after = []
+				var $owners = []
+				for (j, q) in s.order.iter().with_index() {
+					ids = entries_at(s, j)?
+					$owners = $owners.concat(List.repeat(q, ids.len()))
+					if j > i {
+						$after = $after.concat(Game.runners(s.f, ids, s.spec)?)
+					}
+				}
+				Game.best_star(s.runners, own, $after, $owners, Matchups.mix(s.f.seed.bitwise_xor(0x57A2_0000_0000_0000 + s.spec.number.to_u64_wrap())))
+			}
 			Bets(_) => Game.bet_default(s.f, cfg, p, s.spec, s.runners, colors(s), s.bets)
-			Cover(_) | Payments(_) => Ok(0)
+			Cover(i) => Ok(Game.insure_default(s.f.world, p, !(entries_at(s, i)?).is_empty()))
+			Payments(_) => Ok(0)
 			Running => {
 				r = match s.live {
 					Live(v) => v
@@ -328,7 +341,7 @@ TrainingPlay := {}.{
 				moves = RaceFinance.choices(r).map_err(|e| Str.inspect(e))?
 				base = FinancialReplay.choose(Game.financial_policies(cfg).get(p.to_u64()) ?? return Err("Missing policy"), r, p, moves)?
 				chosen = if s.spec.number == 10 and (policy == FinishAware or policy == ProtectLead) {
-					row = Game.row_for(cfg.strip, 10)?
+					row = Game.row_for(10)?
 					FinishPolicy.choose(r, moves, base, |end| TournamentSettlement.payoff(end, s.bets, row, cfg)).action
 				} else {
 					base

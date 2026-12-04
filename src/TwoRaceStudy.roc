@@ -48,7 +48,7 @@ TwoRaceStudy := {}.{
 		}
 		s = RaceFinance.start(race, world, Chance.fresh_deck({}), [], { chance: Chance.example_rules, lameness: BankPaysClaim }) ?? return Err("cannot stage")
 		bets = [{ seat: 2, color: White, amount: 500 }, { seat: 1, color: Black, amount: 100 }]
-		Ok({ state: s, terms: { bets, toto_colors: [White, Yellow] } })
+		Ok({ state: s, terms: { bets, toto_colors: [Black, White, Yellow, Red] } })
 	}
 
 	# Caching uses equality of the complete persistent World. Expired

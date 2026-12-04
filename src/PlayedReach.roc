@@ -71,14 +71,14 @@ PlayedReach := {}.{
 	action_table = |text| {
 		cfg = parse(text)?
 		mark = reach(cfg, False)?
-		row = Game.row_for(cfg.game.strip, 10)?
+		row = Game.row_for(10)?
 		FinanceActionTable.run(mark.s, cfg.depth, cfg.nodes, |state| TournamentSettlement.payoff(state, mark.bets, row, cfg.game), True, "replay-reached-final-race")
 	}
 	run : Str -> Try(Str, Str)
 	run = |text| {
 		cfg = parse(text)?
 		mark = reach(cfg, True)?
-		row = Game.row_for(cfg.game.strip, 10)?
+		row = Game.row_for(10)?
 		score = |state| TournamentSettlement.payoff(state, mark.bets, row, cfg.game)
 		answer = FinanceSearch.finish_search(mark.s, cfg.depth, cfg.nodes, score)
 		s = mark.s

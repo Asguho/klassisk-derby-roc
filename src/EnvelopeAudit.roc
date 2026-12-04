@@ -257,7 +257,7 @@ forced_actions = || {
 		return Err("Expected both horses out")
 	}
 	bets = [0.U8, 1, 2].join_map(|seat| [100.I64, 200, 500, 1000].map(|amount| { seat, amount, color: Yellow }))
-	terms = { odds: 0, bets, toto_colors: [Blue, Black], tips: [], jockey_rule: ServiceDeductedFromPrize, abandoned: InterestAndCoupons }
+	terms = { odds: 0, bets, toto_colors: [Blue, Black, White, Yellow, Red], tips: [], jockey_rule: ServiceDeductedFromPrize, abandoned: InterestAndCoupons }
 	closed = FinancialRaceEnd.settle(ended.world, ended.race, terms).map_err(|e| Str.inspect(e))?
 	scored = FinancialRaceEnd.score(closed).map_err(|e| Str.inspect(e))?
 	if scored.wealth_sixths != { p0: 6 * 177500, p1: 6 * 171500, p2: 6 * 1154500 } {
@@ -307,7 +307,7 @@ credit_and_schedule = |prior| {
 		h = HorseData.all.get(id.to_u64()) ?? return Err("Unknown prior winner")
 		round = i.to_i64_wrap() + 1
 		spec = Programme.race_spec(round) ?? return Err("No programme")
-		colors = Game.row_for(AsLaid, round)?
+		colors = Game.row_for(round)?
 		if !colors.contains(h.color) or !Programme.eligible(spec, Setup.age(h.lane), 0, False) {
 			return Err("Ineligible or wrong color")
 		}

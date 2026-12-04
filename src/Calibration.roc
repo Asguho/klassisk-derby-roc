@@ -57,7 +57,7 @@ Calibration := {}.{
 		share_list = [r(4, 4).to_i64_wrap(), r(5, 4).to_i64_wrap(), r(6, 4).to_i64_wrap()]
 		shares = { p0: at(share_list, 0), p1: at(share_list, 1), p2: at(share_list, 2) }
 		pot = 1000 * r(7, 71).to_i64_wrap()
-		toto_colors = [Blue, Black]
+		toto_colors = [Blue, Black, White, Yellow, Red]
 		# One previously paid 200 marker, visible to all players, can add 4,000.
 		observation : FinancialRaceEnd.Bet
 		observation = { seat: r(8, 3).to_u8_wrap(), color: (at(cards, r(9, 3))).color, amount: 200 }

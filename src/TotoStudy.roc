@@ -11,7 +11,7 @@ import Matchups
 main! : List(OsStr) => Try({}, _)
 main! = |args| {
 	match args.map(OsStr.display) {
-		[count_text, seed_text, odds, policy, strip] => {
+		[count_text, seed_text, odds, policy] => {
 			n = U64.from_str(count_text) ?? return Err(InvalidCount)
 			base = U64.from_str(seed_text) ?? return Err(InvalidSeed)
 			if n == 0 or n > 100000 {
@@ -20,7 +20,7 @@ main! = |args| {
 			if !["cash", "shares", "horses"].contains(policy) {
 				return Err(UnsupportedPolicy)
 			}
-			cfg = GameInput.parse("game 0 0 ${odds}\npolicies ${policy} ${policy} ${policy}\ntoto-strip ${strip}") ?? return Err(InvalidProfile)
+			cfg = GameInput.parse("game 0 0 ${odds}\npolicies ${policy} ${policy} ${policy}") ?? return Err(InvalidProfile)
 			Stdout.line!("trial,status,completed,toto,shares,maximum_shares")?
 			for i in (0.U64).until(n) {
 				seed = Matchups.race_seed(base, i)

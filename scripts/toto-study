@@ -50,10 +50,9 @@ def main():
                         ROOT / "src/TotoStudy.roc", f"--output={app}"], check=True)
         rows = []
         for policy in ("cash", "shares", "horses"):
-            cells = [(odds, "as-laid") for odds in (0, 2, 20)]
-            for odds, strip in cells + [(2, "upright"), (2, "historical")]:
-                raw = subprocess.check_output([app, str(COUNT), str(SEED), str(odds), policy, strip], text=True)
-                rows.append(store(policy, odds, strip, raw))
+            for odds in (0, 2, 20):
+                raw = subprocess.check_output([app, str(COUNT), str(SEED), str(odds), policy], text=True)
+                rows.append(store(policy, odds, "race-10-all", raw))
         (DEST / "summary.json").write_text(json.dumps(rows, indent=2) + "\n")
 
 

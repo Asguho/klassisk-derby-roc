@@ -35,16 +35,12 @@ def plot(ax, lines):
 
 
 def main():
-    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.2), sharey=True)
-    axes[0].set_title("Policy comparison with the strip as laid", loc="left", fontsize=11)
-    axes[1].set_title("Color-strip comparison with horse purchases", loc="left", fontsize=11)
-    axes[0].set_ylabel("Completed games reaching threshold (%)")
-    plot(axes[0], [("Cash", "cash", "as-laid", "#2a7581"),
-                   ("Shares", "shares", "as-laid", "#c68a24"),
-                   ("Horses", "horses", "as-laid", "#444386")])
-    plot(axes[1], [("As laid", "horses", "as-laid", "#444386"),
-                   ("Rotated", "horses", "upright", "#b05a35"),
-                   ("Historical", "horses", "historical", "#298969")])
+    fig, ax = plt.subplots(figsize=(5.6, 4.2))
+    ax.set_title("Policy comparison (race 10 bets every colour)", loc="left", fontsize=11)
+    ax.set_ylabel("Completed games reaching threshold (%)")
+    plot(ax, [("Cash", "cash", "race-10-all", "#2a7581"),
+              ("Shares", "shares", "race-10-all", "#c68a24"),
+              ("Horses", "horses", "race-10-all", "#444386")])
     fig.tight_layout()
     fig.savefig(BASE / "balance.png", dpi=160)
     plt.close(fig)

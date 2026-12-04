@@ -47,7 +47,7 @@ TrainingEvidence := {}.{
 	}
 	expect parity("game 2023 0 strict\npolicies cash shares horses")
 	expect [2.U64, 3, 24, 30, 42, 57, 77, 100].all(|v| parity("game ${v.to_str()} 0 strict\npolicies cash shares horses"))
-	expect parity("game 3696 0 strict\npolicies horses horses horses\ncancel-income none\nchoose 10 entry 0 0\nchoose 10 entry 1 1\nchoose 10 entry 2 0")
+	expect parity("game 3700 0 strict\npolicies horses horses horses\ncancel-income none\nchoose 10 entry 0 0\nchoose 10 entry 1 1\nchoose 10 entry 2 0")
 	expect parity("game 14 0 strict\npolicies horses horses horses\ninvoice-order drawer")
 	expect parity("game 17 0 strict\npolicies cash shares cash\nchoose 1 entry 0 0\nchoose 1 entry 1 0")
 	expect {

@@ -31,7 +31,7 @@ TrainingExact := {}.{
 				if actor != menu.seat or actions.map(|a| RaceAction(a)) != menu.actions {
 					return Err("Training menu disagrees with the race decision")
 				}
-				row = Game.row_for(cfg.strip, 10)?
+				row = Game.row_for(10)?
 				result = FinanceActionTable.evaluate(r, actions, labels, seat, depth, nodes, |leaf| TournamentSettlement.payoff(leaf, s.bets, row, cfg), True)?
 				promote(menu, result.rows, result.work, FinanceSearch.grid)
 			}

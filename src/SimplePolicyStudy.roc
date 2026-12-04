@@ -201,11 +201,11 @@ outcome = |cfg, seat, a| {
 profile = |a, b, c, seat, seed| {
 	order = [base(a), b, c]
 	ps = [0.U64, 1, 2].map(|i| order.get((i + 3 - seat.to_u64()) % 3) ?? crash "rotation")
-	{ seed, pot: 0, outside: Strict, policies: ps, strip: AsLaid, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
+	{ seed, pot: 0, outside: Strict, policies: ps, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
 }
 
-scan : Arm, GameInput.Policy, GameInput.Policy, U64, U64, GameInput.Strip -> Try(Str, Str)
-scan = |a, b, c, start, n, strip| {
+scan : Arm, GameInput.Policy, GameInput.Policy, U64, U64 -> Try(Str, Str)
+scan = |a, b, c, start, n| {
 	if n == 0 or n > 10000 or start > 18446744073709551615.U64 - n {
 		return Err("Invalid seed block")
 	}
@@ -213,7 +213,7 @@ scan = |a, b, c, start, n, strip| {
 	for i in start.until(start + n) {
 		seed = Matchups.mix(i)
 		seat = (i % 3).to_u8_wrap()
-		cfg = { ..profile(a, b, c, seat, seed), strip }
+		cfg = profile(a, b, c, seat, seed)
 		result = outcome(cfg, seat, a)?
 		tail = match result {
 			Terminal(t) => {
@@ -234,7 +234,7 @@ scan = |a, b, c, start, n, strip| {
 class_game : List(Arm), U64 -> Try(Game.Outcome, Str)
 class_game = |players, seed| {
 	cfg : GameInput.Config
-	cfg = { seed, pot: 0, outside: Strict, policies: [Shares, Shares, Shares], strip: AsLaid, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
+	cfg = { seed, pot: 0, outside: Strict, policies: [Shares, Shares, Shares], cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
 	beliefs = players.map_with_index(|a, i| { ..cfg, policies: cfg.policies.set(i, base(a)) ?? crash "three players" })
 	init = TrainingPlay.start(cfg)?
 	var $s = { ..init, history: Unrecorded }
@@ -310,8 +310,7 @@ main! = |args| {
 			class_rows([arm(a) ?? return Err(BadArm), arm(b) ?? return Err(BadArm), arm(c) ?? return Err(BadArm)], $indices)
 		}
 		["policy-class", a, b, c, i, n] => class_scan([arm(a) ?? return Err(BadArm), arm(b) ?? return Err(BadArm), arm(c) ?? return Err(BadArm)], U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount))
-		["scan", a, b, c, i, n] => scan(arm(a) ?? return Err(BadArm), GameInput.policy(b) ?? return Err(BadOpponent), GameInput.policy(c) ?? return Err(BadOpponent), U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount), AsLaid)
-		["scan", a, b, c, i, n, "upright"] => scan(arm(a) ?? return Err(BadArm), GameInput.policy(b) ?? return Err(BadOpponent), GameInput.policy(c) ?? return Err(BadOpponent), U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount), Upright)
+		["scan", a, b, c, i, n] => scan(arm(a) ?? return Err(BadArm), GameInput.policy(b) ?? return Err(BadOpponent), GameInput.policy(c) ?? return Err(BadOpponent), U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount))
 		["move", a, _] => {
 			file = args.last() ?? return Err(MissingFile)
 			text = Path.from_os_str(file).read_utf8!()?

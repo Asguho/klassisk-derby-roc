@@ -74,24 +74,6 @@ Toto := {}.{
 		_ => Err(InvalidRace)
 	}
 
-	# The removable strip in the supplied photograph is upside down. These
-	# rows give its photographed physical alignment with the numbered grid.
-	Color : [Blue, Black, White, Yellow, Red]
-	pictured_colors : I64 -> Try(List(Color), [InvalidRace])
-	pictured_colors = |race| match race {
-		1 => Ok([Blue, Black, White, Yellow, Red])
-		2 => Ok([Black, White, Yellow, Red])
-		3 => Ok([Blue, White, Yellow, Red])
-		4 => Ok([Black, White, Red])
-		5 => Ok([Blue, Black, Yellow])
-		6 => Ok([Black, White])
-		7 => Ok([Red, Blue])
-		8 => Ok([Yellow, Red])
-		9 => Ok([White, Yellow])
-		10 => Ok([Blue, Black])
-		_ => Err(InvalidRace)
-	}
-	expect [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(|i| pictured_colors(i).ok_or([]).len()) == [5, 4, 4, 3, 3, 2, 2, 2, 2, 2]
 	expect [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(|i| stake(i).ok_or(0)) == [1000, 1000, 1000, 2000, 3000, 2000, 3000, 5000, 10000, 10000]
 
 	# Historical wording credits the printed stake as already paid. Each

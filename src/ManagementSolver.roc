@@ -612,7 +612,7 @@ fields = [[Checklist, Checklist, Checklist], [Horses, Horses, Horses], [Shares, 
 
 field_config : List(GameInput.Policy), U64 -> GameInput.Config
 field_config = |policies, g| {
-	base = { cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, seed: 0, pot: 0, outside: Strict, policies, strip: AsLaid, overrides: [] }
+	base = { cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, seed: 0, pot: 0, outside: Strict, policies, overrides: [] }
 	ManagementSolver.game_config(base, True, g).cfg
 }
 

@@ -3,14 +3,13 @@ import Chance
 GameInput := {}.{
 	Policy : [Cash, Shares, Horses, Adaptive, FinishAware, ProtectLead, Checklist, Solver]
 	Override : { race : U8, seat : U8, phase : Str, index : U64 }
-	Strip : [AsLaid, Upright, Historical]
 	CancelIncome : [InterestAndCoupons, NoScheduledIncome]
 	cancel_name : CancelIncome -> Str
 	cancel_name = |c| match c {
 		InterestAndCoupons => "scheduled"
 		NoScheduledIncome => "none"
 	}
-	Config : { cancel_income : CancelIncome, invoice_order : Chance.InvoiceOrder, seed : U64, pot : I64, outside : [Strict, Multiplier(I64)], policies : List(Policy), strip : Strip, overrides : List(Override) }
+	Config : { cancel_income : CancelIncome, invoice_order : Chance.InvoiceOrder, seed : U64, pot : I64, outside : [Strict, Multiplier(I64)], policies : List(Policy), overrides : List(Override) }
 	invoice_name : Chance.InvoiceOrder -> Str
 	invoice_name = |order| match order {
 		AbsoluteSeats => "absolute"
@@ -64,8 +63,6 @@ GameInput := {}.{
 				}
 				policies = [policy(a)?, policy(d)?, policy(e)?]
 				var $overrides = []
-				var $strip = AsLaid
-				var $declared = False
 				var $invoice_order = AbsoluteSeats
 				var $invoice_declared = False
 				var $cancel_income = InterestAndCoupons
@@ -92,18 +89,6 @@ GameInput := {}.{
 								_ => return Err("Use invoice-order absolute or drawer")
 							}
 						}
-						["toto-strip", name] => {
-							if $declared {
-								return Err("Repeated Toto strip")
-							}
-							$declared = True
-							$strip = match name {
-								"as-laid" => AsLaid
-								"upright" => Upright
-								"historical" => Historical
-								_ => return Err("Unknown Toto strip")
-							}
-						}
 						["choose", r, stage, actor, idx] => {
 							race = U8.from_str(r) ?? return Err("Invalid race")
 							seat = U8.from_str(actor) ?? return Err("Invalid seat")
@@ -126,10 +111,10 @@ GameInput := {}.{
 							}
 							$overrides = $overrides.append({ race, seat, phase: stage, index })
 						}
-						_ => return Err("Expected choose RACE PHASE SEAT INDEX, toto-strip, invoice-order, or cancel-income")
+						_ => return Err("Expected choose RACE PHASE SEAT INDEX, invoice-order, or cancel-income")
 					}
 				}
-				Ok({ seed, pot, outside, policies, strip: $strip, overrides: $overrides, invoice_order: $invoice_order, cancel_income: $cancel_income })
+				Ok({ seed, pot, outside, policies, overrides: $overrides, invoice_order: $invoice_order, cancel_income: $cancel_income })
 			}
 			_ => Err("Expected game SEED POT strict|MULTIPLIER, then policies cash|shares|horses|adaptive|finish-aware|protect-lead|checklist|solver for three seats")
 		}

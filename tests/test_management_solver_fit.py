@@ -168,7 +168,7 @@ class RealOutput(unittest.TestCase):
     @unittest.skipUnless(DERBY.exists(), "needs .build/derby")
     def test_fit_on_solver_output(self):
         spec = ("schedule 4 8 4 2 4 4 0 reseed\nanalysis 1\nselfplay 1000000000 4 all\ngame 0 0 strict\n"
-                "policies checklist checklist checklist\ntoto-strip as-laid\ncancel-income scheduled\n"
+                "policies checklist checklist checklist\ncancel-income scheduled\n"
                 "invoice-order absolute\n")
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "in.txt").write_text(spec)

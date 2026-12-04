@@ -199,17 +199,12 @@ ManagementTable := {}.{
 			Strict => "strict"
 			Multiplier(n) => n.to_str()
 		}
-		strip = match p.config.strip {
-			AsLaid => "as-laid"
-			Upright => "upright"
-			Historical => "historical"
-		}
 		representatives = data.count_if(|r| r.origin == r.id)
 		status = if data.all(|r| r.profile.evaluation.frontier == p.trials) {
 			"unresolved"
 		} else {
 			"estimated"
 		}
-		Ok("{\"phase\":\"management\",\"status\":${Json.to_str(status)},\"seat\":${seat.to_str()},\"race\":${world.context.race.to_str()},\"reference_id\":0,\"recommended_id\":${recommend},\"recommendation_basis\":${Json.to_str(basis)},\"compatible_best_ids\":${Json.to_str(possible)},\"comparison\":\"pass\",\"objective\":\"terminal winning utility against fixed continuation policies\",\"policies\":${policies},\"unmarked_odds_profile\":${Json.to_str(odds)},\"toto_strip\":${Json.to_str(strip)},\"invoice_order\":${Json.to_str(GameInput.invoice_name(p.config.invoice_order))},\"seed\":${p.config.seed.to_str()},\"samples_per_action\":${p.trials.to_str()},\"legal_action_count\":${data.len().to_str()},\"distinct_evaluated_successors\":${representatives.to_str()},\"confidence\":0.95,\"interval_method\":\"simultaneous Hoeffding, paired deltas vs pass\",\"actions\":[${Str.join_with($json, ",")}]}")
+		Ok("{\"phase\":\"management\",\"status\":${Json.to_str(status)},\"seat\":${seat.to_str()},\"race\":${world.context.race.to_str()},\"reference_id\":0,\"recommended_id\":${recommend},\"recommendation_basis\":${Json.to_str(basis)},\"compatible_best_ids\":${Json.to_str(possible)},\"comparison\":\"pass\",\"objective\":\"terminal winning utility against fixed continuation policies\",\"policies\":${policies},\"unmarked_odds_profile\":${Json.to_str(odds)},\"toto_strip\":\"race-10-all\",\"invoice_order\":${Json.to_str(GameInput.invoice_name(p.config.invoice_order))},\"seed\":${p.config.seed.to_str()},\"samples_per_action\":${p.trials.to_str()},\"legal_action_count\":${data.len().to_str()},\"distinct_evaluated_successors\":${representatives.to_str()},\"confidence\":0.95,\"interval_method\":\"simultaneous Hoeffding, paired deltas vs pass\",\"actions\":[${Str.join_with($json, ",")}]}")
 	}
 }
