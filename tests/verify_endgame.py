@@ -132,7 +132,8 @@ def main():
                     ranking = ranks if mode != 'best-response' else sorted(
                         (p for p in tables if all(x == (-1,-1,-1,-1) for x in p[1:])),
                         key=lambda p: tables[p][0], reverse=True)[:4]
-                    for row,p in zip(result['ranked_root_actions'],ranking,strict=True):
+                    assert len(result['ranked_root_actions']) == len(ranking)
+                    for row,p in zip(result['ranked_root_actions'],ranking):
                         verify_profile(row,p,tables[p])
                         assert row['seat0_gap_numerator'] == tables[ranking[0]][0][0] - tables[p][0][0]
     witness = Path(__file__).parent/'kernels/lexicographic.txt'

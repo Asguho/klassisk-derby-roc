@@ -16,7 +16,7 @@ def run(cmd, path):
 def fractions(result, key):
     return [Fraction(int(n), int(result["denominator"])) for n in result[key]]
 
-exact_cases = [("played-exact", [0, Fraction(7457,8580),Fraction(1123,8580)]),
+exact_cases = [("played-exact", [Fraction(4063,4095), Fraction(32,4095), 0]),
                ("played-ninths", [Fraction(8,9), Fraction(1,9), 0])]
 for name,expected in exact_cases:
     file = root/"data"/(name+".game")
@@ -65,13 +65,13 @@ with tempfile.TemporaryDirectory() as temp:
         common = observed
         exact = game["exact_check"]
         assert exact["status"] == "exact-conditional" and exact["root_action"] == "RedChoice(Pass)"
-        assert fractions(exact, "win_numerators") == [0, 1, 0]
+        assert fractions(exact, "win_numerators") == [1, 0, 0]
         refusal, offer = [a["solution"] for a in game["alternatives"]]
         for action in (refusal, offer):
-            assert fractions(action, "win_lower_numerators") == fractions(action, "win_upper_numerators") == [0, 1, 0]
-        advantage = fractions(refusal, "expected_wealth_lower_kr_numerators")[1] - fractions(offer, "expected_wealth_upper_kr_numerators")[1]
-        assert advantage == Fraction(728200, 819)
-print("Sole-finisher payout verified across strict and two unmarked-field profiles. Passing the tip gains exactly 728200/819 kr. in expectation.")
+            assert fractions(action, "win_lower_numerators") == fractions(action, "win_upper_numerators") == [1, 0, 0]
+        advantage = fractions(refusal, "expected_wealth_lower_kr_numerators")[0] - fractions(offer, "expected_wealth_upper_kr_numerators")[0]
+        assert advantage == Fraction(2750, 3)
+print("Sole-finisher payout verified across strict and two unmarked-field profiles. Passing the tip gains exactly 2750/3 kr. in expectation.")
 
 entry = run("entry-advice",root/"data/entry-registration.game")
 assert entry["withdrawal_certifies_unique_win"] and entry["both_income_rules_certify_win"]

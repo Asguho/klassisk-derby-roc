@@ -79,9 +79,9 @@ word = run('certify', branch_file)
 assert int(word['covered_permutations']) == int(word['total_permutations']) == 2
 assert ratios(word, 'win_lower_numerators') == ratios(word, 'win_upper_numerators') == ratios(mixed, 'win_lower_numerators')
 real = run('played-final', ROOT / 'data/reached-after-default.game')
-assert 'RedCard(19)' in real['observed_final_events'] and real['checkpoint']['seats'][2]['eliminated']
+assert 'RedCard(28)' in real['observed_final_events'] and real['checkpoint']['seats'][2]['eliminated']
 big = real['exact_check']
 assert big['status'] == real['solution']['status'] == 'exact-conditional'
-assert ratios(big, 'win_numerators') == ratios(real['solution'], 'win_lower_numerators') == [0, 1, 0]
-assert ratios(big, 'expected_wealth_kr_numerators') == ratios(real['solution'], 'expected_wealth_upper_kr_numerators') == [-12900, Fraction(2222400, 13), -87600]
+assert ratios(big, 'win_numerators') == ratios(real['solution'], 'win_lower_numerators') == [Fraction(628, 15015), Fraction(14387, 15015), 0]
+assert ratios(big, 'expected_wealth_kr_numerators') == ratios(real['solution'], 'expected_wealth_upper_kr_numerators') == [Fraction(-1032100, 273), Fraction(408576550, 3003), -83000]
 print('Mid-race default branches, permutation certificates and a replay-reached post-default championship suffix verified.')

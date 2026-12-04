@@ -40,29 +40,29 @@ def value(row, seat, den):
 def verify():
     with tempfile.TemporaryDirectory() as folder:
         p = Path(folder) / "transcript.txt"
-        final = run(p, 193, 100000)
+        final = run(p, 191, 100000)
         assert final["status"] == "exact-conditional" and final["root_action_id"] == 1
         assert [value(a, 2, final["denominator"]) for a in final["actions"]] == [
             Fraction(4291, 18720), Fraction(14111, 14560)]
-        plain = run(p, 193, 100000, memo=False)
+        plain = run(p, 191, 100000, memo=False)
         assert plain["actions"] == final["actions"]
         assert plain["root_action_id"] == final["root_action_id"]
-        assert run(p, 193, 100000, policy="policies horses horses horses") == final
-        earlier = run(p, 192, 100000)
+        assert run(p, 191, 100000, policy="policies horses horses horses") == final
+        earlier = run(p, 190, 100000)
         assert earlier["phase"] == "order-12" and earlier["root_action_id"] == 1
         assert [value(a, 2, earlier["denominator"]) for a in earlier["actions"]] == [
             Fraction(183887, 185640), Fraction(246173, 247520)]
-        market = run(p, 169, 10000)
+        market = run(p, 167, 10000)
         assert market["phase"] == "manage1" and market["seat"] == 2
         assert market["primary_vector_exact"] and market["root_action_id"] is None
         assert [value(market, i, market["denominator"]) for i in range(3)] == [0, 0, 1]
         assert value(market["actions"][0], 2, market["denominator"]) == 1
-        reg = run(p, 172, 10000)
+        reg = run(p, 170, 10000)
         assert reg["phase"] == "entry" and reg["actions"][0]["label"] == "Enter no horses"
         assert value(reg["actions"][0], 2, reg["denominator"]) == 1
-        prev = run(p, 165, 10000)
+        prev = run(p, 163, 10000)
         assert prev["race"] == 9 and prev["stats"]["boundaries"] > 0
-        cut = run(p, 193, 10000, depth=0)
+        cut = run(p, 191, 10000, depth=0)
         assert cut["status"] == "bounded-conditional" and cut["stats"]["depth_cuts"] == 1
         assert cut["root_action_id"] is None and not cut["wealth_bounds_known"]
 

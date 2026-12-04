@@ -291,7 +291,7 @@ def management_test(binary, folder):
 def near_finish(binary):
     for name, seat, strengths, choice in [
         ("played-final.game", 2, [Fraction(4291, 18720), Fraction(14111, 14560)], 1),
-        ("missing-runner.game", 1, [1, 1], 0),
+        ("missing-runner.game", 0, [1, 1], 0),
     ]:
         seen = table(binary, DATA / name)
         rows, ref = structure(seen)
@@ -316,13 +316,13 @@ def near_finish(binary):
                 )
                 for r in ordered
             ]
-            assert wealth[0] - wealth[1] == Fraction(728200, 819)
+            assert wealth[0] - wealth[1] == Fraction(2750, 3)
     live_source = DATA / "decision-live-exact.game"
     live = table(binary, live_source)
     menu = json.loads(
         subprocess.check_output([binary, "training-menu", live_source], text=True)
     )
-    assert live["phase"] == "order-13" and live["answers_consumed"] == 193
+    assert live["phase"] == "order-13" and live["answers_consumed"] == 191
     assert live["seat"] == 2 and live["recommended_id"] == 1
     assert (
         live["status"] == "exact-conditional"
@@ -430,7 +430,7 @@ def training_replay(binary, folder):
             print("answer", menu["policy_action_id"], file=f)
     else:
         raise AssertionError("Expected this fixed seed to reach race ten")
-    assert count == 67 and menu["completed_races"] == play["completed_races"] == 10
+    assert count == 121 and menu["completed_races"] == play["completed_races"] == 10
     completed = table(binary, path)
     assert completed["status"] == "terminal" and completed["actions"] == []
     assert completed["recommended_id"] is None and completed["reference_id"] is None

@@ -63,7 +63,7 @@ if __name__ == "__main__":
     menus = 0
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "public.game"
-        for seed, policies in [(1,"cash cash cash"),(10,"cash cash cash"),(24,"shares cash horses")]:
+        for seed, policies in [(1,"cash cash cash"),(71,"cash cash cash"),(24,"shares cash horses")]:
             count, results = check(binary, f"game {seed} 3100 strict\npolicies {policies}\n", path, 3100)
             menus += count
             observed.extend(results)

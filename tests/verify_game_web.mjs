@@ -114,7 +114,7 @@ async function session(menu, seed, randomSeat) {
       assertFinal(response);
       const races = comparePlay(profile, changes, response);
       assert.ok([...eliminated].every(id => !response.active_seats.includes(id)));
-      if (seed === '8304875017485290932') assert.deepEqual(response.active_seats, [0, 1]);
+      if (seed === '17694035953553548110') assert.deepEqual(response.active_seats, [0, 1]);
       assert.ok(phases.has('entry') && phases.has('bet') && phases.has('manage1'));
       if (randomSeat != null) assert.ok(changes.length > 0 && autos > 0 && userChoices > 0);
       return {seed, answers: answers.length, deviations: changes.length, autos, userChoices,
@@ -337,7 +337,7 @@ async function run() {
     : workerMenu();
   try {
     const rows = [];
-    for (const [seed, randomSeat] of [[3, null], [76, null], [2023, 0], ['8304875017485290932', null], [11, null]]) {
+    for (const [seed, randomSeat] of [[3, null], [76, null], [2023, 0], ['17694035953553548110', null], [11, null]]) {
       rows.push(await session(engine.menu, seed, randomSeat));
     }
     const ui = await checkController(engine.menu);

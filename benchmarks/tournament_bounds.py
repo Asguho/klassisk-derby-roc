@@ -13,16 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def measure(binary, deep):
     source = (ROOT / 'data/decision-live-exact.game').read_text().splitlines()
-    tasks = [(165,10000),(169,10000),(170,10000),(171,10000),(172,10000),(178,10000),
-             (193,100000),(192,100000)]
+    tasks = [(163,10000),(167,10000),(168,10000),(169,10000),(170,10000),(176,10000),
+             (191,100000),(190,100000)]
     if deep:
-        tasks += [(191,1000000),(190,1000000),(189,1000000)]
+        tasks += [(189,1000000),(188,1000000),(187,1000000)]
     records = []
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder)/'input.training'
         for n, budget in tasks:
             path.write_text('\n'.join(source[:3+n])+'\n')
-            for memo in ([False,True] if n in (190,192,193) else [True]):
+            for memo in ([False,True] if n in (188,190,191) else [True]):
                 args = [binary, path, '48', str(budget)] + ([] if memo else ['no-memo'])
                 before = resource.getrusage(resource.RUSAGE_CHILDREN)
                 start = time.monotonic()
