@@ -1,0 +1,4483 @@
+{
+ "files": [
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000000-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000006-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000012-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000018-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000024-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000030-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000036-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000042-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000048-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000054-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000060-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000066-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000072-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000078-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000084-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000090-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000096-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000102-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000108-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000114-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000120-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000126-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000132-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000138-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000144-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000150-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000156-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000162-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000168-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000174-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000180-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000186-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000192-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000198-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000204-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000210-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000216-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000222-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000228-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000234-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000240-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000246-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000252-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000258-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000264-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000270-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000276-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000282-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000288-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000294-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000300-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000306-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000312-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000318-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000324-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000330-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000336-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000342-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000348-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000354-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000360-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000366-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000372-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000378-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000384-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000390-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000396-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000402-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000408-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000414-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000420-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000426-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000432-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000438-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000444-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000450-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000456-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000462-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000468-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000474-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000480-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000486-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000492-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000498-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000504-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000510-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000516-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000522-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000528-6.jsonl.gz",
+  "benchmarks/management-solver/raw-8b8cd0dbbde8a508/r1-1000000534-6.jsonl.gz"
+ ],
+ "error_lines": 0,
+ "counts": {
+  "states": 14578,
+  "explored": 0,
+  "decided": 367,
+  "train": 10427,
+  "test": 3784,
+  "frontier_vectors": 1431,
+  "frontier_trials": 2753
+ },
+ "decided_share_by_race": {
+  "2": 0.0,
+  "3": 0.001851851851851852,
+  "4": 0.0,
+  "5": 0.001851851851851852,
+  "6": 0.0049382716049382715,
+  "7": 0.0049382716049382715,
+  "8": 0.024074074074074074,
+  "9": 0.030864197530864196,
+  "10": 0.15822002472187885
+ },
+ "horse_order": {
+  "order": [
+   2,
+   0,
+   3,
+   4,
+   1,
+   9,
+   8,
+   5,
+   7,
+   6,
+   14,
+   12,
+   13,
+   10,
+   11,
+   19,
+   15,
+   17,
+   16,
+   18
+  ],
+  "names": [
+   "Figaro",
+   "Caruso",
+   "Rigoletto",
+   "Isolde",
+   "Tristan",
+   "Rusch",
+   "Comet",
+   "Orkan",
+   "Vitesse",
+   "Rapid",
+   "Rose Room",
+   "Solitude",
+   "Sweet Sue",
+   "Avalon",
+   "Whispering",
+   "Pollux",
+   "Cassiopeja",
+   "Aldebaran",
+   "Castor",
+   "Rigel"
+  ],
+  "inventory": false,
+  "by_age": {
+   "2": {
+    "order": [
+     2,
+     0,
+     3,
+     4,
+     1
+    ],
+    "score_pp": {
+     "Caruso": -0.18409694801019183,
+     "Tristan": -2.535994969631234,
+     "Figaro": 4.5259063414258325,
+     "Rigoletto": -0.9677330447944302,
+     "Isolde": -0.8380813789899766
+    }
+   },
+   "3": {
+    "order": [
+     9,
+     8,
+     5,
+     7,
+     6
+    ],
+    "score_pp": {
+     "Orkan": -0.4032663139305658,
+     "Rapid": -2.0092373914610895,
+     "Vitesse": -0.18940860732659567,
+     "Comet": 0.5248229490689132,
+     "Rusch": 2.0770893636493373
+    }
+   },
+   "4": {
+    "order": [
+     14,
+     12,
+     13,
+     10,
+     11
+    ],
+    "score_pp": {
+     "Avalon": -1.020972236617197,
+     "Whispering": -5.635202085923408,
+     "Solitude": 3.162336638517903,
+     "Sweet Sue": -0.08204703872125685,
+     "Rose Room": 3.575884722743959
+    }
+   },
+   "5": {
+    "order": [
+     19,
+     15,
+     17,
+     16,
+     18
+    ],
+    "score_pp": {
+     "Cassiopeja": 0.34042035515559005,
+     "Castor": -0.5254357202515971,
+     "Aldebaran": 0.10000929201271405,
+     "Rigel": -0.7490683956218599,
+     "Pollux": 0.834074468705153
+    }
+   }
+  },
+  "pairs": [
+   {
+    "a": "Caruso",
+    "b": "Tristan",
+    "gain_pp": 1.827388342108412,
+    "lo": 1.4100609756097562,
+    "hi": 2.2562196223828512,
+    "n": 8357,
+    "games": 121
+   },
+   {
+    "a": "Caruso",
+    "b": "Figaro",
+    "gain_pp": -3.6512718169895075,
+    "lo": -4.098504649574446,
+    "hi": -3.2147195229681977,
+    "n": 9912,
+    "games": 131
+   },
+   {
+    "a": "Caruso",
+    "b": "Rigoletto",
+    "gain_pp": 0.5326413839366927,
+    "lo": 0.2539161933626066,
+    "hi": 0.8433256424598367,
+    "n": 10994,
+    "games": 142
+   },
+   {
+    "a": "Caruso",
+    "b": "Isolde",
+    "gain_pp": 0.5548542989036354,
+    "lo": 0.14753788989212008,
+    "hi": 0.9591561240815359,
+    "n": 8665,
+    "games": 118
+   },
+   {
+    "a": "Tristan",
+    "b": "Figaro",
+    "gain_pp": -5.76001762252731,
+    "lo": -6.342933255984367,
+    "hi": -5.175955829147868,
+    "n": 11290,
+    "games": 136
+   },
+   {
+    "a": "Tristan",
+    "b": "Rigoletto",
+    "gain_pp": -1.1856223083991662,
+    "lo": -1.5345778182435255,
+    "hi": -0.8934316909255029,
+    "n": 12152,
+    "games": 149
+   },
+   {
+    "a": "Tristan",
+    "b": "Isolde",
+    "gain_pp": -1.370951605490047,
+    "lo": -1.7313041408679983,
+    "hi": -1.0262441817828065,
+    "n": 10516,
+    "games": 135
+   },
+   {
+    "a": "Figaro",
+    "b": "Rigoletto",
+    "gain_pp": 4.59067358046242,
+    "lo": 4.212915480576021,
+    "hi": 4.9886855820022635,
+    "n": 15181,
+    "games": 166
+   },
+   {
+    "a": "Figaro",
+    "b": "Isolde",
+    "gain_pp": 4.101662345724092,
+    "lo": 3.624968672887107,
+    "hi": 4.635918052314275,
+    "n": 13693,
+    "games": 156
+   },
+   {
+    "a": "Rigoletto",
+    "b": "Isolde",
+    "gain_pp": 0.06676047682222569,
+    "lo": -0.2985717803496676,
+    "hi": 0.46501145226016505,
+    "n": 12814,
+    "games": 149
+   },
+   {
+    "a": "Orkan",
+    "b": "Rapid",
+    "gain_pp": 1.1531880897520297,
+    "lo": 0.6824235438157757,
+    "hi": 1.6125801282051282,
+    "n": 3038,
+    "games": 328
+   },
+   {
+    "a": "Orkan",
+    "b": "Vitesse",
+    "gain_pp": -0.264709857831667,
+    "lo": -0.8813028064086382,
+    "hi": 0.32360936130587203,
+    "n": 4701,
+    "games": 336
+   },
+   {
+    "a": "Orkan",
+    "b": "Comet",
+    "gain_pp": -0.7293154761904762,
+    "lo": -1.4338621619152048,
+    "hi": -0.06474247685185185,
+    "n": 5250,
+    "games": 349
+   },
+   {
+    "a": "Orkan",
+    "b": "Rusch",
+    "gain_pp": -1.7722280114521496,
+    "lo": -2.336278200561313,
+    "hi": -1.2293395629610568,
+    "n": 7917,
+    "games": 352
+   },
+   {
+    "a": "Rapid",
+    "b": "Vitesse",
+    "gain_pp": -1.32285609562149,
+    "lo": -1.696328354342946,
+    "hi": -0.9935336892488953,
+    "n": 6707,
+    "games": 395
+   },
+   {
+    "a": "Rapid",
+    "b": "Comet",
+    "gain_pp": -1.993788903198111,
+    "lo": -2.4754205900138215,
+    "hi": -1.5455619819968167,
+    "n": 6212,
+    "games": 395
+   },
+   {
+    "a": "Rapid",
+    "b": "Rusch",
+    "gain_pp": -3.567116477272727,
+    "lo": -4.1011084651584735,
+    "hi": -3.0412001246128533,
+    "n": 6820,
+    "games": 395
+   },
+   {
+    "a": "Vitesse",
+    "b": "Comet",
+    "gain_pp": -0.6185649563150258,
+    "lo": -0.942600850310139,
+    "hi": -0.2941300464674728,
+    "n": 10797,
+    "games": 395
+   },
+   {
+    "a": "Vitesse",
+    "b": "Rusch",
+    "gain_pp": -1.7266354264445138,
+    "lo": -2.129722210709549,
+    "hi": -1.3047647890167577,
+    "n": 12784,
+    "games": 395
+   },
+   {
+    "a": "Comet",
+    "b": "Rusch",
+    "gain_pp": -1.2423775394279604,
+    "lo": -1.3938822653370195,
+    "hi": -1.099992821396341,
+    "n": 24940,
+    "games": 395
+   },
+   {
+    "a": "Avalon",
+    "b": "Whispering",
+    "gain_pp": 3.8612987495627844,
+    "lo": 3.646304496906735,
+    "hi": 4.0909123521983695,
+    "n": 8577,
+    "games": 395
+   },
+   {
+    "a": "Avalon",
+    "b": "Solitude",
+    "gain_pp": -3.4195129387686443,
+    "lo": -3.666362075353397,
+    "hi": -3.1659862530134313,
+    "n": 8917,
+    "games": 395
+   },
+   {
+    "a": "Avalon",
+    "b": "Sweet Sue",
+    "gain_pp": -0.7853769870117282,
+    "lo": -0.9997067893884549,
+    "hi": -0.5630450581395349,
+    "n": 10317,
+    "games": 395
+   },
+   {
+    "a": "Avalon",
+    "b": "Rose Room",
+    "gain_pp": -3.7402977702511992,
+    "lo": -4.045024814458301,
+    "hi": -3.421608829482206,
+    "n": 11810,
+    "games": 395
+   },
+   {
+    "a": "Whispering",
+    "b": "Solitude",
+    "gain_pp": -7.259736566346953,
+    "lo": -7.480315669663439,
+    "hi": -7.0313354074047085,
+    "n": 13241,
+    "games": 395
+   },
+   {
+    "a": "Whispering",
+    "b": "Sweet Sue",
+    "gain_pp": -4.21292567878509,
+    "lo": -4.419428213332421,
+    "hi": -3.995477108631441,
+    "n": 15211,
+    "games": 395
+   },
+   {
+    "a": "Whispering",
+    "b": "Rose Room",
+    "gain_pp": -7.206847348998808,
+    "lo": -7.485331585579315,
+    "hi": -6.92698191282205,
+    "n": 16214,
+    "games": 395
+   },
+   {
+    "a": "Solitude",
+    "b": "Sweet Sue",
+    "gain_pp": 2.6043966947574484,
+    "lo": 2.49716592633722,
+    "hi": 2.72700507081133,
+    "n": 20944,
+    "games": 395
+   },
+   {
+    "a": "Solitude",
+    "b": "Rose Room",
+    "gain_pp": -0.6342996458014323,
+    "lo": -0.7874558080808082,
+    "hi": -0.47357511631310567,
+    "n": 21551,
+    "games": 395
+   },
+   {
+    "a": "Sweet Sue",
+    "b": "Rose Room",
+    "gain_pp": -2.7220941259243965,
+    "lo": -2.8280155504030677,
+    "hi": -2.618374677353353,
+    "n": 43587,
+    "games": 395
+   },
+   {
+    "a": "Cassiopeja",
+    "b": "Castor",
+    "gain_pp": 0.6907072085096958,
+    "lo": 0.6194448139982768,
+    "hi": 0.7600334202248861,
+    "n": 40636,
+    "games": 381
+   },
+   {
+    "a": "Cassiopeja",
+    "b": "Aldebaran",
+    "gain_pp": 0.19691056597969855,
+    "lo": 0.05971483755361025,
+    "hi": 0.34182567837713834,
+    "n": 32510,
+    "games": 372
+   },
+   {
+    "a": "Cassiopeja",
+    "b": "Rigel",
+    "gain_pp": 0.8761727160873577,
+    "lo": 0.7446720000294187,
+    "hi": 1.0150848432001975,
+    "n": 32510,
+    "games": 372
+   },
+   {
+    "a": "Cassiopeja",
+    "b": "Pollux",
+    "gain_pp": -0.40210906995439183,
+    "lo": -0.47434064212518123,
+    "hi": -0.3355612692532657,
+    "n": 40636,
+    "games": 381
+   },
+   {
+    "a": "Castor",
+    "b": "Aldebaran",
+    "gain_pp": -0.4987407720701323,
+    "lo": -0.6452023531120078,
+    "hi": -0.3390101205455619,
+    "n": 32510,
+    "games": 372
+   },
+   {
+    "a": "Castor",
+    "b": "Rigel",
+    "gain_pp": 0.1805213780375269,
+    "lo": 0.036881963020664925,
+    "hi": 0.32175216443377147,
+    "n": 32510,
+    "games": 372
+   },
+   {
+    "a": "Castor",
+    "b": "Pollux",
+    "gain_pp": -1.0928162784640876,
+    "lo": -1.1522895975584522,
+    "hi": -1.0297585927818103,
+    "n": 40636,
+    "games": 381
+   },
+   {
+    "a": "Aldebaran",
+    "b": "Rigel",
+    "gain_pp": 0.6792621501076592,
+    "lo": 0.6037895505919542,
+    "hi": 0.7541433721618339,
+    "n": 32510,
+    "games": 372
+   },
+   {
+    "a": "Aldebaran",
+    "b": "Pollux",
+    "gain_pp": -0.5810551881472368,
+    "lo": -0.7178983881688269,
+    "hi": -0.4430866264496255,
+    "n": 32510,
+    "games": 372
+   },
+   {
+    "a": "Rigel",
+    "b": "Pollux",
+    "gain_pp": -1.2603173382548958,
+    "lo": -1.394976188976047,
+    "hi": -1.136206099815157,
+    "n": 32510,
+    "games": 372
+   }
+  ]
+ },
+ "macros": [
+  "bank",
+  "bond",
+  "borrow_company",
+  "borrow_h",
+  "company",
+  "fee_company",
+  "h3",
+  "h4",
+  "pass",
+  "repay",
+  "sell_idle",
+  "sell_share",
+  "share_control",
+  "share_reserve",
+  "winner"
+ ],
+ "features": [
+  "agency",
+  "bank",
+  "bank_3yo",
+  "bank_4yo",
+  "bank_winners",
+  "bond_face",
+  "cash",
+  "cash_after_fee",
+  "debt",
+  "debt_row",
+  "entry_cost",
+  "gap",
+  "insurer",
+  "jockeysvc",
+  "maiden_eligible",
+  "max_rival_race10_eligible",
+  "max_rival_shares",
+  "next_rate_bp",
+  "order_pos",
+  "pot",
+  "race",
+  "race10_eligible",
+  "rank",
+  "remaining_stakes",
+  "rival_debt",
+  "rival_horses",
+  "seat",
+  "share_lead",
+  "shares",
+  "sound_3yo",
+  "sound_4yo",
+  "stable",
+  "trainer"
+ ],
+ "cv": {
+  "folds": 5,
+  "min_leaf": 400,
+  "configs": [
+   {
+    "depth": null,
+    "prune_pp": null,
+    "mean": 0.0,
+    "se": 0.0,
+    "se_vs_best": 0.17145983245249607,
+    "n": 10427
+   },
+   {
+    "depth": 0,
+    "prune_pp": 0.5,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 0,
+    "prune_pp": 0.25,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 0,
+    "prune_pp": 0.1,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 0,
+    "prune_pp": 0.05,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 0,
+    "prune_pp": 0.0,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 1,
+    "prune_pp": 0.5,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 1,
+    "prune_pp": 0.25,
+    "mean": 5.653704025606598,
+    "se": 0.16999750919796588,
+    "se_vs_best": 0.06995555831498251,
+    "n": 10427
+   },
+   {
+    "depth": 1,
+    "prune_pp": 0.1,
+    "mean": 5.811010477606215,
+    "se": 0.17041030215091393,
+    "se_vs_best": 0.06878218261807945,
+    "n": 10427
+   },
+   {
+    "depth": 1,
+    "prune_pp": 0.05,
+    "mean": 5.841130598446341,
+    "se": 0.17005098276484865,
+    "se_vs_best": 0.06774643425254095,
+    "n": 10427
+   },
+   {
+    "depth": 1,
+    "prune_pp": 0.0,
+    "mean": 5.841130598446341,
+    "se": 0.17005098276484865,
+    "se_vs_best": 0.06774643425254095,
+    "n": 10427
+   },
+   {
+    "depth": 2,
+    "prune_pp": 0.5,
+    "mean": 5.771000167833509,
+    "se": 0.16861827819967057,
+    "se_vs_best": 0.06673848709136207,
+    "n": 10427
+   },
+   {
+    "depth": 2,
+    "prune_pp": 0.25,
+    "mean": 5.892979164668649,
+    "se": 0.16398743281295813,
+    "se_vs_best": 0.060095453704991156,
+    "n": 10427
+   },
+   {
+    "depth": 2,
+    "prune_pp": 0.1,
+    "mean": 5.892979164668649,
+    "se": 0.16398743281295813,
+    "se_vs_best": 0.060095453704991156,
+    "n": 10427
+   },
+   {
+    "depth": 2,
+    "prune_pp": 0.05,
+    "mean": 5.891405725520284,
+    "se": 0.16747033108488246,
+    "se_vs_best": 0.05176272312896694,
+    "n": 10427
+   },
+   {
+    "depth": 2,
+    "prune_pp": 0.0,
+    "mean": 5.867541898436751,
+    "se": 0.16963419367536992,
+    "se_vs_best": 0.050792402205258116,
+    "n": 10427
+   },
+   {
+    "depth": 3,
+    "prune_pp": 0.5,
+    "mean": 5.834087585115565,
+    "se": 0.16697085863770092,
+    "se_vs_best": 0.06378527305540749,
+    "n": 10427
+   },
+   {
+    "depth": 3,
+    "prune_pp": 0.25,
+    "mean": 6.000834672005371,
+    "se": 0.16495920213293241,
+    "se_vs_best": 0.051542595943222934,
+    "n": 10427
+   },
+   {
+    "depth": 3,
+    "prune_pp": 0.1,
+    "mean": 6.030917330008632,
+    "se": 0.16309233049709562,
+    "se_vs_best": 0.041563201663245536,
+    "n": 10427
+   },
+   {
+    "depth": 3,
+    "prune_pp": 0.05,
+    "mean": 6.041144684473003,
+    "se": 0.17145983245249607,
+    "se_vs_best": 0.0,
+    "n": 10427
+   },
+   {
+    "depth": 3,
+    "prune_pp": 0.0,
+    "mean": 6.041144684473003,
+    "se": 0.17119578630689314,
+    "se_vs_best": 0.00580211252605901,
+    "n": 10427
+   }
+  ],
+  "selected": {
+   "depth": 3,
+   "prune_pp": 0.25
+  },
+  "selected_oof_gain_pp": {
+   "estimate": 6.000834672005371,
+   "lo": 5.705144373979053,
+   "hi": 6.324933459389151,
+   "n": 10427,
+   "clusters": 395
+  }
+ },
+ "rules": {
+  "feature": "race",
+  "threshold": 7,
+  "le": {
+   "list": [
+    "borrow_company",
+    "borrow_h",
+    "fee_company"
+   ]
+  },
+  "gt": {
+   "feature": "race",
+   "threshold": 8,
+   "le": {
+    "list": [
+     "borrow_h",
+     "h4",
+     "borrow_company"
+    ]
+   },
+   "gt": {
+    "list": [
+     "winner",
+     "borrow_company",
+     "sell_share"
+    ]
+   }
+  }
+ },
+ "leaves": [
+  {
+   "path": [
+    [
+     "race",
+     "<=",
+     7
+    ]
+   ],
+   "list": [
+    "borrow_company",
+    "borrow_h",
+    "fee_company",
+    "checklist"
+   ],
+   "train_states": 7098,
+   "train_gain_pp": 7.745359608340378,
+   "test_gain_pp": {
+    "estimate": 7.297626201923077,
+    "lo": 6.650563801079414,
+    "hi": 7.921959199384141,
+    "n": 2600,
+    "clusters": 145
+   }
+  },
+  {
+   "path": [
+    [
+     "race",
+     ">",
+     7
+    ],
+    [
+     "race",
+     "<=",
+     8
+    ]
+   ],
+   "list": [
+    "borrow_h",
+    "h4",
+    "borrow_company",
+    "checklist"
+   ],
+   "train_states": 1162,
+   "train_gain_pp": 3.6282406411359727,
+   "test_gain_pp": {
+    "estimate": 3.4149388424821003,
+    "lo": 2.3036619928400954,
+    "hi": 4.554161658653846,
+    "n": 419,
+    "clusters": 143
+   }
+  },
+  {
+   "path": [
+    [
+     "race",
+     ">",
+     7
+    ],
+    [
+     "race",
+     ">",
+     8
+    ]
+   ],
+   "list": [
+    "winner",
+    "borrow_company",
+    "sell_share",
+    "checklist"
+   ],
+   "train_states": 2167,
+   "train_gain_pp": 1.8465909090909092,
+   "test_gain_pp": {
+    "estimate": 2.0557598039215685,
+    "lo": 1.1672061752988048,
+    "hi": 2.898609314359638,
+    "n": 765,
+    "clusters": 142
+   }
+  }
+ ],
+ "heldout": {
+  "states": 3784,
+  "mean_gain_pp_by_game": {
+   "estimate": 5.807966107293869,
+   "lo": 5.263789218958611,
+   "hi": 6.357570988481115,
+   "n": 3784,
+   "clusters": 145
+  },
+  "mean_gain_pp_by_perm": {
+   "estimate": 5.807966107293869,
+   "lo": 5.315277461257977,
+   "hi": 6.313553740779768,
+   "n": 3784,
+   "clusters": 15
+  },
+  "online": {
+   "states": 946,
+   "online_best_c_gain_pp": {
+    "estimate": 15.495342230443974,
+    "lo": 13.850911458333334,
+    "hi": 17.220086133629707,
+    "n": 946,
+    "clusters": 145
+   },
+   "fitted_gain_pp": {
+    "estimate": 6.136033298097251,
+    "lo": 5.367203878406708,
+    "hi": 7.009060155412647,
+    "n": 946,
+    "clusters": 145
+   },
+   "retention": {
+    "estimate": 0.395992112135586,
+    "lo": 0.34783071245719605,
+    "hi": 0.4477096309463227,
+    "n": 946,
+    "clusters": 145
+   },
+   "regret_pp": {
+    "mean": {
+     "estimate": 9.359308932346723,
+     "lo": 8.03014274894626,
+     "hi": 10.88115985576923,
+     "n": 946,
+     "clusters": 145
+    },
+    "same_block_states": 179,
+    "same_block_note": "quantiles over states whose fitted successor C also played (best, policy, checklist or pass), regret = C(best) - C(fitted); a selected subset",
+    "same_block_p50": 0.0,
+    "same_block_p90": 32.6171875,
+    "same_block_share_le_1pp": 0.7094972067039106
+   }
+  }
+ },
+ "gate_heldout_gain_positive": true,
+ "tables": {
+  "race_x_macro": [
+   {
+    "group": 2,
+    "macro": "bond",
+    "mean_gain_pp": -1.2369791666666667,
+    "se_pp": 2.0564202871303885,
+    "p": 0.5474932948311875,
+    "applicable": 0.010126582278481013,
+    "best_share": 0.0,
+    "n": 12,
+    "q": 0.6456288854141361
+   },
+   {
+    "group": 2,
+    "macro": "borrow_company",
+    "mean_gain_pp": 17.338194969742815,
+    "se_pp": 0.3774750077277799,
+    "p": 0.0,
+    "applicable": 0.5578059071729958,
+    "best_share": 0.3780590717299578,
+    "n": 661,
+    "q": 0.0
+   },
+   {
+    "group": 2,
+    "macro": "borrow_h",
+    "mean_gain_pp": 2.094439338235294,
+    "se_pp": 0.3904465498162707,
+    "p": 8.130190348102206e-08,
+    "applicable": 0.2869198312236287,
+    "best_share": 0.18143459915611815,
+    "n": 340,
+    "q": 1.693789655854626e-07
+   },
+   {
+    "group": 2,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.13544303797468354,
+    "n": 1185,
+    "q": 1.0
+   },
+   {
+    "group": 2,
+    "macro": "company",
+    "mean_gain_pp": 16.03110259433962,
+    "se_pp": 0.38757778198339554,
+    "p": 0.0,
+    "applicable": 0.4472573839662447,
+    "best_share": 0.1109704641350211,
+    "n": 530,
+    "q": 0.0
+   },
+   {
+    "group": 2,
+    "macro": "fee_company",
+    "mean_gain_pp": 13.156692216981131,
+    "se_pp": 0.3274467923246455,
+    "p": 0.0,
+    "applicable": 0.4472573839662447,
+    "best_share": 0.028270042194092827,
+    "n": 530,
+    "q": 0.0
+   },
+   {
+    "group": 2,
+    "macro": "h3",
+    "mean_gain_pp": 3.636443309294872,
+    "se_pp": 0.21615341052525525,
+    "p": 1.6434140134345735e-63,
+    "applicable": 0.5265822784810127,
+    "best_share": 0.01350210970464135,
+    "n": 624,
+    "q": 1.2083926569371864e-62
+   },
+   {
+    "group": 2,
+    "macro": "h4",
+    "mean_gain_pp": 6.437661082474227,
+    "se_pp": 0.2849179237851603,
+    "p": 4.876140435203422e-113,
+    "applicable": 0.4092827004219409,
+    "best_share": 0.007594936708860759,
+    "n": 485,
+    "q": 7.618969430005347e-112
+   },
+   {
+    "group": 2,
+    "macro": "pass",
+    "mean_gain_pp": 1.7774261603375527,
+    "se_pp": 0.14996244461268768,
+    "p": 2.0892693230932568e-32,
+    "applicable": 1.0,
+    "best_share": 0.13839662447257384,
+    "n": 1185,
+    "q": 1.0881611057777378e-31
+   },
+   {
+    "group": 2,
+    "macro": "repay",
+    "mean_gain_pp": 0.6923272357723578,
+    "se_pp": 0.18229292792907792,
+    "p": 0.00014593709879051058,
+    "applicable": 0.5189873417721519,
+    "best_share": 0.004641350210970464,
+    "n": 615,
+    "q": 0.00023387355575402337
+   },
+   {
+    "group": 2,
+    "macro": "share_control",
+    "mean_gain_pp": 5.015477594339623,
+    "se_pp": 0.3118770330772896,
+    "p": 3.434671334670115e-58,
+    "applicable": 0.4472573839662447,
+    "best_share": 0.0008438818565400844,
+    "n": 530,
+    "q": 2.1466695841688217e-57
+   },
+   {
+    "group": 2,
+    "macro": "share_reserve",
+    "mean_gain_pp": 5.163834951456311,
+    "se_pp": 0.31561500519434027,
+    "p": 3.620244971285682e-60,
+    "applicable": 0.4345991561181435,
+    "best_share": 0.0008438818565400844,
+    "n": 515,
+    "q": 2.3817401126879483e-59
+   },
+   {
+    "group": 3,
+    "macro": "bank",
+    "mean_gain_pp": -1.328125,
+    "se_pp": 1.0742927446349126,
+    "p": 0.21635506796674778,
+    "applicable": 0.025380710659898477,
+    "best_share": 0.0,
+    "n": 30,
+    "q": 0.267766173226173
+   },
+   {
+    "group": 3,
+    "macro": "bond",
+    "mean_gain_pp": -0.08370535714285714,
+    "se_pp": 0.946313608335493,
+    "p": 0.9295157317579325,
+    "applicable": 0.03553299492385787,
+    "best_share": 0.0,
+    "n": 42,
+    "q": 1.0
+   },
+   {
+    "group": 3,
+    "macro": "borrow_company",
+    "mean_gain_pp": 12.685611548013245,
+    "se_pp": 0.5875322776079844,
+    "p": 2.1662077149528323e-103,
+    "applicable": 0.5109983079526227,
+    "best_share": 0.2876480541455161,
+    "n": 604,
+    "q": 2.7077596436910404e-102
+   },
+   {
+    "group": 3,
+    "macro": "borrow_h",
+    "mean_gain_pp": 4.276270604395604,
+    "se_pp": 0.6068384348443472,
+    "p": 1.8307586587413093e-12,
+    "applicable": 0.3849407783417936,
+    "best_share": 0.233502538071066,
+    "n": 455,
+    "q": 5.085440718725859e-12
+   },
+   {
+    "group": 3,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.1271150592216582,
+    "n": 1182,
+    "q": 1.0
+   },
+   {
+    "group": 3,
+    "macro": "company",
+    "mean_gain_pp": 12.089323906844106,
+    "se_pp": 0.506080608795517,
+    "p": 4.068246503977725e-126,
+    "applicable": 0.4450084602368866,
+    "best_share": 0.1065989847715736,
+    "n": 526,
+    "q": 8.475513549953594e-125
+   },
+   {
+    "group": 3,
+    "macro": "fee_company",
+    "mean_gain_pp": 9.522041349809886,
+    "se_pp": 0.4553412168305109,
+    "p": 4.17447043741052e-97,
+    "applicable": 0.4450084602368866,
+    "best_share": 0.02707275803722504,
+    "n": 526,
+    "q": 4.348406705635959e-96
+   },
+   {
+    "group": 3,
+    "macro": "h3",
+    "mean_gain_pp": 3.380036157024793,
+    "se_pp": 0.5892190572754474,
+    "p": 9.667141105590332e-09,
+    "applicable": 0.20473773265651438,
+    "best_share": 0.023265651438240272,
+    "n": 242,
+    "q": 2.1199870845592832e-08
+   },
+   {
+    "group": 3,
+    "macro": "h4",
+    "mean_gain_pp": 5.7675119173728815,
+    "se_pp": 0.2709927974862164,
+    "p": 1.6351861600981627e-100,
+    "applicable": 0.3993231810490694,
+    "best_share": 0.04060913705583756,
+    "n": 472,
+    "q": 1.8581660910206395e-99
+   },
+   {
+    "group": 3,
+    "macro": "pass",
+    "mean_gain_pp": 0.5941994500846024,
+    "se_pp": 0.17211582446386575,
+    "p": 0.000555781615014101,
+    "applicable": 1.0,
+    "best_share": 0.1343062605752961,
+    "n": 1182,
+    "q": 0.0008270559747233647
+   },
+   {
+    "group": 3,
+    "macro": "repay",
+    "mean_gain_pp": 0.09228067660550458,
+    "se_pp": 0.33148861076224545,
+    "p": 0.7807186396454052,
+    "applicable": 0.3688663282571912,
+    "best_share": 0.011421319796954314,
+    "n": 436,
+    "q": 0.8953195408777583
+   },
+   {
+    "group": 3,
+    "macro": "sell_share",
+    "mean_gain_pp": 5.46875,
+    "se_pp": null,
+    "p": 1.0,
+    "applicable": 0.0008460236886632825,
+    "best_share": 0.0,
+    "n": 1,
+    "q": 1.0
+   },
+   {
+    "group": 3,
+    "macro": "share_control",
+    "mean_gain_pp": 3.2361778846153846,
+    "se_pp": 0.36661424525851916,
+    "p": 1.073271568605722e-18,
+    "applicable": 0.43993231810490696,
+    "best_share": 0.004441624365482234,
+    "n": 520,
+    "q": 3.72663739099209e-18
+   },
+   {
+    "group": 3,
+    "macro": "share_reserve",
+    "mean_gain_pp": 3.2987790135396517,
+    "se_pp": 0.36740253142813306,
+    "p": 2.741073752459472e-19,
+    "applicable": 0.4373942470389171,
+    "best_share": 0.004018612521150592,
+    "n": 517,
+    "q": 9.789549115926684e-19
+   },
+   {
+    "group": 3,
+    "macro": "winner",
+    "mean_gain_pp": -4.096283783783784,
+    "se_pp": 3.0353284896506283,
+    "p": 0.1771650010848617,
+    "applicable": 0.031302876480541454,
+    "best_share": 0.0,
+    "n": 37,
+    "q": 0.22830541376915167
+   },
+   {
+    "group": 4,
+    "macro": "bank",
+    "mean_gain_pp": -6.010142543859649,
+    "se_pp": 0.9224976202662072,
+    "p": 7.265263400220255e-11,
+    "applicable": 0.04810126582278481,
+    "best_share": 0.0,
+    "n": 57,
+    "q": 1.8163158500550636e-10
+   },
+   {
+    "group": 4,
+    "macro": "bond",
+    "mean_gain_pp": -2.8990963855421685,
+    "se_pp": 0.5361215912666243,
+    "p": 6.389798145594261e-08,
+    "applicable": 0.070042194092827,
+    "best_share": 0.0,
+    "n": 83,
+    "q": 1.353770793558106e-07
+   },
+   {
+    "group": 4,
+    "macro": "borrow_company",
+    "mean_gain_pp": 9.075989208633093,
+    "se_pp": 0.3902582237716662,
+    "p": 1.2263822996273946e-119,
+    "applicable": 0.5864978902953587,
+    "best_share": 0.3105485232067511,
+    "n": 695,
+    "q": 2.189968392191776e-118
+   },
+   {
+    "group": 4,
+    "macro": "borrow_h",
+    "mean_gain_pp": 8.18668780940594,
+    "se_pp": 0.7633347636590424,
+    "p": 7.777247032217746e-27,
+    "applicable": 0.3409282700421941,
+    "best_share": 0.25569620253164554,
+    "n": 404,
+    "q": 3.739061073181609e-26
+   },
+   {
+    "group": 4,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.09831223628691983,
+    "n": 1185,
+    "q": 1.0
+   },
+   {
+    "group": 4,
+    "macro": "company",
+    "mean_gain_pp": 8.265598695286196,
+    "se_pp": 0.36880070721472713,
+    "p": 2.9994727404249108e-111,
+    "applicable": 0.5012658227848101,
+    "best_share": 0.12644163150492263,
+    "n": 594,
+    "q": 4.165934361701265e-110
+   },
+   {
+    "group": 4,
+    "macro": "fee_company",
+    "mean_gain_pp": 5.708780513468014,
+    "se_pp": 0.32293532127670205,
+    "p": 6.219421524690901e-70,
+    "applicable": 0.5012658227848101,
+    "best_share": 0.022644163150492263,
+    "n": 594,
+    "q": 4.858923066164767e-69
+   },
+   {
+    "group": 4,
+    "macro": "h3",
+    "mean_gain_pp": 3.98929625984252,
+    "se_pp": 0.5722143863008753,
+    "p": 3.1317568151071672e-12,
+    "applicable": 0.10717299578059072,
+    "best_share": 0.024894514767932488,
+    "n": 127,
+    "q": 8.329140465710551e-12
+   },
+   {
+    "group": 4,
+    "macro": "h4",
+    "mean_gain_pp": 5.038006756756757,
+    "se_pp": 0.33463698826486776,
+    "p": 3.1942176205729073e-51,
+    "applicable": 0.31223628691983124,
+    "best_share": 0.06160337552742616,
+    "n": 370,
+    "q": 1.9013200122457783e-50
+   },
+   {
+    "group": 4,
+    "macro": "pass",
+    "mean_gain_pp": -0.6431302742616034,
+    "se_pp": 0.14223705059809433,
+    "p": 6.1391844339371295e-06,
+    "applicable": 1.0,
+    "best_share": 0.08551336146272856,
+    "n": 1185,
+    "q": 1.0962829346316302e-05
+   },
+   {
+    "group": 4,
+    "macro": "repay",
+    "mean_gain_pp": -1.6873873197115385,
+    "se_pp": 0.26293233305541114,
+    "p": 1.3846439093754687e-10,
+    "applicable": 0.3510548523206751,
+    "best_share": 0.002531645569620253,
+    "n": 416,
+    "q": 3.2656695975836523e-10
+   },
+   {
+    "group": 4,
+    "macro": "sell_share",
+    "mean_gain_pp": -1.71875,
+    "se_pp": 1.3395647030845506,
+    "p": 0.19946893473410027,
+    "applicable": 0.004219409282700422,
+    "best_share": 0.0,
+    "n": 5,
+    "q": 0.24953290030719694
+   },
+   {
+    "group": 4,
+    "macro": "share_control",
+    "mean_gain_pp": 1.025301684881603,
+    "se_pp": 0.2674803986428616,
+    "p": 0.0001264950707935706,
+    "applicable": 0.46329113924050636,
+    "best_share": 0.002109704641350211,
+    "n": 549,
+    "q": 0.000208051103278899
+   },
+   {
+    "group": 4,
+    "macro": "share_reserve",
+    "mean_gain_pp": 1.0895307055749128,
+    "se_pp": 0.2581122850118047,
+    "p": 2.4305898203790447e-05,
+    "applicable": 0.48438818565400843,
+    "best_share": 0.002953586497890295,
+    "n": 574,
+    "q": 4.1619688705120625e-05
+   },
+   {
+    "group": 4,
+    "macro": "winner",
+    "mean_gain_pp": -1.5625,
+    "se_pp": 1.1742749900599847,
+    "p": 0.18331794355691333,
+    "applicable": 0.0540084388185654,
+    "best_share": 0.006751054852320675,
+    "n": 64,
+    "q": 0.23382390759810373
+   },
+   {
+    "group": 5,
+    "macro": "bank",
+    "mean_gain_pp": -5.20355504587156,
+    "se_pp": 0.5187595008251753,
+    "p": 1.1164731109116347e-23,
+    "applicable": 0.09206081081081081,
+    "best_share": 0.0,
+    "n": 109,
+    "q": 5.1688569949612716e-23
+   },
+   {
+    "group": 5,
+    "macro": "bond",
+    "mean_gain_pp": -3.034375,
+    "se_pp": 0.35585124936575696,
+    "p": 1.5007740372464805e-17,
+    "applicable": 0.21114864864864866,
+    "best_share": 0.0033783783783783786,
+    "n": 250,
+    "q": 4.9367567014686857e-17
+   },
+   {
+    "group": 5,
+    "macro": "borrow_company",
+    "mean_gain_pp": 8.361581920903955,
+    "se_pp": 0.2797087096468227,
+    "p": 2.3625257338076874e-196,
+    "applicable": 0.7474662162162162,
+    "best_share": 0.3927364864864865,
+    "n": 885,
+    "q": 7.382892918149023e-195
+   },
+   {
+    "group": 5,
+    "macro": "borrow_h",
+    "mean_gain_pp": 10.045498084291188,
+    "se_pp": 1.0821156641294953,
+    "p": 1.6446063144171158e-20,
+    "applicable": 0.2204391891891892,
+    "best_share": 0.1554054054054054,
+    "n": 261,
+    "q": 6.424243415691858e-20
+   },
+   {
+    "group": 5,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.0653153153153153,
+    "n": 1184,
+    "q": 1.0
+   },
+   {
+    "group": 5,
+    "macro": "company",
+    "mean_gain_pp": 6.755658677944862,
+    "se_pp": 0.2663261797571518,
+    "p": 5.969173592699449e-142,
+    "applicable": 0.6739864864864865,
+    "best_share": 0.1866554054054054,
+    "n": 798,
+    "q": 1.4922933981748624e-140
+   },
+   {
+    "group": 5,
+    "macro": "fee_company",
+    "mean_gain_pp": 4.417293233082707,
+    "se_pp": 0.2454895714083794,
+    "p": 2.178430123329159e-72,
+    "applicable": 0.6739864864864865,
+    "best_share": 0.048986486486486486,
+    "n": 798,
+    "q": 1.8153584361076323e-71
+   },
+   {
+    "group": 5,
+    "macro": "h3",
+    "mean_gain_pp": 2.104779411764706,
+    "se_pp": 0.551196035982991,
+    "p": 0.00013422871745905228,
+    "applicable": 0.07179054054054054,
+    "best_share": 0.011402027027027027,
+    "n": 85,
+    "q": 0.00021790376210885113
+   },
+   {
+    "group": 5,
+    "macro": "h4",
+    "mean_gain_pp": 4.13544952681388,
+    "se_pp": 0.3472790328417996,
+    "p": 1.0733698258741017e-32,
+    "applicable": 0.2677364864864865,
+    "best_share": 0.05489864864864865,
+    "n": 317,
+    "q": 5.833531662359248e-32
+   },
+   {
+    "group": 5,
+    "macro": "pass",
+    "mean_gain_pp": -0.9237753378378378,
+    "se_pp": 0.1398957613258241,
+    "p": 4.020725153858811e-11,
+    "applicable": 1.0,
+    "best_share": 0.05363175675675676,
+    "n": 1184,
+    "q": 1.025695192310921e-10
+   },
+   {
+    "group": 5,
+    "macro": "repay",
+    "mean_gain_pp": -1.4958763464991023,
+    "se_pp": 0.21534692660572527,
+    "p": 3.748430163926967e-12,
+    "applicable": 0.4704391891891892,
+    "best_share": 0.005208333333333333,
+    "n": 557,
+    "q": 9.761536885226476e-12
+   },
+   {
+    "group": 5,
+    "macro": "sell_share",
+    "mean_gain_pp": -4.1015625,
+    "se_pp": 1.4574202349357601,
+    "p": 0.004888935247125073,
+    "applicable": 0.011824324324324325,
+    "best_share": 0.0008445945945945946,
+    "n": 14,
+    "q": 0.007024332251616483
+   },
+   {
+    "group": 5,
+    "macro": "share_control",
+    "mean_gain_pp": 1.0047935103244838,
+    "se_pp": 0.2161471288917148,
+    "p": 3.341059127723713e-06,
+    "applicable": 0.5726351351351351,
+    "best_share": 0.005208333333333334,
+    "n": 678,
+    "q": 6.2333192681412556e-06
+   },
+   {
+    "group": 5,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.9045533459595959,
+    "se_pp": 0.19043493421244223,
+    "p": 2.0348316911950508e-06,
+    "applicable": 0.668918918918919,
+    "best_share": 0.007038288288288288,
+    "n": 792,
+    "q": 3.88799662278613e-06
+   },
+   {
+    "group": 5,
+    "macro": "winner",
+    "mean_gain_pp": -1.318359375,
+    "se_pp": 0.7313369457232007,
+    "p": 0.0714400127185121,
+    "applicable": 0.08783783783783784,
+    "best_share": 0.009290540540540541,
+    "n": 104,
+    "q": 0.09302084989389596
+   },
+   {
+    "group": 6,
+    "macro": "bank",
+    "mean_gain_pp": -4.486526268115942,
+    "se_pp": 0.4993625859775389,
+    "p": 2.5989863142634285e-19,
+    "applicable": 0.11685012701100762,
+    "best_share": 0.0,
+    "n": 138,
+    "q": 9.555096743615546e-19
+   },
+   {
+    "group": 6,
+    "macro": "bond",
+    "mean_gain_pp": -2.7878289473684212,
+    "se_pp": 0.4817552229875311,
+    "p": 7.173297611009821e-09,
+    "applicable": 0.16088060965283657,
+    "best_share": 0.001693480101608806,
+    "n": 190,
+    "q": 1.6302949115931412e-08
+   },
+   {
+    "group": 6,
+    "macro": "borrow_company",
+    "mean_gain_pp": 5.103030620805369,
+    "se_pp": 0.278542729254657,
+    "p": 5.683161622848192e-75,
+    "applicable": 0.7569856054191363,
+    "best_share": 0.3835732430143946,
+    "n": 894,
+    "q": 5.074251448971601e-74
+   },
+   {
+    "group": 6,
+    "macro": "borrow_h",
+    "mean_gain_pp": 11.847826086956522,
+    "se_pp": 1.3607504805090482,
+    "p": 3.1248520177770126e-18,
+    "applicable": 0.1947502116850127,
+    "best_share": 0.14817950889077053,
+    "n": 230,
+    "q": 1.0556932492489909e-17
+   },
+   {
+    "group": 6,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.08389782670053628,
+    "n": 1181,
+    "q": 1.0
+   },
+   {
+    "group": 6,
+    "macro": "company",
+    "mean_gain_pp": 3.5280687326869806,
+    "se_pp": 0.2789225737534408,
+    "p": 1.1342629280771309e-36,
+    "applicable": 0.611346316680779,
+    "best_share": 0.17442845046570704,
+    "n": 722,
+    "q": 6.444675727710971e-36
+   },
+   {
+    "group": 6,
+    "macro": "fee_company",
+    "mean_gain_pp": 2.2452822022160666,
+    "se_pp": 0.23056217416760344,
+    "p": 2.0700050351195375e-22,
+    "applicable": 0.611346316680779,
+    "best_share": 0.04657070279424217,
+    "n": 722,
+    "q": 8.625020979664739e-22
+   },
+   {
+    "group": 6,
+    "macro": "h3",
+    "mean_gain_pp": 1.7769607843137254,
+    "se_pp": 0.4834981019473026,
+    "p": 0.00023764668171724447,
+    "applicable": 0.0863674851820491,
+    "best_share": 0.029918148461755577,
+    "n": 102,
+    "q": 0.00036673870635377237
+   },
+   {
+    "group": 6,
+    "macro": "h4",
+    "mean_gain_pp": 2.390625,
+    "se_pp": 0.49061987228259596,
+    "p": 1.1010428664737245e-06,
+    "applicable": 0.12701100762066045,
+    "best_share": 0.02032176121930567,
+    "n": 150,
+    "q": 2.1504743485814933e-06
+   },
+   {
+    "group": 6,
+    "macro": "pass",
+    "mean_gain_pp": -1.1067157070279425,
+    "se_pp": 0.14985846629187333,
+    "p": 1.5236981396909213e-13,
+    "applicable": 1.0,
+    "best_share": 0.06477561388653684,
+    "n": 1181,
+    "q": 4.4293550572410504e-13
+   },
+   {
+    "group": 6,
+    "macro": "repay",
+    "mean_gain_pp": -2.0129040237467017,
+    "se_pp": 0.2878017885551667,
+    "p": 2.6703633981172576e-12,
+    "applicable": 0.32091447925486877,
+    "best_share": 0.004304261924922382,
+    "n": 379,
+    "q": 7.256422277492548e-12
+   },
+   {
+    "group": 6,
+    "macro": "sell_share",
+    "mean_gain_pp": -4.524739583333333,
+    "se_pp": 0.9529479927281539,
+    "p": 2.052862216831077e-06,
+    "applicable": 0.03048264182895851,
+    "best_share": 0.0,
+    "n": 36,
+    "q": 3.88799662278613e-06
+   },
+   {
+    "group": 6,
+    "macro": "share_control",
+    "mean_gain_pp": -0.08097408829174664,
+    "se_pp": 0.20819183009924977,
+    "p": 0.6973206811275257,
+    "applicable": 0.441151566469094,
+    "best_share": 0.006985605419136325,
+    "n": 521,
+    "q": 0.8070841216753769
+   },
+   {
+    "group": 6,
+    "macro": "share_reserve",
+    "mean_gain_pp": -0.011614827856025038,
+    "se_pp": 0.1773407311473802,
+    "p": 0.9477803511167671,
+    "applicable": 0.5410668924640135,
+    "best_share": 0.011642675698560543,
+    "n": 639,
+    "q": 1.0
+   },
+   {
+    "group": 6,
+    "macro": "winner",
+    "mean_gain_pp": 1.014859068627451,
+    "se_pp": 0.7912409814609452,
+    "p": 0.19962632024575755,
+    "applicable": 0.0863674851820491,
+    "best_share": 0.023708721422523286,
+    "n": 102,
+    "q": 0.24953290030719694
+   },
+   {
+    "group": 7,
+    "macro": "bank",
+    "mean_gain_pp": -2.3528696498054473,
+    "se_pp": 0.36583581515918284,
+    "p": 1.263584993166401e-10,
+    "applicable": 0.21761219305673157,
+    "best_share": 0.003386960203217612,
+    "n": 257,
+    "q": 3.037463925880771e-10
+   },
+   {
+    "group": 7,
+    "macro": "bond",
+    "mean_gain_pp": -2.165897869022869,
+    "se_pp": 0.27050170548378943,
+    "p": 1.1757329569768842e-15,
+    "applicable": 0.4072819644369179,
+    "best_share": 0.002540220152413209,
+    "n": 481,
+    "q": 3.5845516981002564e-15
+   },
+   {
+    "group": 7,
+    "macro": "borrow_company",
+    "mean_gain_pp": 4.782527820910973,
+    "se_pp": 0.25209267239694927,
+    "p": 2.9448522485090454e-80,
+    "applicable": 0.8179508890770534,
+    "best_share": 0.3336155800169348,
+    "n": 966,
+    "q": 2.8315887004894665e-79
+   },
+   {
+    "group": 7,
+    "macro": "borrow_h",
+    "mean_gain_pp": 15.165653935185185,
+    "se_pp": 2.0878372256457816,
+    "p": 3.7633517875397e-13,
+    "applicable": 0.09144792548687553,
+    "best_share": 0.07620660457239628,
+    "n": 108,
+    "q": 1.0691340305510512e-12
+   },
+   {
+    "group": 7,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.08149872988992377,
+    "n": 1181,
+    "q": 1.0
+   },
+   {
+    "group": 7,
+    "macro": "company",
+    "mean_gain_pp": 3.6378644630484986,
+    "se_pp": 0.221623623354875,
+    "p": 1.5035359314279238e-60,
+    "applicable": 0.7332768839966131,
+    "best_share": 0.25656223539373413,
+    "n": 866,
+    "q": 1.0441221746027248e-59
+   },
+   {
+    "group": 7,
+    "macro": "fee_company",
+    "mean_gain_pp": 2.127237297921478,
+    "se_pp": 0.1821592817594837,
+    "p": 1.6533582227982733e-31,
+    "applicable": 0.7332768839966131,
+    "best_share": 0.0558848433530906,
+    "n": 866,
+    "q": 8.266791113991367e-31
+   },
+   {
+    "group": 7,
+    "macro": "h4",
+    "mean_gain_pp": 4.431497175141243,
+    "se_pp": 0.4734596839532382,
+    "p": 7.98730367881244e-21,
+    "applicable": 0.14987298899237933,
+    "best_share": 0.04614733276883996,
+    "n": 177,
+    "q": 3.220686967263081e-20
+   },
+   {
+    "group": 7,
+    "macro": "pass",
+    "mean_gain_pp": -0.6631694538526672,
+    "se_pp": 0.12660157820105578,
+    "p": 1.6211513791557934e-07,
+    "applicable": 1.0,
+    "best_share": 0.07366638441998306,
+    "n": 1181,
+    "q": 3.2684503612011963e-07
+   },
+   {
+    "group": 7,
+    "macro": "repay",
+    "mean_gain_pp": -1.7174848178137652,
+    "se_pp": 0.21418596491951628,
+    "p": 1.069033875504898e-15,
+    "applicable": 0.4182895850973751,
+    "best_share": 0.006703358735534857,
+    "n": 494,
+    "q": 3.3407308609528063e-15
+   },
+   {
+    "group": 7,
+    "macro": "sell_share",
+    "mean_gain_pp": -2.998046875,
+    "se_pp": 0.8789771939850448,
+    "p": 0.000647640821829265,
+    "applicable": 0.03386960203217612,
+    "best_share": 0.004233700254022015,
+    "n": 40,
+    "q": 0.0009524129732783308
+   },
+   {
+    "group": 7,
+    "macro": "share_control",
+    "mean_gain_pp": 0.3639914772727273,
+    "se_pp": 0.19364154095810582,
+    "p": 0.060146530106179104,
+    "applicable": 0.4470787468247248,
+    "best_share": 0.010654812305955408,
+    "n": 528,
+    "q": 0.07958925400477722
+   },
+   {
+    "group": 7,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.3750222895863053,
+    "se_pp": 0.1583507664267162,
+    "p": 0.017869987465327163,
+    "applicable": 0.5935647756138865,
+    "best_share": 0.019263336155800163,
+    "n": 701,
+    "q": 0.024947161825450627
+   },
+   {
+    "group": 7,
+    "macro": "winner",
+    "mean_gain_pp": 3.3158735795454546,
+    "se_pp": 0.9239257949603993,
+    "p": 0.0003320812888083032,
+    "applicable": 0.07451312447078746,
+    "best_share": 0.029635901778154106,
+    "n": 88,
+    "q": 0.000500122422904071
+   },
+   {
+    "group": 8,
+    "macro": "bank",
+    "mean_gain_pp": -4.128628277153558,
+    "se_pp": 0.4985224660407936,
+    "p": 1.2139897023681385e-16,
+    "applicable": 0.229776247848537,
+    "best_share": 0.010327022375215147,
+    "n": 267,
+    "q": 3.8909926357953153e-16
+   },
+   {
+    "group": 8,
+    "macro": "bond",
+    "mean_gain_pp": -2.3130504742547426,
+    "se_pp": 0.36420608890337336,
+    "p": 2.1400525091805388e-10,
+    "applicable": 0.31755593803786575,
+    "best_share": 0.014629948364888123,
+    "n": 369,
+    "q": 4.953825252732728e-10
+   },
+   {
+    "group": 8,
+    "macro": "borrow_company",
+    "mean_gain_pp": 0.16779556650246305,
+    "se_pp": 0.3439540542594215,
+    "p": 0.6256610741665221,
+    "applicable": 0.8734939759036144,
+    "best_share": 0.24182444061962136,
+    "n": 1015,
+    "q": 0.7309124698207033
+   },
+   {
+    "group": 8,
+    "macro": "borrow_h",
+    "mean_gain_pp": 16.41376201923077,
+    "se_pp": 1.825073609307985,
+    "p": 2.3952468750329367e-19,
+    "applicable": 0.08950086058519793,
+    "best_share": 0.07056798623063683,
+    "n": 104,
+    "q": 9.072904829670214e-19
+   },
+   {
+    "group": 8,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.11216293746414224,
+    "n": 1162,
+    "q": 1.0
+   },
+   {
+    "group": 8,
+    "macro": "company",
+    "mean_gain_pp": -0.6389258688340808,
+    "se_pp": 0.34035732868547397,
+    "p": 0.06048783304363069,
+    "applicable": 0.7676419965576592,
+    "best_share": 0.22805507745266781,
+    "n": 892,
+    "q": 0.07958925400477722
+   },
+   {
+    "group": 8,
+    "macro": "fee_company",
+    "mean_gain_pp": -1.1911434977578474,
+    "se_pp": 0.30592964334529893,
+    "p": 9.879963608168147e-05,
+    "applicable": 0.7676419965576592,
+    "best_share": 0.06153184165232358,
+    "n": 892,
+    "q": 0.00016466606013613576
+   },
+   {
+    "group": 8,
+    "macro": "h4",
+    "mean_gain_pp": 2.7764423076923075,
+    "se_pp": 0.48036423945316403,
+    "p": 7.475887695451143e-09,
+    "applicable": 0.16781411359724613,
+    "best_share": 0.08204245553643144,
+    "n": 195,
+    "q": 1.6687249320203444e-08
+   },
+   {
+    "group": 8,
+    "macro": "pass",
+    "mean_gain_pp": -1.8741259681583478,
+    "se_pp": 0.2894140301644721,
+    "p": 9.444353831560296e-11,
+    "applicable": 1.0,
+    "best_share": 0.06640849110728629,
+    "n": 1162,
+    "q": 2.3147926057745822e-10
+   },
+   {
+    "group": 8,
+    "macro": "repay",
+    "mean_gain_pp": -3.51296768707483,
+    "se_pp": 0.46715504230182076,
+    "p": 5.4810539933095097e-14,
+    "applicable": 0.3795180722891566,
+    "best_share": 0.017355134825014343,
+    "n": 441,
+    "q": 1.631266069437354e-13
+   },
+   {
+    "group": 8,
+    "macro": "sell_share",
+    "mean_gain_pp": -2.3958333333333335,
+    "se_pp": 0.7241724884172837,
+    "p": 0.0009383944589163069,
+    "applicable": 0.06454388984509467,
+    "best_share": 0.005593803786574871,
+    "n": 75,
+    "q": 0.0013639454344713763
+   },
+   {
+    "group": 8,
+    "macro": "share_control",
+    "mean_gain_pp": -2.0490329283887467,
+    "se_pp": 0.7863409856759573,
+    "p": 0.009166486999049029,
+    "applicable": 0.33648881239242684,
+    "best_share": 0.017498565691336773,
+    "n": 391,
+    "q": 0.01302057812364919
+   },
+   {
+    "group": 8,
+    "macro": "share_reserve",
+    "mean_gain_pp": -2.1220251334519573,
+    "se_pp": 0.5680162094280752,
+    "p": 0.00018707984132394445,
+    "applicable": 0.4836488812392427,
+    "best_share": 0.030694205393000565,
+    "n": 562,
+    "q": 0.0002923122520686632
+   },
+   {
+    "group": 8,
+    "macro": "winner",
+    "mean_gain_pp": 6.285978618421052,
+    "se_pp": 1.1237352654845751,
+    "p": 2.2212062072227982e-08,
+    "applicable": 0.06540447504302926,
+    "best_share": 0.04130808950086059,
+    "n": 76,
+    "q": 4.7870823431525824e-08
+   },
+   {
+    "group": 9,
+    "macro": "bank",
+    "mean_gain_pp": -1.3857886904761905,
+    "se_pp": 0.3141342750786125,
+    "p": 1.0267909286990162e-05,
+    "applicable": 0.32784041630529054,
+    "best_share": 0.02515177797051171,
+    "n": 378,
+    "q": 1.8077305082729157e-05
+   },
+   {
+    "group": 9,
+    "macro": "bond",
+    "mean_gain_pp": -1.9055758859784284,
+    "se_pp": 0.3572944962864313,
+    "p": 9.641827757492964e-08,
+    "applicable": 0.5628794449262793,
+    "best_share": 0.030355594102341718,
+    "n": 649,
+    "q": 1.9757843765354436e-07
+   },
+   {
+    "group": 9,
+    "macro": "borrow_company",
+    "mean_gain_pp": 1.1443512872628727,
+    "se_pp": 0.30346247499741913,
+    "p": 0.00016260692628212444,
+    "applicable": 0.9601040763226366,
+    "best_share": 0.2168256721595837,
+    "n": 1107,
+    "q": 0.0002572894403198172
+   },
+   {
+    "group": 9,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.10255854293148298,
+    "n": 1153,
+    "q": 1.0
+   },
+   {
+    "group": 9,
+    "macro": "company",
+    "mean_gain_pp": 1.0294166226215644,
+    "se_pp": 0.22483627882539994,
+    "p": 4.6828512941763135e-06,
+    "applicable": 0.8204683434518647,
+    "best_share": 0.3237207285342585,
+    "n": 946,
+    "q": 8.6081825260594e-06
+   },
+   {
+    "group": 9,
+    "macro": "fee_company",
+    "mean_gain_pp": 0.19448665433403806,
+    "se_pp": 0.21044118910685408,
+    "p": 0.35538984572047233,
+    "applicable": 0.8204683434518647,
+    "best_share": 0.07827406764960972,
+    "n": 946,
+    "q": 0.4312983564568839
+   },
+   {
+    "group": 9,
+    "macro": "pass",
+    "mean_gain_pp": -0.5705225498699046,
+    "se_pp": 0.13951033699858292,
+    "p": 4.323705093671613e-05,
+    "applicable": 1.0,
+    "best_share": 0.08839259901705696,
+    "n": 1153,
+    "q": 7.303555901472319e-05
+   },
+   {
+    "group": 9,
+    "macro": "repay",
+    "mean_gain_pp": -1.2645509977827052,
+    "se_pp": 0.2781181566255489,
+    "p": 5.446458348137714e-06,
+    "applicable": 0.391153512575889,
+    "best_share": 0.020381613183000864,
+    "n": 451,
+    "q": 9.8667723698147e-06
+   },
+   {
+    "group": 9,
+    "macro": "sell_share",
+    "mean_gain_pp": -2.801579301075269,
+    "se_pp": 0.562270500052265,
+    "p": 6.272960518958691e-07,
+    "applicable": 0.08065915004336513,
+    "best_share": 0.004625614339404453,
+    "n": 93,
+    "q": 1.244635023602915e-06
+   },
+   {
+    "group": 9,
+    "macro": "share_control",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 0.22116218560277537,
+    "best_share": 0.01893610870193697,
+    "n": 255,
+    "q": 1.0
+   },
+   {
+    "group": 9,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 0.35299219427580225,
+    "best_share": 0.03527030933795896,
+    "n": 407,
+    "q": 1.0
+   },
+   {
+    "group": 9,
+    "macro": "winner",
+    "mean_gain_pp": 11.220703125,
+    "se_pp": 1.1325220448619924,
+    "p": 3.853671091272836e-23,
+    "applicable": 0.06938421509106678,
+    "best_share": 0.055507372072853424,
+    "n": 80,
+    "q": 1.6610651255486363e-22
+   },
+   {
+    "group": 10,
+    "macro": "bank",
+    "mean_gain_pp": -0.8822166313559322,
+    "se_pp": 0.3728093718377921,
+    "p": 0.017961956514324452,
+    "applicable": 0.46548323471400394,
+    "best_share": 0.03057199211045365,
+    "n": 472,
+    "q": 0.024947161825450627
+   },
+   {
+    "group": 10,
+    "macro": "bond",
+    "mean_gain_pp": -1.8060583475298126,
+    "se_pp": 0.42160840886740725,
+    "p": 1.8378247627974616e-05,
+    "applicable": 0.5788954635108481,
+    "best_share": 0.027613412228796843,
+    "n": 587,
+    "q": 3.1906679909678155e-05
+   },
+   {
+    "group": 10,
+    "macro": "borrow_company",
+    "mean_gain_pp": 0.7868360572012257,
+    "se_pp": 0.3903783826432596,
+    "p": 0.04384466441253572,
+    "applicable": 0.965483234714004,
+    "best_share": 0.18293885601577908,
+    "n": 979,
+    "q": 0.05957155490833658
+   },
+   {
+    "group": 10,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.06942800788954637,
+    "n": 1014,
+    "q": 1.0
+   },
+   {
+    "group": 10,
+    "macro": "company",
+    "mean_gain_pp": -0.8550296929316339,
+    "se_pp": 0.3929621684737006,
+    "p": 0.029565915388166504,
+    "applicable": 0.8510848126232742,
+    "best_share": 0.3609303090072321,
+    "n": 863,
+    "q": 0.040612521137591354
+   },
+   {
+    "group": 10,
+    "macro": "fee_company",
+    "mean_gain_pp": -0.2679606025492468,
+    "se_pp": 0.3212407654433158,
+    "p": 0.40420064038664005,
+    "applicable": 0.8510848126232742,
+    "best_share": 0.09810979618671928,
+    "n": 863,
+    "q": 0.4858180773877885
+   },
+   {
+    "group": 10,
+    "macro": "pass",
+    "mean_gain_pp": 0.5477995562130178,
+    "se_pp": 0.27481261417313824,
+    "p": 0.04622240551290544,
+    "applicable": 1.0,
+    "best_share": 0.04764957264957266,
+    "n": 1014,
+    "q": 0.062126889130249247
+   },
+   {
+    "group": 10,
+    "macro": "repay",
+    "mean_gain_pp": -2.529226618705036,
+    "se_pp": 0.6974704474017022,
+    "p": 0.0002875280094539564,
+    "applicable": 0.27416173570019725,
+    "best_share": 0.007807363576594346,
+    "n": 278,
+    "q": 0.0004383048924602994
+   },
+   {
+    "group": 10,
+    "macro": "sell_idle",
+    "mean_gain_pp": 0.4008207585644372,
+    "se_pp": 0.3687114188222482,
+    "p": 0.27699911948807804,
+    "applicable": 0.6045364891518737,
+    "best_share": 0.06268902038132808,
+    "n": 613,
+    "q": 0.33945970525499763
+   },
+   {
+    "group": 10,
+    "macro": "sell_share",
+    "mean_gain_pp": -0.8046875,
+    "se_pp": 1.0268660283403122,
+    "p": 0.4332546899554645,
+    "applicable": 0.09861932938856016,
+    "best_share": 0.009861932938856016,
+    "n": 100,
+    "q": 0.5157793928041244
+   },
+   {
+    "group": 10,
+    "macro": "share_control",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 0.11735700197238659,
+    "best_share": 0.015203813280736366,
+    "n": 119,
+    "q": 1.0
+   },
+   {
+    "group": 10,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 0.16074950690335305,
+    "best_share": 0.03032544378698223,
+    "n": 163,
+    "q": 1.0
+   },
+   {
+    "group": 10,
+    "macro": "winner",
+    "mean_gain_pp": 17.83447265625,
+    "se_pp": 1.786560376616001,
+    "p": 1.8168963264668452e-23,
+    "applicable": 0.0631163708086785,
+    "best_share": 0.05687047994740302,
+    "n": 64,
+    "q": 8.11114431458413e-23
+   }
+  ],
+  "cash_band_x_macro": [
+   {
+    "group": "0-1999",
+    "macro": "borrow_company",
+    "mean_gain_pp": 3.8373161764705883,
+    "se_pp": 1.440132325050191,
+    "p": 0.007708956056628648,
+    "applicable": 0.11502029769959404,
+    "best_share": 0.08389715832205684,
+    "n": 170,
+    "q": 0.012334329690605836
+   },
+   {
+    "group": "0-1999",
+    "macro": "borrow_h",
+    "mean_gain_pp": 9.554676899592945,
+    "se_pp": 0.9924036297071637,
+    "p": 6.101399826340351e-22,
+    "applicable": 0.4986468200270636,
+    "best_share": 0.37144790257104193,
+    "n": 737,
+    "q": 2.1965039374825266e-21
+   },
+   {
+    "group": "0-1999",
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.2677041046459179,
+    "n": 1478,
+    "q": 1.0
+   },
+   {
+    "group": "0-1999",
+    "macro": "pass",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.2677041046459179,
+    "n": 1478,
+    "q": 1.0
+   },
+   {
+    "group": "0-1999",
+    "macro": "sell_idle",
+    "mean_gain_pp": 7.708333333333333,
+    "se_pp": 5.251236981069241,
+    "p": 0.1421291859156342,
+    "applicable": 0.010148849797023005,
+    "best_share": 0.006991429860171403,
+    "n": 15,
+    "q": 0.17953160326185372
+   },
+   {
+    "group": "0-1999",
+    "macro": "sell_share",
+    "mean_gain_pp": 7.589285714285714,
+    "se_pp": 4.989613489685079,
+    "p": 0.12825563297551312,
+    "applicable": 0.004736129905277402,
+    "best_share": 0.0022552999548940008,
+    "n": 7,
+    "q": 0.16490009953994544
+   },
+   {
+    "group": "10000-19999",
+    "macro": "borrow_company",
+    "mean_gain_pp": 7.176424050632911,
+    "se_pp": 0.30770971216525117,
+    "p": 2.6484455477744283e-120,
+    "applicable": 0.9994939271255061,
+    "best_share": 0.4433198380566802,
+    "n": 1975,
+    "q": 9.534403971987942e-119
+   },
+   {
+    "group": "10000-19999",
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.04577429149797566,
+    "n": 1976,
+    "q": 1.0
+   },
+   {
+    "group": "10000-19999",
+    "macro": "company",
+    "mean_gain_pp": 5.034832047064778,
+    "se_pp": 0.3431965390321757,
+    "p": 9.974865480652673e-49,
+    "applicable": 1.0,
+    "best_share": 0.2330634278002699,
+    "n": 1976,
+    "q": 7.181903146069924e-48
+   },
+   {
+    "group": "10000-19999",
+    "macro": "fee_company",
+    "mean_gain_pp": 4.236185792004049,
+    "se_pp": 0.2656128057386996,
+    "p": 2.9076934467960884e-57,
+    "applicable": 1.0,
+    "best_share": 0.09895411605937922,
+    "n": 1976,
+    "q": 2.3261547574368707e-56
+   },
+   {
+    "group": "10000-19999",
+    "macro": "h3",
+    "mean_gain_pp": 4.267551943699732,
+    "se_pp": 0.3280987132082997,
+    "p": 1.1176422950216072e-38,
+    "applicable": 0.1887651821862348,
+    "best_share": 0.01720647773279352,
+    "n": 373,
+    "q": 5.747874660111122e-38
+   },
+   {
+    "group": "10000-19999",
+    "macro": "h4",
+    "mean_gain_pp": 5.065057497013142,
+    "se_pp": 0.23669317182072264,
+    "p": 1.357604358263248e-101,
+    "applicable": 0.423582995951417,
+    "best_share": 0.05389676113360324,
+    "n": 837,
+    "q": 1.954950275899077e-100
+   },
+   {
+    "group": "10000-19999",
+    "macro": "pass",
+    "mean_gain_pp": -0.3908226847165992,
+    "se_pp": 0.18516244709243673,
+    "p": 0.034797963103248335,
+    "applicable": 1.0,
+    "best_share": 0.015536437246963561,
+    "n": 1976,
+    "q": 0.052196944654872506
+   },
+   {
+    "group": "10000-19999",
+    "macro": "repay",
+    "mean_gain_pp": -2.1438358965968587,
+    "se_pp": 0.2157884469362554,
+    "p": 2.934804277351993e-23,
+    "applicable": 0.7732793522267206,
+    "best_share": 0.011850539811066126,
+    "n": 1528,
+    "q": 1.1739217109407973e-22
+   },
+   {
+    "group": "10000-19999",
+    "macro": "sell_idle",
+    "mean_gain_pp": -0.46463815789473684,
+    "se_pp": 1.7500961314151393,
+    "p": 0.7906297519467558,
+    "applicable": 0.04807692307692308,
+    "best_share": 0.004065452091767881,
+    "n": 95,
+    "q": 0.9035768593677208
+   },
+   {
+    "group": "10000-19999",
+    "macro": "sell_share",
+    "mean_gain_pp": -2.9575892857142856,
+    "se_pp": 0.9612917362839446,
+    "p": 0.0020931825360935505,
+    "applicable": 0.03188259109311741,
+    "best_share": 0.003036437246963563,
+    "n": 63,
+    "q": 0.00386433698971117
+   },
+   {
+    "group": "10000-19999",
+    "macro": "share_control",
+    "mean_gain_pp": 1.6579678746498598,
+    "se_pp": 0.23829338168918446,
+    "p": 3.4593441424763937e-12,
+    "applicable": 0.7226720647773279,
+    "best_share": 0.015646086369770565,
+    "n": 1428,
+    "q": 8.034605750267754e-12
+   },
+   {
+    "group": "10000-19999",
+    "macro": "share_reserve",
+    "mean_gain_pp": 1.2684642754456583,
+    "se_pp": 0.20684551062459222,
+    "p": 8.655031756178458e-10,
+    "applicable": 0.8800607287449392,
+    "best_share": 0.027791835357624854,
+    "n": 1739,
+    "q": 1.888370564984391e-09
+   },
+   {
+    "group": "10000-19999",
+    "macro": "winner",
+    "mean_gain_pp": 2.968295784883721,
+    "se_pp": 1.050744159567744,
+    "p": 0.004728854636954784,
+    "applicable": 0.08704453441295547,
+    "best_share": 0.0298582995951417,
+    "n": 172,
+    "q": 0.008106607949065345
+   },
+   {
+    "group": "2000-4999",
+    "macro": "borrow_company",
+    "mean_gain_pp": 1.7617127496159755,
+    "se_pp": 0.7149432013840572,
+    "p": 0.013734641556665934,
+    "applicable": 0.37115165336374,
+    "best_share": 0.22006841505131128,
+    "n": 651,
+    "q": 0.021040301959147814
+   },
+   {
+    "group": "2000-4999",
+    "macro": "borrow_h",
+    "mean_gain_pp": 6.996545712809917,
+    "se_pp": 0.7721556738069073,
+    "p": 1.2919379144511157e-19,
+    "applicable": 0.5518814139110604,
+    "best_share": 0.3768529076396807,
+    "n": 968,
+    "q": 4.2281604472945604e-19
+   },
+   {
+    "group": "2000-4999",
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.18377042949448877,
+    "n": 1754,
+    "q": 1.0
+   },
+   {
+    "group": "2000-4999",
+    "macro": "h3",
+    "mean_gain_pp": 0.8568548387096774,
+    "se_pp": 0.3201184180341502,
+    "p": 0.007435542536082045,
+    "applicable": 0.07069555302166476,
+    "best_share": 0.008836944127708095,
+    "n": 124,
+    "q": 0.01216725142267971
+   },
+   {
+    "group": "2000-4999",
+    "macro": "pass",
+    "mean_gain_pp": -0.16947869156214368,
+    "se_pp": 0.09948503323785743,
+    "p": 0.08846337921091806,
+    "applicable": 1.0,
+    "best_share": 0.18662105663245912,
+    "n": 1754,
+    "q": 0.12017666609785095
+   },
+   {
+    "group": "2000-4999",
+    "macro": "repay",
+    "mean_gain_pp": 1.796875,
+    "se_pp": 1.2945672691196686,
+    "p": 0.16513336856830543,
+    "applicable": 0.042759407069555305,
+    "best_share": 0.002565564424173318,
+    "n": 75,
+    "q": 0.20499314718824121
+   },
+   {
+    "group": "2000-4999",
+    "macro": "sell_idle",
+    "mean_gain_pp": 3.4628378378378377,
+    "se_pp": 1.170423643194316,
+    "p": 0.0030902072403151213,
+    "applicable": 0.021094640820980615,
+    "best_share": 0.011402508551881414,
+    "n": 37,
+    "q": 0.005562373032567218
+   },
+   {
+    "group": "2000-4999",
+    "macro": "sell_share",
+    "mean_gain_pp": 3.7574404761904763,
+    "se_pp": 1.8680894376596957,
+    "p": 0.04428517923549008,
+    "applicable": 0.011972633979475485,
+    "best_share": 0.005701254275940707,
+    "n": 21,
+    "q": 0.06507210010112828
+   },
+   {
+    "group": "2000-4999",
+    "macro": "winner",
+    "mean_gain_pp": -3.1792534722222223,
+    "se_pp": 1.9359243128895014,
+    "p": 0.10054015529315614,
+    "applicable": 0.020524515393386546,
+    "best_share": 0.004180919802356518,
+    "n": 36,
+    "q": 0.13405354039087486
+   },
+   {
+    "group": "20000-49999",
+    "macro": "bank",
+    "mean_gain_pp": -4.820551310043668,
+    "se_pp": 0.2817281629532465,
+    "p": 1.2361744807291816e-65,
+    "applicable": 0.33540827535701206,
+    "best_share": 0.011351153423654338,
+    "n": 916,
+    "q": 1.1125570326562633e-64
+   },
+   {
+    "group": "20000-49999",
+    "macro": "bond",
+    "mean_gain_pp": -3.4783482142857145,
+    "se_pp": 0.24607255066727146,
+    "p": 2.2963499025829506e-45,
+    "applicable": 0.640790919077261,
+    "best_share": 0.010984987184181618,
+    "n": 1750,
+    "q": 1.3778099415497703e-44
+   },
+   {
+    "group": "20000-49999",
+    "macro": "borrow_company",
+    "mean_gain_pp": 5.6352388491189425,
+    "se_pp": 0.22508417333269934,
+    "p": 2.4716647232852206e-138,
+    "applicable": 0.997436836323691,
+    "best_share": 0.3275357012083486,
+    "n": 2724,
+    "q": 1.7795986007653588e-136
+   },
+   {
+    "group": "20000-49999",
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.0352557060905651,
+    "n": 2731,
+    "q": 1.0
+   },
+   {
+    "group": "20000-49999",
+    "macro": "company",
+    "mean_gain_pp": 5.051377700476016,
+    "se_pp": 0.2299607744496296,
+    "p": 6.055694334014588e-107,
+    "applicable": 1.0,
+    "best_share": 0.37246429879165144,
+    "n": 2731,
+    "q": 1.453366640163501e-105
+   },
+   {
+    "group": "20000-49999",
+    "macro": "fee_company",
+    "mean_gain_pp": 2.717926125961186,
+    "se_pp": 0.19167285164688197,
+    "p": 1.2180046200976158e-45,
+    "applicable": 1.0,
+    "best_share": 0.0703771512266569,
+    "n": 2731,
+    "q": 7.972393877002577e-45
+   },
+   {
+    "group": "20000-49999",
+    "macro": "h3",
+    "mean_gain_pp": 3.1643775201612905,
+    "se_pp": 0.3565863314041287,
+    "p": 7.051050797156384e-19,
+    "applicable": 0.0908092273892347,
+    "best_share": 0.00964237763944831,
+    "n": 248,
+    "q": 2.2072854669359116e-18
+   },
+   {
+    "group": "20000-49999",
+    "macro": "h4",
+    "mean_gain_pp": 4.953991960907945,
+    "se_pp": 0.22666998955295614,
+    "p": 6.887257447777652e-106,
+    "applicable": 0.29036982790186744,
+    "best_share": 0.0585865983156353,
+    "n": 793,
+    "q": 1.2397063405999774e-104
+   },
+   {
+    "group": "20000-49999",
+    "macro": "pass",
+    "mean_gain_pp": -0.9896500823874039,
+    "se_pp": 0.12354262000195626,
+    "p": 1.1415338056300787e-15,
+    "applicable": 1.0,
+    "best_share": 0.007762724276821677,
+    "n": 2731,
+    "q": 3.2876173602146266e-15
+   },
+   {
+    "group": "20000-49999",
+    "macro": "repay",
+    "mean_gain_pp": -1.2042827739075364,
+    "se_pp": 0.14222665823402642,
+    "p": 2.5104072347233207e-17,
+    "applicable": 0.5781764921274258,
+    "best_share": 0.013395581594043696,
+    "n": 1579,
+    "q": 7.531221704169961e-17
+   },
+   {
+    "group": "20000-49999",
+    "macro": "sell_idle",
+    "mean_gain_pp": -0.37471719457013575,
+    "se_pp": 0.45875437485415216,
+    "p": 0.41403448286337824,
+    "applicable": 0.08092273892347125,
+    "best_share": 0.00373489564262175,
+    "n": 221,
+    "q": 0.4886964387895612
+   },
+   {
+    "group": "20000-49999",
+    "macro": "sell_share",
+    "mean_gain_pp": -2.55846440397351,
+    "se_pp": 0.6332647081069575,
+    "p": 5.3424222517146035e-05,
+    "applicable": 0.055291102160380814,
+    "best_share": 0.0020139143170999634,
+    "n": 151,
+    "q": 0.00010990125774955755
+   },
+   {
+    "group": "20000-49999",
+    "macro": "share_control",
+    "mean_gain_pp": 1.1556594640644362,
+    "se_pp": 0.16013645932986567,
+    "p": 5.32577570318288e-13,
+    "applicable": 0.590992310508971,
+    "best_share": 0.01345660930062248,
+    "n": 1614,
+    "q": 1.369485180818455e-12
+   },
+   {
+    "group": "20000-49999",
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.8958735521235521,
+    "se_pp": 0.13199517497400726,
+    "p": 1.1435527324591719e-11,
+    "applicable": 0.7586964481874772,
+    "best_share": 0.025723178322958635,
+    "n": 2072,
+    "q": 2.5729936480331367e-11
+   },
+   {
+    "group": "20000-49999",
+    "macro": "winner",
+    "mean_gain_pp": 4.990540919282512,
+    "se_pp": 0.7036113518800768,
+    "p": 1.3147080800553394e-12,
+    "applicable": 0.08165507140241669,
+    "best_share": 0.03771512266569022,
+    "n": 223,
+    "q": 3.2641028194477394e-12
+   },
+   {
+    "group": "5000-9999",
+    "macro": "borrow_company",
+    "mean_gain_pp": 7.713492352512746,
+    "se_pp": 0.44244139369715435,
+    "p": 4.560138402080183e-68,
+    "applicable": 0.8717460317460317,
+    "best_share": 0.5561904761904762,
+    "n": 1373,
+    "q": 5.47216608249622e-67
+   },
+   {
+    "group": "5000-9999",
+    "macro": "borrow_h",
+    "mean_gain_pp": 4.277046319796955,
+    "se_pp": 0.9553732621911232,
+    "p": 7.5758547721090364e-06,
+    "applicable": 0.12507936507936507,
+    "best_share": 0.07301587301587302,
+    "n": 197,
+    "q": 1.60429865762309e-05
+   },
+   {
+    "group": "5000-9999",
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.057407407407407386,
+    "n": 1575,
+    "q": 1.0
+   },
+   {
+    "group": "5000-9999",
+    "macro": "company",
+    "mean_gain_pp": 3.85274451656222,
+    "se_pp": 0.3659602599669455,
+    "p": 6.434237984466582e-26,
+    "applicable": 0.7092063492063492,
+    "best_share": 0.04751322751322751,
+    "n": 1117,
+    "q": 2.725089028715258e-25
+   },
+   {
+    "group": "5000-9999",
+    "macro": "fee_company",
+    "mean_gain_pp": 3.85274451656222,
+    "se_pp": 0.3659602599669455,
+    "p": 6.434237984466582e-26,
+    "applicable": 0.7092063492063492,
+    "best_share": 0.04751322751322751,
+    "n": 1117,
+    "q": 2.725089028715258e-25
+   },
+   {
+    "group": "5000-9999",
+    "macro": "h3",
+    "mean_gain_pp": 3.4053096064814814,
+    "se_pp": 0.355482289723837,
+    "p": 9.760352015760644e-22,
+    "applicable": 0.2742857142857143,
+    "best_share": 0.028888888888888888,
+    "n": 432,
+    "q": 3.3464064054036494e-21
+   },
+   {
+    "group": "5000-9999",
+    "macro": "h4",
+    "mean_gain_pp": 5.003255208333333,
+    "se_pp": 0.2908851400833299,
+    "p": 2.650467500103981e-66,
+    "applicable": 0.3047619047619048,
+    "best_share": 0.05206349206349206,
+    "n": 480,
+    "q": 2.7261951429640946e-65
+   },
+   {
+    "group": "5000-9999",
+    "macro": "pass",
+    "mean_gain_pp": 0.8660714285714286,
+    "se_pp": 0.23232122545572978,
+    "p": 0.0001930782248839422,
+    "applicable": 1.0,
+    "best_share": 0.06449735449735447,
+    "n": 1575,
+    "q": 0.0003861564497678844
+   },
+   {
+    "group": "5000-9999",
+    "macro": "repay",
+    "mean_gain_pp": -0.5097553992146597,
+    "se_pp": 0.27870074566265174,
+    "p": 0.06739330051384912,
+    "applicable": 0.48507936507936505,
+    "best_share": 0.014814814814814814,
+    "n": 764,
+    "q": 0.09704635273994273
+   },
+   {
+    "group": "5000-9999",
+    "macro": "sell_idle",
+    "mean_gain_pp": 2.2606382978723403,
+    "se_pp": 1.6422199245391005,
+    "p": 0.1686437966477799,
+    "applicable": 0.029841269841269842,
+    "best_share": 0.008253968253968255,
+    "n": 47,
+    "q": 0.20580259929898562
+   },
+   {
+    "group": "5000-9999",
+    "macro": "sell_share",
+    "mean_gain_pp": -1.9419642857142858,
+    "se_pp": 1.0764290219046078,
+    "p": 0.07121873512111795,
+    "applicable": 0.022222222222222223,
+    "best_share": 0.0019047619047619048,
+    "n": 35,
+    "q": 0.10054409664157829
+   },
+   {
+    "group": "5000-9999",
+    "macro": "share_control",
+    "mean_gain_pp": 0.8424107142857142,
+    "se_pp": 0.27252136583982356,
+    "p": 0.0019936737503221495,
+    "applicable": 0.5555555555555556,
+    "best_share": 0.012433862433862429,
+    "n": 875,
+    "q": 0.0037774871058735464
+   },
+   {
+    "group": "5000-9999",
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.9362748793727382,
+    "se_pp": 0.28526189769526955,
+    "p": 0.0010301553228552586,
+    "applicable": 0.5263492063492063,
+    "best_share": 0.016243386243386237,
+    "n": 829,
+    "q": 0.0020046265742048276
+   },
+   {
+    "group": "5000-9999",
+    "macro": "winner",
+    "mean_gain_pp": 0.3030711206896552,
+    "se_pp": 1.2176836283235934,
+    "p": 0.8034447003587221,
+    "applicable": 0.07365079365079365,
+    "best_share": 0.019259259259259257,
+    "n": 116,
+    "q": 0.9038752879035623
+   },
+   {
+    "group": ">=50000",
+    "macro": "bank",
+    "mean_gain_pp": 0.25203203914141414,
+    "se_pp": 0.1571633918545682,
+    "p": 0.1087954808759261,
+    "applicable": 0.8674698795180723,
+    "best_share": 0.04928806133625411,
+    "n": 792,
+    "q": 0.14242317496484871
+   },
+   {
+    "group": ">=50000",
+    "macro": "bond",
+    "mean_gain_pp": 0.38078450164293537,
+    "se_pp": 0.15180459026772095,
+    "p": 0.01212841131368371,
+    "applicable": 1.0,
+    "best_share": 0.06462212486308871,
+    "n": 913,
+    "q": 0.018983600317070155
+   },
+   {
+    "group": ">=50000",
+    "macro": "borrow_company",
+    "mean_gain_pp": 2.526013143483023,
+    "se_pp": 0.1979541689173836,
+    "p": 2.721116734949744e-37,
+    "applicable": 1.0,
+    "best_share": 0.03066812705366922,
+    "n": 913,
+    "q": 1.3061360327758772e-36
+   },
+   {
+    "group": ">=50000",
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.026013143483022996,
+    "n": 913,
+    "q": 1.0
+   },
+   {
+    "group": ">=50000",
+    "macro": "company",
+    "mean_gain_pp": 2.707848439211391,
+    "se_pp": 0.20500087987067994,
+    "p": 7.78930937066229e-40,
+    "applicable": 1.0,
+    "best_share": 0.6451259583789705,
+    "n": 913,
+    "q": 4.3140790360591144e-39
+   },
+   {
+    "group": ">=50000",
+    "macro": "fee_company",
+    "mean_gain_pp": 1.2642901150054764,
+    "se_pp": 0.16384938554821676,
+    "p": 1.1987509349897238e-14,
+    "applicable": 1.0,
+    "best_share": 0.07667031763417305,
+    "n": 913,
+    "q": 3.319617973817697e-14
+   },
+   {
+    "group": ">=50000",
+    "macro": "h3",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 0.0032858707557502738,
+    "best_share": 0.000547645125958379,
+    "n": 3,
+    "q": 1.0
+   },
+   {
+    "group": ">=50000",
+    "macro": "h4",
+    "mean_gain_pp": 2.3995535714285716,
+    "se_pp": 0.8367230367672452,
+    "p": 0.004133379056452826,
+    "applicable": 0.06133625410733844,
+    "best_share": 0.022270901788974076,
+    "n": 56,
+    "q": 0.0072586168796244755
+   },
+   {
+    "group": ">=50000",
+    "macro": "pass",
+    "mean_gain_pp": -1.1055585980284774,
+    "se_pp": 0.1133585850705572,
+    "p": 1.7952736958310533e-22,
+    "applicable": 1.0,
+    "best_share": 0.002190580503833516,
+    "n": 913,
+    "q": 6.80314242630715e-22
+   },
+   {
+    "group": ">=50000",
+    "macro": "repay",
+    "mean_gain_pp": -0.587551652892562,
+    "se_pp": 0.21721742673428784,
+    "p": 0.006832473156440767,
+    "applicable": 0.13253012048192772,
+    "best_share": 0.005385177071924059,
+    "n": 121,
+    "q": 0.011440420168924076
+   },
+   {
+    "group": ">=50000",
+    "macro": "sell_idle",
+    "mean_gain_pp": 0.11442550505050506,
+    "se_pp": 0.15877481487930095,
+    "p": 0.4711076937402727,
+    "applicable": 0.21686746987951808,
+    "best_share": 0.002190580503833516,
+    "n": 198,
+    "q": 0.5470928056338651
+   },
+   {
+    "group": ">=50000",
+    "macro": "sell_share",
+    "mean_gain_pp": -4.085847701149425,
+    "se_pp": 0.5830337597692454,
+    "p": 2.4190555027169787e-12,
+    "applicable": 0.09529025191675794,
+    "best_share": 0.0,
+    "n": 87,
+    "q": 5.805733206520749e-12
+   },
+   {
+    "group": ">=50000",
+    "macro": "share_control",
+    "mean_gain_pp": -0.2065373563218391,
+    "se_pp": 0.19337434268489545,
+    "p": 0.28548888552870766,
+    "applicable": 0.19058050383351588,
+    "best_share": 0.006663015699160277,
+    "n": 174,
+    "q": 0.3425866626344492
+   },
+   {
+    "group": ">=50000",
+    "macro": "share_reserve",
+    "mean_gain_pp": -0.29891304347826086,
+    "se_pp": 0.1705868595207504,
+    "p": 0.07972859385320404,
+    "applicable": 0.25191675794085433,
+    "best_share": 0.011409273457466227,
+    "n": 230,
+    "q": 0.1103934376428979
+   },
+   {
+    "group": ">=50000",
+    "macro": "winner",
+    "mean_gain_pp": 14.401424632352942,
+    "se_pp": 1.8971411835010268,
+    "p": 3.171543188375682e-14,
+    "applicable": 0.07447973713033954,
+    "best_share": 0.056955093099671415,
+    "n": 68,
+    "q": 8.457448502335153e-14
+   }
+  ],
+  "rank_x_macro": [
+   {
+    "group": 0,
+    "macro": "bank",
+    "mean_gain_pp": -1.303218399750934,
+    "se_pp": 0.2544885206845817,
+    "p": 3.0402933317902525e-07,
+    "applicable": 0.24289171203871748,
+    "best_share": 0.019056261343012703,
+    "n": 803,
+    "q": 4.707550965352649e-07
+   },
+   {
+    "group": 0,
+    "macro": "bond",
+    "mean_gain_pp": -1.6059027777777777,
+    "se_pp": 0.23159611247145004,
+    "p": 4.089131177084428e-12,
+    "applicable": 0.35390199637023595,
+    "best_share": 0.013006654567453115,
+    "n": 1170,
+    "q": 7.851131860002101e-12
+   },
+   {
+    "group": 0,
+    "macro": "borrow_company",
+    "mean_gain_pp": 5.91271696394323,
+    "se_pp": 0.2988924442461706,
+    "p": 4.24724664807723e-87,
+    "applicable": 0.7885662431941923,
+    "best_share": 0.2731397459165154,
+    "n": 2607,
+    "q": 3.397797318461784e-86
+   },
+   {
+    "group": 0,
+    "macro": "borrow_h",
+    "mean_gain_pp": 0.8684281115879828,
+    "se_pp": 1.4054781241523548,
+    "p": 0.5366491488905457,
+    "applicable": 0.14095583787053842,
+    "best_share": 0.08590441621294616,
+    "n": 466,
+    "q": 0.5724257588165821
+   },
+   {
+    "group": 0,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.09286146400483969,
+    "n": 3306,
+    "q": 1.0
+   },
+   {
+    "group": 0,
+    "macro": "company",
+    "mean_gain_pp": 5.461190576356752,
+    "se_pp": 0.21468081729264551,
+    "p": 9.42686037101597e-143,
+    "applicable": 0.7189957652752571,
+    "best_share": 0.2727364387981448,
+    "n": 2377,
+    "q": 2.2624464890438327e-141
+   },
+   {
+    "group": 0,
+    "macro": "fee_company",
+    "mean_gain_pp": 3.6848903554901136,
+    "se_pp": 0.1799021003045773,
+    "p": 3.0681545857491376e-93,
+    "applicable": 0.7189957652752571,
+    "best_share": 0.055706795724944545,
+    "n": 2377,
+    "q": 2.945428402319172e-92
+   },
+   {
+    "group": 0,
+    "macro": "h3",
+    "mean_gain_pp": 2.965434350132626,
+    "se_pp": 0.3044401965374152,
+    "p": 2.0232871713994444e-22,
+    "applicable": 0.11403508771929824,
+    "best_share": 0.0102843315184513,
+    "n": 377,
+    "q": 6.069861514198333e-22
+   },
+   {
+    "group": 0,
+    "macro": "h4",
+    "mean_gain_pp": 4.922078981723238,
+    "se_pp": 0.25369002374167504,
+    "p": 7.431135224455606e-84,
+    "applicable": 0.23169993950393225,
+    "best_share": 0.043204275055454724,
+    "n": 766,
+    "q": 5.095635582483844e-83
+   },
+   {
+    "group": 0,
+    "macro": "pass",
+    "mean_gain_pp": -0.5950355414398064,
+    "se_pp": 0.10782004446127953,
+    "p": 3.4135336417487686e-08,
+    "applicable": 1.0,
+    "best_share": 0.07957753579350677,
+    "n": 3306,
+    "q": 5.46165382679803e-08
+   },
+   {
+    "group": 0,
+    "macro": "repay",
+    "mean_gain_pp": -0.9037588884730539,
+    "se_pp": 0.21322766578174726,
+    "p": 2.2504907599679036e-05,
+    "applicable": 0.40411373260738054,
+    "best_share": 0.010964912280701752,
+    "n": 1336,
+    "q": 3.27344110540786e-05
+   },
+   {
+    "group": 0,
+    "macro": "sell_idle",
+    "mean_gain_pp": 0.7976112565445026,
+    "se_pp": 0.5197508694801639,
+    "p": 0.12488136916979037,
+    "applicable": 0.05777374470659407,
+    "best_share": 0.003831417624521072,
+    "n": 191,
+    "q": 0.14620257854024238
+   },
+   {
+    "group": 0,
+    "macro": "sell_share",
+    "mean_gain_pp": -3.221849173553719,
+    "se_pp": 0.5115187634874734,
+    "p": 3.003569575209521e-10,
+    "applicable": 0.07320024198427103,
+    "best_share": 0.003579350675539423,
+    "n": 242,
+    "q": 5.148976414644893e-10
+   },
+   {
+    "group": 0,
+    "macro": "share_control",
+    "mean_gain_pp": 0.7954631594906003,
+    "se_pp": 0.19854344042546473,
+    "p": 6.162661557716563e-05,
+    "applicable": 0.49879007864488806,
+    "best_share": 0.012200040330711842,
+    "n": 1649,
+    "q": 8.451650136297e-05
+   },
+   {
+    "group": 0,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.7552083333333334,
+    "se_pp": 0.18950105836877915,
+    "p": 6.74102540062123e-05,
+    "applicable": 0.5263157894736842,
+    "best_share": 0.014166162532768714,
+    "n": 1740,
+    "q": 8.988033867494974e-05
+   },
+   {
+    "group": 0,
+    "macro": "winner",
+    "mean_gain_pp": 3.4677181603773586,
+    "se_pp": 1.5819680149441784,
+    "p": 0.028377485980952254,
+    "applicable": 0.03206291591046582,
+    "best_share": 0.009780197620488,
+    "n": 106,
+    "q": 0.034926136591941236
+   },
+   {
+    "group": 1,
+    "macro": "bank",
+    "mean_gain_pp": -3.7082435344827585,
+    "se_pp": 0.34877458474646444,
+    "p": 2.1105811609537016e-26,
+    "applicable": 0.16138007790762382,
+    "best_share": 0.003617139677239844,
+    "n": 580,
+    "q": 7.236278266126976e-26
+   },
+   {
+    "group": 1,
+    "macro": "bond",
+    "mean_gain_pp": -2.8135781581740975,
+    "se_pp": 0.3073477351669296,
+    "p": 5.467050899649733e-20,
+    "applicable": 0.2621035058430718,
+    "best_share": 0.00862548692264886,
+    "n": 942,
+    "q": 1.4863847487613384e-19
+   },
+   {
+    "group": 1,
+    "macro": "borrow_company",
+    "mean_gain_pp": 5.470331477732794,
+    "se_pp": 0.2587749330828741,
+    "p": 3.458755462024524e-99,
+    "applicable": 0.7559821925431275,
+    "best_share": 0.302031163049527,
+    "n": 2717,
+    "q": 4.150506554429429e-98
+   },
+   {
+    "group": 1,
+    "macro": "borrow_h",
+    "mean_gain_pp": 10.677923387096774,
+    "se_pp": 1.1666942213094782,
+    "p": 5.573942807855019e-20,
+    "applicable": 0.17250973845297718,
+    "best_share": 0.12186978297161936,
+    "n": 620,
+    "q": 1.4863847487613384e-19
+   },
+   {
+    "group": 1,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.10258764607679455,
+    "n": 3594,
+    "q": 1.0
+   },
+   {
+    "group": 1,
+    "macro": "company",
+    "mean_gain_pp": 3.9924388842457166,
+    "se_pp": 0.2540476878898292,
+    "p": 1.1879343253571356e-55,
+    "applicable": 0.6658319421257651,
+    "best_share": 0.20553700612131331,
+    "n": 2393,
+    "q": 5.183713419740228e-55
+   },
+   {
+    "group": 1,
+    "macro": "fee_company",
+    "mean_gain_pp": 2.7598398976180527,
+    "se_pp": 0.21737793795499244,
+    "p": 6.219488161890514e-37,
+    "applicable": 0.6658319421257651,
+    "best_share": 0.05264329437952142,
+    "n": 2393,
+    "q": 2.2964263982364976e-36
+   },
+   {
+    "group": 1,
+    "macro": "h3",
+    "mean_gain_pp": 3.3792471945137157,
+    "se_pp": 0.4108133704916691,
+    "p": 1.939767233677558e-16,
+    "applicable": 0.1115748469671675,
+    "best_share": 0.010434056761268781,
+    "n": 401,
+    "q": 4.2322194189328535e-16
+   },
+   {
+    "group": 1,
+    "macro": "h4",
+    "mean_gain_pp": 5.2453125,
+    "se_pp": 0.24019128904630793,
+    "p": 1.0094497421432075e-105,
+    "applicable": 0.20868113522537562,
+    "best_share": 0.03491930996104619,
+    "n": 750,
+    "q": 1.615119587429132e-104
+   },
+   {
+    "group": 1,
+    "macro": "pass",
+    "mean_gain_pp": -0.31791266694490816,
+    "se_pp": 0.12189275187916912,
+    "p": 0.00910372292887296,
+    "applicable": 1.0,
+    "best_share": 0.08501205713225747,
+    "n": 3594,
+    "q": 0.011499439489102686
+   },
+   {
+    "group": 1,
+    "macro": "repay",
+    "mean_gain_pp": -1.6933287950987066,
+    "se_pp": 0.2083831104319351,
+    "p": 4.435549244965773e-16,
+    "applicable": 0.4087367835281024,
+    "best_share": 0.01015581524763495,
+    "n": 1469,
+    "q": 9.256798424276395e-16
+   },
+   {
+    "group": 1,
+    "macro": "sell_idle",
+    "mean_gain_pp": -0.8472711267605634,
+    "se_pp": 0.7853685168661222,
+    "p": 0.2806680548336229,
+    "applicable": 0.05926544240400668,
+    "best_share": 0.005481357818586534,
+    "n": 213,
+    "q": 0.3133038751631139
+   },
+   {
+    "group": 1,
+    "macro": "sell_share",
+    "mean_gain_pp": -1.787109375,
+    "se_pp": 0.8195727191466263,
+    "p": 0.029217612725256796,
+    "applicable": 0.022259321090706732,
+    "best_share": 0.0027824151363383415,
+    "n": 80,
+    "q": 0.03506113527030815
+   },
+   {
+    "group": 1,
+    "macro": "share_control",
+    "mean_gain_pp": 1.2998148954703832,
+    "se_pp": 0.1914021610053109,
+    "p": 1.113475518047288e-11,
+    "applicable": 0.399276572064552,
+    "best_share": 0.010480430346874424,
+    "n": 1435,
+    "q": 2.055647110241147e-11
+   },
+   {
+    "group": 1,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.9791192373363689,
+    "se_pp": 0.16154231084668638,
+    "p": 1.3521905042018192e-09,
+    "applicable": 0.48887033945464664,
+    "best_share": 0.01878130217028381,
+    "n": 1757,
+    "q": 2.238108420747839e-09
+   },
+   {
+    "group": 1,
+    "macro": "winner",
+    "mean_gain_pp": 4.545290898617512,
+    "se_pp": 1.078837343365771,
+    "p": 2.518467811833376e-05,
+    "applicable": 0.06037840845854201,
+    "best_share": 0.025041736227045076,
+    "n": 217,
+    "q": 3.555483969647119e-05
+   },
+   {
+    "group": 2,
+    "macro": "bank",
+    "mean_gain_pp": -3.1346153846153846,
+    "se_pp": 0.39270032416904294,
+    "p": 1.4373938711547902e-15,
+    "applicable": 0.09214629997164729,
+    "best_share": 0.0,
+    "n": 325,
+    "q": 2.8747877423095803e-15
+   },
+   {
+    "group": 2,
+    "macro": "bond",
+    "mean_gain_pp": -2.196290834845735,
+    "se_pp": 0.3317653073608019,
+    "p": 3.5916591057217195e-11,
+    "applicable": 0.15622341933654665,
+    "best_share": 0.0042529061525375675,
+    "n": 551,
+    "q": 6.38517174350528e-11
+   },
+   {
+    "group": 2,
+    "macro": "borrow_company",
+    "mean_gain_pp": 5.617477085012087,
+    "se_pp": 0.20988135158060603,
+    "p": 8.258216235109678e-158,
+    "applicable": 0.7037142047065494,
+    "best_share": 0.33909838389566205,
+    "n": 2482,
+    "q": 3.9639437928526453e-156
+   },
+   {
+    "group": 2,
+    "macro": "borrow_h",
+    "mean_gain_pp": 9.352979473039216,
+    "se_pp": 0.9368282653442014,
+    "p": 1.7970390589457965e-23,
+    "applicable": 0.23135809469804366,
+    "best_share": 0.1709668273320102,
+    "n": 816,
+    "q": 5.750524988626549e-23
+   },
+   {
+    "group": 2,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.09730649277005951,
+    "n": 3527,
+    "q": 1.0
+   },
+   {
+    "group": 2,
+    "macro": "company",
+    "mean_gain_pp": 4.059362290289782,
+    "se_pp": 0.22441969317846364,
+    "p": 3.9432534184110315e-73,
+    "applicable": 0.557697760136093,
+    "best_share": 0.1421037709101219,
+    "n": 1967,
+    "q": 2.103068489819217e-72
+   },
+   {
+    "group": 2,
+    "macro": "fee_company",
+    "mean_gain_pp": 2.993335345704118,
+    "se_pp": 0.18414689894986958,
+    "p": 2.053672569044522e-59,
+    "applicable": 0.557697760136093,
+    "best_share": 0.04513751063226538,
+    "n": 1967,
+    "q": 9.857628331413707e-59
+   },
+   {
+    "group": 2,
+    "macro": "h3",
+    "mean_gain_pp": 3.683729788557214,
+    "se_pp": 0.2875738624922999,
+    "p": 1.4472606837771517e-37,
+    "applicable": 0.11397788488800681,
+    "best_share": 0.014270862867403838,
+    "n": 402,
+    "q": 5.789042735108608e-37
+   },
+   {
+    "group": 2,
+    "macro": "h4",
+    "mean_gain_pp": 4.614783653846154,
+    "se_pp": 0.24974683011047624,
+    "p": 3.113617237209503e-76,
+    "applicable": 0.18429259994329458,
+    "best_share": 0.028494471222001702,
+    "n": 650,
+    "q": 1.8681703423257018e-75
+   },
+   {
+    "group": 2,
+    "macro": "pass",
+    "mean_gain_pp": -0.08727317833853133,
+    "se_pp": 0.08854170723637239,
+    "p": 0.3242935577812474,
+    "applicable": 1.0,
+    "best_share": 0.08785559020886495,
+    "n": 3527,
+    "q": 0.35377479030681536
+   },
+   {
+    "group": 2,
+    "macro": "repay",
+    "mean_gain_pp": -1.4328075475435815,
+    "se_pp": 0.15762594321136772,
+    "p": 9.911002581368439e-20,
+    "applicable": 0.35781117096682735,
+    "best_share": 0.005670541536716756,
+    "n": 1262,
+    "q": 2.5038322310825533e-19
+   },
+   {
+    "group": 2,
+    "macro": "sell_idle",
+    "mean_gain_pp": 1.3101824162679425,
+    "se_pp": 0.4549232220797449,
+    "p": 0.003976653650988997,
+    "applicable": 0.059257159058690105,
+    "best_share": 0.008846044797278138,
+    "n": 209,
+    "q": 0.005158902033715456
+   },
+   {
+    "group": 2,
+    "macro": "sell_share",
+    "mean_gain_pp": 1.3950892857142858,
+    "se_pp": 1.0848084475061577,
+    "p": 0.19843481878068428,
+    "applicable": 0.011908137227105188,
+    "best_share": 0.001701162461015027,
+    "n": 42,
+    "q": 0.22678265003506776
+   },
+   {
+    "group": 2,
+    "macro": "share_control",
+    "mean_gain_pp": 1.7448175273088382,
+    "se_pp": 0.19235280225311055,
+    "p": 1.1801263734501714e-19,
+    "applicable": 0.2855117663736887,
+    "best_share": 0.004347415178149515,
+    "n": 1007,
+    "q": 2.832303296280411e-19
+   },
+   {
+    "group": 2,
+    "macro": "share_reserve",
+    "mean_gain_pp": 1.2637700291332847,
+    "se_pp": 0.1509785469129092,
+    "p": 5.736103379105641e-17,
+    "applicable": 0.38928267649560533,
+    "best_share": 0.01327851809847841,
+    "n": 1373,
+    "q": 1.311109343795575e-16
+   },
+   {
+    "group": 2,
+    "macro": "winner",
+    "mean_gain_pp": 4.005244006849315,
+    "se_pp": 0.8051342591072875,
+    "p": 6.537281436037457e-07,
+    "applicable": 0.08278990643606464,
+    "best_share": 0.03666950193743502,
+    "n": 292,
+    "q": 9.805922154056185e-07
+   }
+  ],
+  "owns_3yo_x_macro": [
+   {
+    "group": false,
+    "macro": "bank",
+    "mean_gain_pp": -2.2720410628019323,
+    "se_pp": 0.5956947981502032,
+    "p": 0.00013667869483918895,
+    "applicable": 0.05919359450957964,
+    "best_share": 0.0031455533314269373,
+    "n": 207,
+    "q": 0.00017654331416728573
+   },
+   {
+    "group": false,
+    "macro": "bond",
+    "mean_gain_pp": -3.1090310534591197,
+    "se_pp": 0.6613986756488409,
+    "p": 2.592821262430767e-06,
+    "applicable": 0.0909350872176151,
+    "best_share": 0.0037174721189591076,
+    "n": 318,
+    "q": 3.6535208697888084e-06
+   },
+   {
+    "group": false,
+    "macro": "borrow_company",
+    "mean_gain_pp": 7.260215378421901,
+    "se_pp": 0.4616583608098416,
+    "p": 9.975156993455402e-56,
+    "applicable": 0.5327423505862168,
+    "best_share": 0.2271947383471547,
+    "n": 1863,
+    "q": 4.417569525673106e-55
+   },
+   {
+    "group": false,
+    "macro": "borrow_h",
+    "mean_gain_pp": 9.730703619462025,
+    "se_pp": 0.9463406270063892,
+    "p": 8.454732891891272e-25,
+    "applicable": 0.3614526737203317,
+    "best_share": 0.26050900772090363,
+    "n": 1264,
+    "q": 2.016128612681765e-24
+   },
+   {
+    "group": false,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.14114479077304345,
+    "n": 3497,
+    "q": 1.0
+   },
+   {
+    "group": false,
+    "macro": "company",
+    "mean_gain_pp": 6.257283753453039,
+    "se_pp": 0.4463759087825019,
+    "p": 1.2102855012814195e-44,
+    "applicable": 0.4140692021732914,
+    "best_share": 0.08764655418930511,
+    "n": 1448,
+    "q": 4.689856317465501e-44
+   },
+   {
+    "group": false,
+    "macro": "fee_company",
+    "mean_gain_pp": 4.895491626381215,
+    "se_pp": 0.39607171929463963,
+    "p": 4.295468199794245e-35,
+    "applicable": 0.4140692021732914,
+    "best_share": 0.024306548470117244,
+    "n": 1448,
+    "q": 1.331595141936216e-34
+   },
+   {
+    "group": false,
+    "macro": "h3",
+    "mean_gain_pp": 3.350768008474576,
+    "se_pp": 0.18159126685955299,
+    "p": 5.001571331430514e-76,
+    "applicable": 0.33743208464398056,
+    "best_share": 0.03483938614050138,
+    "n": 1180,
+    "q": 2.5841451879057655e-75
+   },
+   {
+    "group": false,
+    "macro": "h4",
+    "mean_gain_pp": 5.759250902527076,
+    "se_pp": 0.22873895413988535,
+    "p": 6.930666155040996e-140,
+    "applicable": 0.2376322562196168,
+    "best_share": 0.028881898770374607,
+    "n": 831,
+    "q": 7.16168836020903e-139
+   },
+   {
+    "group": false,
+    "macro": "pass",
+    "mean_gain_pp": 0.05562803831855877,
+    "se_pp": 0.13282686112134123,
+    "p": 0.6753614856162177,
+    "applicable": 1.0,
+    "best_share": 0.1299685444666857,
+    "n": 3497,
+    "q": 0.7219381397966464
+   },
+   {
+    "group": false,
+    "macro": "repay",
+    "mean_gain_pp": -0.6407420899250624,
+    "se_pp": 0.2530673258473185,
+    "p": 0.011344515421956395,
+    "applicable": 0.34343723191306835,
+    "best_share": 0.008507291964541034,
+    "n": 1201,
+    "q": 0.013526153003101855
+   },
+   {
+    "group": false,
+    "macro": "sell_idle",
+    "mean_gain_pp": -3.2118055555555554,
+    "se_pp": 1.86777245493097,
+    "p": 0.08550673030902164,
+    "applicable": 0.023162710895052903,
+    "best_share": 0.0009055380802592698,
+    "n": 81,
+    "q": 0.09817439405850632
+   },
+   {
+    "group": false,
+    "macro": "sell_share",
+    "mean_gain_pp": -1.6730542452830188,
+    "se_pp": 1.03839725593447,
+    "p": 0.10713853274602568,
+    "applicable": 0.015155847869602517,
+    "best_share": 0.0014297969688304261,
+    "n": 53,
+    "q": 0.11861766125452844
+   },
+   {
+    "group": false,
+    "macro": "share_control",
+    "mean_gain_pp": 2.480830439814815,
+    "se_pp": 0.33200531930601845,
+    "p": 7.882838375362858e-14,
+    "applicable": 0.308836145267372,
+    "best_share": 0.006743875702983506,
+    "n": 1080,
+    "q": 1.7454856402589186e-13
+   },
+   {
+    "group": false,
+    "macro": "share_reserve",
+    "mean_gain_pp": 2.0914576306913997,
+    "se_pp": 0.3135868569253727,
+    "p": 2.567316623746234e-11,
+    "applicable": 0.3391478410065771,
+    "best_share": 0.010270708226098558,
+    "n": 1186,
+    "q": 4.421489740896292e-11
+   },
+   {
+    "group": false,
+    "macro": "winner",
+    "mean_gain_pp": 6.893734056122449,
+    "se_pp": 1.2465219127123486,
+    "p": 3.195463013775981e-08,
+    "applicable": 0.0560480411781527,
+    "best_share": 0.030788294728815176,
+    "n": 196,
+    "q": 5.2136501803713375e-08
+   },
+   {
+    "group": true,
+    "macro": "bank",
+    "mean_gain_pp": -2.4954717688207864,
+    "se_pp": 0.20295807547997477,
+    "p": 9.575798332404731e-35,
+    "applicable": 0.2165945165945166,
+    "best_share": 0.00937950937950938,
+    "n": 1501,
+    "q": 2.698634075495879e-34
+   },
+   {
+    "group": true,
+    "macro": "bond",
+    "mean_gain_pp": -2.0259195095948828,
+    "se_pp": 0.19187118469893893,
+    "p": 4.6279249670185415e-26,
+    "applicable": 0.3383838383838384,
+    "best_share": 0.010966810966810967,
+    "n": 2345,
+    "q": 1.1955472831464567e-25
+   },
+   {
+    "group": true,
+    "macro": "borrow_company",
+    "mean_gain_pp": 5.164755279320208,
+    "se_pp": 0.18168911487688805,
+    "p": 9.56013679052591e-178,
+    "applicable": 0.8575757575757575,
+    "best_share": 0.3448773448773449,
+    "n": 5943,
+    "q": 2.9636424050630322e-176
+   },
+   {
+    "group": true,
+    "macro": "borrow_h",
+    "mean_gain_pp": 3.6950186128526648,
+    "se_pp": 0.7139354850566064,
+    "p": 2.2722383230558736e-07,
+    "applicable": 0.09206349206349207,
+    "best_share": 0.05974025974025974,
+    "n": 638,
+    "q": 3.354256572130099e-07
+   },
+   {
+    "group": true,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.07580327080327066,
+    "n": 6930,
+    "q": 1.0
+   },
+   {
+    "group": true,
+    "macro": "company",
+    "mean_gain_pp": 4.0573596142938175,
+    "se_pp": 0.1682400947452334,
+    "p": 1.6788077318403827e-128,
+    "applicable": 0.7632034632034632,
+    "best_share": 0.2648003848003848,
+    "n": 5289,
+    "q": 1.3010759921762965e-127
+   },
+   {
+    "group": true,
+    "macro": "fee_company",
+    "mean_gain_pp": 2.6777273586689354,
+    "se_pp": 0.1349616704468179,
+    "p": 1.327297250159805e-87,
+    "applicable": 0.7632034632034632,
+    "best_share": 0.06458393458393458,
+    "n": 5289,
+    "q": 8.229242950990792e-87
+   },
+   {
+    "group": true,
+    "macro": "h4",
+    "mean_gain_pp": 4.432935393258427,
+    "se_pp": 0.1701725273579403,
+    "p": 1.3575585651954804e-149,
+    "applicable": 0.19264069264069264,
+    "best_share": 0.038648388648388654,
+    "n": 1335,
+    "q": 2.1042157760529945e-148
+   },
+   {
+    "group": true,
+    "macro": "pass",
+    "mean_gain_pp": -0.5212279040404041,
+    "se_pp": 0.07022586622278867,
+    "p": 1.152219156345144e-13,
+    "applicable": 1.0,
+    "best_share": 0.061180856180856176,
+    "n": 6930,
+    "q": 2.381252923113298e-13
+   },
+   {
+    "group": true,
+    "macro": "repay",
+    "mean_gain_pp": -1.6516377355198884,
+    "se_pp": 0.1295334885169896,
+    "p": 3.0910894361578963e-37,
+    "applicable": 0.4135642135642136,
+    "best_share": 0.009090909090909096,
+    "n": 2866,
+    "q": 1.0647085835654976e-36
+   },
+   {
+    "group": true,
+    "macro": "sell_idle",
+    "mean_gain_pp": 0.9508634868421053,
+    "se_pp": 0.3399022875212063,
+    "p": 0.00515059410095714,
+    "applicable": 0.07676767676767676,
+    "best_share": 0.008715728715728717,
+    "n": 532,
+    "q": 0.006386736685186853
+   },
+   {
+    "group": true,
+    "macro": "sell_share",
+    "mean_gain_pp": -2.4932174437299035,
+    "se_pp": 0.4613878994024653,
+    "p": 6.526774102177232e-08,
+    "applicable": 0.04487734487734488,
+    "best_share": 0.0032948532948532945,
+    "n": 311,
+    "q": 1.0116499858374709e-07
+   },
+   {
+    "group": true,
+    "macro": "share_control",
+    "mean_gain_pp": 0.7488168382597143,
+    "se_pp": 0.10595302395559153,
+    "p": 1.5781581359405246e-12,
+    "applicable": 0.4344877344877345,
+    "best_share": 0.010064935064935067,
+    "n": 3011,
+    "q": 3.0576813883847665e-12
+   },
+   {
+    "group": true,
+    "macro": "share_reserve",
+    "mean_gain_pp": 0.6213524701411509,
+    "se_pp": 0.08995249685292625,
+    "p": 4.930526812147368e-12,
+    "applicable": 0.5316017316017316,
+    "best_share": 0.018073593073593033,
+    "n": 3684,
+    "q": 8.990960657445202e-12
+   },
+   {
+    "group": true,
+    "macro": "winner",
+    "mean_gain_pp": 2.797769988066826,
+    "se_pp": 0.671843416543631,
+    "p": 3.122838910276019e-05,
+    "applicable": 0.06046176046176046,
+    "best_share": 0.02077922077922078,
+    "n": 419,
+    "q": 4.2090437486328955e-05
+   }
+  ],
+  "owns_4yo_x_macro": [
+   {
+    "group": false,
+    "macro": "bank",
+    "mean_gain_pp": -3.802178375912409,
+    "se_pp": 0.4592491973957234,
+    "p": 1.2409074808428304e-16,
+    "applicable": 0.05033988609222855,
+    "best_share": 0.0007348888480617307,
+    "n": 274,
+    "q": 2.404258244132984e-16
+   },
+   {
+    "group": false,
+    "macro": "bond",
+    "mean_gain_pp": -2.983378984063745,
+    "se_pp": 0.36824736821569504,
+    "p": 5.42578612536597e-16,
+    "applicable": 0.0922285504317472,
+    "best_share": 0.0012860554841080288,
+    "n": 502,
+    "q": 9.89408058154971e-16
+   },
+   {
+    "group": false,
+    "macro": "borrow_company",
+    "mean_gain_pp": 8.37905131667792,
+    "se_pp": 0.3629268970538793,
+    "p": 6.191982998400076e-118,
+    "applicable": 0.5441851919897116,
+    "best_share": 0.2430644864964174,
+    "n": 2962,
+    "q": 4.798786823760059e-117
+   },
+   {
+    "group": false,
+    "macro": "borrow_h",
+    "mean_gain_pp": 7.72615568544102,
+    "se_pp": 0.6468480555809679,
+    "p": 6.952237176310973e-33,
+    "applicable": 0.34576520301304425,
+    "best_share": 0.2401249311041705,
+    "n": 1882,
+    "q": 2.394659471840446e-32
+   },
+   {
+    "group": false,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.13980341723314355,
+    "n": 5443,
+    "q": 1.0
+   },
+   {
+    "group": false,
+    "macro": "company",
+    "mean_gain_pp": 7.592239106645444,
+    "se_pp": 0.3046067322971902,
+    "p": 4.0146046402038473e-137,
+    "applicable": 0.4616939187947823,
+    "best_share": 0.09992038704145996,
+    "n": 2513,
+    "q": 6.222637192315963e-136
+   },
+   {
+    "group": false,
+    "macro": "fee_company",
+    "mean_gain_pp": 5.7256951352964585,
+    "se_pp": 0.26272116986933086,
+    "p": 2.65609270344662e-105,
+    "applicable": 0.4616939187947823,
+    "best_share": 0.02735011329536408,
+    "n": 2513,
+    "q": 1.6467774761369046e-104
+   },
+   {
+    "group": false,
+    "macro": "h3",
+    "mean_gain_pp": 3.4925392823639774,
+    "se_pp": 0.1925587623041456,
+    "p": 1.6112683719380812e-73,
+    "applicable": 0.19584787800845121,
+    "best_share": 0.017882295302835444,
+    "n": 1066,
+    "q": 8.324886588346753e-73
+   },
+   {
+    "group": false,
+    "macro": "h4",
+    "mean_gain_pp": 4.941784972299169,
+    "se_pp": 0.1377143882590413,
+    "p": 5.368203563723394e-282,
+    "applicable": 0.39794231122542717,
+    "best_share": 0.06776287586502541,
+    "n": 2166,
+    "q": 1.6641431047542522e-280
+   },
+   {
+    "group": false,
+    "macro": "pass",
+    "mean_gain_pp": 0.03243845305897483,
+    "se_pp": 0.09496228879027685,
+    "p": 0.7326572062973521,
+    "applicable": 1.0,
+    "best_share": 0.12455447363586261,
+    "n": 5443,
+    "q": 0.7871231332980217
+   },
+   {
+    "group": false,
+    "macro": "repay",
+    "mean_gain_pp": -0.8270925788954635,
+    "se_pp": 0.16462021444920402,
+    "p": 5.054122056832596e-07,
+    "applicable": 0.37258864596729746,
+    "best_share": 0.007073305162594158,
+    "n": 2028,
+    "q": 7.460846845800499e-07
+   },
+   {
+    "group": false,
+    "macro": "sell_idle",
+    "mean_gain_pp": 0.1753826530612245,
+    "se_pp": 0.5208827575802161,
+    "p": 0.7363409956658913,
+    "applicable": 0.018004776777512402,
+    "best_share": 0.002915059097311532,
+    "n": 98,
+    "q": 0.7871231332980217
+   },
+   {
+    "group": false,
+    "macro": "sell_share",
+    "mean_gain_pp": -1.2178308823529411,
+    "se_pp": 1.785132428066642,
+    "p": 0.49510769928343495,
+    "applicable": 0.009369832812787067,
+    "best_share": 0.001347296221446506,
+    "n": 51,
+    "q": 0.5684569880661661
+   },
+   {
+    "group": false,
+    "macro": "share_control",
+    "mean_gain_pp": 2.4621155457156534,
+    "se_pp": 0.23978630690996736,
+    "p": 9.826325979143652e-25,
+    "applicable": 0.38379570090023885,
+    "best_share": 0.006690550554228674,
+    "n": 2089,
+    "q": 2.5384675446121097e-24
+   },
+   {
+    "group": false,
+    "macro": "share_reserve",
+    "mean_gain_pp": 2.2282426075268815,
+    "se_pp": 0.23204156206934734,
+    "p": 7.782147951127724e-22,
+    "applicable": 0.41006797721844573,
+    "best_share": 0.009078939310429303,
+    "n": 2232,
+    "q": 1.8557429729612266e-21
+   },
+   {
+    "group": false,
+    "macro": "winner",
+    "mean_gain_pp": 1.4490927419354838,
+    "se_pp": 0.9533645996901551,
+    "p": 0.1285166303506103,
+    "applicable": 0.0455631085798273,
+    "best_share": 0.010410925347541185,
+    "n": 248,
+    "q": 0.15936062163475678
+   },
+   {
+    "group": true,
+    "macro": "bank",
+    "mean_gain_pp": -2.2135416666666665,
+    "se_pp": 0.20640491857394472,
+    "p": 7.830459282091578e-27,
+    "applicable": 0.2877207062600321,
+    "best_share": 0.014446227929373997,
+    "n": 1434,
+    "q": 2.206765797680354e-26
+   },
+   {
+    "group": true,
+    "macro": "bond",
+    "mean_gain_pp": -1.9628861059694587,
+    "se_pp": 0.20506075114936115,
+    "p": 1.0463690342762797e-21,
+    "applicable": 0.43358747993579455,
+    "best_share": 0.016452648475120384,
+    "n": 2161,
+    "q": 2.316960004468905e-21
+   },
+   {
+    "group": true,
+    "macro": "borrow_company",
+    "mean_gain_pp": 4.005196505986787,
+    "se_pp": 0.16939553360344195,
+    "p": 1.3589699040499548e-123,
+    "applicable": 0.9719101123595506,
+    "best_share": 0.3734951845906902,
+    "n": 4844,
+    "q": 1.40426890085162e-122
+   },
+   {
+    "group": true,
+    "macro": "borrow_h",
+    "mean_gain_pp": 5.8203125,
+    "se_pp": 0.8330172575116652,
+    "p": 2.807759941687113e-12,
+    "applicable": 0.0040128410914927765,
+    "best_share": 0.0036115569823434992,
+    "n": 20,
+    "q": 4.581082010121079e-12
+   },
+   {
+    "group": true,
+    "macro": "checklist",
+    "mean_gain_pp": 0.0,
+    "se_pp": 0.0,
+    "p": 1.0,
+    "applicable": 1.0,
+    "best_share": 0.051755617977528215,
+    "n": 4984,
+    "q": 1.0
+   },
+   {
+    "group": true,
+    "macro": "company",
+    "mean_gain_pp": 2.708481297348485,
+    "se_pp": 0.16680690580506066,
+    "p": 2.7508877130818695e-59,
+    "applicable": 0.8475120385232745,
+    "best_share": 0.3205658105939005,
+    "n": 4224,
+    "q": 1.2182502729362565e-58
+   },
+   {
+    "group": true,
+    "macro": "fee_company",
+    "mean_gain_pp": 1.6246448863636365,
+    "se_pp": 0.13514470894809552,
+    "p": 2.738847409511447e-33,
+    "applicable": 0.8475120385232745,
+    "best_share": 0.07698635634028893,
+    "n": 4224,
+    "q": 1.0613033711856858e-32
+   },
+   {
+    "group": true,
+    "macro": "h3",
+    "mean_gain_pp": 2.0250822368421053,
+    "se_pp": 0.5625338722151239,
+    "p": 0.00031830356625971347,
+    "applicable": 0.022873194221508828,
+    "best_share": 0.0049157303370786515,
+    "n": 114,
+    "q": 0.00044851866154777806
+   },
+   {
+    "group": true,
+    "macro": "pass",
+    "mean_gain_pp": -0.7211357594301766,
+    "se_pp": 0.08511200263687578,
+    "p": 2.39593103936679e-17,
+    "applicable": 1.0,
+    "best_share": 0.04023542001070091,
+    "n": 4984,
+    "q": 4.951590814691366e-17
+   },
+   {
+    "group": true,
+    "macro": "repay",
+    "mean_gain_pp": -1.876302721922511,
+    "se_pp": 0.1604384227426382,
+    "p": 1.354319025327039e-31,
+    "applicable": 0.4091091492776886,
+    "best_share": 0.010884831460674158,
+    "n": 2039,
+    "q": 4.198388978513821e-31
+   },
+   {
+    "group": true,
+    "macro": "sell_idle",
+    "mean_gain_pp": 0.44371966019417475,
+    "se_pp": 0.4246806683484358,
+    "p": 0.296100940051055,
+    "applicable": 0.103330658105939,
+    "best_share": 0.009570626003210273,
+    "n": 515,
+    "q": 0.3530434285224117
+   },
+   {
+    "group": true,
+    "macro": "sell_share",
+    "mean_gain_pp": -2.562150559105431,
+    "se_pp": 0.40826373687967366,
+    "p": 3.480108989252988e-10,
+    "applicable": 0.06280096308186196,
+    "best_share": 0.004113162118780096,
+    "n": 313,
+    "q": 5.394168933342132e-10
+   },
+   {
+    "group": true,
+    "macro": "share_control",
+    "mean_gain_pp": -0.10458291708291709,
+    "se_pp": 0.04939226210297695,
+    "p": 0.034226358341737075,
+    "applicable": 0.40168539325842695,
+    "best_share": 0.01141987693953988,
+    "n": 2002,
+    "q": 0.04613117863451519
+   },
+   {
+    "group": true,
+    "macro": "share_reserve",
+    "mean_gain_pp": -0.077295773313116,
+    "se_pp": 0.03824689683742502,
+    "p": 0.043283027138713306,
+    "applicable": 0.5292937399678973,
+    "best_share": 0.022421749598715842,
+    "n": 2638,
+    "q": 0.05590724338750469
+   },
+   {
+    "group": true,
+    "macro": "winner",
+    "mean_gain_pp": 5.896628065395095,
+    "se_pp": 0.7541083635470728,
+    "p": 5.310191727200856e-15,
+    "applicable": 0.07363563402889245,
+    "best_share": 0.039125200642054575,
+    "n": 367,
+    "q": 9.145330196845919e-15
+   }
+  ],
+  "second_action": [
+   {
+    "macro": "bond",
+    "n": 532,
+    "mean": -1.4457530545112782,
+    "se": 0.2891034121833119,
+    "p": 5.708808879371164e-07,
+    "q": 8.563213319056747e-07
+   },
+   {
+    "macro": "checklist",
+    "n": 3080,
+    "mean": -0.804205560064935,
+    "se": 0.08120750863944429,
+    "p": 4.035935444106218e-23,
+    "q": 2.421561266463731e-22
+   },
+   {
+    "macro": "company",
+    "n": 2071,
+    "mean": -1.1009551545147271,
+    "se": 0.12292161004576894,
+    "p": 3.3495584062400797e-19,
+    "q": 1.004867521872024e-18
+   },
+   {
+    "macro": "fee_company",
+    "n": 2732,
+    "mean": -0.9991535505124451,
+    "se": 0.1092892886604498,
+    "p": 6.114786211595077e-20,
+    "q": 2.445914484638031e-19
+   },
+   {
+    "macro": "h3",
+    "n": 565,
+    "mean": -0.5945796460176991,
+    "se": 0.14837702662208976,
+    "p": 6.143717925780568e-05,
+    "q": 7.372461510936682e-05
+   },
+   {
+    "macro": "h4",
+    "n": 1247,
+    "mean": -0.8445268644747393,
+    "se": 0.10110162595892942,
+    "p": 6.641151218514365e-17,
+    "q": 1.5938762924434476e-16
+   },
+   {
+    "macro": "repay",
+    "n": 4060,
+    "mean": -1.597521551724138,
+    "se": 0.11550706801465929,
+    "p": 1.6683563277410502e-43,
+    "q": 2.0020275932892603e-42
+   },
+   {
+    "macro": "sell_idle",
+    "n": 235,
+    "mean": -2.007978723404255,
+    "se": 0.5418186122858605,
+    "p": 0.00021055991405978685,
+    "q": 0.00022970172442885836
+   },
+   {
+    "macro": "sell_share",
+    "n": 134,
+    "mean": -0.8016557835820896,
+    "se": 0.41784454566692547,
+    "p": 0.05504126900119007,
+    "q": 0.05504126900119007
+   },
+   {
+    "macro": "share_control",
+    "n": 1923,
+    "mean": -0.6549011960478419,
+    "se": 0.10350487939100235,
+    "p": 2.4956965742055537e-10,
+    "q": 4.278336984352378e-10
+   },
+   {
+    "macro": "share_reserve",
+    "n": 2347,
+    "mean": -0.7113469322539412,
+    "se": 0.09885800987913923,
+    "p": 6.216715985913929e-13,
+    "q": 1.2433431971827859e-12
+   },
+   {
+    "macro": "winner",
+    "n": 215,
+    "mean": -0.8048691860465116,
+    "se": 0.18353736063608825,
+    "p": 1.1581792306711953e-05,
+    "q": 1.54423897422826e-05
+   }
+  ]
+ }
+}

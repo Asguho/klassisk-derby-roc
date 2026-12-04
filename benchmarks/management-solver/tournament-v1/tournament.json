@@ -1,0 +1,828 @@
+{
+  "binary": "/Users/asguho/work/klassisk-derby-roc/.build/policy-study",
+  "binary_sha256": "b3314eb41fb84e4d2818f4e432d66e6e47657d40870941c8f1347d27d40a24af",
+  "git": {
+    "head": "9a212a1852f2c732ff380b424c89e2b5cabe98d9",
+    "diff_sha256": "71be2672daaacfe7b069a67828e42157ae81929e434f90e0a079833c395538ad",
+    "untracked_src_sha256": {
+      "src/Checklist.roc": "2aee5e335f2dbbc2c704a008d99ad97b4975bcf308cb2bfd54ca305d09b7a57f",
+      "src/Features.roc": "cc7195cd9d4c08ebcce575b8f8ddde6a67d2ca270e5657674f2b670a1f35a659",
+      "src/Macros.roc": "585b43d6e82892c5eac6807e2670c6069bafa06a80828841e361db54f37689fe",
+      "src/ManagementSolver.roc": "e01b21855eef2c1d7c90725404a7e679e34266de3a3f3f1e0863e0d054c4a1f4",
+      "src/RaceTable.roc": "ba293a1ea3ccd857005097acad7c91f94279cad7dff8d498d70750813368dc3f",
+      "src/SolverPolicy.roc": "98d840b7224263897ae7cc59d42ce49ee40b4358f89f5b151bc27fbd1b46a148",
+      "src/SolverRules.roc": "bb4d5ad7725b3e655ad619c103c4093b15405ebfefc476fce7dd8eaf070022aa"
+    }
+  },
+  "arms": {
+    "candidate": "solver",
+    "baseline": "checklist"
+  },
+  "indices": [
+    0,
+    29999
+  ],
+  "block": 1000,
+  "seat_rotation": "focal seat = index % 3; game seed = Matchups.mix(index)",
+  "scoring": "win share in [0, 1] (split wins 1/k); frontiers score 0, upper bound reported",
+  "fields": {
+    "checklist/checklist": {
+      "role": "primary",
+      "solver": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.6221666666666666,
+        "wilson95": [
+          0.6166649101083828,
+          0.6276371406826864
+        ],
+        "win_share_if_frontiers_won": 0.6221666666666666,
+        "mean_wealth_kr_resolved": 201005.76777777777
+      },
+      "checklist": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.3349,
+        "wilson95": [
+          0.329580857119342,
+          0.34026141912399616
+        ],
+        "win_share_if_frontiers_won": 0.3349,
+        "mean_wealth_kr_resolved": 99733.19944444444
+      },
+      "paired_difference": {
+        "n": 30000,
+        "mean": 0.28726666666666667,
+        "ci95": [
+          0.27966287070233925,
+          0.2948704626309941
+        ]
+      },
+      "seats": {
+        "0": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.61825,
+            "wilson95": [
+              0.6086844986363494,
+              0.6277246857489854
+            ],
+            "win_share_if_frontiers_won": 0.61825,
+            "mean_wealth_kr_resolved": 198851.48
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.335,
+            "wilson95": [
+              0.3258140758949389,
+              0.3443126435673844
+            ],
+            "win_share_if_frontiers_won": 0.335,
+            "mean_wealth_kr_resolved": 98839.19666666667
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.28325,
+            "ci95": [
+              0.2700773658853002,
+              0.2964226341146998
+            ]
+          }
+        },
+        "1": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.6216,
+            "wilson95": [
+              0.6120494245872874,
+              0.6310571870089641
+            ],
+            "win_share_if_frontiers_won": 0.6216,
+            "mean_wealth_kr_resolved": 201026.96666666667
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.33395,
+            "wilson95": [
+              0.32477169476561396,
+              0.3432558310932877
+            ],
+            "win_share_if_frontiers_won": 0.33395,
+            "mean_wealth_kr_resolved": 99734.56
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.28765,
+            "ci95": [
+              0.27447024915916535,
+              0.3008297508408347
+            ]
+          }
+        },
+        "2": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.62665,
+            "wilson95": [
+              0.6171228362049236,
+              0.636079897007784
+            ],
+            "win_share_if_frontiers_won": 0.62665,
+            "mean_wealth_kr_resolved": 203138.85666666666
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.33575,
+            "wilson95": [
+              0.3265586652863405,
+              0.34506747817842665
+            ],
+            "win_share_if_frontiers_won": 0.33575,
+            "mean_wealth_kr_resolved": 100625.84166666666
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.2909,
+            "ci95": [
+              0.2777378319579346,
+              0.3040621680420654
+            ]
+          }
+        }
+      }
+    },
+    "protect-lead/protect-lead": {
+      "role": "held-out",
+      "solver": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.5391,
+        "wilson95": [
+          0.5334547504738723,
+          0.5447352374055068
+        ],
+        "win_share_if_frontiers_won": 0.5391,
+        "mean_wealth_kr_resolved": 67243.15722222222
+      },
+      "checklist": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.4855,
+        "wilson95": [
+          0.479846669209588,
+          0.49115704372516905
+        ],
+        "win_share_if_frontiers_won": 0.4855,
+        "mean_wealth_kr_resolved": 64362.073333333334
+      },
+      "paired_difference": {
+        "n": 30000,
+        "mean": 0.0536,
+        "ci95": [
+          0.045944875712467526,
+          0.06125512428753248
+        ]
+      },
+      "seats": {
+        "0": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.53115,
+            "wilson95": [
+              0.5213591257561448,
+              0.5409169511453621
+            ],
+            "win_share_if_frontiers_won": 0.53115,
+            "mean_wealth_kr_resolved": 66043.00166666666
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.48595,
+            "wilson95": [
+              0.4761613245454085,
+              0.4957494658088074
+            ],
+            "win_share_if_frontiers_won": 0.48595,
+            "mean_wealth_kr_resolved": 63799.2
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.0452,
+            "ci95": [
+              0.031929092962775206,
+              0.05847090703722479
+            ]
+          }
+        },
+        "1": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.53635,
+            "wilson95": [
+              0.5265640202809598,
+              0.5461080630374919
+            ],
+            "win_share_if_frontiers_won": 0.53635,
+            "mean_wealth_kr_resolved": 66476.93833333334
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.4898,
+            "wilson95": [
+              0.4800080167828778,
+              0.49959981678388393
+            ],
+            "win_share_if_frontiers_won": 0.4898,
+            "mean_wealth_kr_resolved": 63862.26666666667
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.04655,
+            "ci95": [
+              0.03325665427504562,
+              0.05984334572495438
+            ]
+          }
+        },
+        "2": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.5498,
+            "wilson95": [
+              0.5400316396266874,
+              0.5595301141355932
+            ],
+            "win_share_if_frontiers_won": 0.5498,
+            "mean_wealth_kr_resolved": 69209.53166666666
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.48075,
+            "wilson95": [
+              0.47096671518334043,
+              0.49054806875393053
+            ],
+            "win_share_if_frontiers_won": 0.48075,
+            "mean_wealth_kr_resolved": 65424.753333333334
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.06905,
+            "ci95": [
+              0.05583785773411644,
+              0.08226214226588356
+            ]
+          }
+        }
+      }
+    },
+    "adaptive/adaptive": {
+      "role": "held-out",
+      "solver": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.5610666666666667,
+        "wilson95": [
+          0.5554436304894673,
+          0.5666740658404751
+        ],
+        "win_share_if_frontiers_won": 0.5610666666666667,
+        "mean_wealth_kr_resolved": 70803.59833333333
+      },
+      "checklist": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.5006833333333334,
+        "wilson95": [
+          0.49502568466733937,
+          0.5063408070219423
+        ],
+        "win_share_if_frontiers_won": 0.5006833333333334,
+        "mean_wealth_kr_resolved": 66955.18944444445
+      },
+      "paired_difference": {
+        "n": 30000,
+        "mean": 0.06038333333333333,
+        "ci95": [
+          0.05272011243749152,
+          0.06804655422917515
+        ]
+      },
+      "seats": {
+        "0": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.55305,
+            "wilson95": [
+              0.5432869742134615,
+              0.5627722835594099
+            ],
+            "win_share_if_frontiers_won": 0.55305,
+            "mean_wealth_kr_resolved": 69613.13666666667
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.5006,
+            "wilson95": [
+              0.49080183846819153,
+              0.5103977007337638
+            ],
+            "win_share_if_frontiers_won": 0.5006,
+            "mean_wealth_kr_resolved": 66297.33666666667
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.05245,
+            "ci95": [
+              0.03914992197880518,
+              0.06575007802119481
+            ]
+          }
+        },
+        "1": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.55795,
+            "wilson95": [
+              0.5481958130794929,
+              0.5676596815093454
+            ],
+            "win_share_if_frontiers_won": 0.55795,
+            "mean_wealth_kr_resolved": 70028.86666666667
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.5046,
+            "wilson95": [
+              0.4948007099211868,
+              0.5143957572938029
+            ],
+            "win_share_if_frontiers_won": 0.5046,
+            "mean_wealth_kr_resolved": 66402.34333333334
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.05335,
+            "ci95": [
+              0.040040466105902776,
+              0.06665953389409723
+            ]
+          }
+        },
+        "2": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.5722,
+            "wilson95": [
+              0.5624769857778368,
+              0.5818675648574375
+            ],
+            "win_share_if_frontiers_won": 0.5722,
+            "mean_wealth_kr_resolved": 72768.79166666667
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.49685,
+            "wilson95": [
+              0.4870534657776189,
+              0.5066489534121164
+            ],
+            "win_share_if_frontiers_won": 0.49685,
+            "mean_wealth_kr_resolved": 68165.88833333334
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.07535,
+            "ci95": [
+              0.06214090795652848,
+              0.08855909204347152
+            ]
+          }
+        }
+      }
+    },
+    "shares/cash": {
+      "role": "stress",
+      "solver": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.7586666666666667,
+        "wilson95": [
+          0.753791780983709,
+          0.7634753170077498
+        ],
+        "win_share_if_frontiers_won": 0.7586666666666667,
+        "mean_wealth_kr_resolved": 95138.42833333333
+      },
+      "checklist": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.6835166666666667,
+        "wilson95": [
+          0.6782304057751416,
+          0.6887559354609378
+        ],
+        "win_share_if_frontiers_won": 0.6835166666666667,
+        "mean_wealth_kr_resolved": 83604.00666666667
+      },
+      "paired_difference": {
+        "n": 30000,
+        "mean": 0.07515,
+        "ci95": [
+          0.0683123833996948,
+          0.0819876166003052
+        ]
+      },
+      "seats": {
+        "0": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.76015,
+            "wilson95": [
+              0.751682228437602,
+              0.7684179772101348
+            ],
+            "win_share_if_frontiers_won": 0.76015,
+            "mean_wealth_kr_resolved": 95913.76
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.6784,
+            "wilson95": [
+              0.6691781926382798,
+              0.6874847967430628
+            ],
+            "win_share_if_frontiers_won": 0.6784,
+            "mean_wealth_kr_resolved": 82759.735
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.08175,
+            "ci95": [
+              0.06991586405207278,
+              0.09358413594792722
+            ]
+          }
+        },
+        "1": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.75735,
+            "wilson95": [
+              0.7488501351244322,
+              0.7656522209141804
+            ],
+            "win_share_if_frontiers_won": 0.75735,
+            "mean_wealth_kr_resolved": 95457.535
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.68215,
+            "wilson95": [
+              0.6729551465858303,
+              0.6912049628077321
+            ],
+            "win_share_if_frontiers_won": 0.68215,
+            "mean_wealth_kr_resolved": 83590.14
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.0752,
+            "ci95": [
+              0.0634015880309012,
+              0.08699841196909881
+            ]
+          }
+        },
+        "2": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.7585,
+            "wilson95": [
+              0.7500132570142136,
+              0.7667882158281464
+            ],
+            "win_share_if_frontiers_won": 0.7585,
+            "mean_wealth_kr_resolved": 94043.99
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.69,
+            "wilson95": [
+              0.6808637862248538,
+              0.6989902943942891
+            ],
+            "win_share_if_frontiers_won": 0.69,
+            "mean_wealth_kr_resolved": 84462.145
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.0685,
+            "ci95": [
+              0.05660084207484621,
+              0.0803991579251538
+            ]
+          }
+        }
+      }
+    },
+    "cash/shares": {
+      "role": "stress",
+      "solver": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.7588666666666667,
+        "wilson95": [
+          0.7539931239234053,
+          0.7636739228551604
+        ],
+        "win_share_if_frontiers_won": 0.7588666666666667,
+        "mean_wealth_kr_resolved": 93527.56166666666
+      },
+      "checklist": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.6847666666666666,
+        "wilson95": [
+          0.6794858477339748,
+          0.6900001734215221
+        ],
+        "win_share_if_frontiers_won": 0.6847666666666666,
+        "mean_wealth_kr_resolved": 82341.86666666667
+      },
+      "paired_difference": {
+        "n": 30000,
+        "mean": 0.0741,
+        "ci95": [
+          0.06727833702726883,
+          0.08092166297273116
+        ]
+      },
+      "seats": {
+        "0": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.75135,
+            "wilson95": [
+              0.7427829972839016,
+              0.7597239667351591
+            ],
+            "win_share_if_frontiers_won": 0.75135,
+            "mean_wealth_kr_resolved": 92381.39
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.6814,
+            "wilson95": [
+              0.6721997014374842,
+              0.6904609839536343
+            ],
+            "win_share_if_frontiers_won": 0.6814,
+            "mean_wealth_kr_resolved": 81847.955
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.06995,
+            "ci95": [
+              0.05811440193103432,
+              0.08178559806896568
+            ]
+          }
+        },
+        "1": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.7617,
+            "wilson95": [
+              0.7532502060260446,
+              0.7699488092267432
+            ],
+            "win_share_if_frontiers_won": 0.7617,
+            "mean_wealth_kr_resolved": 93690.785
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.68015,
+            "wilson95": [
+              0.6709406866766475,
+              0.6892209587103978
+            ],
+            "win_share_if_frontiers_won": 0.68015,
+            "mean_wealth_kr_resolved": 82850.82
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.08155,
+            "ci95": [
+              0.06978943614051106,
+              0.09331056385948894
+            ]
+          }
+        },
+        "2": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.76355,
+            "wilson95": [
+              0.7551218623503274,
+              0.7717757321084889
+            ],
+            "win_share_if_frontiers_won": 0.76355,
+            "mean_wealth_kr_resolved": 94510.51
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.69275,
+            "wilson95": [
+              0.6836350469995667,
+              0.7017169216285375
+            ],
+            "win_share_if_frontiers_won": 0.69275,
+            "mean_wealth_kr_resolved": 82326.825
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.0708,
+            "ci95": [
+              0.058947281597424586,
+              0.08265271840257542
+            ]
+          }
+        }
+      }
+    },
+    "horses/horses": {
+      "role": "stress",
+      "solver": {
+        "games": 30000,
+        "frontiers": 0,
+        "win_share": 0.9646,
+        "wilson95": [
+          0.9624487622966665,
+          0.9666322701524254
+        ],
+        "win_share_if_frontiers_won": 0.9646,
+        "mean_wealth_kr_resolved": 313350.49
+      },
+      "checklist": {
+        "games": 30000,
+        "frontiers": 11,
+        "win_share": 0.8435,
+        "wilson95": [
+          0.8393446730753464,
+          0.8475673687805794
+        ],
+        "win_share_if_frontiers_won": 0.8438666666666667,
+        "mean_wealth_kr_resolved": 193262.41288472438
+      },
+      "paired_difference": {
+        "n": 30000,
+        "mean": 0.1211,
+        "ci95": [
+          0.11654119376370455,
+          0.12565880623629544
+        ]
+      },
+      "seats": {
+        "0": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.96455,
+            "wilson95": [
+              0.9607436675469482,
+              0.9679995595668561
+            ],
+            "win_share_if_frontiers_won": 0.96455,
+            "mean_wealth_kr_resolved": 312153.08
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 3,
+            "win_share": 0.8434,
+            "wilson95": [
+              0.8361453176690221,
+              0.8503909522499973
+            ],
+            "win_share_if_frontiers_won": 0.8437,
+            "mean_wealth_kr_resolved": 191914.6343903171
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.12115,
+            "ci95": [
+              0.11323690338927933,
+              0.12906309661072066
+            ]
+          }
+        },
+        "1": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.96295,
+            "wilson95": [
+              0.9590666069523067,
+              0.9664778489562836
+            ],
+            "win_share_if_frontiers_won": 0.96295,
+            "mean_wealth_kr_resolved": 313873.27
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 4,
+            "win_share": 0.8456,
+            "wilson95": [
+              0.8383854341256345,
+              0.8525491462005539
+            ],
+            "win_share_if_frontiers_won": 0.846,
+            "mean_wealth_kr_resolved": 194581.66266506602
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.11735,
+            "ci95": [
+              0.10947325556291972,
+              0.1252267444370803
+            ]
+          }
+        },
+        "2": {
+          "solver": {
+            "games": 10000,
+            "frontiers": 0,
+            "win_share": 0.9663,
+            "wilson95": [
+              0.9625802207422883,
+              0.9696616623772186
+            ],
+            "win_share_if_frontiers_won": 0.9663,
+            "mean_wealth_kr_resolved": 314025.12
+          },
+          "checklist": {
+            "games": 10000,
+            "frontiers": 4,
+            "win_share": 0.8415,
+            "wilson95": [
+              0.8342110691423863,
+              0.8485266599704415
+            ],
+            "win_share_if_frontiers_won": 0.8419,
+            "mean_wealth_kr_resolved": 193291.07643057223
+          },
+          "paired_difference": {
+            "n": 10000,
+            "mean": 0.1248,
+            "ci95": [
+              0.11689960573851796,
+              0.13270039426148203
+            ]
+          }
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "rule": "primary paired CI excludes 0 upward and no held-out field shows a significant loss",
+    "primary_gain_significant": true,
+    "held_out_losses": [],
+    "field_dependent": [],
+    "accepted": true
+  },
+  "timing": {
+    "wall_s": 245.807770416,
+    "cpu_s_new_blocks": 2876.2429250000023,
+    "blocks_run": 360
+  }
+}

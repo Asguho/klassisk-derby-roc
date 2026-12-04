@@ -1,0 +1,61 @@
+{
+  "binary_sha256": "8b8cd0dbbde8a508eb3bd402d4ecc113ac9f51cb1a1e5e44aa6d11a6c81f1309",
+  "games": [
+    2000000000,
+    2000000001
+  ],
+  "truth": {
+    "run": "cal-truth-3a429fba",
+    "schedule": "4096 0 0 0 0 0 0 reseed",
+    "analysis": 2
+  },
+  "online": {
+    "run": "cal-online-f13a29a4",
+    "schedule": "128 40 512 12 1024 512 1 reseed",
+    "analysis": 1
+  },
+  "git": {
+    "head": "9a212a1852f2c732ff380b424c89e2b5cabe98d9",
+    "diff_sha256": "ff31866d4b843d738b2ed0416c54aa18bf2d6dcd09e9f1998597ab98884a456e",
+    "untracked_src_sha256": {
+      "src/Checklist.roc": "2aee5e335f2dbbc2c704a008d99ad97b4975bcf308cb2bfd54ca305d09b7a57f",
+      "src/Features.roc": "cc7195cd9d4c08ebcce575b8f8ddde6a67d2ca270e5657674f2b670a1f35a659",
+      "src/Macros.roc": "0f5ba59a4316ccf881ddb561ac4632ba5852b87082d22a84059573fec4b1d095",
+      "src/ManagementSolver.roc": "e01b21855eef2c1d7c90725404a7e679e34266de3a3f3f1e0863e0d054c4a1f4",
+      "src/RaceTable.roc": "ba293a1ea3ccd857005097acad7c91f94279cad7dff8d498d70750813368dc3f",
+      "src/SolverPolicy.roc": "98d840b7224263897ae7cc59d42ce49ee40b4358f89f5b151bc27fbd1b46a148",
+      "src/SolverRules.roc": "c24cc00465f99d378055a9ad6187c07a358eebb240eae2d518f509855117e53e"
+    }
+  },
+  "states": 54,
+  "decided_excluded": 1,
+  "truth_states_without_online_match": 0,
+  "undecided_states": 53,
+  "regret_pp_mean": 0.5289713541666666,
+  "regret_pp_ci95": [
+    0.1269480127478096,
+    0.9309946955855237
+  ],
+  "regret_pp_p90": 2.5390625,
+  "share_regret_at_most_1pp": 0.7169811320754716,
+  "regret_note": "reference = argmax on the first half of the truth trials; reference and online pick scored on the second half (unbiased; a single state can be negative)",
+  "max_based_regret_pp_mean": 0.8971784099842768,
+  "policy_regret_pp_mean": 10.154868071933961,
+  "c_gain_pp_mean": 9.382370283018869,
+  "truth_gain_pp_mean": 9.569084119496855,
+  "c_bias_pp": {
+    "n": 53,
+    "mean": -0.1867138364779874,
+    "ci95": [
+      -1.0345213614798623,
+      0.6610936885238876
+    ]
+  },
+  "in_sample_a_gain_pp_mean": 11.084905660377359,
+  "in_sample_truth_gain_pp_mean": 9.188670032429245,
+  "in_sample_note": "R vectors are not emitted, so the in-sample gain is measured on block A for the A+R pick (diag_in_sample_best)",
+  "gate": {
+    "regret_pp_mean_limit": 0.5,
+    "passed": false
+  }
+}

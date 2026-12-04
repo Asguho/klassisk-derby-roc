@@ -1,0 +1,899 @@
+{
+  "runs": [
+    "r1"
+  ],
+  "states": 14578,
+  "races": {
+    "2": {
+      "online_states": 400,
+      "gain_vs_checklist_pp": {
+        "estimate": 16.741048177083332,
+        "lo": 15.425960162213741,
+        "hi": 18.09441240648379,
+        "n": 400,
+        "games": 311
+      },
+      "share_same_as_checklist": 0.01,
+      "share_two_actions": 0.875,
+      "share_pass": 0.01,
+      "top_choices": [
+        {
+          "plan": "borrow + buy Trainer",
+          "share": 0.23,
+          "mean_gain_pp": 20.328422214673914,
+          "n": 92
+        },
+        {
+          "plan": "borrow + buy Stable",
+          "share": 0.1775,
+          "mean_gain_pp": 13.403664172535212,
+          "n": 71
+        },
+        {
+          "plan": "repay + sell 2yo horse",
+          "share": 0.115,
+          "mean_gain_pp": 36.62180140398551,
+          "n": 46
+        },
+        {
+          "plan": "buy Trainer",
+          "share": 0.0825,
+          "mean_gain_pp": 18.516216856060606,
+          "n": 33
+        },
+        {
+          "plan": "borrow + buy 3yo horse",
+          "share": 0.06,
+          "mean_gain_pp": 10.323079427083334,
+          "n": 24
+        },
+        {
+          "plan": "borrow + buy 2yo horse",
+          "share": 0.06,
+          "mean_gain_pp": 9.02099609375,
+          "n": 24
+        },
+        {
+          "plan": "buy 3yo horse + sell 2yo horse",
+          "share": 0.0525,
+          "mean_gain_pp": 8.444940476190476,
+          "n": 21
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.04,
+          "mean_gain_pp": 7.171630859375,
+          "n": 16
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.4703703703703704
+        },
+        {
+          "plan": "buy 3yo horse + repay",
+          "share": 0.304320987654321
+        },
+        {
+          "plan": "buy 3yo horse",
+          "share": 0.1925925925925926
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.019753086419753086
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.006172839506172839
+        },
+        {
+          "plan": "borrow + repay",
+          "share": 0.004320987654320987
+        }
+      ]
+    },
+    "3": {
+      "online_states": 424,
+      "gain_vs_checklist_pp": {
+        "estimate": 15.058870135613208,
+        "lo": 13.911618779620854,
+        "hi": 16.332889870169083,
+        "n": 424,
+        "games": 312
+      },
+      "share_same_as_checklist": 0.0023584905660377358,
+      "share_two_actions": 0.9198113207547169,
+      "share_pass": 0.0047169811320754715,
+      "top_choices": [
+        {
+          "plan": "borrow + buy Trainer",
+          "share": 0.16981132075471697,
+          "mean_gain_pp": 17.041015625,
+          "n": 72
+        },
+        {
+          "plan": "buy 4yo horse + sell 2yo horse",
+          "share": 0.1320754716981132,
+          "mean_gain_pp": 11.53564453125,
+          "n": 56
+        },
+        {
+          "plan": "borrow + buy Stable",
+          "share": 0.11084905660377359,
+          "mean_gain_pp": 12.171708776595745,
+          "n": 47
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.10377358490566038,
+          "mean_gain_pp": 15.431906960227273,
+          "n": 44
+        },
+        {
+          "plan": "buy Trainer + sell 2yo horse",
+          "share": 0.0589622641509434,
+          "mean_gain_pp": 17.671875,
+          "n": 25
+        },
+        {
+          "plan": "buy Trainer",
+          "share": 0.054245283018867926,
+          "mean_gain_pp": 15.680197010869565,
+          "n": 23
+        },
+        {
+          "plan": "buy 3yo horse + sell 2yo horse",
+          "share": 0.04009433962264151,
+          "mean_gain_pp": 8.697150735294118,
+          "n": 17
+        },
+        {
+          "plan": "borrow + buy 3yo horse",
+          "share": 0.04009433962264151,
+          "mean_gain_pp": 14.533547794117647,
+          "n": 17
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.5055555555555555
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.13333333333333333
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.11604938271604938
+        },
+        {
+          "plan": "buy 3yo horse + repay",
+          "share": 0.1037037037037037
+        },
+        {
+          "plan": "buy 3yo horse",
+          "share": 0.10246913580246914
+        },
+        {
+          "plan": "borrow + repay",
+          "share": 0.017901234567901235
+        }
+      ]
+    },
+    "4": {
+      "online_states": 411,
+      "gain_vs_checklist_pp": {
+        "estimate": 13.86552425486618,
+        "lo": 12.62255859375,
+        "hi": 15.187270220588236,
+        "n": 411,
+        "games": 304
+      },
+      "share_same_as_checklist": 0.012165450121654502,
+      "share_two_actions": 0.9148418491484185,
+      "share_pass": 0.012165450121654502,
+      "top_choices": [
+        {
+          "plan": "borrow + buy Trainer",
+          "share": 0.15328467153284672,
+          "mean_gain_pp": 13.741629464285714,
+          "n": 63
+        },
+        {
+          "plan": "buy 4yo horse + sell 2yo horse",
+          "share": 0.10948905109489052,
+          "mean_gain_pp": 12.903645833333334,
+          "n": 45
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.1070559610705596,
+          "mean_gain_pp": 18.88094815340909,
+          "n": 44
+        },
+        {
+          "plan": "buy Trainer + sell 2yo horse",
+          "share": 0.0827250608272506,
+          "mean_gain_pp": 14.464613970588236,
+          "n": 34
+        },
+        {
+          "plan": "borrow + buy 3yo horse",
+          "share": 0.072992700729927,
+          "mean_gain_pp": 16.051432291666668,
+          "n": 30
+        },
+        {
+          "plan": "borrow + buy Stable",
+          "share": 0.0705596107055961,
+          "mean_gain_pp": 9.53327047413793,
+          "n": 29
+        },
+        {
+          "plan": "buy 3yo horse + sell 2yo horse",
+          "share": 0.06082725060827251,
+          "mean_gain_pp": 9.875,
+          "n": 25
+        },
+        {
+          "plan": "buy Trainer",
+          "share": 0.043795620437956206,
+          "mean_gain_pp": 13.00998263888889,
+          "n": 18
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.4604938271604938
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.1425925925925926
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.11296296296296296
+        },
+        {
+          "plan": "buy share",
+          "share": 0.1
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.059876543209876544
+        },
+        {
+          "plan": "buy 3yo horse",
+          "share": 0.05802469135802469
+        }
+      ]
+    },
+    "5": {
+      "online_states": 414,
+      "gain_vs_checklist_pp": {
+        "estimate": 13.276532306763285,
+        "lo": 11.959153163580247,
+        "hi": 14.69135369955157,
+        "n": 414,
+        "games": 321
+      },
+      "share_same_as_checklist": 0.007246376811594203,
+      "share_two_actions": 0.8985507246376812,
+      "share_pass": 0.007246376811594203,
+      "top_choices": [
+        {
+          "plan": "borrow + buy Trainer",
+          "share": 0.18357487922705315,
+          "mean_gain_pp": 11.261307565789474,
+          "n": 76
+        },
+        {
+          "plan": "borrow + buy 3yo horse",
+          "share": 0.0966183574879227,
+          "mean_gain_pp": 23.1884765625,
+          "n": 40
+        },
+        {
+          "plan": "buy Trainer + sell 2yo horse",
+          "share": 0.06521739130434782,
+          "mean_gain_pp": 12.170862268518519,
+          "n": 27
+        },
+        {
+          "plan": "buy Trainer + sell 3yo horse",
+          "share": 0.06280193236714976,
+          "mean_gain_pp": 12.357271634615385,
+          "n": 26
+        },
+        {
+          "plan": "buy Trainer",
+          "share": 0.05555555555555555,
+          "mean_gain_pp": 10.028872282608695,
+          "n": 23
+        },
+        {
+          "plan": "buy 4yo horse + sell 2yo horse",
+          "share": 0.043478260869565216,
+          "mean_gain_pp": 12.91232638888889,
+          "n": 18
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.03864734299516908,
+          "mean_gain_pp": 20.745849609375,
+          "n": 16
+        },
+        {
+          "plan": "borrow + buy 2yo horse",
+          "share": 0.03864734299516908,
+          "mean_gain_pp": 15.66162109375,
+          "n": 16
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.3216049382716049
+        },
+        {
+          "plan": "buy share",
+          "share": 0.20925925925925926
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.1685185185185185
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.13765432098765432
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.08703703703703704
+        },
+        {
+          "plan": "buy 3yo horse + repay",
+          "share": 0.03518518518518519
+        }
+      ]
+    },
+    "6": {
+      "online_states": 410,
+      "gain_vs_checklist_pp": {
+        "estimate": 13.265450330284551,
+        "lo": 11.904052537328491,
+        "hi": 14.823346541068581,
+        "n": 410,
+        "games": 320
+      },
+      "share_same_as_checklist": 0.0,
+      "share_two_actions": 0.9219512195121952,
+      "share_pass": 0.0,
+      "top_choices": [
+        {
+          "plan": "borrow + buy 3yo horse",
+          "share": 0.14634146341463414,
+          "mean_gain_pp": 19.794921875,
+          "n": 60
+        },
+        {
+          "plan": "borrow + buy Trainer",
+          "share": 0.11463414634146342,
+          "mean_gain_pp": 9.586934840425531,
+          "n": 47
+        },
+        {
+          "plan": "buy 3yo horse + sell 2yo horse",
+          "share": 0.1024390243902439,
+          "mean_gain_pp": 12.227957589285714,
+          "n": 42
+        },
+        {
+          "plan": "buy Trainer + sell 4yo horse",
+          "share": 0.07073170731707316,
+          "mean_gain_pp": 9.14264547413793,
+          "n": 29
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.05609756097560976,
+          "mean_gain_pp": 23.700747282608695,
+          "n": 23
+        },
+        {
+          "plan": "buy Trainer + sell 2yo horse",
+          "share": 0.046341463414634146,
+          "mean_gain_pp": 8.807908442982455,
+          "n": 19
+        },
+        {
+          "plan": "buy 4yo horse + sell 3yo horse",
+          "share": 0.03902439024390244,
+          "mean_gain_pp": 10.418701171875,
+          "n": 16
+        },
+        {
+          "plan": "buy 3yo horse + sell 3yo horse",
+          "share": 0.03170731707317073,
+          "mean_gain_pp": 9.66796875,
+          "n": 13
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.39567901234567904
+        },
+        {
+          "plan": "buy share",
+          "share": 0.27839506172839507
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.1271604938271605
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.05555555555555555
+        },
+        {
+          "plan": "buy 3yo horse",
+          "share": 0.05493827160493827
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.047530864197530866
+        }
+      ]
+    },
+    "7": {
+      "online_states": 410,
+      "gain_vs_checklist_pp": {
+        "estimate": 12.830363948170731,
+        "lo": 11.626751416876575,
+        "hi": 14.214409722222221,
+        "n": 410,
+        "games": 311
+      },
+      "share_same_as_checklist": 0.00975609756097561,
+      "share_two_actions": 0.9341463414634147,
+      "share_pass": 0.007317073170731708,
+      "top_choices": [
+        {
+          "plan": "buy 4yo horse + sell 3yo horse",
+          "share": 0.13414634146341464,
+          "mean_gain_pp": 9.689275568181818,
+          "n": 55
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.07073170731707316,
+          "mean_gain_pp": 19.541352370689655,
+          "n": 29
+        },
+        {
+          "plan": "buy 5yo horse + sell 3yo horse",
+          "share": 0.07073170731707316,
+          "mean_gain_pp": 10.028286637931034,
+          "n": 29
+        },
+        {
+          "plan": "buy Trainer + sell 3yo horse",
+          "share": 0.06341463414634146,
+          "mean_gain_pp": 8.608774038461538,
+          "n": 26
+        },
+        {
+          "plan": "borrow + buy 2yo horse",
+          "share": 0.06097560975609756,
+          "mean_gain_pp": 28.08203125,
+          "n": 25
+        },
+        {
+          "plan": "buy 4yo horse + sell 2yo horse",
+          "share": 0.05853658536585366,
+          "mean_gain_pp": 9.965006510416666,
+          "n": 24
+        },
+        {
+          "plan": "buy Trainer + sell 4yo horse",
+          "share": 0.05365853658536585,
+          "mean_gain_pp": 8.389559659090908,
+          "n": 22
+        },
+        {
+          "plan": "borrow + buy Trainer",
+          "share": 0.05121951219512195,
+          "mean_gain_pp": 7.886904761904762,
+          "n": 21
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.345679012345679
+        },
+        {
+          "plan": "buy share",
+          "share": 0.25679012345679014
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.22098765432098766
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.1
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.05246913580246913
+        },
+        {
+          "plan": "borrow + repay",
+          "share": 0.024074074074074074
+        }
+      ]
+    },
+    "8": {
+      "online_states": 395,
+      "gain_vs_checklist_pp": {
+        "estimate": 13.98857792721519,
+        "lo": 12.49169921875,
+        "hi": 15.735348972148541,
+        "n": 395,
+        "games": 301
+      },
+      "share_same_as_checklist": 0.012658227848101266,
+      "share_two_actions": 0.8835443037974684,
+      "share_pass": 0.007594936708860759,
+      "top_choices": [
+        {
+          "plan": "buy 4yo horse + sell 3yo horse",
+          "share": 0.21518987341772153,
+          "mean_gain_pp": 11.322380514705882,
+          "n": 85
+        },
+        {
+          "plan": "buy 4yo horse + sell 2yo horse",
+          "share": 0.13164556962025317,
+          "mean_gain_pp": 9.585336538461538,
+          "n": 52
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.11645569620253164,
+          "mean_gain_pp": 17.660920516304348,
+          "n": 46
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.05569620253164557,
+          "mean_gain_pp": 8.305220170454545,
+          "n": 22
+        },
+        {
+          "plan": "buy 5yo horse + sell 3yo horse",
+          "share": 0.035443037974683546,
+          "mean_gain_pp": 10.560825892857142,
+          "n": 14
+        },
+        {
+          "plan": "buy 5yo horse + sell 2yo horse",
+          "share": 0.035443037974683546,
+          "mean_gain_pp": 8.677455357142858,
+          "n": 14
+        },
+        {
+          "plan": "buy 4yo horse + sell share",
+          "share": 0.027848101265822784,
+          "mean_gain_pp": 19.105113636363637,
+          "n": 11
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.027848101265822784,
+          "mean_gain_pp": 8.069957386363637,
+          "n": 11
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.39382716049382716
+        },
+        {
+          "plan": "buy share",
+          "share": 0.2598765432098765
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.12283950617283951
+        },
+        {
+          "plan": "buy 4yo horse",
+          "share": 0.1037037037037037
+        },
+        {
+          "plan": "buy 4yo horse + repay",
+          "share": 0.06728395061728396
+        },
+        {
+          "plan": "borrow + repay",
+          "share": 0.05246913580246913
+        }
+      ]
+    },
+    "9": {
+      "online_states": 407,
+      "gain_vs_checklist_pp": {
+        "estimate": 12.725065264127764,
+        "lo": 11.475425119331742,
+        "hi": 13.99587245997537,
+        "n": 407,
+        "games": 306
+      },
+      "share_same_as_checklist": 0.0171990171990172,
+      "share_two_actions": 0.8771498771498771,
+      "share_pass": 0.004914004914004914,
+      "top_choices": [
+        {
+          "plan": "buy 5yo horse + sell 4yo horse",
+          "share": 0.12776412776412777,
+          "mean_gain_pp": 11.01825420673077,
+          "n": 52
+        },
+        {
+          "plan": "buy 5yo horse + sell 3yo horse",
+          "share": 0.10319410319410319,
+          "mean_gain_pp": 11.209542410714286,
+          "n": 42
+        },
+        {
+          "plan": "buy 5yo horse + sell 2yo horse",
+          "share": 0.07125307125307126,
+          "mean_gain_pp": 11.068830818965518,
+          "n": 29
+        },
+        {
+          "plan": "buy 5yo horse",
+          "share": 0.051597051597051594,
+          "mean_gain_pp": 14.578683035714286,
+          "n": 21
+        },
+        {
+          "plan": "borrow + buy 4yo horse",
+          "share": 0.04668304668304668,
+          "mean_gain_pp": 22.0703125,
+          "n": 19
+        },
+        {
+          "plan": "borrow + buy 5yo horse",
+          "share": 0.04176904176904177,
+          "mean_gain_pp": 12.023207720588236,
+          "n": 17
+        },
+        {
+          "plan": "buy 2yo horse + sell 3yo horse",
+          "share": 0.03194103194103194,
+          "mean_gain_pp": 10.967548076923077,
+          "n": 13
+        },
+        {
+          "plan": "buy 2yo horse + sell 4yo horse",
+          "share": 0.029484029484029485,
+          "mean_gain_pp": 13.045247395833334,
+          "n": 12
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.49506172839506174
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.2074074074074074
+        },
+        {
+          "plan": "buy share",
+          "share": 0.1617283950617284
+        },
+        {
+          "plan": "borrow + repay",
+          "share": 0.1339506172839506
+        },
+        {
+          "plan": "repay",
+          "share": 0.001851851851851852
+        }
+      ]
+    },
+    "10": {
+      "online_states": 347,
+      "gain_vs_checklist_pp": {
+        "estimate": 12.477767020893372,
+        "lo": 10.892189751440922,
+        "hi": 14.607538728632479,
+        "n": 347,
+        "games": 259
+      },
+      "share_same_as_checklist": 0.01440922190201729,
+      "share_two_actions": 0.8962536023054755,
+      "share_pass": 0.011527377521613832,
+      "top_choices": [
+        {
+          "plan": "buy star jockey + sell 2yo horse",
+          "share": 0.05475504322766571,
+          "mean_gain_pp": 8.758223684210526,
+          "n": 19
+        },
+        {
+          "plan": "buy 2yo horse + sell 3yo horse",
+          "share": 0.05187319884726225,
+          "mean_gain_pp": 12.08224826388889,
+          "n": 18
+        },
+        {
+          "plan": "buy Trainer + sell 3yo horse",
+          "share": 0.04899135446685879,
+          "mean_gain_pp": 9.018841911764707,
+          "n": 17
+        },
+        {
+          "plan": "buy 2yo horse + sell 2yo horse",
+          "share": 0.043227665706051875,
+          "mean_gain_pp": 11.97265625,
+          "n": 15
+        },
+        {
+          "plan": "buy 2yo horse + sell 4yo horse",
+          "share": 0.040345821325648415,
+          "mean_gain_pp": 17.08984375,
+          "n": 14
+        },
+        {
+          "plan": "buy 2yo horse + sell share",
+          "share": 0.037463976945244955,
+          "mean_gain_pp": 16.676682692307693,
+          "n": 13
+        },
+        {
+          "plan": "buy share + sell 4yo horse",
+          "share": 0.037463976945244955,
+          "mean_gain_pp": 12.530048076923077,
+          "n": 13
+        },
+        {
+          "plan": "borrow + buy share",
+          "share": 0.037463976945244955,
+          "mean_gain_pp": 18.096454326923077,
+          "n": 13
+        }
+      ],
+      "checklist_choices": [
+        {
+          "plan": "pass",
+          "share": 0.6452410383189122
+        },
+        {
+          "plan": "borrow + repay",
+          "share": 0.16378244746600742
+        },
+        {
+          "plan": "buy share",
+          "share": 0.1211372064276885
+        },
+        {
+          "plan": "buy share + repay",
+          "share": 0.06674907292954264
+        },
+        {
+          "plan": "repay",
+          "share": 0.0030902348578491965
+        }
+      ]
+    }
+  },
+  "overall": {
+    "online_states": 3618,
+    "gain_vs_checklist_pp": {
+      "estimate": 13.822624075801548,
+      "lo": 13.193531546884993,
+      "hi": 14.516711334304746,
+      "n": 3618,
+      "games": 540
+    },
+    "share_same_as_checklist": 0.009397457158651189,
+    "share_two_actions": 0.9027086788280818,
+    "component_frequency": [
+      {
+        "component": "borrow",
+        "share_of_best_plans": 0.34798231066887786
+      },
+      {
+        "component": "buy Trainer",
+        "share_of_best_plans": 0.2551133222775014
+      },
+      {
+        "component": "sell 2yo horse",
+        "share_of_best_plans": 0.24267551133222776
+      },
+      {
+        "component": "buy 4yo horse",
+        "share_of_best_plans": 0.22277501381978995
+      },
+      {
+        "component": "sell 3yo horse",
+        "share_of_best_plans": 0.16611387506909894
+      },
+      {
+        "component": "buy 3yo horse",
+        "share_of_best_plans": 0.12631288004422334
+      },
+      {
+        "component": "sell 4yo horse",
+        "share_of_best_plans": 0.10309563294637922
+      },
+      {
+        "component": "buy 5yo horse",
+        "share_of_best_plans": 0.09231619679380873
+      },
+      {
+        "component": "buy 2yo horse",
+        "share_of_best_plans": 0.09203980099502487
+      },
+      {
+        "component": "repay",
+        "share_of_best_plans": 0.07517965726920951
+      },
+      {
+        "component": "buy Stable",
+        "share_of_best_plans": 0.06965174129353234
+      },
+      {
+        "component": "sell share",
+        "share_of_best_plans": 0.02957435046987286
+      },
+      {
+        "component": "buy share",
+        "share_of_best_plans": 0.027639579878385848
+      },
+      {
+        "component": "buy star jockey",
+        "share_of_best_plans": 0.01824212271973466
+      },
+      {
+        "component": "buy bond 50000",
+        "share_of_best_plans": 0.013543394140409067
+      },
+      {
+        "component": "pass",
+        "share_of_best_plans": 0.007186290768380321
+      },
+      {
+        "component": "buy PrivateBank",
+        "share_of_best_plans": 0.006357103372028745
+      },
+      {
+        "component": "buy JockeyService",
+        "share_of_best_plans": 0.0024875621890547263
+      },
+      {
+        "component": "buy Insurer",
+        "share_of_best_plans": 0.0019347705914870095
+      },
+      {
+        "component": "buy bond 25000",
+        "share_of_best_plans": 0.0019347705914870095
+      },
+      {
+        "component": "buy HorseAgency",
+        "share_of_best_plans": 0.000552791597567717
+      }
+    ]
+  }
+}

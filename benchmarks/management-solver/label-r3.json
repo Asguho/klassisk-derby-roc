@@ -1,0 +1,128 @@
+{
+  "run": "r3",
+  "binary_sha256": "246a3fc4776887b9d2fd0aa034d73ddabacf056516f14b6b7fea3c8e69c8058e",
+  "raw": "benchmarks/management-solver/raw-246a3fc4776887b9",
+  "config": {
+    "schedule": "128 0 0 0 0 0 0 reseed",
+    "analysis": 1,
+    "profile": "game 0 0 strict\npolicies checklist checklist checklist\ntoto-strip upright\ncancel-income scheduled\ninvoice-order absolute",
+    "filter": "all",
+    "rotate": false,
+    "explore": 0,
+    "races": null
+  },
+  "git": {
+    "head": "9a212a1852f2c732ff380b424c89e2b5cabe98d9",
+    "diff_sha256": "d846069eb3cab8fe01472c8ebc354ef9e22c7aeeb1c556fa5b4ed2e48aa204d5",
+    "untracked_src_sha256": {
+      "src/Checklist.roc": "2aee5e335f2dbbc2c704a008d99ad97b4975bcf308cb2bfd54ca305d09b7a57f",
+      "src/Features.roc": "cc7195cd9d4c08ebcce575b8f8ddde6a67d2ca270e5657674f2b670a1f35a659",
+      "src/Macros.roc": "585b43d6e82892c5eac6807e2670c6069bafa06a80828841e361db54f37689fe",
+      "src/ManagementSolver.roc": "e01b21855eef2c1d7c90725404a7e679e34266de3a3f3f1e0863e0d054c4a1f4",
+      "src/RaceTable.roc": "ba293a1ea3ccd857005097acad7c91f94279cad7dff8d498d70750813368dc3f",
+      "src/SolverPolicy.roc": "98d840b7224263897ae7cc59d42ce49ee40b4358f89f5b151bc27fbd1b46a148",
+      "src/SolverRules.roc": "f6214e56f297687acd7ed96bf6c5f9476f446667bec2b888a9b9ab6d501df935"
+    }
+  },
+  "games": 84,
+  "states": 2267,
+  "error_lines": 0,
+  "error_share": 0.0,
+  "error_messages": {},
+  "duplicate_pseeds": 0,
+  "decided_share": 0.02646669607410675,
+  "online_states": 0,
+  "by_race": {
+    "2": {
+      "states": 252,
+      "successors_mean": 61.448412698412696,
+      "successors_max": 150,
+      "decided_share": 0.0,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 7865.396825396825
+    },
+    "3": {
+      "states": 252,
+      "successors_mean": 67.12698412698413,
+      "successors_max": 185,
+      "decided_share": 0.0,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 8592.253968253968
+    },
+    "4": {
+      "states": 252,
+      "successors_mean": 75.38888888888889,
+      "successors_max": 228,
+      "decided_share": 0.0,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 9649.777777777777
+    },
+    "5": {
+      "states": 252,
+      "successors_mean": 92.20238095238095,
+      "successors_max": 263,
+      "decided_share": 0.0,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 11801.904761904761
+    },
+    "6": {
+      "states": 252,
+      "successors_mean": 87.79761904761905,
+      "successors_max": 259,
+      "decided_share": 0.0,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 11238.095238095239
+    },
+    "7": {
+      "states": 252,
+      "successors_mean": 116.19047619047619,
+      "successors_max": 292,
+      "decided_share": 0.0,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 14872.380952380952
+    },
+    "8": {
+      "states": 252,
+      "successors_mean": 107.84920634920636,
+      "successors_max": 269,
+      "decided_share": 0.003968253968253968,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 13804.698412698413
+    },
+    "9": {
+      "states": 252,
+      "successors_mean": 125.06746031746032,
+      "successors_max": 352,
+      "decided_share": 0.023809523809523808,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 16008.63492063492
+    },
+    "10": {
+      "states": 251,
+      "successors_mean": 113.38645418326693,
+      "successors_max": 397,
+      "decided_share": 0.21115537848605578,
+      "explored": 0,
+      "online": 0,
+      "rollouts_per_state": 14513.466135458168
+    }
+  },
+  "timing": {
+    "timed_shards": 14,
+    "cpu_s": 7478.058999999999,
+    "wall_s_per_shard_max": 648.761,
+    "cpu_s_per_state": 3.2986585796206436,
+    "cpu_s_per_game": 89.0245119047619,
+    "cpu_s_per_rollout": 0.00027403367795294424,
+    "games_within_budget": 606,
+    "budget_assumption": "1.5 h wall at 10x throughput"
+  }
+}

@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 .roccache/
+# Regenerable management-solver rollout shards (see research/MANAGEMENT_SOLVER.md to reproduce)
+benchmarks/management-solver/raw-*/
+benchmarks/management-solver/tournament-*/tournament-*/
+benchmarks/management-solver/tournament-*/tournament-games.csv.gz

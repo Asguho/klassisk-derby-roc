@@ -1,6 +1,6 @@
 # Rule provenance for three-player Klassisk Derby
 
-The Danish publisher sells two games in one box. This register uses the side labelled **Klassisk Derby**, the ten-race programme, three stables, the ordinary Toto chart, and the 20-card Galop deck including lameness. Page 4 offers removal of the lame card as an optional variant. The supplied photograph of the Toto marker has the removable color strip facing the opposite way from the race rows. The player confirmed the colors align with the numbered race rows as photographed. Read race 1 at the top and race 10 at the bottom despite the inverted lettering.
+The Danish publisher sells two games in one box. This register uses the side labelled **Klassisk Derby**, the ten-race programme, three stables, the ordinary Toto chart, and the 20-card Galop deck including lameness. Page 4 offers removal of the lame card as an optional variant. The supplied photograph of the Toto marker has the removable color strip facing the opposite way from the race rows. The player confirmed the colors align with the numbered race rows as photographed. Read race 1 at the top and race 10 at the bottom despite the inverted lettering. A later report from the player puts the strip the other way round (race 1 blue and black, race 10 all colours), which is the `toto-strip upright` profile; see [MANAGEMENT_SOLVER.md](MANAGEMENT_SOLVER.md).
 
 ## Evidence index
 

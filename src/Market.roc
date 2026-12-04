@@ -156,7 +156,7 @@ Market := {}.{
 			return Err(InvalidWorld)
 		}
 		p = w.context.players.get(seat.to_u64()) ?? return Err(InvalidWorld)
-		var $assets = []
+		var $assets = List.with_capacity(w.lots.len())
 		for l in w.lots {
 			o = effective_owner(w, l)?
 			stock = if o == Bank {
@@ -189,7 +189,7 @@ Market := {}.{
 		}
 		# Replay one legal action, including restoration of the action budget on
 		# a chance-card transaction. Reject a forged balance or asset change.
-		ordinary = Economy.legal(before).any(|a| Economy.apply(before, a) == Ok(after))
+		ordinary = Economy.legal(before).any(|a| Economy.produces(before, a, after))
 		if !ordinary {
 			unmetered = { ..before, used: [] }
 			valid_special = Economy.legal(unmetered).any(

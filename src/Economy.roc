@@ -69,13 +69,37 @@ Economy := {}.{
 		RepayTo(_) => Repaying
 	}
 
-	owns : Phase, Kind -> Bool
-	owns = |s, kind| s.assets.any(|a| a.stock == Owned and a.kind == kind)
+	Holdings : { private_bank : Bool, agency : Bool, jockey : Bool }
+	holdings : Phase -> Holdings
+	holdings = |s| s.assets.fold(
+		{ private_bank: False, agency: False, jockey: False },
+		|h, a| if a.stock != Owned {
+			h
+		} else {
+			match a.kind {
+				Company(PrivateBank) => { ..h, private_bank: True }
+				Company(HorseAgency) => { ..h, agency: True }
+				Jockey => { ..h, jockey: True }
+				_ => h
+			}
+		},
+	)
 
-	# The signed bank delta records the counter-entry for every movement of
-	# player cash. An ordinary action never spends a future loan.
-	apply : Phase, Action -> Try(Phase, Error)
-	apply = |s, a| {
+	# Every movement of player cash has the opposite bank counter-entry.
+	Effect : { cash_delta : I64, debt : I64, asset : [Unchanged, Replaced(U64, Asset)] }
+
+	# Validate an action and describe its result without building the successor
+	# phase, so legality checks allocate nothing. An ordinary action never
+	# spends a future loan.
+	effect : Phase, Action -> Try(Effect, Error)
+	effect = |s, a| {
+		ready(s)?
+		action_effect(s, holdings(s), a)
+	}
+
+	# Checks shared by every action in a phase.
+	ready : Phase -> Try({}, Error)
+	ready = |s| {
 		if !s.active {
 			return Err(IllegalAction)
 		}
@@ -85,21 +109,23 @@ Economy := {}.{
 		if s.used.len() >= 2 {
 			return Err(ActionLimit)
 		}
+		Ok({})
+	}
+
+	# `effect` for a phase that passed `ready`.
+	action_effect : Phase, Holdings, Action -> Try(Effect, Error)
+	action_effect = |s, owned, a| {
 		cat = category(a)
 		if s.used.contains(cat) {
 			return Err(RepeatedType)
 		}
-		used = s.used.append(cat)
 		match a {
 			Borrow => {
-				if owns(s, Company(PrivateBank)) {
+				if owned.private_bank {
 					return Err(IllegalAction)
 				}
 				match emergency_loan(s.debt, 1) {
-					Ok(row) => {
-						amount = row - s.debt
-						Ok({ ..s, cash: s.cash + amount, bank_change: s.bank_change - amount, debt: row, used })
-					}
+					Ok(row) => Ok({ cash_delta: row - s.debt, debt: row, asset: Unchanged })
 					Err(_) => Err(IllegalAction)
 				}
 			}
@@ -111,14 +137,13 @@ Economy := {}.{
 				if amount > s.cash {
 					return Err(InsufficientCash)
 				}
-				Ok({ ..s, cash: s.cash - amount, bank_change: s.bank_change + amount, debt: row, used })
+				Ok({ cash_delta: -amount, debt: row, asset: Unchanged })
 			}
 			Buy(i) | Sell(i) => {
 				asset = match s.assets.get(i) {
 					Ok(v) => v
 					Err(_) => return Err(IllegalAction)
 				}
-				agency = owns(s, Company(HorseAgency))
 				buying = cat == Buying
 				if buying and (asset.stock != Available or !asset.purchasable) {
 					return Err(IllegalAction)
@@ -129,15 +154,15 @@ Economy := {}.{
 				if buying and asset.kind == Company(PrivateBank) and s.debt != 0 {
 					return Err(IllegalAction)
 				}
-				if buying and asset.kind == Jockey and owns(s, Jockey) {
+				if buying and asset.kind == Jockey and owned.jockey {
 					return Err(IllegalAction)
 				}
-				buy_price = if agency {
+				buy_price = if owned.agency {
 					asset.agency_buy_price
 				} else {
 					asset.buy_price
 				}
-				sale_price = if agency {
+				sale_price = if owned.agency {
 					asset.agency_sale_price
 				} else {
 					asset.sale_price
@@ -153,11 +178,6 @@ Economy := {}.{
 				if buying and price > s.cash {
 					return Err(InsufficientCash)
 				}
-				bank_delta = if buying {
-					price
-				} else {
-					-price
-				}
 				updated = {
 					..asset,
 					stock: if buying {
@@ -166,22 +186,49 @@ Economy := {}.{
 						Available
 					},
 				}
-				assets = s.assets.set(i, updated).ok_or(s.assets)
-				Ok({ ..s, cash: s.cash - bank_delta, bank_change: s.bank_change + bank_delta, assets, used })
+				Ok({ cash_delta: if buying { -price } else { price }, debt: s.debt, asset: Replaced(i, updated) })
 			}
 		}
 	}
 
+	apply : Phase, Action -> Try(Phase, Error)
+	apply = |s, a| {
+		e = effect(s, a)?
+		assets = match e.asset {
+			Unchanged => s.assets
+			Replaced(i, updated) => s.assets.set(i, updated).ok_or(s.assets)
+		}
+		Ok({ ..s, cash: s.cash + e.cash_delta, bank_change: s.bank_change - e.cash_delta, debt: e.debt, assets, used: s.used.append(category(a)) })
+	}
+
+	# Whether applying the action to `before` yields exactly `after`. Cash and
+	# debt are compared first so most candidates are rejected without allocating.
+	produces : Phase, Action, Phase -> Bool
+	produces = |before, a, after| match effect(before, a) {
+		Ok(e) if before.cash + e.cash_delta == after.cash and e.debt == after.debt => apply(before, a) == Ok(after)
+		_ => False
+	}
+
 	legal : Phase -> List(Action)
 	legal = |s| {
-		var $choices = [Borrow]
+		if ready(s).is_err() {
+			return []
+		}
+		owned = holdings(s)
+		var $choices = []
+		keep = |chosen, a| if action_effect(s, owned, a).is_ok() {
+			chosen.append(a)
+		} else {
+			chosen
+		}
+		$choices = keep($choices, Borrow)
 		for d in debts {
-			$choices = $choices.append(RepayTo(d))
+			$choices = keep($choices, RepayTo(d))
 		}
 		for i in (0.U64).until(s.assets.len()) {
-			$choices = $choices.append(Buy(i)).append(Sell(i))
+			$choices = keep(keep($choices, Buy(i)), Sell(i))
 		}
-		$choices.keep_if(|a| apply(s, a).is_ok())
+		$choices
 	}
 
 	# The ten shares and five classic jockey cards have no individual

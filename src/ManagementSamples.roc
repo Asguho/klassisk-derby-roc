@@ -1,10 +1,13 @@
 import Cancelled
 import Chance
 import Economy
+import FinancialRaceEnd
 import Game
 import GameInput
 import Market
 import Matchups
+import Programme
+import Setup
 
 ManagementSamples := {}.{
 	Position : { frame : Game.Frame, config : GameInput.Config, order : List(U8), used : List(Economy.Category), trials : U64, cap : U64 }
@@ -51,6 +54,35 @@ ManagementSamples := {}.{
 			),
 		}
 	}
+
+	Observation : { utils : List(I8), wealth : I128, wealth2 : I128, frontier : U64, reasons : Dict(Str, U64) }
+
+	# Wealth sums are in sixths of a krone.
+	observe : Position, U8, Market.World, { seed : U64, from : U64, to : U64, reseed : Bool } -> Try(Observation, Str)
+	observe = |p, seat, world, range| {
+		var $obs = { utils: List.with_capacity(range.to - range.from), wealth: 0.I128, wealth2: 0.I128, frontier: 0.U64, reasons: Dict.empty() }
+		for i in range.from.until(range.to) {
+			stream = Matchups.race_seed(range.seed, i)
+			seeding = if range.reseed {
+				PerRace(stream)
+			} else {
+				Carry
+			}
+			result = Game.resume_management_seeded({ ..p.frame, world, seed: stream }, p.config, p.order.drop_first(1), seeding)?
+			$obs = match result {
+				Terminal(t) => {
+					wealth = Cancelled.own(t.wealth_sixths, seat).to_i128()
+					{ ..$obs, utils: $obs.utils.append(Cancelled.own(t.utility_sixths, seat).to_i8_wrap()), wealth: $obs.wealth + wealth, wealth2: $obs.wealth2 + wealth * wealth }
+				}
+				Frontier(f) => {
+					key = "race ${f.race.to_str()} ${f.reason}"
+					{ ..$obs, utils: $obs.utils.append(-1), frontier: $obs.frontier + 1, reasons: $obs.reasons.insert(key, ($obs.reasons.get(key) ?? 0) + 1) }
+				}
+			}
+		}
+		Ok($obs)
+	}
+
 	roll : Position, U8, Economy.Plan, Mode -> Try(Profile, Str)
 	roll = |p, seat, plan, mode| {
 		var $w = p.frame.world
@@ -61,36 +93,22 @@ ManagementSamples := {}.{
 			$used = step.used
 		}
 		after = $w.context.players.get(seat.to_u64()) ?? return Err("missing focal portfolio")
-		var $eval = { actions: plan.actions, after, sum: 0.I64, wealth: 0.I128, frontier: 0.U64, reasons: Dict.empty() }
-		var $pairs = zero
-		var $pass = []
-		for i in (0.U64).until(p.trials) {
-			stream = Matchups.race_seed(p.config.seed, i)
-			result = Game.resume_management({ ..p.frame, world: $w, seed: stream }, p.config, p.order.drop_first(1))?
-			observed = match result {
-				Terminal(t) => {
-					utility = Cancelled.own(t.utility_sixths, seat)
-					$eval = { ..$eval, sum: $eval.sum + utility, wealth: $eval.wealth + Cancelled.own(t.wealth_sixths, seat).to_i128() }
-					utility
-				}
-				Frontier(f) => {
-					key = "race ${f.race.to_str()} ${f.reason}"
-					$eval = { ..$eval, frontier: $eval.frontier + 1, reasons: $eval.reasons.insert(key, ($eval.reasons.get(key) ?? 0) + 1) }
-					-1
-				}
-			}
-			match mode {
-				RecordPass => {
-					$pass = $pass.append(observed)
-				}
-				Compare(refs) => {
+		obs = observe(p, seat, $w, { seed: p.config.seed, from: 0, to: p.trials, reseed: False })?
+		observed = obs.utils.map(|u| u.to_i64())
+		sum = observed.fold(0.I64, |total, u| total + u.max(0))
+		evaluation = { actions: plan.actions, after, sum, wealth: obs.wealth, frontier: obs.frontier, reasons: obs.reasons }
+		match mode {
+			RecordPass => Ok({ evaluation, paired: zero, pass: observed })
+			Compare(refs) => {
+				var $pairs = zero
+				for (i, own) in observed.iter().with_index() {
 					ref = refs.get(i) ?? return Err("missing paired pass rollout")
-					$pairs = pair($pairs, observed, ref)
+					$pairs = pair($pairs, own, ref)
 				}
-				Marginal => {}
+				Ok({ evaluation, paired: $pairs, pass: [] })
 			}
+			Marginal => Ok({ evaluation, paired: zero, pass: [] })
 		}
-		Ok({ evaluation: $eval, paired: $pairs, pass: $pass })
 	}
 
 	# Upward rounded ln(40*K), with K the number of simultaneous two-sided endpoints.
@@ -104,4 +122,39 @@ ManagementSamples := {}.{
 		}
 		F64.sqrt(($bits.to_f64() * 0.693148.F64) / (2.F64 * n.to_f64()))
 	}
+
+	race_two : {} -> Try({ position : Position, seat : U8 }, Str)
+	race_two = |{}| {
+		cfg = GameInput.parse("game 2023 0 2\npolicies cash shares horses")?
+		(rng, idx) = Matchups.index(cfg.seed, 180)
+		deal = Setup.opening().get(idx) ?? return Err("deal")
+		opening = Market.opening(deal, 0) ?? return Err("opening")
+		f = { world: opening, seed: rng, deal, next_seat: deal.first, deck: Chance.fresh_deck({}), held: [], log: [], used: [], frontier: "", record: False }
+		one = Game.cycle(f, cfg, Programme.schedule.first() ?? return Err("programme"))?
+		world = FinancialRaceEnd.next_race(one.world).map_err(|e| Str.inspect(e))?
+		order = Game.rotation(Setup.starter(deal, 2) ?? return Err("starter"))
+		seat = order.first() ?? return Err("order")
+		Ok({ position: { frame: { ..one, world }, config: cfg, order, used: [], trials: 8, cap: 0 }, seat })
+	}
+
+	splits_exactly = |reseed| {
+		s = race_two({}) ?? return False
+		w = s.position.frame.world
+		whole = observe(s.position, s.seat, w, { seed: 5, from: 0, to: 8, reseed }) ?? return False
+		head = observe(s.position, s.seat, w, { seed: 5, from: 0, to: 3, reseed }) ?? return False
+		tail = observe(s.position, s.seat, w, { seed: 5, from: 3, to: 8, reseed }) ?? return False
+		whole.utils.len() == 8 and whole.utils == head.utils.concat(tail.utils) and whole.wealth == head.wealth + tail.wealth
+			and whole.wealth2 == head.wealth2 + tail.wealth2 and whole.frontier == head.frontier + tail.frontier
+	}
+	expect splits_exactly(False)
+	expect splits_exactly(True)
+
+	reseeding_changes_streams = || {
+		s = race_two({}) ?? return False
+		w = s.position.frame.world
+		carry = observe(s.position, s.seat, w, { seed: 5, from: 0, to: 8, reseed: False }) ?? return False
+		reseed = observe(s.position, s.seat, w, { seed: 5, from: 0, to: 8, reseed: True }) ?? return False
+		carry.wealth != reseed.wealth
+	}
+	expect reseeding_changes_streams()
 }

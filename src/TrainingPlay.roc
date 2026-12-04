@@ -308,9 +308,9 @@ TrainingPlay := {}.{
 		p = m.seat
 		policy = cfg.policies.get(p.to_u64()) ?? return Err("Missing policy")
 		match s.phase {
-			Management(_, used) => {
+			Management(i, used) => {
 				ph = Market.phase(s.f.world, p, used) ?? return Err("Invalid market")
-				Game.management_default(ph, policy, Economy.legal(ph))
+				Game.management_choice(s.f.world, p, i, ph, policy, Economy.legal(ph))
 			}
 			Entries(i) => {
 				prior = s.entries.fold(0.U64, |n, x| n + x.len())
@@ -374,7 +374,7 @@ TrainingPlay := {}.{
 		var $state = apply({ ..s, history: Unrecorded, f: { ..s.f, seed, used: [], log: [], record: False } }, m, index)?
 		while True {
 			if $state.phase == Boundary and $state.f.world.last_settled < 10 and !Game.turn_order($state.f).is_empty() {
-				return Game.finish_schedule($state.f, cfg, WholeCycle).map_ok(|v| v.result)
+				return Game.finish_schedule($state.f, cfg, WholeCycle, Carry).map_ok(|v| v.result)
 			}
 			match transition($state, cfg)? {
 				Continue(after) => {

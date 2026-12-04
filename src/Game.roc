@@ -4,6 +4,7 @@ import Scoring
 import Betting
 import TournamentSettlement
 import Chance
+import Checklist
 import Deck
 import Economy
 import FinancialRaceEnd
@@ -11,12 +12,15 @@ import FinancialReplay
 import GameInput
 import HorseData
 import Ledger
+import Macros
 import Market
 import Matchups
 import Programme
 import Race
 import RaceFinance
 import Setup
+import SolverPolicy
+import SolverRules
 
 Game := {}.{
 	Frame : { world : Market.World, deck : Deck, held : List(RaceFinance.Held), seed : U64, deal : Setup.Deal, next_seat : U64, log : List(Str), frontier : Str, record : Bool, used : List(GameInput.Override) }
@@ -27,7 +31,7 @@ Game := {}.{
 	configured_rules = |cfg| { ..race_rules, chance: { ..race_rules.chance, global_invoices: cfg.invoice_order } }
 	financial_policies : GameInput.Config -> List(FinancialReplay.Policy)
 	financial_policies = |cfg| cfg.policies.map(
-		|p| if p == Shares or GameInput.adaptive(p) {
+		|p| if p == Shares or GameInput.adaptive(p) or GameInput.checklist_like(p) {
 			SeekShares
 		} else {
 			PreserveCash
@@ -137,14 +141,25 @@ Game := {}.{
 		}
 		Ok($index)
 	}
+	# `order_pos` counts the seats that managed before `p` this race.
+	management_choice : Market.World, U8, U64, Economy.Phase, Policy, List(Economy.Action) -> Try(U64, Str)
+	management_choice = |world, p, order_pos, phase, policy, legal| match policy {
+		Solver => SolverPolicy.manage(world, p, order_pos, phase, legal)
+		Checklist => match Checklist.manage(world, p, phase, legal)? {
+			Use(i) => Ok(i)
+			Default => management_default(phase, Shares, legal)
+		}
+		_ => management_default(phase, policy, legal)
+	}
 	managed : Frame, GameInput.Config, U8, Policy -> Try(Frame, Str)
 	managed = |frame, cfg, p, policy| {
 		var $f = frame
 		var $used = []
+		order_pos = turn_order(frame).find_first_index(|s| s == p) ?? return Err("Manager outside the turn order")
 		for stage in ["manage1", "manage2"] {
 			phase = Market.phase($f.world, p, $used) ?? return Err("Invalid management inventory")
 			legal = Economy.legal(phase)
-			index = management_default(phase, policy, legal)?
+			index = management_choice($f.world, p, order_pos, phase, policy, legal)?
 			if $f.record {
 				$f = log_event($f, "{\"menu\":\"${stage}\",\"seat\":${p.to_str()},\"pass_index\":0,\"actions_from_index_1\":\"${Str.inspect(legal)}\"}")
 			}
@@ -214,7 +229,8 @@ Game := {}.{
 				$default = i
 			}
 		}
-		consider = cfg.policies.get(p.to_u64()) == Ok(ProtectLead) and !cfg.overrides.any(|o| o.race == 10 and o.phase == "entry" and o.seat == p)
+		policy = cfg.policies.get(p.to_u64()) ?? return Err("Missing entrant")
+		consider = (policy == ProtectLead or GameInput.checklist_like(policy)) and !cfg.overrides.any(|o| o.race == 10 and o.phase == "entry" and o.seat == p)
 		certified = consider and entry_win(f, p, spec, already_entered, later, $max, cfg.cancel_income)?
 		var $listed = f
 		if f.record {
@@ -306,11 +322,16 @@ Game := {}.{
 
 	bet_default : Frame, GameInput.Config, U8, Programme.RaceSpec, List(Race.Runner), List(Chance.Color), List(FinancialRaceEnd.Bet) -> Try(U64, Str)
 	bet_default = |f, cfg, p, spec, rs, colors, bets| {
-		if GameInput.adaptive(cfg.policies.get(p.to_u64()) ?? return Err("Unknown betting seat")) and !cfg.overrides.any(|o| o.race == spec.number.to_u8_wrap() and o.seat == p and o.phase == "bet") {
+		policy = cfg.policies.get(p.to_u64()) ?? return Err("Unknown betting seat")
+		if cfg.overrides.any(|o| o.race == spec.number.to_u8_wrap() and o.seat == p and o.phase == "bet") {
+			Ok(0)
+		} else if GameInput.adaptive(policy) {
 			track = Race.start(rs) ?? return Err("Invalid forecast lineup")
 			projected = RaceFinance.start(track, f.world, f.deck, f.held, configured_rules(cfg)).map_err(|e| Str.inspect(e))?
 			row = row_for(cfg.strip, spec.number)?
 			AdaptiveBet.pick(projected, p, colors, bets, row, cfg.outside, financial_policies(cfg))
+		} else if GameInput.checklist_like(policy) {
+			Checklist.bet(f.world, p, spec.number, rs, colors)
 		} else {
 			Ok(0)
 		}
@@ -348,11 +369,10 @@ Game := {}.{
 		var $bets = []
 		for p in order {
 			cash = ($f.world.context.players.get(p.to_u64()) ?? return Err("Missing bettor")).cash
-			bets = Betting.legal(colors.len().to_i64_wrap(), cash)
 			default = bet_default($f, cfg, p, spec, $rs, colors, $bets)?
-			selected = pick($f, cfg, p, "bet", bets.len(), default)?
+			selected = pick($f, cfg, p, "bet", Betting.count(colors.len().to_i64_wrap(), cash), default)?
 			$f = selected.f
-			bet = bets.get(selected.i) ?? return Err("Invalid wager")
+			bet = Betting.nth(colors.len().to_i64_wrap(), cash, selected.i) ?? return Err("Invalid wager")
 			$f = { ..$f, world: charge($f.world, Chance.transfer(Player(p), Bank, bet.total))? }
 			if $f.record {
 				$f = log_event($f, "{\"bet_colors\":\"${Str.inspect(colors)}\",\"seat\":${p.to_str()},\"destinations\":${Betting.describe(bet)},\"stake\":${bet.total.to_str()}}")
@@ -606,12 +626,18 @@ Game := {}.{
 	}
 
 	simulate : GameInput.Config, Bool -> Try(Report, Str)
-	simulate = |cfg, record| finish_schedule(initial_frame(cfg, record)?, cfg, WholeCycle)
+	simulate = |cfg, record| finish_schedule(initial_frame(cfg, record)?, cfg, WholeCycle, Carry)
 
-	finish_schedule : Frame, GameInput.Config, [WholeCycle, Remaining(List(U8))] -> Try(Report, Str)
-	finish_schedule = |frame, cfg, phase| {
+	finish_schedule : Frame, GameInput.Config, [WholeCycle, Remaining(List(U8))], [Carry, PerRace(U64)] -> Try(Report, Str)
+	finish_schedule = |frame, cfg, phase, seeding| {
 		var $f = frame
 		for spec in Programme.schedule.keep_if(|r| r.number > frame.world.last_settled.to_i64()) {
+			match seeding {
+				PerRace(base) => {
+					$f = { ..$f, seed: Matchups.race_seed(base, spec.number.to_u64_wrap()) }
+				}
+				Carry => {}
+			}
 			result = match phase {
 				Remaining(seats) if spec.number == frame.world.context.race.to_i64() => {
 					order = turn_order($f)
@@ -648,14 +674,17 @@ Game := {}.{
 	}
 
 	resume_management : Frame, GameInput.Config, List(U8) -> Try(Outcome, Str)
-	resume_management = |f, cfg, remaining| {
+	resume_management = |f, cfg, remaining| resume_management_seeded(f, cfg, remaining, Carry)
+
+	resume_management_seeded : Frame, GameInput.Config, List(U8), [Carry, PerRace(U64)] -> Try(Outcome, Str)
+	resume_management_seeded = |f, cfg, remaining, seeding| {
 		if cfg.policies.len() != 3 or f.world.context.race == 0 or f.world.context.race > 10 or f.world.last_settled + 1 != f.world.context.race {
 			return Err("Invalid partial management state")
 		}
 		if f.world.context.race == 1 and !remaining.is_empty() {
 			return Err("Opening has no regular management")
 		}
-		finish_schedule(f, cfg, Remaining(remaining)).map_ok(|v| v.result)
+		finish_schedule(f, cfg, Remaining(remaining), seeding).map_ok(|v| v.result)
 	}
 
 	outcome : GameInput.Config -> Try(Outcome, Str)
@@ -900,3 +929,173 @@ after_bankruptcy = || {
 		!later.any(|row| row.contains("\"seat\":2")) and later.any(|row| row.contains("\"result\":\"finished\""))
 }
 expect after_bankruptcy()
+
+# Checklist seats without a classic-horse purchase follow the Shares rule.
+# Seat 1 buys after seat 0 already owns the first two share lots.
+checklist_shares = || {
+	opening = Market.opening({ horses: [0, 1, 2], first: 0 }, 0) ?? return False
+	c = opening.context
+	players = c.players.map(|p| { ..p, cash: 20000, debt: 0 })
+	buy = |world, seat| {
+		ph = Market.phase(world, seat, []) ?? return Err("phase")
+		legal = Economy.legal(ph)
+		i = Game.management_choice(world, seat, 0, ph, Checklist, legal)?
+		action = legal.get(i - 1) ?? return Err("pass")
+		match action {
+			Buy(slot) if (ph.assets.get(slot) ?? return Err("slot")).kind == Share => Market.act(world, seat, [], action).map_ok(|r| r.world).map_err(|_| "act")
+			_ => Err("not a share")
+		}
+	}
+	once = buy({ ..opening, context: { ..c, players, race: 9 } }, 0) ?? return False
+	twice = buy(once, 0) ?? return False
+	after = buy(twice, 1) ?? return False
+	after.context.players.map(|p| p.shares) == [2, 1, 0]
+}
+expect checklist_shares()
+
+ManagementTurn : { world : Market.World, seat : U8, order_pos : U64 }
+
+# Every management turn of one self-played game, at the start of the turn.
+management_turns : Str -> Try(List(ManagementTurn), Str)
+management_turns = |profile| {
+	cfg = GameInput.parse(profile)?
+	var $f = Game.initial_frame(cfg, False)?
+	var $turns = []
+	for spec in Programme.schedule {
+		order = Game.turn_order($f)
+		if spec.number > 1 {
+			world = FinancialRaceEnd.next_race($f.world).map_err(|e| Str.inspect(e))?
+			$f = { ..$f, world }
+			for (i, p) in order.iter().with_index() {
+				$turns = $turns.append({ world: $f.world, seat: p, order_pos: i })
+				$f = Game.managed($f, cfg, p, cfg.policies.get(p.to_u64()) ?? return Err("Missing policy"))?
+			}
+		}
+		match Game.after_plan($f, cfg, spec, order, []) {
+			Ok(next) => {
+				$f = next
+			}
+			Err(reason) => return if reason == "No surviving stable" or reason.starts_with("Payment frontier") {
+				Ok($turns)
+			} else {
+				Err(reason)
+			}
+		}
+		if !$f.frontier.is_empty() or Game.turn_order($f).is_empty() {
+			return Ok($turns)
+		}
+	}
+	Ok($turns)
+}
+
+# The actions a management policy takes in one turn, stage by stage.
+policy_actions : ManagementTurn, (Market.World, Economy.Phase, List(Economy.Action) -> Try(U64, Str)) -> Try(List(Economy.Action), Str)
+policy_actions = |turn, choose| {
+	var $world = turn.world
+	var $used = []
+	var $actions = []
+	for _ in [1, 2] {
+		phase = Market.phase($world, turn.seat, $used) ?? return Err("Invalid management inventory")
+		legal = Economy.legal(phase)
+		i = choose($world, phase, legal)?
+		if i == 0 {
+			break
+		}
+		a = legal.get(i - 1) ?? return Err("Invalid action")
+		next = Market.act($world, turn.seat, $used, a) ?? return Err("Rejected trade")
+		$world = next.world
+		$used = next.used
+		$actions = $actions.append(a)
+	}
+	Ok($actions)
+}
+
+checklist_actions = |turn| policy_actions(turn, |w, ph, legal| Game.management_choice(w, turn.seat, turn.order_pos, ph, Checklist, legal))
+
+# The checklist macro is checklist's own plan, which is its first action then
+# S; every macro plan is one of Economy.unique's distinct successors; no
+# macro but pass and checklist (which may pass) ends where passing does; and
+# company buys the Trainer or the Stable, while borrow_company borrows and then
+# buys one of them, only where borrow_h does not apply.
+macro_checks : Str -> Bool
+macro_checks = |policies| {
+	for seed in (0.U64).until(50) {
+		turns = management_turns("game ${seed.to_str()} 0 strict\npolicies ${policies}") ?? return False
+		for turn in turns {
+			phase = Market.phase(turn.world, turn.seat, []) ?? return False
+			plans = Macros.plans(turn.world, turn.seat, phase, SolverRules.horse_order) ?? return False
+			expected = checklist_actions(turn) ?? return False
+			if plans.find_first(|m| m.name == "checklist").map_ok(|m| m.actions) != Ok(expected) {
+				return False
+			}
+			then_second = match expected {
+				[] => True
+				[a, .. as rest] => {
+					next = Market.act(turn.world, turn.seat, [], a) ?? return False
+					after = Market.phase(next.world, turn.seat, next.used) ?? return False
+					Macros.second(next.world, turn.seat, after, SolverRules.horse_order).map_ok(|b| [b]).ok_or([]) == rest
+				}
+			}
+			distinct = Economy.unique(phase, True).map(|q| { ..q.result, used: [] })
+			ending = |m| {
+				var $ph = phase
+				for a in m.actions {
+					$ph = Economy.apply($ph, a)?
+				}
+				Ok({ ..$ph, used: [] })
+			}
+			legal = plans.all(|m| ending(m).map_ok(|end| distinct.contains(end)) == Ok(True))
+			passing = { ..phase, used: [] }
+			idle = plans.any(|m| m.name != "pass" and m.name != "checklist" and ending(m) == Ok(passing))
+			plan = |name| plans.find_first(|m| m.name == name).map_ok(|m| m.actions)
+			buys_company = |a| match a {
+				Buy(slot) => Macros.asset_is(phase, slot, |x| [Company(Trainer), Company(Stable)].contains(x.kind))
+				_ => False
+			}
+			company = match plan("company") {
+				Ok([a, ..]) => buys_company(a)
+				Ok(_) => False
+				Err(_) => True
+			}
+			borrow_company = match plan("borrow_company") {
+				Ok([Borrow, b]) => buys_company(b) and plan("borrow_h").is_err()
+				Ok(_) => False
+				Err(_) => True
+			}
+			if !then_second or !legal or idle or !company or !borrow_company {
+				return False
+			}
+		}
+	}
+	True
+}
+expect macro_checks("checklist checklist checklist")
+expect macro_checks("horses horses horses")
+
+# Playing any macro stage by stage through SolverPolicy reproduces its plan,
+# falling back to checklist where it does not apply; the solver policy plays
+# the first applicable macro that SolverRules chooses, else checklist.
+solver_policy_checks = || {
+	for seed in (0.U64).until(3) {
+		turns = management_turns("game ${seed.to_str()} 0 strict\npolicies solver checklist horses") ?? return False
+		for turn in turns {
+			phase = Market.phase(turn.world, turn.seat, []) ?? return False
+			plans = Macros.plans(turn.world, turn.seat, phase, SolverRules.horse_order) ?? return False
+			plan = |name| plans.find_first(|m| m.name == name).map_ok(|m| m.actions)
+			checklist = plan("checklist") ?? return False
+			for name in Macros.names {
+				played = policy_actions(turn, |w, ph, legal| SolverPolicy.follow(w, turn.seat, ph, legal, [name], SolverRules.horse_order)) ?? return False
+				if played != plan(name).ok_or(checklist) {
+					return False
+				}
+			}
+			chosen = SolverRules.choose(turn.world, turn.seat, turn.order_pos) ?? return False
+			expected = chosen.find_first(|name| plan(name).is_ok()).map_ok(|name| plan(name).ok_or(checklist)).ok_or(checklist)
+			if policy_actions(turn, |w, ph, legal| Game.management_choice(w, turn.seat, turn.order_pos, ph, Solver, legal)) != Ok(expected) {
+				return False
+			}
+		}
+	}
+	True
+}
+expect solver_policy_checks()

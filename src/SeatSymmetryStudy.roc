@@ -18,7 +18,7 @@ SeatSymmetryStudy := {}.{
 		Ok({ world, seed: c.seed, deal, next_seat: deal.first, deck: Chance.fresh_deck({}), held: [], log: [], used: [], frontier: "", record })
 	}
 	play : Setup.Deal, GameInput.Config -> Try(Game.Report, Str)
-	play = |d, c| Game.finish_schedule(opening_frame(d, c, False)?, c, WholeCycle)
+	play = |d, c| Game.finish_schedule(opening_frame(d, c, False)?, c, WholeCycle, Carry)
 	detail : U64, U64, Str, Str, Str -> Try(Str, Str)
 	detail = |seed, sample, profile, outside, invoices| {
 		c = GameInput.parse("game 0 0 ${outside}\npolicies ${profile}\ninvoice-order ${invoices}")?
@@ -28,7 +28,7 @@ SeatSymmetryStudy := {}.{
 		for r in [Identity, Once, Twice] {
 			rd = SeatSymmetry.deal(d, r) ?? return Err("rotation")
 			rc = config({ ..c, seed: nonce }, r)?
-			v = Game.finish_schedule(opening_frame(rd, rc, True)?, rc, WholeCycle)?
+			v = Game.finish_schedule(opening_frame(rd, rc, True)?, rc, WholeCycle, Carry)?
 			w = v.f.world
 			$out = $out.append({ rotation: SeatSymmetry.offset(r), horses: rd.horses, first: rd.first, result: Str.inspect(v.result), pot: w.context.pot, players: w.context.players, horse_wins: w.wins, last_events: v.f.log.rev().take_first(3).rev() })
 		}

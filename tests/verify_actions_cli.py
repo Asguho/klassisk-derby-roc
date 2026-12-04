@@ -486,6 +486,28 @@ def trainer_wrapper(wrapper, binary, folder):
     )
 
 
+def solve_management_test(binary, folder):
+    """The solver values every distinct plan of an advice position and matches its policy plan."""
+    advice = folder / "solve-advice.txt"
+    advice.write_text("schedule 8 16 8 6 8 8 0 reseed\nanalysis 1\n" + (DATA / "management-advice.txt").read_text())
+    state = json.loads(subprocess.check_output([binary, "solve-management", advice], text=True, cwd=ROOT))
+    ids = [s["id"] for s in state["succ"]]
+    assert ids == list(range(len(ids))) and state["succ"][0]["code"] == "" and state["pass"] == 0
+    assert all(len(s["a"]) == 8 for s in state["succ"])
+    assert state["succ"][state["policy"]]["code"] == "R:0|B:S", state["policy"]
+    assert state["online"]["best"] in ids and set(state["online"]["c"]["vec"]) == {
+        str(i) for i in (state["online"]["best"], state["policy"], state["macros"]["checklist"], 0)
+    }
+    assert all(state["succ"][b["succ"]]["code"].count("B:H:") == 1 for b in state["horse_buys"])
+    broken = folder / "solve-broken.txt"
+    broken.write_text(
+        "schedule 2 16 2 6 2 2 0 reseed\nanalysis 1\nselfplay 1000000000 1 all races 2-2\n"
+        "game 0 0 strict\npolicies checklist checklist checklist\nchoose 3 manage1 0 999\n"
+    )
+    (line,) = subprocess.check_output([binary, "solve-management", broken], text=True, cwd=ROOT).splitlines()
+    assert json.loads(line)["error"].startswith("Illegal choice index 999"), line
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("binary", type=Path)
@@ -503,6 +525,7 @@ def main():
         registration(exe)
         training_test(exe, folder)
         training_replay(exe, folder)
+        solve_management_test(exe, folder)
         if args.wrapper:
             trainer_wrapper(args.wrapper.resolve(), exe, folder)
     print(

@@ -204,8 +204,8 @@ profile = |a, b, c, seat, seed| {
 	{ seed, pot: 0, outside: Strict, policies: ps, strip: AsLaid, cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, overrides: [] }
 }
 
-scan : Arm, GameInput.Policy, GameInput.Policy, U64, U64 -> Try(Str, Str)
-scan = |a, b, c, start, n| {
+scan : Arm, GameInput.Policy, GameInput.Policy, U64, U64, GameInput.Strip -> Try(Str, Str)
+scan = |a, b, c, start, n, strip| {
 	if n == 0 or n > 10000 or start > 18446744073709551615.U64 - n {
 		return Err("Invalid seed block")
 	}
@@ -213,7 +213,7 @@ scan = |a, b, c, start, n| {
 	for i in start.until(start + n) {
 		seed = Matchups.mix(i)
 		seat = (i % 3).to_u8_wrap()
-		cfg = profile(a, b, c, seat, seed)
+		cfg = { ..profile(a, b, c, seat, seed), strip }
 		result = outcome(cfg, seat, a)?
 		tail = match result {
 			Terminal(t) => {
@@ -310,7 +310,8 @@ main! = |args| {
 			class_rows([arm(a) ?? return Err(BadArm), arm(b) ?? return Err(BadArm), arm(c) ?? return Err(BadArm)], $indices)
 		}
 		["policy-class", a, b, c, i, n] => class_scan([arm(a) ?? return Err(BadArm), arm(b) ?? return Err(BadArm), arm(c) ?? return Err(BadArm)], U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount))
-		["scan", a, b, c, i, n] => scan(arm(a) ?? return Err(BadArm), GameInput.policy(b) ?? return Err(BadOpponent), GameInput.policy(c) ?? return Err(BadOpponent), U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount))
+		["scan", a, b, c, i, n] => scan(arm(a) ?? return Err(BadArm), GameInput.policy(b) ?? return Err(BadOpponent), GameInput.policy(c) ?? return Err(BadOpponent), U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount), AsLaid)
+		["scan", a, b, c, i, n, "upright"] => scan(arm(a) ?? return Err(BadArm), GameInput.policy(b) ?? return Err(BadOpponent), GameInput.policy(c) ?? return Err(BadOpponent), U64.from_str(i) ?? return Err(BadIndex), U64.from_str(n) ?? return Err(BadCount), Upright)
 		["move", a, _] => {
 			file = args.last() ?? return Err(MissingFile)
 			text = Path.from_os_str(file).read_utf8!()?

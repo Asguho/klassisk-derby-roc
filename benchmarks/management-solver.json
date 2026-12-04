@@ -1,0 +1,1047 @@
+{
+  "question": "Which management plan (up to 2 actions of distinct types) maximises one seat's P(win) in 3-player Klassisk Derby?",
+  "profile": "game SEED 0 strict, toto-strip as-laid, cancel-income scheduled, invoice-order absolute",
+  "seed_ranges": {
+    "round1_games": [
+      1000000000,
+      1000000539
+    ],
+    "round2_games": [
+      1100000000,
+      1100000251
+    ],
+    "calibration_games": [
+      2000000000,
+      2000000001
+    ],
+    "tournament_v1_indices": [
+      0,
+      29999
+    ],
+    "ablation_indices": [
+      0,
+      11999
+    ],
+    "tournament_v2_indices_fresh": [
+      100000,
+      129999
+    ]
+  },
+  "round1": {
+    "states": 14578,
+    "games": 540,
+    "errors": 0,
+    "schedule": "128 40 512 12 1024 512 4 reseed"
+  },
+  "calibration_G4": {
+    "undecided_states": 53,
+    "regret_pp_mean": 0.5289713541666666,
+    "regret_pp_ci95": [
+      0.1269480127478096,
+      0.9309946955855237
+    ],
+    "share_regret_at_most_1pp": 0.7169811320754716,
+    "policy_regret_pp_mean": 10.154868071933961,
+    "c_gain_pp_mean": 9.382370283018869,
+    "truth_gain_pp_mean": 9.569084119496855,
+    "c_bias_pp": {
+      "n": 53,
+      "mean": -0.1867138364779874,
+      "ci95": [
+        -1.0345213614798623,
+        0.6610936885238876
+      ]
+    }
+  },
+  "calibration_note": "calibration.json used the online schedule 128 40 512 12 1024 512 1 reseed (the round-1 schedule with SUB_DEN forced to 1); its 0.5 pp gate failed at 0.53 pp.",
+  "online_r1": {
+    "online_states": 3618,
+    "gain_vs_checklist_pp": {
+      "estimate": 13.822624075801548,
+      "lo": 13.193531546884993,
+      "hi": 14.516711334304746,
+      "n": 3618,
+      "games": 540
+    },
+    "share_same_as_checklist": 0.009397457158651189,
+    "share_two_actions": 0.9027086788280818,
+    "component_frequency": [
+      {
+        "component": "borrow",
+        "share_of_best_plans": 0.34798231066887786
+      },
+      {
+        "component": "buy Trainer",
+        "share_of_best_plans": 0.2551133222775014
+      },
+      {
+        "component": "sell 2yo horse",
+        "share_of_best_plans": 0.24267551133222776
+      },
+      {
+        "component": "buy 4yo horse",
+        "share_of_best_plans": 0.22277501381978995
+      },
+      {
+        "component": "sell 3yo horse",
+        "share_of_best_plans": 0.16611387506909894
+      },
+      {
+        "component": "buy 3yo horse",
+        "share_of_best_plans": 0.12631288004422334
+      },
+      {
+        "component": "sell 4yo horse",
+        "share_of_best_plans": 0.10309563294637922
+      },
+      {
+        "component": "buy 5yo horse",
+        "share_of_best_plans": 0.09231619679380873
+      },
+      {
+        "component": "buy 2yo horse",
+        "share_of_best_plans": 0.09203980099502487
+      },
+      {
+        "component": "repay",
+        "share_of_best_plans": 0.07517965726920951
+      },
+      {
+        "component": "buy Stable",
+        "share_of_best_plans": 0.06965174129353234
+      },
+      {
+        "component": "sell share",
+        "share_of_best_plans": 0.02957435046987286
+      },
+      {
+        "component": "buy share",
+        "share_of_best_plans": 0.027639579878385848
+      },
+      {
+        "component": "buy star jockey",
+        "share_of_best_plans": 0.01824212271973466
+      },
+      {
+        "component": "buy bond 50000",
+        "share_of_best_plans": 0.013543394140409067
+      },
+      {
+        "component": "pass",
+        "share_of_best_plans": 0.007186290768380321
+      },
+      {
+        "component": "buy PrivateBank",
+        "share_of_best_plans": 0.006357103372028745
+      },
+      {
+        "component": "buy JockeyService",
+        "share_of_best_plans": 0.0024875621890547263
+      },
+      {
+        "component": "buy Insurer",
+        "share_of_best_plans": 0.0019347705914870095
+      },
+      {
+        "component": "buy bond 25000",
+        "share_of_best_plans": 0.0019347705914870095
+      },
+      {
+        "component": "buy HorseAgency",
+        "share_of_best_plans": 0.000552791597567717
+      }
+    ]
+  },
+  "fit_r1": {
+    "rules": {
+      "feature": "race",
+      "threshold": 7,
+      "le": {
+        "list": [
+          "borrow_company",
+          "borrow_h",
+          "fee_company"
+        ]
+      },
+      "gt": {
+        "feature": "race",
+        "threshold": 8,
+        "le": {
+          "list": [
+            "borrow_h",
+            "h4",
+            "borrow_company"
+          ]
+        },
+        "gt": {
+          "list": [
+            "winner",
+            "borrow_company",
+            "sell_share"
+          ]
+        }
+      }
+    },
+    "leaves": [
+      {
+        "path": [
+          [
+            "race",
+            "<=",
+            7
+          ]
+        ],
+        "list": [
+          "borrow_company",
+          "borrow_h",
+          "fee_company",
+          "checklist"
+        ],
+        "train_states": 7098,
+        "train_gain_pp": 7.745359608340378,
+        "test_gain_pp": {
+          "estimate": 7.297626201923077,
+          "lo": 6.650563801079414,
+          "hi": 7.921959199384141,
+          "n": 2600,
+          "clusters": 145
+        }
+      },
+      {
+        "path": [
+          [
+            "race",
+            ">",
+            7
+          ],
+          [
+            "race",
+            "<=",
+            8
+          ]
+        ],
+        "list": [
+          "borrow_h",
+          "h4",
+          "borrow_company",
+          "checklist"
+        ],
+        "train_states": 1162,
+        "train_gain_pp": 3.6282406411359727,
+        "test_gain_pp": {
+          "estimate": 3.4149388424821003,
+          "lo": 2.3036619928400954,
+          "hi": 4.554161658653846,
+          "n": 419,
+          "clusters": 143
+        }
+      },
+      {
+        "path": [
+          [
+            "race",
+            ">",
+            7
+          ],
+          [
+            "race",
+            ">",
+            8
+          ]
+        ],
+        "list": [
+          "winner",
+          "borrow_company",
+          "sell_share",
+          "checklist"
+        ],
+        "train_states": 2167,
+        "train_gain_pp": 1.8465909090909092,
+        "test_gain_pp": {
+          "estimate": 2.0557598039215685,
+          "lo": 1.1672061752988048,
+          "hi": 2.898609314359638,
+          "n": 765,
+          "clusters": 142
+        }
+      }
+    ],
+    "heldout": {
+      "states": 3784,
+      "mean_gain_pp_by_game": {
+        "estimate": 5.807966107293869,
+        "lo": 5.263789218958611,
+        "hi": 6.357570988481115,
+        "n": 3784,
+        "clusters": 145
+      },
+      "mean_gain_pp_by_perm": {
+        "estimate": 5.807966107293869,
+        "lo": 5.315277461257977,
+        "hi": 6.313553740779768,
+        "n": 3784,
+        "clusters": 15
+      },
+      "online": {
+        "states": 946,
+        "online_best_c_gain_pp": {
+          "estimate": 15.495342230443974,
+          "lo": 13.850911458333334,
+          "hi": 17.220086133629707,
+          "n": 946,
+          "clusters": 145
+        },
+        "fitted_gain_pp": {
+          "estimate": 6.136033298097251,
+          "lo": 5.367203878406708,
+          "hi": 7.009060155412647,
+          "n": 946,
+          "clusters": 145
+        },
+        "retention": {
+          "estimate": 0.395992112135586,
+          "lo": 0.34783071245719605,
+          "hi": 0.4477096309463227,
+          "n": 946,
+          "clusters": 145
+        },
+        "regret_pp": {
+          "mean": {
+            "estimate": 9.359308932346723,
+            "lo": 8.03014274894626,
+            "hi": 10.88115985576923,
+            "n": 946,
+            "clusters": 145
+          },
+          "same_block_states": 179,
+          "same_block_note": "quantiles over states whose fitted successor C also played (best, policy, checklist or pass), regret = C(best) - C(fitted); a selected subset",
+          "same_block_p50": 0.0,
+          "same_block_p90": 32.6171875,
+          "same_block_share_le_1pp": 0.7094972067039106
+        }
+      }
+    },
+    "horse_order": {
+      "2": {
+        "order": [
+          2,
+          0,
+          3,
+          4,
+          1
+        ],
+        "score_pp": {
+          "Caruso": -0.18409694801019183,
+          "Tristan": -2.535994969631234,
+          "Figaro": 4.5259063414258325,
+          "Rigoletto": -0.9677330447944302,
+          "Isolde": -0.8380813789899766
+        }
+      },
+      "3": {
+        "order": [
+          9,
+          8,
+          5,
+          7,
+          6
+        ],
+        "score_pp": {
+          "Orkan": -0.4032663139305658,
+          "Rapid": -2.0092373914610895,
+          "Vitesse": -0.18940860732659567,
+          "Comet": 0.5248229490689132,
+          "Rusch": 2.0770893636493373
+        }
+      },
+      "4": {
+        "order": [
+          14,
+          12,
+          13,
+          10,
+          11
+        ],
+        "score_pp": {
+          "Avalon": -1.020972236617197,
+          "Whispering": -5.635202085923408,
+          "Solitude": 3.162336638517903,
+          "Sweet Sue": -0.08204703872125685,
+          "Rose Room": 3.575884722743959
+        }
+      },
+      "5": {
+        "order": [
+          19,
+          15,
+          17,
+          16,
+          18
+        ],
+        "score_pp": {
+          "Cassiopeja": 0.34042035515559005,
+          "Castor": -0.5254357202515971,
+          "Aldebaran": 0.10000929201271405,
+          "Rigel": -0.7490683956218599,
+          "Pollux": 0.834074468705153
+        }
+      }
+    }
+  },
+  "round2": {
+    "states": 2161,
+    "games": 252,
+    "explored": 106,
+    "policy_vs_python_rule_mismatches": 0,
+    "heldout_gain_pp": {
+      "estimate": 2.337981276371308,
+      "lo": 1.7819148936170213,
+      "hi": 2.8715988685344827,
+      "n": 474,
+      "clusters": 55
+    },
+    "states_including_explored": 2267,
+    "rules_played": "v1 (ungated fit-r1 tree)"
+  },
+  "final_rules_v2": "race<=7: rivals>=3 horses ? [borrow_company, borrow_h, fee_company] : [borrow_h]; race 8: [borrow_h, h4] (+borrow_company if rivals>=3); race 9-10: [winner] (+borrow_company if rivals>=3) then sell_share; checklist as fallback",
+  "tournament_v1": {
+    "indices": [
+      0,
+      29999
+    ],
+    "binary_sha256": "b3314eb41fb84e4d2818f4e432d66e6e47657d40870941c8f1347d27d40a24af",
+    "fields": {
+      "checklist/checklist": {
+        "role": "primary",
+        "solver_win": 0.6221666666666666,
+        "solver_wilson95": [
+          0.6166649101083828,
+          0.6276371406826864
+        ],
+        "checklist_win": 0.3349,
+        "gain": 0.28726666666666667,
+        "gain_ci95": [
+          0.27966287070233925,
+          0.2948704626309941
+        ],
+        "solver_wealth_kr": 201005.76777777777,
+        "checklist_wealth_kr": 99733.19944444444,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "protect-lead/protect-lead": {
+        "role": "held-out",
+        "solver_win": 0.5391,
+        "solver_wilson95": [
+          0.5334547504738723,
+          0.5447352374055068
+        ],
+        "checklist_win": 0.4855,
+        "gain": 0.0536,
+        "gain_ci95": [
+          0.045944875712467526,
+          0.06125512428753248
+        ],
+        "solver_wealth_kr": 67243.15722222222,
+        "checklist_wealth_kr": 64362.073333333334,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "adaptive/adaptive": {
+        "role": "held-out",
+        "solver_win": 0.5610666666666667,
+        "solver_wilson95": [
+          0.5554436304894673,
+          0.5666740658404751
+        ],
+        "checklist_win": 0.5006833333333334,
+        "gain": 0.06038333333333333,
+        "gain_ci95": [
+          0.05272011243749152,
+          0.06804655422917515
+        ],
+        "solver_wealth_kr": 70803.59833333333,
+        "checklist_wealth_kr": 66955.18944444445,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "shares/cash": {
+        "role": "stress",
+        "solver_win": 0.7586666666666667,
+        "solver_wilson95": [
+          0.753791780983709,
+          0.7634753170077498
+        ],
+        "checklist_win": 0.6835166666666667,
+        "gain": 0.07515,
+        "gain_ci95": [
+          0.0683123833996948,
+          0.0819876166003052
+        ],
+        "solver_wealth_kr": 95138.42833333333,
+        "checklist_wealth_kr": 83604.00666666667,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "cash/shares": {
+        "role": "stress",
+        "solver_win": 0.7588666666666667,
+        "solver_wilson95": [
+          0.7539931239234053,
+          0.7636739228551604
+        ],
+        "checklist_win": 0.6847666666666666,
+        "gain": 0.0741,
+        "gain_ci95": [
+          0.06727833702726883,
+          0.08092166297273116
+        ],
+        "solver_wealth_kr": 93527.56166666666,
+        "checklist_wealth_kr": 82341.86666666667,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "horses/horses": {
+        "role": "stress",
+        "solver_win": 0.9646,
+        "solver_wilson95": [
+          0.9624487622966665,
+          0.9666322701524254
+        ],
+        "checklist_win": 0.8435,
+        "gain": 0.1211,
+        "gain_ci95": [
+          0.11654119376370455,
+          0.12565880623629544
+        ],
+        "solver_wealth_kr": 313350.49,
+        "checklist_wealth_kr": 193262.41288472438,
+        "games": 30000,
+        "frontiers": [
+          0,
+          11
+        ]
+      }
+    }
+  },
+  "tournament_v2_fresh": {
+    "indices": [
+      100000,
+      129999
+    ],
+    "binary_sha256": "ed72b5d85605da65b554870964c6bdde490158d902d238ad8788d865d73d638c",
+    "fields": {
+      "checklist/checklist": {
+        "role": "primary",
+        "solver_win": 0.6137166666666667,
+        "solver_wilson95": [
+          0.6081927857188137,
+          0.6192114288169933
+        ],
+        "checklist_win": 0.32905,
+        "gain": 0.2846666666666667,
+        "gain_ci95": [
+          0.2771502180107726,
+          0.29218311532256075
+        ],
+        "solver_wealth_kr": 197947.82055555555,
+        "checklist_wealth_kr": 98953.57234130027,
+        "games": 30000,
+        "frontiers": [
+          0,
+          1
+        ]
+      },
+      "protect-lead/protect-lead": {
+        "role": "held-out",
+        "solver_win": 0.5989666666666666,
+        "solver_wilson95": [
+          0.5934083470203961,
+          0.6044996444662845
+        ],
+        "checklist_win": 0.4867166666666667,
+        "gain": 0.11225,
+        "gain_ci95": [
+          0.10576239338796163,
+          0.11873760661203837
+        ],
+        "solver_wealth_kr": 82919.23333333334,
+        "checklist_wealth_kr": 65042.96555555556,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "adaptive/adaptive": {
+        "role": "held-out",
+        "solver_win": 0.6149666666666667,
+        "solver_wilson95": [
+          0.609445947766135,
+          0.6204579466890895
+        ],
+        "checklist_win": 0.50325,
+        "gain": 0.11171666666666667,
+        "gain_ci95": [
+          0.10520293014981222,
+          0.11823040318352113
+        ],
+        "solver_wealth_kr": 85590.76722222222,
+        "checklist_wealth_kr": 67805.95,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "shares/cash": {
+        "role": "stress",
+        "solver_win": 0.82755,
+        "solver_wilson95": [
+          0.8232333272148376,
+          0.8317827988693209
+        ],
+        "checklist_win": 0.6825,
+        "gain": 0.14505,
+        "gain_ci95": [
+          0.13903251254419516,
+          0.15106748745580487
+        ],
+        "solver_wealth_kr": 113083.55166666667,
+        "checklist_wealth_kr": 83586.61833333333,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "cash/shares": {
+        "role": "stress",
+        "solver_win": 0.8282,
+        "solver_wilson95": [
+          0.82388963104897,
+          0.8324263285932857
+        ],
+        "checklist_win": 0.6823333333333333,
+        "gain": 0.14586666666666667,
+        "gain_ci95": [
+          0.13985641138839258,
+          0.15187692194494076
+        ],
+        "solver_wealth_kr": 112429.54,
+        "checklist_wealth_kr": 82353.555,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "horses/horses": {
+        "role": "stress",
+        "solver_win": 0.9647166666666667,
+        "solver_wilson95": [
+          0.9625687343349236,
+          0.966745601573314
+        ],
+        "checklist_win": 0.8518333333333333,
+        "gain": 0.11288333333333334,
+        "gain_ci95": [
+          0.10843187010932857,
+          0.1173347965573381
+        ],
+        "solver_wealth_kr": 313027.10333333333,
+        "checklist_wealth_kr": 196038.3540631565,
+        "games": 30000,
+        "frontiers": [
+          0,
+          11
+        ]
+      },
+      "solver/solver": {
+        "role": "self",
+        "solver_win": 0.3363,
+        "solver_wilson95": [
+          0.3309751633851655,
+          0.34166675436792027
+        ],
+        "checklist_win": 0.16386666666666666,
+        "gain": 0.17243333333333333,
+        "gain_ci95": [
+          0.16603341929802998,
+          0.17883324736863668
+        ],
+        "solver_wealth_kr": 146193.48833333334,
+        "checklist_wealth_kr": 102548.83944444444,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      },
+      "adaptive/checklist": {
+        "role": "mixed",
+        "solver_win": 0.5375666666666666,
+        "solver_wilson95": [
+          0.5319202795431163,
+          0.5432034343017772
+        ],
+        "checklist_win": 0.3764,
+        "gain": 0.16116666666666668,
+        "gain_ci95": [
+          0.153600599663668,
+          0.16873273366966535
+        ],
+        "solver_wealth_kr": 162674.90166666667,
+        "checklist_wealth_kr": 113214.0038888889,
+        "games": 30000,
+        "frontiers": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "ablations_v1_12k": {
+    "no_borrow": {
+      "checklist/checklist": {
+        "solver_win_pct": 47.7,
+        "gain_pp": 14.0,
+        "gain_ci95_pp": [
+          12.9,
+          15.2
+        ]
+      },
+      "adaptive/adaptive": {
+        "solver_win_pct": 43.6,
+        "gain_pp": -6.9,
+        "gain_ci95_pp": [
+          -7.9,
+          -5.8
+        ]
+      }
+    },
+    "no_company": {
+      "checklist/checklist": {
+        "solver_win_pct": 40.6,
+        "gain_pp": 6.9,
+        "gain_ci95_pp": [
+          5.9,
+          7.9
+        ]
+      },
+      "adaptive/adaptive": {
+        "solver_win_pct": 60.1,
+        "gain_pp": 9.6,
+        "gain_ci95_pp": [
+          8.7,
+          10.6
+        ]
+      }
+    },
+    "company_only": {
+      "checklist/checklist": {
+        "solver_win_pct": 46.4,
+        "gain_pp": 12.7,
+        "gain_ci95_pp": [
+          11.5,
+          13.9
+        ]
+      },
+      "adaptive/adaptive": {
+        "solver_win_pct": 37.4,
+        "gain_pp": -13.1,
+        "gain_ci95_pp": [
+          -14.2,
+          -12.0
+        ]
+      }
+    },
+    "early_only": {
+      "checklist/checklist": {
+        "solver_win_pct": 60.9,
+        "gain_pp": 27.2,
+        "gain_ci95_pp": [
+          26.0,
+          28.4
+        ]
+      },
+      "adaptive/adaptive": {
+        "solver_win_pct": 55.4,
+        "gain_pp": 4.9,
+        "gain_ci95_pp": [
+          3.7,
+          6.1
+        ]
+      }
+    }
+  },
+  "company_gate_threshold_12k": {
+    "rival3": {
+      "checklist": {
+        "solver_win_pct": 60.3,
+        "gain_pp": 26.6
+      },
+      "adaptive": {
+        "solver_win_pct": 62.0,
+        "gain_pp": 11.5
+      },
+      "protect-lead": {
+        "solver_win_pct": 60.4,
+        "gain_pp": 11.6
+      },
+      "shares": {
+        "solver_win_pct": 83.0,
+        "gain_pp": 14.1
+      },
+      "horses": {
+        "solver_win_pct": 96.4,
+        "gain_pp": 11.8
+      }
+    },
+    "rival5": {
+      "checklist": {
+        "solver_win_pct": 54.8,
+        "gain_pp": 21.1
+      },
+      "adaptive": {
+        "solver_win_pct": 60.3,
+        "gain_pp": 9.8
+      },
+      "protect-lead": {
+        "solver_win_pct": 58.8,
+        "gain_pp": 9.9
+      },
+      "shares": {
+        "solver_win_pct": 83.5,
+        "gain_pp": 14.6
+      },
+      "horses": {
+        "solver_win_pct": 96.0,
+        "gain_pp": 11.3
+      }
+    },
+    "rival7": {
+      "checklist": {
+        "solver_win_pct": 46.4,
+        "gain_pp": 12.7
+      },
+      "adaptive": {
+        "solver_win_pct": 60.1,
+        "gain_pp": 9.6
+      },
+      "protect-lead": {
+        "solver_win_pct": 58.5,
+        "gain_pp": 9.7
+      },
+      "shares": {
+        "solver_win_pct": 83.5,
+        "gain_pp": 14.7
+      },
+      "horses": {
+        "solver_win_pct": 95.0,
+        "gain_pp": 10.4
+      }
+    },
+    "rival9": {
+      "checklist": {
+        "solver_win_pct": 41.8,
+        "gain_pp": 8.1
+      },
+      "adaptive": {
+        "solver_win_pct": 60.1,
+        "gain_pp": 9.6
+      },
+      "protect-lead": {
+        "solver_win_pct": 58.5,
+        "gain_pp": 9.7
+      },
+      "shares": {
+        "solver_win_pct": 83.5,
+        "gain_pp": 14.7
+      },
+      "horses": {
+        "solver_win_pct": 92.9,
+        "gain_pp": 8.3
+      }
+    },
+    "no_company": {
+      "checklist": {
+        "solver_win_pct": 40.6,
+        "gain_pp": 6.9
+      },
+      "adaptive": {
+        "solver_win_pct": 60.1,
+        "gain_pp": 9.6
+      },
+      "protect-lead": {
+        "solver_win_pct": 58.5,
+        "gain_pp": 9.7
+      },
+      "shares": {
+        "solver_win_pct": 83.5,
+        "gain_pp": 14.7
+      },
+      "horses": {
+        "solver_win_pct": 90.6,
+        "gain_pp": 5.9
+      }
+    },
+    "rival2": {
+      "checklist": {
+        "solver_win_pct": 62.3,
+        "gain_pp": 28.6
+      },
+      "adaptive": {
+        "solver_win_pct": 60.7,
+        "gain_pp": 10.2
+      },
+      "protect-lead": {
+        "solver_win_pct": 58.7,
+        "gain_pp": 9.9
+      },
+      "shares": {
+        "solver_win_pct": 79.9,
+        "gain_pp": 11.0
+      },
+      "horses": {
+        "solver_win_pct": 96.4,
+        "gain_pp": 11.8
+      }
+    },
+    "rival4": {
+      "checklist": {
+        "solver_win_pct": 57.6,
+        "gain_pp": 23.9
+      },
+      "adaptive": {
+        "solver_win_pct": 60.8,
+        "gain_pp": 10.3
+      },
+      "protect-lead": {
+        "solver_win_pct": 59.3,
+        "gain_pp": 10.4
+      },
+      "shares": {
+        "solver_win_pct": 83.5,
+        "gain_pp": 14.7
+      },
+      "horses": {
+        "solver_win_pct": 96.3,
+        "gain_pp": 11.7
+      }
+    }
+  },
+  "toto_strip_correction": {
+    "note": "The player reports the strip the other way round (race 1 blue/black, race 10 all colours) = toto-strip upright. All labelling used as-laid; this block re-tests the final rules under upright.",
+    "tournament_v2_upright": {
+      "checklist/checklist": {
+        "solver_win": 0.5902,
+        "checklist_win": 0.3339666666666667,
+        "gain": 0.2562333333333333,
+        "gain_ci95": [
+          0.24864400761975927,
+          0.2638226590469074
+        ],
+        "median_pot_kr_solver_arm": 188000.0
+      },
+      "protect-lead/protect-lead": {
+        "solver_win": 0.5915666666666667,
+        "checklist_win": 0.5,
+        "gain": 0.09156666666666667,
+        "gain_ci95": [
+          0.08508359576341647,
+          0.09804973756991688
+        ],
+        "median_pot_kr_solver_arm": 50100.0
+      },
+      "adaptive/adaptive": {
+        "solver_win": 0.6058333333333333,
+        "checklist_win": 0.5133666666666666,
+        "gain": 0.09246666666666667,
+        "gain_ci95": [
+          0.08595336732359408,
+          0.09897996600973925
+        ],
+        "median_pot_kr_solver_arm": 53000.0
+      },
+      "shares/cash": {
+        "solver_win": 0.8356333333333333,
+        "checklist_win": 0.6980333333333333,
+        "gain": 0.1376,
+        "gain_ci95": [
+          0.13164690754931938,
+          0.14355309245068062
+        ],
+        "median_pot_kr_solver_arm": 60000.0
+      },
+      "cash/shares": {
+        "solver_win": 0.8340833333333333,
+        "checklist_win": 0.6976833333333333,
+        "gain": 0.1364,
+        "gain_ci95": [
+          0.13043585201585153,
+          0.14236414798414845
+        ],
+        "median_pot_kr_solver_arm": 60000.0
+      },
+      "horses/horses": {
+        "solver_win": 0.9792,
+        "checklist_win": 0.9080833333333334,
+        "gain": 0.07111666666666666,
+        "gain_ci95": [
+          0.0675347820169693,
+          0.07469855131636402
+        ],
+        "median_pot_kr_solver_arm": 210500.0
+      },
+      "solver/solver": {
+        "solver_win": 0.338,
+        "checklist_win": 0.17141666666666666,
+        "gain": 0.16658333333333333,
+        "gain_ci95": [
+          0.16012209933958618,
+          0.17304456732708048
+        ],
+        "median_pot_kr_solver_arm": 200000.0
+      },
+      "adaptive/checklist": {
+        "solver_win": 0.5099333333333333,
+        "checklist_win": 0.37485,
+        "gain": 0.13508333333333333,
+        "gain_ci95": [
+          0.12750076296902862,
+          0.14266590369763804
+        ],
+        "median_pot_kr_solver_arm": 115000.0
+      }
+    },
+    "upright_sample": {
+      "states": 2267,
+      "games": 84,
+      "schedule": "128 0 0 0 0 0 0 reseed",
+      "fit": "fit-r3-upright.json"
+    },
+    "no_sell_share_variant_minus_v2_upright_pp": {
+      "checklist/checklist": 0.29,
+      "adaptive/adaptive": -0.34,
+      "protect-lead/protect-lead": -0.4,
+      "shares/cash": -2.15,
+      "solver/solver": -0.02
+    }
+  }
+}

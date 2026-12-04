@@ -1,7 +1,7 @@
 import Chance
 
 GameInput := {}.{
-	Policy : [Cash, Shares, Horses, Adaptive, FinishAware, ProtectLead]
+	Policy : [Cash, Shares, Horses, Adaptive, FinishAware, ProtectLead, Checklist, Solver]
 	Override : { race : U8, seat : U8, phase : Str, index : U64 }
 	Strip : [AsLaid, Upright, Historical]
 	CancelIncome : [InterestAndCoupons, NoScheduledIncome]
@@ -23,7 +23,9 @@ GameInput := {}.{
 		"cash" => Ok(Cash)
 		"shares" => Ok(Shares)
 		"horses" => Ok(Horses)
-		_ => Err("Unknown policy. Use cash, shares, horses, adaptive, finish-aware or protect-lead.")
+		"checklist" => Ok(Checklist)
+		"solver" => Ok(Solver)
+		_ => Err("Unknown policy. Use cash, shares, horses, adaptive, finish-aware, protect-lead, checklist or solver.")
 	}
 	policy_name : Policy -> Str
 	policy_name = |p| match p {
@@ -33,9 +35,13 @@ GameInput := {}.{
 		Adaptive => "adaptive"
 		ProtectLead => "protect-lead"
 		FinishAware => "finish-aware"
+		Checklist => "checklist"
+		Solver => "solver"
 	}
 	adaptive : Policy -> Bool
 	adaptive = |p| p == Adaptive or p == FinishAware or p == ProtectLead
+	checklist_like : Policy -> Bool
+	checklist_like = |p| p == Checklist or p == Solver
 	parse : Str -> Try(Config, Str)
 	parse = |text| {
 		lines = text.trim().split_on("\n").map(Str.trim).keep_if(|l| !l.is_empty() and !l.starts_with("#"))
@@ -125,7 +131,7 @@ GameInput := {}.{
 				}
 				Ok({ seed, pot, outside, policies, strip: $strip, overrides: $overrides, invoice_order: $invoice_order, cancel_income: $cancel_income })
 			}
-			_ => Err("Expected game SEED POT strict|MULTIPLIER, then policies cash|shares|horses|adaptive|finish-aware|protect-lead for three seats")
+			_ => Err("Expected game SEED POT strict|MULTIPLIER, then policies cash|shares|horses|adaptive|finish-aware|protect-lead|checklist|solver for three seats")
 		}
 	}
 }

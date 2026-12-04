@@ -6,6 +6,7 @@ import pf.Stderr
 import pf.Stdout
 import Game
 import ManagementAdvice
+import ManagementSolver
 import LiveTable
 import InterventionStudy
 import Reachable
@@ -14,6 +15,7 @@ import EntryAdvice
 import DuelStudy
 import DuelBetting
 import TrackFactor
+import RaceTable
 import EconomicBeam
 import FullRaceEnvelope
 import TrackDP
@@ -33,7 +35,7 @@ import Setup
 import Programme
 import HorseData
 
-usage = "Use derby [--human] COMMAND [arguments].\nPlay: play FILE, replay FILE, simulate FILE, trials FILE.\nTraining: actions FILE, training-menu FILE. Use ./derby train to play interactively.\nStrategy: advise FILE, solve FILE, financial FILE, finale FILE, prebet FILE, cancelled FILE, management-advice FILE, entry-advice FILE.\nResearch: bound FILE, certify FILE, track-bound FILE, track-factor FILE, duel FILE, duel-bets FILE, economic-bound DEPTH WIDTH FILE, sample-final FILE, reachable FILE, played-final FILE, two-race POT BUDGET, played-boundary POT DEPTH WIDTH, race-effects COUNT.\nData: horses, programme, openings, envelope CASH0 CASH1 CASH2 POT CAP, settle BASE0 BASE1 BASE2 POT SHARES0 SHARES1 SHARES2.\nVerification: validate, benchmark. See README.md for inputs and exactness conditions."
+usage = "Use derby [--human] COMMAND [arguments].\nPlay: play FILE, replay FILE, simulate FILE, trials FILE.\nTraining: actions FILE, training-menu FILE. Use ./derby train to play interactively.\nStrategy: advise FILE, solve FILE, financial FILE, finale FILE, prebet FILE, cancelled FILE, management-advice FILE, entry-advice FILE.\nResearch: bound FILE, certify FILE, track-bound FILE, track-factor FILE, race-table FILE, duel FILE, duel-bets FILE, economic-bound DEPTH WIDTH FILE, sample-final FILE, reachable FILE, played-final FILE, two-race POT BUDGET, played-boundary POT DEPTH WIDTH, race-effects COUNT, solve-management FILE.\nData: horses, programme, openings, envelope CASH0 CASH1 CASH2 POT CAP, settle BASE0 BASE1 BASE2 POT SHARES0 SHARES1 SHARES2.\nVerification: validate, benchmark. See README.md for inputs and exactness conditions."
 
 triple : Scoring.Seats -> Str
 triple = |s| "[${s.p0.to_str()},${s.p1.to_str()},${s.p2.to_str()}]"
@@ -98,7 +100,7 @@ horse_json = || {
 main! : List(OsStr) => Try({}, _)
 main! = |args| {
 	match args.map(OsStr.display) {
-		[operation, _] if ["bound", "finale", "financial", "sample-final", "simulate", "replay", "play", "cancelled", "trials", "prebet", "certify", "reachable", "played-final", "entry-advice", "duel", "duel-bets", "track-factor", "track-bound", "management-advice"].contains(operation) => {
+		[operation, _] if ["bound", "finale", "financial", "sample-final", "simulate", "replay", "play", "cancelled", "trials", "prebet", "certify", "reachable", "played-final", "entry-advice", "duel", "duel-bets", "track-factor", "race-table", "track-bound", "management-advice", "solve-management"].contains(operation) => {
 			file = args.last() ?? return Err(MissingFile)
 			contents = Path.from_os_str(file).read_utf8!()?
 			is_game = contents.trim().split_on("\n").map(Str.trim).keep_if(|l| !l.is_empty() and !l.starts_with("#")).first().ok_or("").starts_with("game ")
@@ -109,12 +111,14 @@ main! = |args| {
 				"cancelled" => result!(CancelledFile.run(contents))
 				"trials" => result!(GameTrials.run(contents))
 				"management-advice" => result!(ManagementAdvice.run(contents))
+				"solve-management" => result!(ManagementSolver.run(contents))
 				"reachable" => result!(Reachable.run(contents))
 				"played-final" => result!(PlayedReach.run(contents))
 				"entry-advice" => result!(EntryAdvice.run(contents))
 				"duel" => result!(DuelStudy.run(contents))
 				"duel-bets" => result!(DuelBetting.run(contents))
 				"track-factor" => result!(TrackFactor.run(contents))
+				"race-table" => result!(RaceTable.run(contents))
 				"track-bound" => result!(TrackDP.run(contents))
 				"prebet" => result!(PreBet.run(contents))
 				"certify" => {

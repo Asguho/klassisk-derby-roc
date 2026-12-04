@@ -225,7 +225,7 @@ FinancialReplay := {}.{
 					idx = moves.find_first_index(|m| m == a) ?? return Err("Illegal in-race action")
 					$trace = $trace.append(CardMenu($number, seat, moves, idx))
 				}
-				$s = RaceFinance.apply_choice($s, a) ?? return Err("Illegal replay action")
+				$s = RaceFinance.apply_listed($s, moves, a) ?? return Err("Illegal replay action")
 				if record {
 					$trace = $trace.append(Choice(seat, a))
 					$actions = $actions.append(a)

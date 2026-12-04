@@ -232,9 +232,10 @@ RaceFinance := {}.{
 		}
 	}
 
-	red_effect : State, U8, Chance.Selection -> Try(State, Error)
-	red_effect = |s, n, selection| {
-		a = Chance.apply(n, s.world.context, s.rules.chance, selection)?
+	# `r` is the card's resolution in `s.world.context`.
+	red_effect : State, U8, Chance.Resolution, Chance.Selection -> Try(State, Error)
+	red_effect = |s, n, r, selection| {
+		a = Chance.apply_resolved(r, s.world.context, selection)?
 		resume = if a.continuation == Done {
 			FinishRed(n)
 		} else {
@@ -302,10 +303,10 @@ RaceFinance := {}.{
 				drawn = { ..s, deck, world: w }
 				r = Chance.resolve(n, w.context, s.rules.chance)?
 				if r.choices.is_empty() {
-					red_effect(drawn, n, Automatic)
+					red_effect(drawn, n, r, Automatic)
 				}
 				else if r.choices.len() == 1 {
-					red_effect(drawn, n, Chosen(r.choices.first() ?? return Err(InvalidCard)))
+					red_effect(drawn, n, r, Chosen(r.choices.first() ?? return Err(InvalidCard)))
 				}
 				else {
 					Ok({ ..drawn, pending: SelectRed(n) })
@@ -333,7 +334,7 @@ RaceFinance := {}.{
 				# decision. Never send a pass-only draw into a dead-end.
 				match act {
 					OneTradeOrLoan | OneLoan | OneOrdinarySale => {
-						a = Chance.apply(n, s.world.context, s.rules.chance, Chosen(act))?
+						a = Chance.apply_resolved(r, s.world.context, Chosen(act))?
 						phase = Market.phase(s.world, s.world.context.drawer, [])?
 						if !Chance.special_actions(a, phase, locked_slots(s.world)).is_empty() {
 							$all = $all.append(RedChoice(act))
@@ -369,8 +370,12 @@ RaceFinance := {}.{
 	}
 
 	apply_choice : State, Action -> Try(State, Error)
-	apply_choice = |s, act| {
-		if !(choices(s)?).contains(act) {
+	apply_choice = |s, act| apply_listed(s, choices(s)?, act)
+
+	# `apply_choice` for a caller that already holds `menu == choices(s)`.
+	apply_listed : State, List(Action), Action -> Try(State, Error)
+	apply_listed = |s, menu, act| {
+		if !menu.contains(act) {
 			return Err(BadChoice)
 		}
 		match (s.pending, act) {
@@ -387,7 +392,7 @@ RaceFinance := {}.{
 				# when that dispatch produces a card instead of movement.
 				Ok({ ..s, pending: Idle, race: Race.step(r) })
 			}
-			(SelectRed(n), RedChoice(choice)) => red_effect(s, n, Chosen(choice))
+			(SelectRed(n), RedChoice(choice)) => red_effect(s, n, Chance.resolve(n, s.world.context, s.rules.chance)?, Chosen(choice))
 			(Special(n, a), Trade(trade)) => {
 				seat = s.world.context.drawer
 				phase = Market.phase(s.world, seat, [])?

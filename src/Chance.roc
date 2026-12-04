@@ -106,10 +106,33 @@ Chance := {}.{
 		if !c.players.all(|p| p.cash >= 0 and p.cash <= Toto.money_limit and Economy.debts.contains(p.debt) and p.shares >= 0 and p.shares <= 10) {
 			return False
 		}
-		if c.players.map(|p| p.shares).sum() > 10 {
+		if c.players.fold(0, |total, p| total + p.shares) > 10 {
 			return False
 		}
-		c.horses.all(|h| h.age >= 2 and h.age <= 5 and valid_owner(h.owner) and h.value >= 0 and h.value <= Toto.money_limit and h.buy_price >= 0 and h.buy_price <= Toto.money_limit and c.horses.count_if(|other| other.id == h.id) == 1)
+		c.horses.all(|h| h.age >= 2 and h.age <= 5 and valid_owner(h.owner) and h.value >= 0 and h.value <= Toto.money_limit and h.buy_price >= 0 and h.buy_price <= Toto.money_limit) and distinct_ids(c.horses)
+	}
+
+	distinct_ids : List(Horse) -> Bool
+	distinct_ids = |horses| {
+		var $low = 0.U128
+		var $high = 0.U128
+		for h in horses {
+			bit = (1.U128).shl_wrap(h.id % 128)
+			seen = if h.id < 128 {
+				$low
+			} else {
+				$high
+			}
+			if seen.bitwise_and(bit) != 0 {
+				return False
+			}
+			if h.id < 128 {
+				$low = $low.bitwise_or(bit)
+			} else {
+				$high = $high.bitwise_or(bit)
+			}
+		}
+		True
 	}
 
 	fees : Context, Account, (Horse -> Bool), I64 -> List(Transfer)
@@ -149,10 +172,10 @@ Chance := {}.{
 		}
 		blank : Resolution
 		blank = { transfers: [], sicken: [], duration: Immediate, actor: c.drawer, choices: [], force_loan_if_short: False }
-		owned_out = c.horses.keep_if(|h| h.owner == who and !h.in_race)
-		sellable = owned_out.keep_if(|h| !h.sick)
-		available = c.horses.keep_if(|h| h.owner == Bank and !h.sick and !h.in_race)
-		groups = (company_list(c.companies).count_if(|a| a == who)).to_i64_wrap()
+		owned_out = || c.horses.keep_if(|h| h.owner == who and !h.in_race)
+		sellable = || c.horses.keep_if(|h| h.owner == who and !h.in_race and !h.sick)
+		available = || c.horses.keep_if(|h| h.owner == Bank and !h.sick and !h.in_race)
+		groups = || (company_list(c.companies).count_if(|a| a == who)).to_i64_wrap()
 		key = canonical_card(physical_id)
 		match key {
 			1 => {
@@ -167,7 +190,7 @@ Chance := {}.{
 				t = c.players.map_with_index(|p, i| transfer(Player(i.to_u8_wrap()), Bank, (p.cash // 2000) * 1000))
 				Ok({ ..blank, transfers: List.join(t) })
 			}
-			3 => Ok({ ..blank, transfers: transfer(who, Bank, 10000 * groups) })
+			3 => Ok({ ..blank, transfers: transfer(who, Bank, 10000 * groups()) })
 			4 => {
 				t = if c.race <= 5 {
 					fees(c, Bank, |h| h.age == 3, 1000)
@@ -186,7 +209,7 @@ Chance := {}.{
 				} else {
 					h.buy_price
 				}
-				choices = available.keep_if(|h| price(h) <= player.cash).map(|h| AcquireHorse(h.id, price(h)))
+				choices = available().keep_if(|h| price(h) <= player.cash).map(|h| AcquireHorse(h.id, price(h)))
 				Ok({
 					..blank,
 					choices: if key == 5 and !choices.is_empty() {
@@ -196,10 +219,11 @@ Chance := {}.{
 					},
 				})
 			}
-			6 => Ok({ ..blank, transfers: transfer(Bank, who, 10000 * groups) })
+			6 => Ok({ ..blank, transfers: transfer(Bank, who, 10000 * groups()) })
 			7 => {
+				out = owned_out()
 				claim = if player.insured {
-					2000 * owned_out.len().to_i64_wrap()
+					2000 * out.len().to_i64_wrap()
 				} else {
 					0
 				}
@@ -208,7 +232,7 @@ Chance := {}.{
 					InsurerOnCertificate => transfer(c.companies.insurer, who, claim)
 					HistoricalReinsurance => transfer(Bank, who, claim).concat(transfer(c.companies.insurer, Bank, claim // 5))
 				}
-				Ok({ ..blank, duration: UntilNextRaceStart, sicken: owned_out.map(|h| h.id), transfers: t })
+				Ok({ ..blank, duration: UntilNextRaceStart, sicken: out.map(|h| h.id), transfers: t })
 			}
 			8 => Ok({
 				..blank,
@@ -221,7 +245,7 @@ Chance := {}.{
 			9 => Ok({ ..blank, transfers: fees(c, c.companies.insurer, |_| True, 2000) })
 			10 => Ok({ ..blank, choices: [Pass, OneTradeOrLoan] })
 			14 => {
-				choices = available.keep_if(|h| h.age == 3).map(|h| AcquireHorse(h.id, 0))
+				choices = available().keep_if(|h| h.age == 3).map(|h| AcquireHorse(h.id, 0))
 				if choices.is_empty() {
 					Ok({ ..blank, transfers: transfer(Bank, who, 3000) })
 				}
@@ -235,7 +259,7 @@ Chance := {}.{
 			}
 			16 => Ok({ ..blank, transfers: transfer(Bank, who, 5000) })
 			17 => {
-				offers = sellable.map(|h| SellHorse(h.id, Bank, h.value))
+				offers = sellable().map(|h| SellHorse(h.id, Bank, h.value))
 				Ok({
 					..blank,
 					choices: if offers.is_empty() {
@@ -250,10 +274,11 @@ Chance := {}.{
 				if who == agency {
 					return Ok(blank)
 				}
-				match sellable.map(|h| h.value).max() {
+				candidates = sellable()
+				match candidates.map(|h| h.value).max() {
 					Err(_) => Ok(blank)
 					Ok(top) => {
-						offers = sellable.keep_if(|h| h.value == top).map(|h| SellHorse(h.id, agency, 10000))
+						offers = candidates.keep_if(|h| h.value == top).map(|h| SellHorse(h.id, agency, 10000))
 						decider = match (rules.agency_tie, agency) {
 							(AgencyChoice, Player(p)) => p
 							_ => c.drawer
@@ -310,8 +335,11 @@ Chance := {}.{
 	}
 
 	apply : U8, Context, Rules, Selection -> Try(Amendment, [InvalidCard, InvalidContext, InvalidHoldings, OutOfRange, IllegalChoice])
-	apply = |id, c, rules, choice| {
-		r = resolve(id, c, rules)?
+	apply = |id, c, rules, choice| apply_resolved(resolve(id, c, rules)?, c, choice)
+
+	# `apply` for a caller that already holds `r == resolve(id, c, rules)`.
+	apply_resolved : Resolution, Context, Selection -> Try(Amendment, [InvalidCard, InvalidContext, InvalidHoldings, OutOfRange, IllegalChoice])
+	apply_resolved = |r, c, choice| {
 		base : Amendment
 		base = { transfers: r.transfers, titles: [], sicken: r.sicken, duration: r.duration, tip: NoTip, continuation: Done, force_loan_if_short: r.force_loan_if_short }
 		who = Player(c.drawer)
@@ -570,6 +598,9 @@ Chance := {}.{
 			}
 		}
 		s = $settled
+		if a.titles.is_empty() and a.sicken.is_empty() {
+			return Ok(Posted(s))
+		}
 		horses = s.state.horses.map(
 			|h| {
 				owner = match a.titles.find_first(|t| t.id == h.id) {
@@ -631,6 +662,11 @@ Chance := {}.{
 	expect Deck.outcomes(fresh_deck({})).len() == 26
 	expect Deck.outcomes(fresh_deck({})).map(|b| b.weight).sum() == 30
 	expect resolution(1, example).transfers == allpay(Bank, 2000)
+	expect validate(example) and !validate({ ..example, horses: example.horses.concat(example.horses.take_first(1)) })
+	expect {
+		h = example.horses.first() ?? crash "fixture"
+		distinct_ids([{ ..h, id: 200 }, { ..h, id: 72 }]) and !distinct_ids([{ ..h, id: 200 }, { ..h, id: 72 }, { ..h, id: 200 }])
+	}
 	expect resolution(1, { ..example, race: 7 }).transfers == allpay(Bank, 10000)
 	expect resolution(2, example).transfers == transfer(Player(0), Bank, 4000).concat(transfer(Player(1), Bank, 20000))
 	expect resolution(3, example).transfers == transfer(Player(0), Bank, 20000)
