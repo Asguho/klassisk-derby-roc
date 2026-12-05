@@ -1,0 +1,2846 @@
+{
+  "r10_m0": {
+    "cell": "r10_m0",
+    "n_rows": 239317,
+    "n_games": 80000,
+    "n_valid_rows": 23931,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.002592345370039884,
+    "valid_mse": 0.006184944544098769,
+    "valid_r2": 0.9559493087716935,
+    "valid_brier": 0.006184944544098769,
+    "valid_brier_constant": 0.1404051683505645,
+    "valid_brier_skill": 0.9559493100093284,
+    "mean_target": 0.33427968969609345,
+    "refit_mse": 0.00295159477912659,
+    "seconds": 111.65,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2394,
+        "mean_pred": -0.010823968268092227,
+        "mean_target": 0.0009006892230576441
+      },
+      {
+        "n": 2393,
+        "mean_pred": -0.0007515182169086602,
+        "mean_target": 0.0005092979523610531
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.006878517193773901,
+        "mean_target": 0.0029251984956122023
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.03596724600841991,
+        "mean_target": 0.024263476807354786
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.11944711622531246,
+        "mean_target": 0.11254831801086503
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.25877504957362585,
+        "mean_target": 0.2618379126619306
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.4229315704154476,
+        "mean_target": 0.42551843919765986
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.630125487650128,
+        "mean_target": 0.6247649394066026
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.8812765743743639,
+        "mean_target": 0.8939419661512745
+      },
+      {
+        "n": 2393,
+        "mean_pred": 1.0019752318859436,
+        "mean_target": 0.9962912661930631
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 74.5,
+    "fit_wall_s": 113.9
+  },
+  "r10_m1": {
+    "cell": "r10_m1",
+    "n_rows": 239317,
+    "n_games": 80000,
+    "n_valid_rows": 23931,
+    "iterations": 593,
+    "max_iter": 600,
+    "train_mse": 0.005413440162626811,
+    "valid_mse": 0.0124773213461803,
+    "valid_r2": 0.9047830125619061,
+    "valid_brier": 0.0124773213461803,
+    "valid_brier_constant": 0.13104092089077912,
+    "valid_brier_skill": 0.9047830154018837,
+    "mean_target": 0.33427995530614213,
+    "refit_mse": 0.0061198076191953735,
+    "seconds": 67.92,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2394,
+        "mean_pred": -0.016628874848925175,
+        "mean_target": 0.0009050442773600669
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.0017451212489775349,
+        "mean_target": 0.0020371972419557043
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.02325145813957887,
+        "mean_target": 0.012327650229837025
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.07537249468916442,
+        "mean_target": 0.05927882281654826
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.1643195566222605,
+        "mean_target": 0.1592317910572503
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.28596275434717777,
+        "mean_target": 0.27985269494358544
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.4259617504347131,
+        "mean_target": 0.4275316865858754
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.5902855947050537,
+        "mean_target": 0.5908813961554534
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.8084167548680599,
+        "mean_target": 0.8265426924362724
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.9882059824921798,
+        "mean_target": 0.9849125754283325
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 91.1,
+    "fit_wall_s": 70.0
+  },
+  "r10_m2": {
+    "cell": "r10_m2",
+    "n_rows": 239345,
+    "n_games": 80000,
+    "n_valid_rows": 23934,
+    "iterations": 595,
+    "max_iter": 600,
+    "train_mse": 0.005859172299167784,
+    "valid_mse": 0.013122667945816268,
+    "valid_r2": 0.8900669280500494,
+    "valid_brier": 0.013122667945816268,
+    "valid_brier_constant": 0.11936962043009583,
+    "valid_brier_skill": 0.8900669374792806,
+    "mean_target": 0.33424502805991346,
+    "refit_mse": 0.006585506690138493,
+    "seconds": 68.69,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2394,
+        "mean_pred": -0.01590964482977933,
+        "mean_target": 0.0014445877192982457
+      },
+      {
+        "n": 2394,
+        "mean_pred": 0.006899338663673762,
+        "mean_target": 0.004777578529657477
+      },
+      {
+        "n": 2394,
+        "mean_pred": 0.04002918157693697,
+        "mean_target": 0.02813460526315789
+      },
+      {
+        "n": 2394,
+        "mean_pred": 0.10290460038615473,
+        "mean_target": 0.09428085380116959
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.1893675561633296,
+        "mean_target": 0.18505363476807354
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.2953777896227844,
+        "mean_target": 0.2983615449226912
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.4201132845054196,
+        "mean_target": 0.42283917969076473
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.570069984512758,
+        "mean_target": 0.5663828604262432
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.768218642732025,
+        "mean_target": 0.774533360635186
+      },
+      {
+        "n": 2393,
+        "mean_pred": 0.9683414247516081,
+        "mean_target": 0.9680578529043042
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 127.4,
+    "fit_wall_s": 70.8
+  },
+  "r10_m3": {
+    "cell": "r10_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 23988,
+    "iterations": 598,
+    "max_iter": 600,
+    "train_mse": 0.005379564596685402,
+    "valid_mse": 0.011478511983904505,
+    "valid_r2": 0.8959442634427822,
+    "valid_brier": 0.011478511983904505,
+    "valid_brier_constant": 0.11031118863487878,
+    "valid_brier_skill": 0.8959442634427822,
+    "mean_target": 0.33333333912499996,
+    "refit_mse": 0.005989154388037952,
+    "seconds": 68.82,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2399,
+        "mean_pred": -0.011328302891461984,
+        "mean_target": 0.0023273643184660276
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.01246989604996541,
+        "mean_target": 0.007659463109629013
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.050816201941644004,
+        "mean_target": 0.0422051162984577
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.116211180972581,
+        "mean_target": 0.11583821008753648
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.20264771684886385,
+        "mean_target": 0.19753891288036685
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.30274655716649873,
+        "mean_target": 0.30003821675698206
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.4158735739487405,
+        "mean_target": 0.415841667778241
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.5529695509159801,
+        "mean_target": 0.553833197582326
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.7390321810513883,
+        "mean_target": 0.7448481396997498
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.9524932489324168,
+        "mean_target": 0.9536332180984154
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 171.2,
+    "fit_wall_s": 70.9
+  },
+  "r9_m0": {
+    "cell": "r9_m0",
+    "n_rows": 239778,
+    "n_games": 80000,
+    "n_valid_rows": 23982,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0010672168004771043,
+    "valid_mse": 0.0020287564755461147,
+    "valid_r2": 0.9757301867406042,
+    "valid_brier": 0.0020287564755461147,
+    "valid_brier_constant": 0.08359176653257547,
+    "valid_brier_skill": 0.9757301877960013,
+    "mean_target": 0.3336377819816664,
+    "refit_mse": 0.0011633876105076534,
+    "seconds": 80.11,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2399,
+        "mean_pred": -0.002027402717077473,
+        "mean_target": 0.006699578574406003
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.034994251253041495,
+        "mean_target": 0.03183598791162985
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.08608972531819245,
+        "mean_target": 0.08121927356130108
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.1481625160633508,
+        "mean_target": 0.14471192952460382
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.22255151109465587,
+        "mean_target": 0.22008235738115095
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.3108319613073285,
+        "mean_target": 0.31053217014178486
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.41400082658917864,
+        "mean_target": 0.41489586572143455
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.5348435860185557,
+        "mean_target": 0.5357865262718933
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.6890562242488021,
+        "mean_target": 0.694193974562135
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.8969563870470293,
+        "mean_target": 0.8961396909924939
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 87.8,
+    "fit_wall_s": 82.2
+  },
+  "r9_m1": {
+    "cell": "r9_m1",
+    "n_rows": 239778,
+    "n_games": 80000,
+    "n_valid_rows": 23982,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0015034929411462867,
+    "valid_mse": 0.0031379613939219943,
+    "valid_r2": 0.9608107057445113,
+    "valid_brier": 0.0031379613939219943,
+    "valid_brier_constant": 0.08007190726628725,
+    "valid_brier_skill": 0.9608107075121067,
+    "mean_target": 0.3336376093094445,
+    "refit_mse": 0.0016669684161042355,
+    "seconds": 46.53,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2399,
+        "mean_pred": -0.0003450864512430645,
+        "mean_target": 0.009226375989995832
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.0434722823909296,
+        "mean_target": 0.03858439724885369
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.09570880516969489,
+        "mean_target": 0.09074895246038366
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.15741356650938615,
+        "mean_target": 0.1541155562969141
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.23057775358410454,
+        "mean_target": 0.22973970558798998
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.31577737380436993,
+        "mean_target": 0.3142456947456213
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.4127560263938447,
+        "mean_target": 0.41324699541284404
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.5251143870317925,
+        "mean_target": 0.5246000621351126
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.6733940665403803,
+        "mean_target": 0.6781756430358632
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.8813603763862647,
+        "mean_target": 0.8834101342785655
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 112.2,
+    "fit_wall_s": 48.6
+  },
+  "r9_m2": {
+    "cell": "r9_m2",
+    "n_rows": 239792,
+    "n_games": 80000,
+    "n_valid_rows": 23985,
+    "iterations": 599,
+    "max_iter": 600,
+    "train_mse": 0.001566077268020727,
+    "valid_mse": 0.003181401743427658,
+    "valid_r2": 0.9577276260983941,
+    "valid_brier": 0.003181401743427658,
+    "valid_brier_constant": 0.07525959696848965,
+    "valid_brier_skill": 0.9577276271521933,
+    "mean_target": 0.3336224731100287,
+    "refit_mse": 0.0017276487864309959,
+    "seconds": 46.17,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2399,
+        "mean_pred": 0.002170660978261084,
+        "mean_target": 0.010111074614422679
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.05041732218944166,
+        "mean_target": 0.047114822009170484
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.10640793489068923,
+        "mean_target": 0.10210191496456858
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.16760587846820096,
+        "mean_target": 0.16394840433513966
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.239723115653042,
+        "mean_target": 0.23638332888703628
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.3189689140080519,
+        "mean_target": 0.32030872143452876
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.4103804695951228,
+        "mean_target": 0.4100665909090909
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.5187981111244081,
+        "mean_target": 0.5188670041701418
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.6561149116950237,
+        "mean_target": 0.6619964624687239
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.8648192183112077,
+        "mean_target": 0.8653987481234361
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 159.2,
+    "fit_wall_s": 48.2
+  },
+  "r9_m3": {
+    "cell": "r9_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24012,
+    "iterations": 599,
+    "max_iter": 600,
+    "train_mse": 0.0014592743387931858,
+    "valid_mse": 0.002929741988454834,
+    "valid_r2": 0.9563338235064011,
+    "valid_brier": 0.002929741988454834,
+    "valid_brier_constant": 0.06709408113358187,
+    "valid_brier_skill": 0.9563338235064011,
+    "mean_target": 0.33333333363333334,
+    "refit_mse": 0.0016063946271418336,
+    "seconds": 46.14,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2402,
+        "mean_pred": 0.011124158487338148,
+        "mean_target": 0.01615363197335554
+      },
+      {
+        "n": 2402,
+        "mean_pred": 0.06828505832640853,
+        "mean_target": 0.06693233555370526
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.12488954473833376,
+        "mean_target": 0.12254385256143274
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.18418601032242915,
+        "mean_target": 0.1830052794668888
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.24801396274247636,
+        "mean_target": 0.24633686255726778
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.3194127045216523,
+        "mean_target": 0.3195190241566014
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.4019006694476978,
+        "mean_target": 0.4019553306955435
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.5009821052313597,
+        "mean_target": 0.5015449608496461
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.6308134015652319,
+        "mean_target": 0.6319114977092878
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.8449834034758479,
+        "mean_target": 0.8436735922532278
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 204.2,
+    "fit_wall_s": 48.2
+  },
+  "r8_m0": {
+    "cell": "r8_m0",
+    "n_rows": 239918,
+    "n_games": 80000,
+    "n_valid_rows": 23989,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0004714391550487433,
+    "valid_mse": 0.0008307956403321246,
+    "valid_r2": 0.9859581522081071,
+    "valid_brier": 0.0008307956403321246,
+    "valid_brier_constant": 0.05916569379475263,
+    "valid_brier_skill": 0.9859581526549122,
+    "mean_target": 0.33344713085720956,
+    "refit_mse": 0.0005073706096518287,
+    "seconds": 49.23,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2399,
+        "mean_pred": 0.019068748952262644,
+        "mean_target": 0.02288551479783243
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.07989379515851222,
+        "mean_target": 0.0785897423926636
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.1347791535324189,
+        "mean_target": 0.1336723601500625
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.19266720698690348,
+        "mean_target": 0.19241705960817007
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.25436607093899877,
+        "mean_target": 0.2527867323884952
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.32358551530397045,
+        "mean_target": 0.32408911754897873
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.402280515343164,
+        "mean_target": 0.4030916461025428
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.49640054007564877,
+        "mean_target": 0.4962323005418925
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.6171407656808119,
+        "mean_target": 0.6166182822009171
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.8166094480714177,
+        "mean_target": 0.8146796417848208
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 30.5,
+    "fit_wall_s": 51.3
+  },
+  "r8_m1": {
+    "cell": "r8_m1",
+    "n_rows": 239918,
+    "n_games": 80000,
+    "n_valid_rows": 23989,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0006918896713657359,
+    "valid_mse": 0.0013629058713973063,
+    "valid_r2": 0.9773988756788712,
+    "valid_brier": 0.0013629058713973063,
+    "valid_brier_constant": 0.060302571425367865,
+    "valid_brier_skill": 0.9773988763798559,
+    "mean_target": 0.3334472609641628,
+    "refit_mse": 0.0007589834601708997,
+    "seconds": 49.0,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2399,
+        "mean_pred": 0.01907963160311057,
+        "mean_target": 0.02374500958732805
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.07916863902933764,
+        "mean_target": 0.07596953689037099
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.13250803541041922,
+        "mean_target": 0.13109658566069196
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.19030705381849933,
+        "mean_target": 0.1892013989162151
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.25319621921973845,
+        "mean_target": 0.2539367002917882
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.32457842411140403,
+        "mean_target": 0.32391274864526887
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.4042585538856575,
+        "mean_target": 0.40508841350562735
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.4967344048612257,
+        "mean_target": 0.4971985585660692
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.617971691703275,
+        "mean_target": 0.6179616606919549
+      },
+      {
+        "n": 2398,
+        "mean_pred": 0.8176328477629088,
+        "mean_target": 0.8169527543786489
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 85.8,
+    "fit_wall_s": 51.1
+  },
+  "r8_m2": {
+    "cell": "r8_m2",
+    "n_rows": 239920,
+    "n_games": 80000,
+    "n_valid_rows": 23992,
+    "iterations": 594,
+    "max_iter": 600,
+    "train_mse": 0.0007622690541157746,
+    "valid_mse": 0.0015170727609619746,
+    "valid_r2": 0.9723436911282861,
+    "valid_brier": 0.0015170727609619746,
+    "valid_brier_constant": 0.05485449368237572,
+    "valid_brier_skill": 0.9723436922096795,
+    "mean_target": 0.3334444815938646,
+    "refit_mse": 0.0008377494248003945,
+    "seconds": 48.68,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.02548304057966582,
+        "mean_target": 0.029320697083333336
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.09090935113191824,
+        "mean_target": 0.08827356208333334
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.14718185585136737,
+        "mean_target": 0.1451789641517299
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.20461834187332284,
+        "mean_target": 0.20467907878282615
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.26249525028067555,
+        "mean_target": 0.2621035177157149
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.3259689477478641,
+        "mean_target": 0.32513991121300545
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.3994748485251364,
+        "mean_target": 0.400802694039183
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.4862635316627476,
+        "mean_target": 0.4863249412255106
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.5970890827093641,
+        "mean_target": 0.5985160050020842
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.796653770009987,
+        "mean_target": 0.7947512626094206
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 144.2,
+    "fit_wall_s": 50.7
+  },
+  "r8_m3": {
+    "cell": "r8_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 23994,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00076866065309403,
+    "valid_mse": 0.0014903421537887183,
+    "valid_r2": 0.9700394817826232,
+    "valid_brier": 0.0014903421537887183,
+    "valid_brier_constant": 0.04974353724376963,
+    "valid_brier_skill": 0.9700394817826232,
+    "mean_target": 0.333333333525,
+    "refit_mse": 0.0008408107611259815,
+    "seconds": 48.55,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.03651975507979385,
+        "mean_target": 0.03904261208333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.10741284721686203,
+        "mean_target": 0.10553375583333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.16206086368750122,
+        "mean_target": 0.16069265916666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.21374626549057235,
+        "mean_target": 0.21325595291666666
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.26548944371149574,
+        "mean_target": 0.26573568528553565
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.3241773075617925,
+        "mean_target": 0.32470237807419755
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.3928402984547732,
+        "mean_target": 0.39244301917465607
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.4738824277179724,
+        "mean_target": 0.47399652146727805
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.5791756318082537,
+        "mean_target": 0.5795337157148811
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.77830107144628,
+        "mean_target": 0.7787366740308461
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 202.3,
+    "fit_wall_s": 50.6
+  },
+  "r7_m0": {
+    "cell": "r7_m0",
+    "n_rows": 239992,
+    "n_games": 80000,
+    "n_valid_rows": 23999,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00032282501890573554,
+    "valid_mse": 0.0006590319711527483,
+    "valid_r2": 0.9848620486660012,
+    "valid_brier": 0.0006590319711527483,
+    "valid_brier_constant": 0.0435350832335349,
+    "valid_brier_skill": 0.9848620486696326,
+    "mean_target": 0.333344314139638,
+    "refit_mse": 0.0003564454339486372,
+    "seconds": 52.55,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.04805617676893417,
+        "mean_target": 0.05065855
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.11805843043504373,
+        "mean_target": 0.11779175541666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.171726018531104,
+        "mean_target": 0.17103965624999998
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.22240958387345244,
+        "mean_target": 0.22095776625000005
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.273990069049093,
+        "mean_target": 0.27332271166666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3290250990923914,
+        "mean_target": 0.328668275
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.38978426249590536,
+        "mean_target": 0.3900036225
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.46512880767416487,
+        "mean_target": 0.46644914
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5636211891519733,
+        "mean_target": 0.5658714741666667
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.7491830164351664,
+        "mean_target": 0.7488824143393081
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 127.7,
+    "fit_wall_s": 54.6
+  },
+  "r7_m1": {
+    "cell": "r7_m1",
+    "n_rows": 239992,
+    "n_games": 80000,
+    "n_valid_rows": 23999,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0004376067011464264,
+    "valid_mse": 0.0008620787454311937,
+    "valid_r2": 0.9786136188989529,
+    "valid_brier": 0.0008620787454311937,
+    "valid_brier_constant": 0.040309706519129435,
+    "valid_brier_skill": 0.97861361890536,
+    "mean_target": 0.333344097569919,
+    "refit_mse": 0.00048005355183640825,
+    "seconds": 47.32,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.05612043313735126,
+        "mean_target": 0.057453011666666665
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.1287924369933688,
+        "mean_target": 0.12761809999999998
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.18054015416509772,
+        "mean_target": 0.17896080374999998
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2294669919618106,
+        "mean_target": 0.22917127375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.277718860417067,
+        "mean_target": 0.27727047125000004
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3297207476378837,
+        "mean_target": 0.32927297333333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3881565836540302,
+        "mean_target": 0.3881894158333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.458901052059861,
+        "mean_target": 0.4598627216666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5531168700278177,
+        "mean_target": 0.55459074375
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.730767127184941,
+        "mean_target": 0.7312485289704044
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 151.4,
+    "fit_wall_s": 49.4
+  },
+  "r7_m2": {
+    "cell": "r7_m2",
+    "n_rows": 239992,
+    "n_games": 80000,
+    "n_valid_rows": 23999,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0004562469412547706,
+    "valid_mse": 0.0008799436609965473,
+    "valid_r2": 0.975947544002829,
+    "valid_brier": 0.0008799436609965473,
+    "valid_brier_constant": 0.0365843580102165,
+    "valid_brier_skill": 0.9759475440090868,
+    "mean_target": 0.3333444448314944,
+    "refit_mse": 0.0004986162601365787,
+    "seconds": 50.2,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.0659923849718871,
+        "mean_target": 0.06651950583333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.13966631343072247,
+        "mean_target": 0.13859437208333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.1906296754373079,
+        "mean_target": 0.19042862875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.23621835063921698,
+        "mean_target": 0.23608012208333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.28175849058861,
+        "mean_target": 0.28063013875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.32987782876396887,
+        "mean_target": 0.33041851
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3855863560821847,
+        "mean_target": 0.38455194708333335
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.45149366291965426,
+        "mean_target": 0.4533725904166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5405763913408044,
+        "mean_target": 0.5404315620833333
+      },
+      {
+        "n": 2399,
+        "mean_pred": 0.7120569202493756,
+        "mean_target": 0.7126028607753231
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 204.5,
+    "fit_wall_s": 52.4
+  },
+  "r7_m3": {
+    "cell": "r7_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 599,
+    "max_iter": 600,
+    "train_mse": 0.0004635303102937598,
+    "valid_mse": 0.000890072413651925,
+    "valid_r2": 0.9737935481095142,
+    "valid_brier": 0.000890072413651925,
+    "valid_brier_constant": 0.03396386574464378,
+    "valid_brier_skill": 0.9737935481095142,
+    "mean_target": 0.33333333244583335,
+    "refit_mse": 0.0005061845206295764,
+    "seconds": 48.46,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.07317565071967569,
+        "mean_target": 0.07418431833333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.14745640584376393,
+        "mean_target": 0.14716170041666668
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.19584963755559814,
+        "mean_target": 0.1953949454166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2408891925410892,
+        "mean_target": 0.24027011125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.28623836875201564,
+        "mean_target": 0.28492542833333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3326911891586949,
+        "mean_target": 0.33130682
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.38490617542236305,
+        "mean_target": 0.38495219416666665
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.44710479067761316,
+        "mean_target": 0.4472613825
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5299255930391475,
+        "mean_target": 0.52910457125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.6976678221098163,
+        "mean_target": 0.6987718758333333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 254.0,
+    "fit_wall_s": 50.7
+  },
+  "r6_m0": {
+    "cell": "r6_m0",
+    "n_rows": 239998,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00022930552290393845,
+    "valid_mse": 0.0004330952410053056,
+    "valid_r2": 0.9855240744855164,
+    "valid_brier": 0.0004330952410053056,
+    "valid_brier_constant": 0.029918310971558833,
+    "valid_brier_skill": 0.9855240744901336,
+    "mean_target": 0.3333361105842549,
+    "refit_mse": 0.00024968466454025547,
+    "seconds": 51.78,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.0829464848350749,
+        "mean_target": 0.08447680708333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.1559635542575321,
+        "mean_target": 0.15575814583333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2042903319776063,
+        "mean_target": 0.20363721583333336
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2475132797908309,
+        "mean_target": 0.24700916125000003
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2904637812747404,
+        "mean_target": 0.28958625000000005
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3344589687548091,
+        "mean_target": 0.33363817625000003
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3834151112217491,
+        "mean_target": 0.38421672875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.44202779461645597,
+        "mean_target": 0.44186227375000003
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5188675912436445,
+        "mean_target": 0.5191022229166666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.6732457163096277,
+        "mean_target": 0.6740463220833334
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 40.6,
+    "fit_wall_s": 53.8
+  },
+  "r6_m1": {
+    "cell": "r6_m1",
+    "n_rows": 239998,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0003473081170435424,
+    "valid_mse": 0.0006754120723895722,
+    "valid_r2": 0.9768011202494512,
+    "valid_brier": 0.0006754120723895722,
+    "valid_brier_constant": 0.029113995152916072,
+    "valid_brier_skill": 0.9768011202570417,
+    "mean_target": 0.3333361115759298,
+    "refit_mse": 0.00038011878600038667,
+    "seconds": 50.84,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.08717760138394544,
+        "mean_target": 0.08804036374999998
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.1584556164924864,
+        "mean_target": 0.1577458025
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.20620446501674364,
+        "mean_target": 0.2052555375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.24887366049158005,
+        "mean_target": 0.24871701583333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2915144356342741,
+        "mean_target": 0.29134597833333337
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33532660015412913,
+        "mean_target": 0.33493564416666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3847302785101859,
+        "mean_target": 0.3847884495833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.44053535353473344,
+        "mean_target": 0.4396787174999999
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5157241128293399,
+        "mean_target": 0.5167460825
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.6653241895000565,
+        "mean_target": 0.6660797466666667
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 91.9,
+    "fit_wall_s": 53.1
+  },
+  "r6_m2": {
+    "cell": "r6_m2",
+    "n_rows": 239998,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0003835091782028537,
+    "valid_mse": 0.0007238525288071284,
+    "valid_r2": 0.9747546981739456,
+    "valid_brier": 0.0007238525288071284,
+    "valid_brier_constant": 0.028672761927557352,
+    "valid_brier_skill": 0.9747546981823388,
+    "mean_target": 0.33333611252177103,
+    "refit_mse": 0.00041754379688510357,
+    "seconds": 49.25,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.08566245494744437,
+        "mean_target": 0.08666759916666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.1577074758103396,
+        "mean_target": 0.15667173708333332
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2064137351741989,
+        "mean_target": 0.20574334375000003
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2514507653448729,
+        "mean_target": 0.25104318833333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.29429728475407446,
+        "mean_target": 0.29318647666666664
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33849994790289,
+        "mean_target": 0.33788752625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.38667697421771713,
+        "mean_target": 0.38673364416666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4416278130607305,
+        "mean_target": 0.4424779095833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5134610426496024,
+        "mean_target": 0.5140953925
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.6583743948296632,
+        "mean_target": 0.65882652
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 149.8,
+    "fit_wall_s": 51.5
+  },
+  "r6_m3": {
+    "cell": "r6_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24003,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00037422307495640943,
+    "valid_mse": 0.0006911583530547183,
+    "valid_r2": 0.9705662643414589,
+    "valid_brier": 0.0006911583530547183,
+    "valid_brier_constant": 0.023481842776357054,
+    "valid_brier_skill": 0.9705662643414589,
+    "mean_target": 0.33333333321249997,
+    "refit_mse": 0.00040592056445721663,
+    "seconds": 48.16,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2401,
+        "mean_pred": 0.10936695661653209,
+        "mean_target": 0.11012180591420243
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.18046641164957158,
+        "mean_target": 0.18022068679716785
+      },
+      {
+        "n": 2401,
+        "mean_pred": 0.22378801996175435,
+        "mean_target": 0.22325247480216576
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2604628223493468,
+        "mean_target": 0.26008907333333336
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2962251520588785,
+        "mean_target": 0.2959317354166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3343768471801774,
+        "mean_target": 0.33415781875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3761537730795252,
+        "mean_target": 0.37634023083333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.425947919477888,
+        "mean_target": 0.4268011895833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4930282049763226,
+        "mean_target": 0.49230342375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.63514860378461,
+        "mean_target": 0.6343175733333334
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 205.8,
+    "fit_wall_s": 50.4
+  },
+  "r5_m0": {
+    "cell": "r5_m0",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00015024631577361926,
+    "valid_mse": 0.00028258009323784496,
+    "valid_r2": 0.9862482228718228,
+    "valid_brier": 0.00028258009323784496,
+    "valid_brier_constant": 0.020548623687250057,
+    "valid_brier_skill": 0.9862482228718228,
+    "mean_target": 0.33333333320416664,
+    "refit_mse": 0.0001634796935200418,
+    "seconds": 50.14,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.12078986772948248,
+        "mean_target": 0.12181963666666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.18630796374555506,
+        "mean_target": 0.18614655833333332
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.229056791992968,
+        "mean_target": 0.22827642375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2650639693815855,
+        "mean_target": 0.26463475125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.29978430684734253,
+        "mean_target": 0.29962877875000005
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3356330489988244,
+        "mean_target": 0.3364240975
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.374900625656265,
+        "mean_target": 0.37454922958333337
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4223455419438067,
+        "mean_target": 0.42277098916666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4847036472947617,
+        "mean_target": 0.48470829125000003
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.6146923908726342,
+        "mean_target": 0.6143745870833333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 65.9,
+    "fit_wall_s": 52.4
+  },
+  "r5_m1": {
+    "cell": "r5_m1",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.0001973059280400935,
+    "valid_mse": 0.0003719895055387028,
+    "valid_r2": 0.9841319566292512,
+    "valid_brier": 0.0003719895055387028,
+    "valid_brier_constant": 0.02344268268288396,
+    "valid_brier_skill": 0.9841319566292512,
+    "mean_target": 0.3333333325416667,
+    "refit_mse": 0.00021477428578995443,
+    "seconds": 48.63,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.11205305474060175,
+        "mean_target": 0.11301715166666668
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.1753157942221673,
+        "mean_target": 0.17506807791666668
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.21670887751410844,
+        "mean_target": 0.21611188625000002
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.254727410013094,
+        "mean_target": 0.2540108625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2924614709985281,
+        "mean_target": 0.291830865
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33416006508145585,
+        "mean_target": 0.33450558041666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.38220960615664423,
+        "mean_target": 0.38283259333333336
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4365994287347264,
+        "mean_target": 0.43676575874999995
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5024436730045098,
+        "mean_target": 0.5025504562499999
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.626011614922491,
+        "mean_target": 0.6266401083333333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 105.8,
+    "fit_wall_s": 50.9
+  },
+  "r5_m2": {
+    "cell": "r5_m2",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00021333821984517455,
+    "valid_mse": 0.00039783803003169644,
+    "valid_r2": 0.9784785296296854,
+    "valid_brier": 0.00039783803003169644,
+    "valid_brier_constant": 0.018485634261330458,
+    "valid_brier_skill": 0.9784785296296854,
+    "mean_target": 0.33333333330833326,
+    "refit_mse": 0.0002317882008638267,
+    "seconds": 48.59,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.12619263079522708,
+        "mean_target": 0.12669545333333332
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.19311874484370253,
+        "mean_target": 0.19257623583333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2347069340228243,
+        "mean_target": 0.23391689791666664
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2702679360934591,
+        "mean_target": 0.27009144625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3044730254720848,
+        "mean_target": 0.3047731604166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33949579956355963,
+        "mean_target": 0.33964226291666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.37733478214409016,
+        "mean_target": 0.37820348750000005
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.42042752075697404,
+        "mean_target": 0.4202212083333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4752304611771433,
+        "mean_target": 0.4748809295833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5924076231209603,
+        "mean_target": 0.5923322433333333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 158.0,
+    "fit_wall_s": 50.9
+  },
+  "r5_m3": {
+    "cell": "r5_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00021584765431597756,
+    "valid_mse": 0.00039251973342273463,
+    "valid_r2": 0.9736540567563942,
+    "valid_brier": 0.00039251973342273463,
+    "valid_brier_constant": 0.014898678319972457,
+    "valid_brier_skill": 0.9736540567563942,
+    "mean_target": 0.33333333396666665,
+    "refit_mse": 0.00023351486222665324,
+    "seconds": 48.23,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.14848242788104968,
+        "mean_target": 0.14855279166666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.21099529882025622,
+        "mean_target": 0.21083684125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2474485164170364,
+        "mean_target": 0.2474093883333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2776805308643722,
+        "mean_target": 0.27737640958333337
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.30739986582470524,
+        "mean_target": 0.30743762500000005
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33738366132276676,
+        "mean_target": 0.3371881875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3693057886060918,
+        "mean_target": 0.3696955045833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4068077413152134,
+        "mean_target": 0.4064998804166666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.457572281811322,
+        "mean_target": 0.45789337875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5701868562157987,
+        "mean_target": 0.5704433408333334
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 210.3,
+    "fit_wall_s": 50.5
+  },
+  "r4_m0": {
+    "cell": "r4_m0",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 9.900531152805546e-05,
+    "valid_mse": 0.00018235422985144842,
+    "valid_r2": 0.9857964991199455,
+    "valid_brier": 0.00018235422985144842,
+    "valid_brier_constant": 0.012838681913099474,
+    "valid_brier_skill": 0.9857964991199455,
+    "mean_target": 0.3333333330791667,
+    "refit_mse": 0.00010734020336039475,
+    "seconds": 51.59,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.1592849068427122,
+        "mean_target": 0.15907514041666668
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.21736052971626638,
+        "mean_target": 0.21713720250000004
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.25199711583787404,
+        "mean_target": 0.25153943749999996
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2819431470097122,
+        "mean_target": 0.28194292916666663
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3105280404186057,
+        "mean_target": 0.3110453225
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33813370107970664,
+        "mean_target": 0.3383363675
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.36817381142544564,
+        "mean_target": 0.3682152833333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4036998681452296,
+        "mean_target": 0.40379559625000006
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.45077219362757714,
+        "mean_target": 0.4504011645833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5518982177443451,
+        "mean_target": 0.5518448720833333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 48.1,
+    "fit_wall_s": 53.7
+  },
+  "r4_m1": {
+    "cell": "r4_m1",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 597,
+    "max_iter": 600,
+    "train_mse": 0.00015288622953622496,
+    "valid_mse": 0.00028001338026591974,
+    "valid_r2": 0.9741822281137178,
+    "valid_brier": 0.00028001338026591974,
+    "valid_brier_constant": 0.010845760877401668,
+    "valid_brier_skill": 0.9741822281137178,
+    "mean_target": 0.33333333281666666,
+    "refit_mse": 0.0001655989446091944,
+    "seconds": 47.84,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.17149512573064338,
+        "mean_target": 0.17154525666666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.22694413611613437,
+        "mean_target": 0.22661792041666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2601384347140602,
+        "mean_target": 0.26017748375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2877806469231947,
+        "mean_target": 0.2871198225
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.313697469605596,
+        "mean_target": 0.31420398333333327
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33933045167564113,
+        "mean_target": 0.33968155625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.36532096826660204,
+        "mean_target": 0.36557087125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.39701146301683915,
+        "mean_target": 0.39693809375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4406796995228952,
+        "mean_target": 0.44107899041666665
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5301186917385593,
+        "mean_target": 0.5303993658333334
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 91.3,
+    "fit_wall_s": 50.1
+  },
+  "r4_m2": {
+    "cell": "r4_m2",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00017453532118905105,
+    "valid_mse": 0.0003103495700092801,
+    "valid_r2": 0.9669526485559524,
+    "valid_brier": 0.0003103495700092801,
+    "valid_brier_constant": 0.00939105726928625,
+    "valid_brier_skill": 0.9669526485559524,
+    "mean_target": 0.3333333332291667,
+    "refit_mse": 0.00018811674607107398,
+    "seconds": 48.41,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.18414546165502063,
+        "mean_target": 0.1836873258333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2369651418460141,
+        "mean_target": 0.23690203916666672
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2659470615323425,
+        "mean_target": 0.2657244933333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.29010176160816703,
+        "mean_target": 0.2900964820833334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3129347371110897,
+        "mean_target": 0.3132478975
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3372346141677116,
+        "mean_target": 0.33776613999999994
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.36312034668755283,
+        "mean_target": 0.36297623333333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.39290311071398276,
+        "mean_target": 0.39244287749999995
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.43313569011010894,
+        "mean_target": 0.4335671325
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5168774189227737,
+        "mean_target": 0.5169227054166666
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 139.8,
+    "fit_wall_s": 50.6
+  },
+  "r4_m3": {
+    "cell": "r4_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 599,
+    "max_iter": 600,
+    "train_mse": 0.0001721405204110341,
+    "valid_mse": 0.00030843584945767333,
+    "valid_r2": 0.9705504620524578,
+    "valid_brier": 0.00030843584945767333,
+    "valid_brier_constant": 0.010473368037457235,
+    "valid_brier_skill": 0.9705504620524578,
+    "mean_target": 0.33333333384583336,
+    "refit_mse": 0.00018577005331569803,
+    "seconds": 47.44,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.17825533852825964,
+        "mean_target": 0.17819864791666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2295500615898186,
+        "mean_target": 0.22943701916666664
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.25954438748124226,
+        "mean_target": 0.2592964745833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2850410955470638,
+        "mean_target": 0.2847164525
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.30994053960193196,
+        "mean_target": 0.31035345499999994
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33750028014665373,
+        "mean_target": 0.337768675
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3671582255490303,
+        "mean_target": 0.36716816625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.39939986998701055,
+        "mean_target": 0.3993652629166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4408039250618027,
+        "mean_target": 0.4414793766666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5259939984868786,
+        "mean_target": 0.52554980875
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 187.9,
+    "fit_wall_s": 49.7
+  },
+  "r3_m0": {
+    "cell": "r3_m0",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 6.95667482559568e-05,
+    "valid_mse": 0.00012323780038337535,
+    "valid_r2": 0.9858411927574167,
+    "valid_brier": 0.00012323780038337535,
+    "valid_brier_constant": 0.008703967662807906,
+    "valid_brier_skill": 0.9858411927574167,
+    "mean_target": 0.3333333332541667,
+    "refit_mse": 7.493385346869866e-05,
+    "seconds": 48.49,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.19185226547897735,
+        "mean_target": 0.19183978166666668
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2366410796637277,
+        "mean_target": 0.23654730000000002
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2639780685298014,
+        "mean_target": 0.26372037291666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.28775467803889854,
+        "mean_target": 0.28767658125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3126965657676653,
+        "mean_target": 0.3126593604166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33824559926344394,
+        "mean_target": 0.33814870041666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3645334235071587,
+        "mean_target": 0.36464836541666673
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3947559754315341,
+        "mean_target": 0.3949295295833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4332627656974023,
+        "mean_target": 0.4336306029166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5096758582885798,
+        "mean_target": 0.5095327641666666
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 49.8,
+    "fit_wall_s": 50.7
+  },
+  "r3_m1": {
+    "cell": "r3_m1",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00010467318219688489,
+    "valid_mse": 0.00018191557786076103,
+    "valid_r2": 0.9778947930465716,
+    "valid_brier": 0.00018191557786076103,
+    "valid_brier_constant": 0.008229535160834415,
+    "valid_brier_skill": 0.9778947930465716,
+    "mean_target": 0.3333333324166667,
+    "refit_mse": 0.0001123974217632725,
+    "seconds": 47.53,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.18368289217633949,
+        "mean_target": 0.18366544833333337
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.23103804127246055,
+        "mean_target": 0.2305125354166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.26682600330319584,
+        "mean_target": 0.2662476891666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2978762995035378,
+        "mean_target": 0.2980919404166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.32352544221370044,
+        "mean_target": 0.3235204891666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3467219631657521,
+        "mean_target": 0.34721478499999997
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.37051930899171176,
+        "mean_target": 0.3708261933333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3957138229633072,
+        "mean_target": 0.3957457558333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.42698952756542446,
+        "mean_target": 0.4269584558333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4904968303640375,
+        "mean_target": 0.49055002416666665
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 84.9,
+    "fit_wall_s": 49.7
+  },
+  "r3_m2": {
+    "cell": "r3_m2",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.000117062481287022,
+    "valid_mse": 0.00020042495138164636,
+    "valid_r2": 0.9825284479481359,
+    "valid_brier": 0.00020042495138164636,
+    "valid_brier_constant": 0.011471502404977334,
+    "valid_brier_skill": 0.9825284479481359,
+    "mean_target": 0.33333333401250004,
+    "refit_mse": 0.0001253987282964844,
+    "seconds": 45.69,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.16930939160293337,
+        "mean_target": 0.16931675833333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.21336306167517033,
+        "mean_target": 0.21312480375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.24913898698745277,
+        "mean_target": 0.2487979504166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2815145797563459,
+        "mean_target": 0.28183316
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3112227379194277,
+        "mean_target": 0.31053173624999997
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3418186148685841,
+        "mean_target": 0.3421126491666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.37663763098098907,
+        "mean_target": 0.3768626875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.41480761747020156,
+        "mean_target": 0.41531733416666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4553359317549422,
+        "mean_target": 0.4557746820833334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5194884385272788,
+        "mean_target": 0.5196615649999999
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 124.5,
+    "fit_wall_s": 47.9
+  },
+  "r3_m3": {
+    "cell": "r3_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 0.00013184809284767996,
+    "valid_mse": 0.0002279081799870096,
+    "valid_r2": 0.9627691408694588,
+    "valid_brier": 0.0002279081799870096,
+    "valid_brier_constant": 0.006121485920803049,
+    "valid_brier_skill": 0.9627691408694588,
+    "mean_target": 0.3333333323,
+    "refit_mse": 0.00014145410156161294,
+    "seconds": 44.96,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.21632375430965814,
+        "mean_target": 0.21668705166666669
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2559001687150365,
+        "mean_target": 0.2563397129166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2766189615829369,
+        "mean_target": 0.27572428083333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2947789203572965,
+        "mean_target": 0.2949143629166666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.31267470185296875,
+        "mean_target": 0.31274430083333327
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33421425986960895,
+        "mean_target": 0.33423563875
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3588802742360982,
+        "mean_target": 0.35951693375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3861042419524222,
+        "mean_target": 0.38569248375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.41824572183251824,
+        "mean_target": 0.4184189866666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4792868339752178,
+        "mean_target": 0.4790595983333333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 163.4,
+    "fit_wall_s": 47.2
+  },
+  "r2_m0": {
+    "cell": "r2_m0",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 599,
+    "max_iter": 600,
+    "train_mse": 4.865161399034841e-05,
+    "valid_mse": 7.621949922171465e-05,
+    "valid_r2": 0.9829362021345248,
+    "valid_brier": 7.621949922171465e-05,
+    "valid_brier_constant": 0.004466737113425847,
+    "valid_brier_skill": 0.9829362021345248,
+    "mean_target": 0.33333333277083327,
+    "refit_mse": 5.1408402513485026e-05,
+    "seconds": 46.11,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.2385854158535533,
+        "mean_target": 0.23849933041666666
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2661644980796483,
+        "mean_target": 0.26628755791666664
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.28180865487629325,
+        "mean_target": 0.28177562666666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2962625062859928,
+        "mean_target": 0.2960201791666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.31146623727532374,
+        "mean_target": 0.3113988845833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3308296908140131,
+        "mean_target": 0.3310772691666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.35650593837468547,
+        "mean_target": 0.35622838791666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3835226084587534,
+        "mean_target": 0.3834692725
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.41014999321971,
+        "mean_target": 0.41020180916666665
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.45802765403978074,
+        "mean_target": 0.4583750095833333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 49.2,
+    "fit_wall_s": 48.1
+  },
+  "r2_m1": {
+    "cell": "r2_m1",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 599,
+    "max_iter": 600,
+    "train_mse": 7.247735216661e-05,
+    "valid_mse": 0.00010911486017172147,
+    "valid_r2": 0.9879130720850516,
+    "valid_brier": 0.00010911486017172147,
+    "valid_brier_constant": 0.009027509797322026,
+    "valid_brier_skill": 0.9879130720850516,
+    "mean_target": 0.33333333389583336,
+    "refit_mse": 7.614110296712116e-05,
+    "seconds": 42.25,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.22065664086176398,
+        "mean_target": 0.22072505666666667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.24360858738880797,
+        "mean_target": 0.24373439916666664
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2571111651791047,
+        "mean_target": 0.257295055
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.26979602334353764,
+        "mean_target": 0.26995108125
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.28495564091216785,
+        "mean_target": 0.285010025
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.30840212599236577,
+        "mean_target": 0.30886099
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3591183824068122,
+        "mean_target": 0.3588627658333333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4230864601939002,
+        "mean_target": 0.42295885375000003
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.46363425234245803,
+        "mean_target": 0.46335869083333325
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.5026948132593884,
+        "mean_target": 0.5025764425
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 74.0,
+    "fit_wall_s": 44.5
+  },
+  "r2_m2": {
+    "cell": "r2_m2",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 592,
+    "max_iter": 600,
+    "train_mse": 7.976432420023329e-05,
+    "valid_mse": 0.00011493297582613199,
+    "valid_r2": 0.978629736546994,
+    "valid_brier": 0.00011493297582613199,
+    "valid_brier_constant": 0.0053781730898579865,
+    "valid_brier_skill": 0.9786297365469941,
+    "mean_target": 0.33333333309166663,
+    "refit_mse": 8.328118936282317e-05,
+    "seconds": 41.69,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.21896666410221158,
+        "mean_target": 0.21917453541666665
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2475288327752927,
+        "mean_target": 0.2476995629166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.2716577506139376,
+        "mean_target": 0.27157565375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.29817812965181917,
+        "mean_target": 0.2981951779166667
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3238697515126169,
+        "mean_target": 0.32350901833333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3443134862252559,
+        "mean_target": 0.3441747825
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3667415727706605,
+        "mean_target": 0.3669878745833334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.39392148785154185,
+        "mean_target": 0.39393142208333337
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.41484819328003053,
+        "mean_target": 0.4146729375
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4533268514699292,
+        "mean_target": 0.45341238125
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 102.5,
+    "fit_wall_s": 43.9
+  },
+  "r2_m3": {
+    "cell": "r2_m3",
+    "n_rows": 240000,
+    "n_games": 80000,
+    "n_valid_rows": 24000,
+    "iterations": 600,
+    "max_iter": 600,
+    "train_mse": 7.792499674291724e-05,
+    "valid_mse": 0.00011171378354702485,
+    "valid_r2": 0.9587826445293964,
+    "valid_brier": 0.00011171378354702485,
+    "valid_brier_constant": 0.002710357864339444,
+    "valid_brier_skill": 0.9587826445293964,
+    "mean_target": 0.3333333329875,
+    "refit_mse": 8.130387542332802e-05,
+    "seconds": 39.6,
+    "params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "max_bins": 255
+    },
+    "calibration": [
+      {
+        "n": 2400,
+        "mean_pred": 0.2574191150325921,
+        "mean_target": 0.2571642270833333
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.28154467342453354,
+        "mean_target": 0.28156406250000005
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.29420956484019345,
+        "mean_target": 0.2939773220833334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3071241052307943,
+        "mean_target": 0.30747258833333335
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3194394008620296,
+        "mean_target": 0.31977358625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.33271382329049004,
+        "mean_target": 0.33264670625
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3514032848718913,
+        "mean_target": 0.3515553258333334
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3720411738478761,
+        "mean_target": 0.37167008208333335
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.3885867558855243,
+        "mean_target": 0.38867900625000007
+      },
+      {
+        "n": 2400,
+        "mean_pred": 0.4289757743007227,
+        "mean_target": 0.4288304258333333
+      }
+    ],
+    "states": 80000,
+    "label_wall_s": 129.0,
+    "fit_wall_s": 41.8
+  }
+}

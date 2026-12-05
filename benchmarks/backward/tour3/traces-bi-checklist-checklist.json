@@ -1,0 +1,198 @@
+{
+  "seats": [
+    "bi",
+    "checklist",
+    "checklist"
+  ],
+  "focal": "bi",
+  "games": 600,
+  "races": {
+    "2": {
+      "turns": 600,
+      "share_of_turns": {
+        "borrow": 0.888,
+        "buy Trainer": 0.402,
+        "buy 3yo horse": 0.322,
+        "buy Stable": 0.197,
+        "sell 2yo horse": 0.098,
+        "buy 2yo horse": 0.01,
+        "buy JockeyService": 0.002
+      }
+    },
+    "3": {
+      "turns": 600,
+      "share_of_turns": {
+        "borrow": 0.63,
+        "buy 3yo horse": 0.502,
+        "buy Trainer": 0.283,
+        "sell 2yo horse": 0.242,
+        "buy Stable": 0.14,
+        "repay": 0.073,
+        "buy Insurer": 0.055,
+        "buy 2yo horse": 0.008,
+        "buy share": 0.003,
+        "buy 4yo horse": 0.003,
+        "sell 3yo horse": 0.003,
+        "sell Stable": 0.002
+      }
+    },
+    "4": {
+      "turns": 600,
+      "share_of_turns": {
+        "borrow": 0.515,
+        "buy 3yo horse": 0.36,
+        "repay": 0.245,
+        "buy Trainer": 0.225,
+        "buy Insurer": 0.128,
+        "buy Stable": 0.118,
+        "sell 2yo horse": 0.105,
+        "buy 4yo horse": 0.063,
+        "buy share": 0.053,
+        "buy 5yo horse": 0.048,
+        "sell 3yo horse": 0.012,
+        "buy 2yo horse": 0.003,
+        "sell Stable": 0.002,
+        "sell share": 0.002
+      }
+    },
+    "5": {
+      "turns": 600,
+      "share_of_turns": {
+        "repay": 0.425,
+        "borrow": 0.328,
+        "buy 5yo horse": 0.238,
+        "buy share": 0.235,
+        "buy Insurer": 0.148,
+        "buy Stable": 0.115,
+        "buy 4yo horse": 0.108,
+        "buy 3yo horse": 0.092,
+        "sell 2yo horse": 0.075,
+        "buy Trainer": 0.052,
+        "buy 2yo horse": 0.003,
+        "buy bond": 0.003,
+        "buy PrivateBank": 0.002,
+        "sell 3yo horse": 0.002,
+        "buy HorseAgency": 0.002
+      }
+    },
+    "6": {
+      "turns": 600,
+      "share_of_turns": {
+        "buy share": 0.513,
+        "repay": 0.338,
+        "borrow": 0.298,
+        "buy 3yo horse": 0.157,
+        "sell 2yo horse": 0.105,
+        "buy 4yo horse": 0.087,
+        "buy Insurer": 0.08,
+        "buy Stable": 0.075,
+        "sell 3yo horse": 0.033,
+        "buy 5yo horse": 0.032,
+        "buy bond": 0.023,
+        "buy Trainer": 0.022,
+        "buy HorseAgency": 0.005,
+        "buy PrivateBank": 0.003,
+        "sell JockeyService": 0.002,
+        "sell 4yo horse": 0.002,
+        "buy 2yo horse": 0.002
+      }
+    },
+    "7": {
+      "turns": 600,
+      "share_of_turns": {
+        "repay": 0.39,
+        "buy 4yo horse": 0.345,
+        "buy share": 0.317,
+        "buy 5yo horse": 0.21,
+        "sell 3yo horse": 0.2,
+        "borrow": 0.155,
+        "sell 2yo horse": 0.095,
+        "buy Insurer": 0.05,
+        "buy bond": 0.043,
+        "buy Stable": 0.013,
+        "buy HorseAgency": 0.01,
+        "buy 2yo horse": 0.005,
+        "buy Trainer": 0.003,
+        "buy PrivateBank": 0.003
+      }
+    },
+    "8": {
+      "turns": 600,
+      "share_of_turns": {
+        "buy 4yo horse": 0.807,
+        "repay": 0.42,
+        "borrow": 0.137,
+        "buy share": 0.113,
+        "sell 3yo horse": 0.067,
+        "sell 2yo horse": 0.055,
+        "buy 5yo horse": 0.038,
+        "buy 2yo horse": 0.013,
+        "buy bond": 0.008,
+        "buy Stable": 0.003,
+        "buy 3yo horse": 0.003,
+        "sell 4yo horse": 0.003,
+        "buy PrivateBank": 0.003,
+        "sell share": 0.003,
+        "pass": 0.003,
+        "buy Trainer": 0.002,
+        "buy HorseAgency": 0.002,
+        "sell Insurer": 0.002
+      }
+    },
+    "9": {
+      "turns": 600,
+      "share_of_turns": {
+        "buy 5yo horse": 0.443,
+        "repay": 0.258,
+        "buy share": 0.252,
+        "borrow": 0.182,
+        "buy bond": 0.095,
+        "sell 3yo horse": 0.092,
+        "sell 2yo horse": 0.078,
+        "buy 2yo horse": 0.075,
+        "sell 4yo horse": 0.068,
+        "pass": 0.03,
+        "buy HorseAgency": 0.027,
+        "buy 3yo horse": 0.027,
+        "buy Insurer": 0.022,
+        "buy 4yo horse": 0.01,
+        "buy Stable": 0.008,
+        "buy PrivateBank": 0.007,
+        "sell Stable": 0.003,
+        "buy star jockey": 0.002,
+        "sell share": 0.002,
+        "sell 5yo horse": 0.002
+      }
+    },
+    "10": {
+      "turns": 600,
+      "share_of_turns": {
+        "buy bond": 0.235,
+        "sell 3yo horse": 0.202,
+        "repay": 0.165,
+        "buy 2yo horse": 0.165,
+        "buy share": 0.132,
+        "borrow": 0.113,
+        "sell 4yo horse": 0.102,
+        "sell 5yo horse": 0.097,
+        "buy Insurer": 0.083,
+        "buy HorseAgency": 0.082,
+        "sell 2yo horse": 0.07,
+        "buy 3yo horse": 0.07,
+        "pass": 0.057,
+        "buy 4yo horse": 0.037,
+        "buy 5yo horse": 0.033,
+        "buy Stable": 0.028,
+        "buy PrivateBank": 0.02,
+        "buy star jockey": 0.02,
+        "sell Insurer": 0.008,
+        "sell share": 0.008,
+        "sell Stable": 0.007,
+        "sell bond": 0.005,
+        "sell Trainer": 0.005,
+        "buy JockeyService": 0.003,
+        "sell PrivateBank": 0.002
+      }
+    }
+  }
+}
