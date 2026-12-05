@@ -113,6 +113,8 @@ The pass-3 trial is race 10 fitted with the pass-3 methods (`benchmarks/backward
 
 ## What the policy does
 
+The full race-by-race report (horses bought and sold, companies, entries, star jockeys, insurance, bets) is in [BACKWARD_POLICY.md](BACKWARD_POLICY.md).
+
 Components of BI's turns by race, from 900 pass-4 games (a turn has up to two components):
 
 | Race | Against BI ×2 | Against checklist ×2 |

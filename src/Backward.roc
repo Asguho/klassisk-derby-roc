@@ -530,8 +530,8 @@ Backward := {}.{
 				}
 				Ok(({ notes: note, shares: world.context.players.map(|p| p.shares) }, Play(world)))
 			}
-			result = ManagementSolver.walk(config(Matchups.mix(g)), { notes: [], shares: [0, 0, 0] }, visit)
-			$out = $out.concat(result.state.notes)
+			result = ManagementSolver.walk_recorded(config(Matchups.mix(g)), trace, { notes: [], shares: [0, 0, 0] }, visit)
+			$out = $out.concat(result.state.notes).concat(result.log.map(|e| "## ${e}"))
 			row = match result.end {
 				Done(Terminal(t)) => "${TournamentSettlement.value_at(t.utility_sixths, 0).to_str()},${TournamentSettlement.value_at(t.utility_sixths, 1).to_str()},${TournamentSettlement.value_at(t.utility_sixths, 2).to_str()},0,${t.toto.to_str()},${Str.join_with(result.state.shares.map(I64.to_str), ",")},${(TournamentSettlement.value_at(t.wealth_sixths, 0) // 6).to_str()},${(TournamentSettlement.value_at(t.wealth_sixths, 1) // 6).to_str()},${(TournamentSettlement.value_at(t.wealth_sixths, 2) // 6).to_str()}"
 				Done(Frontier(_)) => "0,0,0,1,0,0,0,0,0,0,0"

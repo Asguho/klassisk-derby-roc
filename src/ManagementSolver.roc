@@ -311,10 +311,17 @@ ManagementSolver := {}.{
 	## management turn; `visit` may replace the policy's plan by a successor world.
 	walk : GameInput.Config, s, (s, Turn -> Try((s, Choice), Str)) -> { state : s, end : End }
 	walk = |cfg, init, visit| {
+		r = walk_recorded(cfg, False, init, visit)
+		{ state: r.state, end: r.end }
+	}
+
+	## Like walk; with `record` the result also carries the game's event log.
+	walk_recorded : GameInput.Config, Bool, s, (s, Turn -> Try((s, Choice), Str)) -> { state : s, end : End, log : List(Str) }
+	walk_recorded = |cfg, record, init, visit| {
 		var $s = init
-		var $f = match Game.initial_frame(cfg, False) {
+		var $f = match Game.initial_frame(cfg, record) {
 			Ok(f) => f
-			Err(reason) => return { state: $s, end: Failed({ race: 1, seat: Between, reason }) }
+			Err(reason) => return { state: $s, end: Failed({ race: 1, seat: Between, reason }), log: [] }
 		}
 		for spec in Programme.schedule {
 			race = spec.number
@@ -328,23 +335,23 @@ ManagementSolver := {}.{
 			} else {
 				world = match FinancialRaceEnd.next_race($f.world) {
 					Ok(w) => w
-					Err(e) => return { state: $s, end: stop(Str.inspect(e), Between) }
+					Err(e) => return { state: $s, end: stop(Str.inspect(e), Between), log: $f.log }
 				}
 				$f = { ..$f, world }
 				managers = Game.turn_order($f)
 				for (index, seat) in managers.iter().with_index() {
 					(next, choice) = match visit($s, { frame: $f, order: managers, index, seat, race }) {
 						Ok(v) => v
-						Err(reason) => return { state: $s, end: Failed({ race, seat: Seat(seat), reason }) }
+						Err(reason) => return { state: $s, end: Failed({ race, seat: Seat(seat), reason }), log: $f.log }
 					}
 					$s = next
 					$f = match choice {
 						Play(w) => { ..$f, world: w }
 						Policy => {
-							policy = cfg.policies.get(seat.to_u64()) ?? return { state: $s, end: Failed({ race, seat: Seat(seat), reason: "Missing policy" }) }
+							policy = cfg.policies.get(seat.to_u64()) ?? return { state: $s, end: Failed({ race, seat: Seat(seat), reason: "Missing policy" }), log: $f.log }
 							match Game.managed($f, cfg, seat, policy) {
 								Ok(managed) => managed
-								Err(reason) => return { state: $s, end: stop(reason, Seat(seat)) }
+								Err(reason) => return { state: $s, end: stop(reason, Seat(seat)), log: $f.log }
 							}
 						}
 					}
@@ -352,24 +359,24 @@ ManagementSolver := {}.{
 				managers
 			}
 			match Game.after_plan($f, cfg, spec, order, []) {
-				Err(reason) => return { state: $s, end: stop(reason, Between) }
+				Err(reason) => return { state: $s, end: stop(reason, Between), log: $f.log }
 				Ok(next) => {
 					$f = next
 					if Game.turn_order(next).is_empty() {
-						return { state: $s, end: Done(Frontier({ race: race.to_u8_wrap(), reason: "No surviving stable for final valuation" })) }
+						return { state: $s, end: Done(Frontier({ race: race.to_u8_wrap(), reason: "No surviving stable for final valuation" })), log: $f.log }
 					}
 					if !next.frontier.is_empty() {
-						return { state: $s, end: Done(Frontier({ race: race.to_u8_wrap(), reason: next.frontier })) }
+						return { state: $s, end: Done(Frontier({ race: race.to_u8_wrap(), reason: next.frontier })), log: $f.log }
 					}
 				}
 			}
 		}
 		if $f.used.len() != cfg.overrides.len() {
-			return { state: $s, end: Failed({ race: 10, seat: Between, reason: "An action override targets a phase which was never reached" }) }
+			return { state: $s, end: Failed({ race: 10, seat: Between, reason: "An action override targets a phase which was never reached" }), log: $f.log }
 		}
 		match FinancialRaceEnd.score($f.world) {
-			Ok(scored) => { state: $s, end: Done(Terminal({ wealth_sixths: scored.wealth_sixths, utility_sixths: scored.utility_sixths, toto: $f.world.context.pot })) }
-			Err(e) => { state: $s, end: Failed({ race: 10, seat: Between, reason: Str.inspect(e) }) }
+			Ok(scored) => { state: $s, end: Done(Terminal({ wealth_sixths: scored.wealth_sixths, utility_sixths: scored.utility_sixths, toto: $f.world.context.pot })), log: $f.log }
+			Err(e) => { state: $s, end: Failed({ race: 10, seat: Between, reason: Str.inspect(e) }), log: $f.log }
 		}
 	}
 

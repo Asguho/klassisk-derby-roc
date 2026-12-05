@@ -1,0 +1,1144 @@
+{
+ "seats": [
+  "bi",
+  "solver",
+  "solver"
+ ],
+ "focal": "solver",
+ "games": 3000,
+ "seat_games": 6000,
+ "win_share": 0.1446,
+ "final_wealth": {
+  "p10": 25700,
+  "median": 153700,
+  "p90": 282750,
+  "mean": 153689.4
+ },
+ "final_toto_pot": {
+  "p10": 30200,
+  "median": 156100,
+  "p90": 309200,
+  "mean": 160951.8
+ },
+ "final_shares": {
+  "4": 2259,
+  "2": 1024,
+  "3": 1933,
+  "1": 327,
+  "5": 359,
+  "0": 85,
+  "6": 12,
+  "7": 1
+ },
+ "management": {
+  "2": {
+   "turns": 6000,
+   "parts": {
+    "buy 3yo horse": 0.584,
+    "borrow": 0.519,
+    "repay": 0.201,
+    "pass": 0.147,
+    "buy Stable": 0.14,
+    "buy Trainer": 0.077,
+    "buy 4yo horse": 0.047,
+    "buy Insurer": 0.005
+   },
+   "top_plans": {
+    "buy 3yo horse + borrow": 0.284,
+    "buy 3yo horse + repay": 0.179,
+    "pass": 0.147,
+    "buy Stable + borrow": 0.14,
+    "buy 3yo horse": 0.121,
+    "buy Trainer + borrow": 0.077,
+    "buy 4yo horse + repay": 0.021,
+    "buy 4yo horse + borrow": 0.018,
+    "buy 4yo horse": 0.007,
+    "buy Insurer": 0.005
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 4000,
+     "p90": 12000,
+     "mean": 5772.7
+    },
+    "cash": {
+     "p10": 1000,
+     "median": 2700,
+     "p90": 11700,
+     "mean": 4410.1
+    },
+    "horses": {
+     "p10": 1,
+     "median": 2,
+     "p90": 2,
+     "mean": 1.6
+    },
+    "shares": {
+     "p10": 0,
+     "median": 0,
+     "p90": 0,
+     "mean": 0.0
+    }
+   },
+   "shares_bought_per_turn": 0.0
+  },
+  "3": {
+   "turns": 6000,
+   "parts": {
+    "borrow": 0.522,
+    "buy 4yo horse": 0.389,
+    "buy 3yo horse": 0.213,
+    "repay": 0.196,
+    "buy Insurer": 0.114,
+    "buy Stable": 0.098,
+    "pass": 0.091,
+    "buy Trainer": 0.076,
+    "buy share": 0.016
+   },
+   "top_plans": {
+    "buy 4yo horse + borrow": 0.232,
+    "buy 3yo horse + borrow": 0.116,
+    "buy Stable + borrow": 0.098,
+    "pass": 0.091,
+    "buy 4yo horse": 0.086,
+    "buy Trainer + borrow": 0.076,
+    "buy 4yo horse + repay": 0.071,
+    "buy Insurer + repay": 0.069,
+    "buy 3yo horse": 0.052,
+    "buy 3yo horse + repay": 0.046
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 12000,
+     "p90": 24000,
+     "mean": 11659.0
+    },
+    "cash": {
+     "p10": 1400,
+     "median": 3800,
+     "p90": 15000,
+     "mean": 6070.2
+    },
+    "horses": {
+     "p10": 1,
+     "median": 2,
+     "p90": 3,
+     "mean": 2.2
+    },
+    "shares": {
+     "p10": 0,
+     "median": 0,
+     "p90": 0,
+     "mean": 0.1
+    }
+   },
+   "shares_bought_per_turn": 0.016
+  },
+  "4": {
+   "turns": 6000,
+   "parts": {
+    "buy 4yo horse": 0.315,
+    "repay": 0.301,
+    "borrow": 0.276,
+    "buy 3yo horse": 0.191,
+    "buy share": 0.157,
+    "pass": 0.12,
+    "buy Insurer": 0.116,
+    "buy Stable": 0.051,
+    "buy Trainer": 0.047
+   },
+   "top_plans": {
+    "buy 4yo horse + borrow": 0.134,
+    "pass": 0.12,
+    "buy share": 0.098,
+    "buy 4yo horse + repay": 0.095,
+    "buy 4yo horse": 0.087,
+    "buy 3yo horse + repay": 0.081,
+    "buy 3yo horse": 0.067,
+    "buy Insurer + repay": 0.064,
+    "buy share + repay": 0.059,
+    "buy Insurer": 0.052
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 12000,
+     "p90": 40000,
+     "mean": 15365.7
+    },
+    "cash": {
+     "p10": 1600,
+     "median": 4500,
+     "p90": 19300,
+     "mean": 7724.9
+    },
+    "horses": {
+     "p10": 1,
+     "median": 3,
+     "p90": 4,
+     "mean": 2.6
+    },
+    "shares": {
+     "p10": 0,
+     "median": 0,
+     "p90": 1,
+     "mean": 0.3
+    }
+   },
+   "shares_bought_per_turn": 0.157
+  },
+  "5": {
+   "turns": 6000,
+   "parts": {
+    "buy share": 0.429,
+    "repay": 0.366,
+    "buy 4yo horse": 0.269,
+    "pass": 0.103,
+    "buy 3yo horse": 0.102,
+    "borrow": 0.091,
+    "buy Insurer": 0.067,
+    "buy Stable": 0.019,
+    "buy Trainer": 0.009
+   },
+   "top_plans": {
+    "buy share": 0.239,
+    "buy share + repay": 0.19,
+    "buy 4yo horse": 0.123,
+    "pass": 0.103,
+    "buy 4yo horse + repay": 0.101,
+    "buy 4yo horse + borrow": 0.045,
+    "buy 3yo horse + repay": 0.043,
+    "buy 3yo horse": 0.041,
+    "buy Insurer": 0.036,
+    "buy Insurer + repay": 0.031
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 12000,
+     "p90": 40000,
+     "mean": 16874.3
+    },
+    "cash": {
+     "p10": 1900,
+     "median": 5200,
+     "p90": 25700,
+     "mean": 9938.4
+    },
+    "horses": {
+     "p10": 2,
+     "median": 3,
+     "p90": 4,
+     "mean": 2.9
+    },
+    "shares": {
+     "p10": 0,
+     "median": 1,
+     "p90": 2,
+     "mean": 0.8
+    }
+   },
+   "shares_bought_per_turn": 0.429
+  },
+  "6": {
+   "turns": 6000,
+   "parts": {
+    "buy share": 0.55,
+    "repay": 0.303,
+    "pass": 0.174,
+    "buy 4yo horse": 0.17,
+    "buy 3yo horse": 0.081,
+    "borrow": 0.042,
+    "buy Insurer": 0.016,
+    "buy Stable": 0.002,
+    "buy Trainer": 0.001
+   },
+   "top_plans": {
+    "buy share": 0.362,
+    "buy share + repay": 0.188,
+    "pass": 0.174,
+    "buy 4yo horse": 0.075,
+    "buy 4yo horse + repay": 0.064,
+    "buy 3yo horse": 0.037,
+    "buy 3yo horse + repay": 0.036,
+    "buy 4yo horse + borrow": 0.03,
+    "buy Insurer + repay": 0.009,
+    "buy 3yo horse + borrow": 0.008
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 12000,
+     "p90": 50000,
+     "mean": 18596.7
+    },
+    "cash": {
+     "p10": 1600,
+     "median": 5200,
+     "p90": 32900,
+     "mean": 11922.0
+    },
+    "horses": {
+     "p10": 2,
+     "median": 3,
+     "p90": 4,
+     "mean": 3.1
+    },
+    "shares": {
+     "p10": 0,
+     "median": 1,
+     "p90": 3,
+     "mean": 1.5
+    }
+   },
+   "shares_bought_per_turn": 0.55
+  },
+  "7": {
+   "turns": 5999,
+   "parts": {
+    "buy share": 0.704,
+    "repay": 0.406,
+    "pass": 0.146,
+    "buy 4yo horse": 0.12,
+    "buy Insurer": 0.011,
+    "borrow": 0.01,
+    "buy Stable": 0.001,
+    "buy Trainer": 0.0
+   },
+   "top_plans": {
+    "buy share": 0.379,
+    "buy share + repay": 0.324,
+    "pass": 0.146,
+    "buy 4yo horse + repay": 0.057,
+    "buy 4yo horse": 0.055,
+    "repay": 0.018,
+    "buy 4yo horse + borrow": 0.009,
+    "buy Insurer + repay": 0.008,
+    "buy Insurer": 0.003,
+    "buy Stable + borrow": 0.001
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 2000,
+     "p90": 50000,
+     "mean": 16978.8
+    },
+    "cash": {
+     "p10": 2200,
+     "median": 7100,
+     "p90": 53600,
+     "mean": 18896.9
+    },
+    "horses": {
+     "p10": 2,
+     "median": 3,
+     "p90": 5,
+     "mean": 3.2
+    },
+    "shares": {
+     "p10": 1,
+     "median": 2,
+     "p90": 4,
+     "mean": 2.3
+    }
+   },
+   "shares_bought_per_turn": 0.704
+  },
+  "8": {
+   "turns": 5992,
+   "parts": {
+    "buy share": 0.45,
+    "pass": 0.318,
+    "repay": 0.28,
+    "buy 4yo horse": 0.144,
+    "borrow": 0.014,
+    "buy Trainer": 0.001,
+    "buy Stable": 0.001
+   },
+   "top_plans": {
+    "pass": 0.318,
+    "buy share": 0.305,
+    "buy share + repay": 0.145,
+    "repay": 0.086,
+    "buy 4yo horse": 0.083,
+    "buy 4yo horse + repay": 0.049,
+    "buy 4yo horse + borrow": 0.013,
+    "buy Trainer + borrow": 0.001,
+    "buy Stable + borrow": 0.001
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 2000,
+     "p90": 60000,
+     "mean": 19833.1
+    },
+    "cash": {
+     "p10": 2100,
+     "median": 7800,
+     "p90": 66000,
+     "mean": 22886.3
+    },
+    "horses": {
+     "p10": 2,
+     "median": 3,
+     "p90": 5,
+     "mean": 3.2
+    },
+    "shares": {
+     "p10": 1,
+     "median": 3,
+     "p90": 4,
+     "mean": 2.9
+    }
+   },
+   "shares_bought_per_turn": 0.45
+  },
+  "9": {
+   "turns": 5974,
+   "parts": {
+    "repay": 0.377,
+    "pass": 0.351,
+    "buy share": 0.267,
+    "buy 2yo horse": 0.111,
+    "sell share": 0.08,
+    "buy 3yo horse": 0.011,
+    "borrow": 0.003,
+    "buy Stable": 0.002,
+    "buy Trainer": 0.001,
+    "buy 5yo horse": 0.001,
+    "buy 4yo horse": 0.001
+   },
+   "top_plans": {
+    "pass": 0.351,
+    "repay": 0.176,
+    "buy share": 0.141,
+    "buy share + repay": 0.126,
+    "buy 2yo horse": 0.073,
+    "sell share": 0.048,
+    "buy 2yo horse + repay": 0.038,
+    "sell share + repay": 0.032,
+    "buy 3yo horse": 0.006,
+    "buy 3yo horse + repay": 0.005
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 0,
+     "p90": 60000,
+     "mean": 15593.2
+    },
+    "cash": {
+     "p10": 2800,
+     "median": 20200,
+     "p90": 94600,
+     "mean": 36627.0
+    },
+    "horses": {
+     "p10": 2,
+     "median": 3,
+     "p90": 5,
+     "mean": 3.3
+    },
+    "shares": {
+     "p10": 2,
+     "median": 3,
+     "p90": 4,
+     "mean": 3.1
+    }
+   },
+   "shares_bought_per_turn": 0.267
+  },
+  "10": {
+   "turns": 5959,
+   "parts": {
+    "pass": 0.548,
+    "repay": 0.293,
+    "buy share": 0.126,
+    "sell share": 0.048,
+    "buy 2yo horse": 0.045,
+    "buy 3yo horse": 0.01,
+    "borrow": 0.004,
+    "buy Trainer": 0.002,
+    "buy Stable": 0.002,
+    "buy 4yo horse": 0.002,
+    "buy 5yo horse": 0.001
+   },
+   "top_plans": {
+    "pass": 0.548,
+    "repay": 0.216,
+    "buy share": 0.082,
+    "buy share + repay": 0.044,
+    "sell share": 0.034,
+    "buy 2yo horse": 0.031,
+    "buy 2yo horse + repay": 0.015,
+    "sell share + repay": 0.014,
+    "buy 3yo horse": 0.007,
+    "buy 3yo horse + repay": 0.003
+   },
+   "after_turn": {
+    "debt": {
+     "p10": 0,
+     "median": 0,
+     "p90": 60000,
+     "mean": 13490.9
+    },
+    "cash": {
+     "p10": 3200,
+     "median": 32500,
+     "p90": 113300,
+     "mean": 46550.0
+    },
+    "horses": {
+     "p10": 2,
+     "median": 3,
+     "p90": 5,
+     "mean": 3.2
+    },
+    "shares": {
+     "p10": 2,
+     "median": 3,
+     "p90": 4,
+     "mean": 3.2
+    }
+   },
+   "shares_bought_per_turn": 0.126
+  }
+ },
+ "horses_bought": {
+  "Avalon (4yo, id 10)": {
+   "per_seat_game": 0.497,
+   "by_race": {
+    "2": 172,
+    "3": 903,
+    "4": 734,
+    "5": 563,
+    "6": 344,
+    "7": 247,
+    "8": 17,
+    "9": 1,
+    "10": 3
+   }
+  },
+  "Orkan (3yo, id 5)": {
+   "per_seat_game": 0.408,
+   "by_race": {
+    "2": 1689,
+    "3": 267,
+    "4": 182,
+    "5": 162,
+    "6": 100,
+    "9": 25,
+    "10": 23
+   }
+  },
+  "Rose Room (4yo, id 14)": {
+   "per_seat_game": 0.354,
+   "by_race": {
+    "2": 109,
+    "3": 1024,
+    "4": 479,
+    "5": 152,
+    "6": 100,
+    "7": 19,
+    "8": 239,
+    "9": 1,
+    "10": 1
+   }
+  },
+  "Whispering (4yo, id 11)": {
+   "per_seat_game": 0.306,
+   "by_race": {
+    "3": 38,
+    "4": 347,
+    "5": 730,
+    "6": 421,
+    "7": 280,
+    "8": 19,
+    "9": 1,
+    "10": 1
+   }
+  },
+  "Solitude (4yo, id 12)": {
+   "per_seat_game": 0.245,
+   "by_race": {
+    "3": 367,
+    "4": 314,
+    "5": 151,
+    "6": 135,
+    "7": 147,
+    "8": 351,
+    "10": 3
+   }
+  },
+  "Comet (3yo, id 8)": {
+   "per_seat_game": 0.218,
+   "by_race": {
+    "2": 468,
+    "3": 335,
+    "4": 233,
+    "5": 132,
+    "6": 124,
+    "9": 15,
+    "10": 3
+   }
+  },
+  "Rapid (3yo, id 6)": {
+   "per_seat_game": 0.215,
+   "by_race": {
+    "2": 434,
+    "3": 280,
+    "4": 361,
+    "5": 134,
+    "6": 73,
+    "9": 5,
+    "10": 6
+   }
+  },
+  "Vitesse (3yo, id 7)": {
+   "per_seat_game": 0.176,
+   "by_race": {
+    "2": 164,
+    "3": 192,
+    "4": 347,
+    "5": 166,
+    "6": 179,
+    "9": 5,
+    "10": 5
+   }
+  },
+  "Rusch (3yo, id 9)": {
+   "per_seat_game": 0.173,
+   "by_race": {
+    "2": 748,
+    "3": 205,
+    "4": 21,
+    "5": 19,
+    "6": 11,
+    "9": 16,
+    "10": 21
+   }
+  },
+  "Sweet Sue (4yo, id 13)": {
+   "per_seat_game": 0.054,
+   "by_race": {
+    "3": 3,
+    "4": 17,
+    "5": 18,
+    "6": 18,
+    "7": 29,
+    "8": 239,
+    "10": 1
+   }
+  },
+  "Figaro (2yo, id 2)": {
+   "per_seat_game": 0.044,
+   "by_race": {
+    "9": 192,
+    "10": 75
+   }
+  },
+  "Caruso (2yo, id 0)": {
+   "per_seat_game": 0.038,
+   "by_race": {
+    "9": 165,
+    "10": 61
+   }
+  },
+  "Rigoletto (2yo, id 3)": {
+   "per_seat_game": 0.026,
+   "by_race": {
+    "9": 110,
+    "10": 49
+   }
+  },
+  "Tristan (2yo, id 1)": {
+   "per_seat_game": 0.025,
+   "by_race": {
+    "9": 107,
+    "10": 40
+   }
+  },
+  "Isolde (2yo, id 4)": {
+   "per_seat_game": 0.022,
+   "by_race": {
+    "9": 87,
+    "10": 46
+   }
+  },
+  "Rigel (5yo, id 18)": {
+   "per_seat_game": 0.001,
+   "by_race": {
+    "9": 4,
+    "10": 2
+   }
+  },
+  "Aldebaran (5yo, id 17)": {
+   "per_seat_game": 0.0,
+   "by_race": {
+    "10": 1
+   }
+  }
+ },
+ "horse_buys_by_race_and_age": {
+  "2": {
+   "3": 3503,
+   "4": 281
+  },
+  "3": {
+   "3": 1279,
+   "4": 2335
+  },
+  "4": {
+   "3": 1144,
+   "4": 1891
+  },
+  "5": {
+   "3": 613,
+   "4": 1614
+  },
+  "6": {
+   "3": 487,
+   "4": 1018
+  },
+  "7": {
+   "4": 722
+  },
+  "8": {
+   "4": 865
+  },
+  "9": {
+   "2": 661,
+   "3": 66,
+   "4": 3,
+   "5": 4
+  },
+  "10": {
+   "2": 271,
+   "3": 58,
+   "4": 9,
+   "5": 3
+  }
+ },
+ "horses_sold_by_age_and_race": {},
+ "companies_bought": {
+  "Stable": {
+   "per_seat_game": 0.316,
+   "by_race": {
+    "2": 837,
+    "3": 586,
+    "4": 309,
+    "5": 117,
+    "6": 13,
+    "7": 7,
+    "8": 3,
+    "9": 10,
+    "10": 11
+   }
+  },
+  "Insurer": {
+   "per_seat_game": 0.329,
+   "by_race": {
+    "2": 33,
+    "3": 684,
+    "4": 695,
+    "5": 401,
+    "6": 97,
+    "7": 63
+   }
+  },
+  "Trainer": {
+   "per_seat_game": 0.214,
+   "by_race": {
+    "2": 464,
+    "3": 456,
+    "4": 284,
+    "5": 52,
+    "6": 5,
+    "7": 1,
+    "8": 3,
+    "9": 5,
+    "10": 13
+   }
+  }
+ },
+ "race10_holdings": {
+  "seats": 5959,
+  "companies": {
+   "Insurer": 0.33,
+   "Stable": 0.317,
+   "Trainer": 0.214
+  },
+  "horses": {
+   "Rapid (3yo, id 6)": 0.344,
+   "Avalon (4yo, id 10)": 0.332,
+   "Orkan (3yo, id 5)": 0.327,
+   "Caruso (2yo, id 0)": 0.266,
+   "Vitesse (3yo, id 7)": 0.254,
+   "Tristan (2yo, id 1)": 0.23,
+   "Comet (3yo, id 8)": 0.219,
+   "Rose Room (4yo, id 14)": 0.205,
+   "Figaro (2yo, id 2)": 0.2,
+   "Whispering (4yo, id 11)": 0.199,
+   "Rigoletto (2yo, id 3)": 0.18,
+   "Solitude (4yo, id 12)": 0.173,
+   "Isolde (2yo, id 4)": 0.153,
+   "Rusch (3yo, id 9)": 0.106,
+   "Sweet Sue (4yo, id 13)": 0.041,
+   "Rigel (5yo, id 18)": 0.001,
+   "Aldebaran (5yo, id 17)": 0.0
+  },
+  "owns_star_jockey": 0.0
+ },
+ "entries": {
+  "1": {
+   "entered max (1 of 1 eligible)": 1.0
+  },
+  "2": {
+   "entered max (2 of 2 eligible)": 0.537,
+   "entered max (1 of 1 eligible)": 0.352,
+   "entered max (2 of 3 eligible)": 0.051,
+   "no eligible horse": 0.05,
+   "withdrew all (1 eligible)": 0.007,
+   "entered 1 of max 2 (2 eligible)": 0.001,
+   "withdrew all (2 eligible)": 0.001,
+   "entered max (2 of 4 eligible)": 0.0
+  },
+  "3": {
+   "entered max (2 of 2 eligible)": 0.358,
+   "entered max (1 of 1 eligible)": 0.325,
+   "entered max (2 of 3 eligible)": 0.149,
+   "no eligible horse": 0.135,
+   "entered max (2 of 4 eligible)": 0.023,
+   "entered 1 of max 2 (2 eligible)": 0.004,
+   "withdrew all (1 eligible)": 0.002,
+   "withdrew all (2 eligible)": 0.002,
+   "entered max (2 of 5 eligible)": 0.001,
+   "withdrew all (3 eligible)": 0.0,
+   "entered 1 of max 2 (3 eligible)": 0.0
+  },
+  "4": {
+   "entered max (2 of 2 eligible)": 0.531,
+   "entered max (1 of 1 eligible)": 0.275,
+   "entered max (2 of 3 eligible)": 0.107,
+   "no eligible horse": 0.038,
+   "entered 1 of max 2 (2 eligible)": 0.013,
+   "withdrew all (2 eligible)": 0.013,
+   "withdrew all (1 eligible)": 0.01,
+   "entered max (2 of 4 eligible)": 0.007,
+   "withdrew all (3 eligible)": 0.004,
+   "entered 1 of max 2 (3 eligible)": 0.002,
+   "entered 1 of max 2 (4 eligible)": 0.0
+  },
+  "5": {
+   "entered max (2 of 2 eligible)": 0.389,
+   "entered max (1 of 1 eligible)": 0.32,
+   "entered max (2 of 3 eligible)": 0.176,
+   "no eligible horse": 0.049,
+   "entered max (2 of 4 eligible)": 0.042,
+   "entered max (2 of 5 eligible)": 0.008,
+   "entered 1 of max 2 (2 eligible)": 0.005,
+   "withdrew all (1 eligible)": 0.003,
+   "entered 1 of max 2 (3 eligible)": 0.002,
+   "withdrew all (2 eligible)": 0.002,
+   "withdrew all (3 eligible)": 0.001,
+   "entered max (2 of 6 eligible)": 0.001,
+   "entered 1 of max 2 (4 eligible)": 0.001,
+   "withdrew all (4 eligible)": 0.0,
+   "entered 1 of max 2 (6 eligible)": 0.0,
+   "entered 1 of max 2 (5 eligible)": 0.0,
+   "withdrew all (5 eligible)": 0.0
+  },
+  "6": {
+   "entered max (1 of 1 eligible)": 0.739,
+   "entered max (2 of 2 eligible)": 0.161,
+   "withdrew all (1 eligible)": 0.04,
+   "entered max (2 of 3 eligible)": 0.019,
+   "entered 1 of max 2 (2 eligible)": 0.017,
+   "withdrew all (2 eligible)": 0.011,
+   "no eligible horse": 0.009,
+   "entered 1 of max 2 (3 eligible)": 0.002,
+   "withdrew all (3 eligible)": 0.001,
+   "entered max (2 of 4 eligible)": 0.001
+  },
+  "7": {
+   "entered max (2 of 3 eligible)": 0.388,
+   "entered max (2 of 2 eligible)": 0.245,
+   "entered max (2 of 4 eligible)": 0.186,
+   "entered max (2 of 5 eligible)": 0.064,
+   "entered max (1 of 1 eligible)": 0.025,
+   "withdrew all (3 eligible)": 0.018,
+   "entered max (2 of 6 eligible)": 0.017,
+   "entered 1 of max 2 (3 eligible)": 0.014,
+   "withdrew all (2 eligible)": 0.01,
+   "entered 1 of max 2 (2 eligible)": 0.008,
+   "withdrew all (4 eligible)": 0.008,
+   "entered 1 of max 2 (4 eligible)": 0.007,
+   "entered max (2 of 7 eligible)": 0.003,
+   "entered 1 of max 2 (5 eligible)": 0.003,
+   "withdrew all (5 eligible)": 0.002,
+   "withdrew all (1 eligible)": 0.002,
+   "no eligible horse": 0.001,
+   "withdrew all (6 eligible)": 0.001,
+   "entered 1 of max 2 (6 eligible)": 0.0,
+   "withdrew all (7 eligible)": 0.0,
+   "entered max (2 of 8 eligible)": 0.0
+  },
+  "8": {
+   "entered max (1 of 1 eligible)": 0.874,
+   "withdrew all (1 eligible)": 0.056,
+   "entered max (2 of 2 eligible)": 0.047,
+   "entered 1 of max 2 (2 eligible)": 0.009,
+   "no eligible horse": 0.007,
+   "withdrew all (2 eligible)": 0.005,
+   "entered max (2 of 3 eligible)": 0.002,
+   "entered 1 of max 2 (3 eligible)": 0.001,
+   "withdrew all (3 eligible)": 0.0
+  },
+  "9": {
+   "entered max (1 of 1 eligible)": 0.341,
+   "entered max (2 of 2 eligible)": 0.251,
+   "no eligible horse": 0.207,
+   "entered max (2 of 3 eligible)": 0.121,
+   "entered max (2 of 4 eligible)": 0.041,
+   "entered max (2 of 5 eligible)": 0.013,
+   "withdrew all (1 eligible)": 0.007,
+   "withdrew all (2 eligible)": 0.005,
+   "entered 1 of max 2 (2 eligible)": 0.004,
+   "withdrew all (3 eligible)": 0.003,
+   "entered 1 of max 2 (3 eligible)": 0.003,
+   "entered max (2 of 6 eligible)": 0.002,
+   "entered 1 of max 2 (4 eligible)": 0.001,
+   "withdrew all (4 eligible)": 0.001,
+   "withdrew all (5 eligible)": 0.001,
+   "entered 1 of max 2 (5 eligible)": 0.0,
+   "entered max (2 of 7 eligible)": 0.0
+  },
+  "10": {
+   "entered max (1 of 1 eligible)": 0.384,
+   "entered max (2 of 2 eligible)": 0.309,
+   "entered max (2 of 3 eligible)": 0.154,
+   "entered 1 of max 2 (2 eligible)": 0.04,
+   "entered max (2 of 4 eligible)": 0.031,
+   "no eligible horse": 0.025,
+   "entered 1 of max 2 (3 eligible)": 0.021,
+   "withdrew all (1 eligible)": 0.011,
+   "withdrew all (2 eligible)": 0.01,
+   "entered max (2 of 5 eligible)": 0.006,
+   "entered 1 of max 2 (4 eligible)": 0.004,
+   "withdrew all (3 eligible)": 0.003,
+   "withdrew all (4 eligible)": 0.001,
+   "withdrew all (5 eligible)": 0.0,
+   "entered 1 of max 2 (5 eligible)": 0.0,
+   "entered max (2 of 6 eligible)": 0.0
+  }
+ },
+ "owned_but_ineligible_horses": {
+  "2": {
+   "0": 0.997,
+   "1": 0.003
+  },
+  "3": {
+   "1": 0.494,
+   "0": 0.462,
+   "2": 0.043,
+   "3": 0.001
+  },
+  "4": {
+   "1": 0.652,
+   "0": 0.248,
+   "2": 0.087,
+   "3": 0.01,
+   "4": 0.002,
+   "5": 0.0
+  },
+  "5": {
+   "1": 0.477,
+   "0": 0.244,
+   "2": 0.243,
+   "3": 0.032,
+   "4": 0.003,
+   "5": 0.001
+  },
+  "6": {
+   "2": 0.524,
+   "1": 0.295,
+   "3": 0.139,
+   "4": 0.025,
+   "0": 0.009,
+   "5": 0.005,
+   "6": 0.002,
+   "7": 0.0
+  },
+  "7": {
+   "0": 0.958,
+   "2": 0.021,
+   "1": 0.013,
+   "3": 0.007,
+   "5": 0.001,
+   "4": 0.001
+  },
+  "8": {
+   "2": 0.357,
+   "1": 0.251,
+   "3": 0.223,
+   "4": 0.089,
+   "0": 0.045,
+   "5": 0.028,
+   "6": 0.004,
+   "7": 0.002,
+   "8": 0.0
+  },
+  "9": {
+   "1": 0.44,
+   "2": 0.348,
+   "3": 0.156,
+   "4": 0.029,
+   "0": 0.021,
+   "5": 0.005,
+   "6": 0.001
+  },
+  "10": {
+   "1": 0.326,
+   "0": 0.287,
+   "2": 0.198,
+   "3": 0.112,
+   "4": 0.051,
+   "5": 0.019,
+   "6": 0.005,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.0
+  }
+ },
+ "star_jockey_rides": {},
+ "insurance": {
+  "1": {
+   "could_insure": 0.0,
+   "insured": 0.0,
+   "insured_with_runner": 0.0
+  },
+  "2": {
+   "could_insure": 0.529,
+   "insured": 0.511,
+   "insured_with_runner": 0.539
+  },
+  "3": {
+   "could_insure": 0.729,
+   "insured": 0.678,
+   "insured_with_runner": 0.72
+  },
+  "4": {
+   "could_insure": 0.74,
+   "insured": 0.729,
+   "insured_with_runner": 0.752
+  },
+  "5": {
+   "could_insure": 0.862,
+   "insured": 0.836,
+   "insured_with_runner": 0.863
+  },
+  "6": {
+   "could_insure": 0.758,
+   "insured": 0.755,
+   "insured_with_runner": 0.784
+  },
+  "7": {
+   "could_insure": 0.769,
+   "insured": 0.768,
+   "insured_with_runner": 0.79
+  },
+  "8": {
+   "could_insure": 0.814,
+   "insured": 0.812,
+   "insured_with_runner": 0.844
+  },
+  "9": {
+   "could_insure": 0.885,
+   "insured": 0.765,
+   "insured_with_runner": 0.878
+  },
+  "10": {
+   "could_insure": 0.84,
+   "insured": 0.829,
+   "insured_with_runner": 0.855
+  }
+ },
+ "bets": {
+  "1": {
+   "p10": 1600,
+   "median": 1600,
+   "p90": 1600,
+   "mean": 1600.0
+  },
+  "2": {
+   "p10": 600,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1379.8
+  },
+  "3": {
+   "p10": 800,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1582.4
+  },
+  "4": {
+   "p10": 500,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1523.3
+  },
+  "5": {
+   "p10": 1300,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1661.8
+  },
+  "6": {
+   "p10": 300,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1493.5
+  },
+  "7": {
+   "p10": 200,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1454.9
+  },
+  "8": {
+   "p10": 700,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1573.1
+  },
+  "9": {
+   "p10": 1000,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1632.3
+  },
+  "10": {
+   "p10": 200,
+   "median": 1800,
+   "p90": 1800,
+   "mean": 1494.3
+  }
+ },
+ "races_won_per_seat": {
+  "1": 0.331,
+  "2": 0.361,
+  "3": 0.333,
+  "4": 0.312,
+  "5": 0.298,
+  "6": 0.308,
+  "7": 0.221,
+  "8": 0.287,
+  "9": 0.212,
+  "10": 0.219
+ }
+}
