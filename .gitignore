@@ -10,6 +10,6 @@ benchmarks/management-solver/tournament-*/tournament-games.csv.gz
 benchmarks/backward/states-*/
 benchmarks/backward/*/labels/
 benchmarks/backward/*/models/
-benchmarks/backward/*/bundle.txt
+benchmarks/backward/*/bundle*.txt
 benchmarks/backward/*.log
 .venv/

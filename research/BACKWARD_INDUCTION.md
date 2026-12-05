@@ -73,6 +73,17 @@ The passes differ as follows:
 
 Passes with different feature sets cannot share a game, so they are compared through common opponents on the same seeds. On those comparisons pass 3 is clearly better than pass 1, while pass 4 is level with or slightly ahead of pass 3.
 
+**The passes have converged.** Pass 5 has the same features as pass 4. It was trained on 60,000 further games from pass-4 play, plus the p3 and p2 positions, 110,000 per cell. Because the features match, it can play pass 4 directly:
+
+| Game (3,000 per row) | Seat in focus wins |
+|---|---|
+| Pass 5 against pass 4 ×2 | 33.4% [31.7, 35.1] |
+| Pass 4 against pass 5 ×2 | 32.6% [31.0, 34.3] |
+| Pass 5 against checklist ×2 | 84.4% [83.1, 85.7] |
+| Pass 5 against solver ×2 | 70.2% [68.6, 71.8] |
+
+Neither model beats the other, so another round of self-play no longer improves the policy, and pass 4 stays the reference model.
+
 Two search variants were tried:
 - **Pass 1:** simulating the model's top 6 plans with 32 races each won 35.9% [33.4, 38.3] against plain pass-1 BI ×2 over 1,500 games. That is a small gain.
 - **Pass 3:** a full search of every plan before race 10, plus a top-8 lookahead before race 9, won 33.9% [31.5, 36.3] against pass-3 BI ×2. That is no measurable gain.
