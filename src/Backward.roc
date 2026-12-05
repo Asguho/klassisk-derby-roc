@@ -35,15 +35,15 @@ Backward := {}.{
 	config = |seed| { cancel_income: InterestAndCoupons, invoice_order: AbsoluteSeats, seed, pot: 0, outside: Strict, policies: [Checklist, Checklist, Checklist], overrides: [] }
 
 	# Every seat's win chance with `remaining` still to manage this race.
-	value : Models, Market.World, List(U8) -> Try(List(F64), Str)
-	value = |models, world, remaining| {
+	value : Models, Market.World, List(U8), List(U8) -> Try(List(F64), Str)
+	value = |models, world, order, remaining| {
 		active = Chance.seats.map(|s| Chance.active(world.context, s))
 		if active.count_if(|a| a) == 1 {
 			return Ok(active.map(|a| if a { 1 } else { 0 }))
 		}
 		name = cell(world.context.race.to_i64(), remaining.len())
 		model = models.get(name) ?? return Err("Missing model ${name}")
-		shared = StateFeatures.shared(world, remaining)?
+		shared = StateFeatures.shared(world, order, remaining)?
 		raw = Chance.seats.map(
 			|s| if active.get(s.to_u64()) ?? False {
 				ValueModel.predict(model, StateFeatures.of(shared, s)).max(0).min(1)
@@ -67,30 +67,41 @@ Backward := {}.{
 	Ranked : { actions : List(Economy.Action), world : Market.World, value : List(F64) }
 
 	# All distinct plans of the first remaining seat, best for it first (pass wins ties).
-	ranked : Models, Market.World, List(U8) -> Try(List(Ranked), Str)
-	ranked = |models, world, remaining| {
+	ranked : Models, Market.World, List(U8), List(U8) -> Try(List(Ranked), Str)
+	ranked = |models, world, order, remaining| {
 		seat = remaining.first() ?? return Err("No seat to manage")
 		rest = remaining.drop_first(1)
 		var $out = []
 		for s in ManagementSolver.canonical(world, seat, [])? {
-			$out = $out.append({ actions: s.actions, world: s.world, value: value(models, s.world, rest)? })
+			$out = $out.append({ actions: s.actions, world: s.world, value: value(models, s.world, order, rest)? })
 		}
 		Ok($out.map_with_index(|r, i| (r, i)).sort_with(|(a, i), (b, j)| if own(a.value, seat) > own(b.value, seat) { Before } else if own(a.value, seat) < own(b.value, seat) { After } else if i < j { Before } else if i > j { After } else { Same }).map(|(r, _)| r))
 	}
 
-	best : Models, Market.World, List(U8) -> Try(Ranked, Str)
-	best = |models, world, remaining| {
+	best : Models, Market.World, List(U8), List(U8) -> Try(Ranked, Str)
+	best = |models, world, order, remaining| {
 		seat = remaining.first() ?? return Err("No seat to manage")
 		rest = remaining.drop_first(1)
 		var $top = Err("No plan")
 		for s in ManagementSolver.canonical(world, seat, [])? {
-			v = value(models, s.world, rest)?
+			v = value(models, s.world, order, rest)?
 			$top = match $top {
 				Ok(t) if own(t.value, seat) >= own(v, seat) => Ok(t)
 				_ => Ok({ actions: s.actions, world: s.world, value: v })
 			}
 		}
 		$top
+	}
+
+	# Every seat in `remaining` manages in turn by the models.
+	respond : Models, Game.Frame, List(U8) -> Try(Game.Frame, Str)
+	respond = |models, frame, remaining| {
+		order = Game.turn_order(frame)
+		var $f = frame
+		for (k, _) in remaining.iter().with_index() {
+			$f = { ..$f, world: best(models, $f.world, order, remaining.drop_first(k))?.world }
+		}
+		Ok($f)
 	}
 
 	Step : [Next(Game.Frame), Ended(List(F64))]
@@ -129,7 +140,7 @@ Backward := {}.{
 			stream = Matchups.race_seed(seed, i)
 			v = match step({ ..frame, seed: stream }, cfg)? {
 				Ended(u) => u
-				Next(f) => value(models, f.world, Game.turn_order(f))?
+				Next(f) => value(models, f.world, Game.turn_order(f), Game.turn_order(f))?
 			}
 			$sum = $sum.map_with_index(|x, k| x + own(v, k.to_u8_wrap()))
 		}
@@ -236,12 +247,14 @@ Backward := {}.{
 	}
 
 	## Behaviour play for training states.
-	Behaviour : [Fixed(GameInput.Policy), Uniform, Greedy, Look(U64, U64)]
+	Behaviour : [Fixed(GameInput.Policy), Uniform, Greedy, Look(U64, U64), Fees, Endgame]
 
 	behaviour : Str -> Try(Behaviour, Str)
 	behaviour = |name| match name {
 		"random" => Ok(Uniform)
 		"bi" => Ok(Greedy)
+		"fees" => Ok(Fees)
+		"end" => Ok(Endgame)
 		_ if name.starts_with("look:") => match name.split_on(":") {
 			[_, k, n] => Ok(Look(U64.from_str(k) ?? return Err("Invalid look width"), U64.from_str(n) ?? return Err("Invalid look samples")))
 			_ => Err("Use look:WIDTH:SAMPLES")
@@ -275,18 +288,40 @@ Backward := {}.{
 		Ok(chosen.world)
 	}
 
+	# A rule a person can follow: buy the Trainer, then the Stable, then the
+	# Insurer as soon as one is for sale and cash (or one loan step) covers it;
+	# otherwise play the checklist.
+	fees : Market.World, U8, U64 -> Try(Market.World, Str)
+	fees = |world, seat, index| {
+		buys = |plan, k| plan.actions.any(
+			|a| match a {
+				Buy(slot) => (world.lots.get(slot) ?? return False).asset.kind == Company(k)
+				_ => False
+			},
+		)
+		succ = ManagementSolver.canonical(world, seat, [])?
+		for k in [Trainer, Stable, Insurer] {
+			plans = succ.keep_if(|plan| buys(plan, k) and plan.actions.all(|a| match a {
+				Buy(_) | Borrow => True
+				_ => False
+			}))
+			match plans.sort_with(|a, b| if a.actions.len() < b.actions.len() { Before } else if a.actions.len() > b.actions.len() { After } else { Same }).first() {
+				Ok(plan) => return Ok(plan.world)
+				Err(_) => {}
+			}
+		}
+		apply_policy(world, seat, index, Checklist)
+	}
+
 	# The model's `width` best plans, each followed by the later managers'
 	# model replies and `samples` simulated races (the same streams for every plan).
 	lookahead : Models, Game.Frame, List(U8), U64, U64, U64 -> Try(Ranked, Str)
 	lookahead = |models, frame, remaining, width, samples, seed| {
 		seat = remaining.first() ?? return Err("No seat to manage")
 		var $top = Err("No plan")
-		for r in ranked(models, frame.world, remaining)?.take_first(width) {
-			var $f = { ..frame, world: r.world }
-			for (k, _) in remaining.drop_first(1).iter().with_index() {
-				$f = { ..$f, world: best(models, $f.world, remaining.drop_first(k + 1))?.world }
-			}
-			v = after_race(models, $f, config(0), samples, seed)?
+		for r in ranked(models, frame.world, Game.turn_order(frame), remaining)?.take_first(width) {
+			f = respond(models, { ..frame, world: r.world }, remaining.drop_first(1))?
+			v = after_race(models, f, config(0), samples, seed)?
 			$top = match $top {
 				Ok(t) if own(t.value, seat) >= own(v, seat) => Ok(t)
 				_ => Ok({ ..r, value: v })
@@ -302,7 +337,17 @@ Backward := {}.{
 		match how {
 			Fixed(policy) => apply_policy(world, seat, index, policy)
 			Uniform => uniform(world, seat, draw)
-			Greedy => best(models, world, order.drop_first(index)).map_ok(|r| r.world)
+			Greedy => best(models, world, order, order.drop_first(index)).map_ok(|r| r.world)
+			Fees => fees(world, seat, index)
+			# Search harder where the game is decided: every plan with 64 races before race 10, the model's best 8 with 32 races before race 9.
+			Endgame => {
+				seed = Matchups.mix(draw.bitwise_xor(0xE4D))
+				match world.context.race {
+					10 => lookahead(models, frame, order.drop_first(index), 1000, 64, seed).map_ok(|r| r.world)
+					9 => lookahead(models, frame, order.drop_first(index), 8, 32, seed).map_ok(|r| r.world)
+					_ => best(models, world, order, order.drop_first(index)).map_ok(|r| r.world)
+				}
+			}
 			Look(width, samples) => lookahead(models, frame, order.drop_first(index), width, samples, Matchups.mix(draw.bitwise_xor(0x100C))).map_ok(|r| r.world)
 		}
 	}
@@ -399,13 +444,12 @@ Backward := {}.{
 					if w.context.race.to_i64() != $race or snap.remaining.len() != $rem {
 						return Err("State of game ${g} is not in cell ${cell($race, $rem)}")
 					}
-					target = if $rem == 0 {
-						game = U64.from_str(g) ?? return Err("Invalid game")
-						after_race(models, snap.frame, config(0), $sims, Matchups.mix($seed.bitwise_xor(game).plus_wrap(97 * $race.to_u64_wrap())))?
-					} else {
-						best(models, w, snap.remaining)?.value
-					}
-					shared = StateFeatures.shared(w, snap.remaining)?
+					# Every remaining manager plays the model's choice; simulated races and the
+					# next race's models then score the result, so no model values its own argmax.
+					game = U64.from_str(g) ?? return Err("Invalid game")
+					played = respond(models, snap.frame, snap.remaining)?
+					target = after_race(models, played, config(0), $sims, Matchups.mix($seed.bitwise_xor(game).plus_wrap(97 * $race.to_u64_wrap())))?
+					shared = StateFeatures.shared(w, Game.turn_order(snap.frame), snap.remaining)?
 					for seat in Chance.seats {
 						if Chance.active(w.context, seat) {
 							features = StateFeatures.of(shared, seat).map(|x| x.to_i64_wrap().to_str())
@@ -438,7 +482,7 @@ Backward := {}.{
 					$count = U64.from_str(b) ?? return Err("Invalid count")
 				}
 				["seats", a, b, c] => {
-					$seats = [behaviour(a)?, behaviour(b)?, behaviour(c)?]
+					$seats = [a, b, c]
 				}
 				["rotate"] => {
 					$rotate = True
@@ -450,14 +494,27 @@ Backward := {}.{
 			return Err("Expected seats A B C")
 		}
 		seats = $seats
+		for s in seats {
+			_ = behaviour(s.drop_prefix("alt-"))?
+		}
+		var $alt = Dict.empty()
+		for (k, m) in models.to_list() {
+			if k.starts_with("alt_") {
+				$alt = $alt.insert(k.drop_prefix("alt_"), m)
+			}
+		}
+		alt = $alt
 		rotate = $rotate
 		trace = $trace
-		var $out = ["game,focal,u0,u1,u2,frontier"]
+		var $out = ["game,focal,u0,u1,u2,frontier,toto,s0,s1,s2,w0,w1,w2"]
 		for g in $first.until($first + $count) {
 			focal = if rotate { g % 3 } else { 0 }
-			how = |seat| seats.get((seat.to_u64() + 3 - focal) % 3) ?? Fixed(Checklist)
+			name = |seat| seats.get((seat.to_u64() + 3 - focal) % 3) ?? "checklist"
+			how = |seat| behaviour(name(seat).drop_prefix("alt-")) ?? Fixed(Checklist)
+			# `alt-NAME` plays NAME with the bundle's models whose cells are prefixed "alt_".
+			models_of = |seat| if name(seat).starts_with("alt-") { alt } else { models }
 			visit = |acc, turn| {
-				world = manage(models, how(turn.seat), turn.frame, turn.order, turn.index, Matchups.mix(g.plus_wrap(turn.race.to_u64_wrap())))?
+				world = manage(models_of(turn.seat), how(turn.seat), turn.frame, turn.order, turn.index, Matchups.mix(g.plus_wrap(turn.race.to_u64_wrap())))?
 				note = if trace {
 					holdings = |w| {
 						p = w.context.players.get(turn.seat.to_u64()) ?? return ""
@@ -467,17 +524,17 @@ Backward := {}.{
 						star = w.lots.count_if(|l| l.asset.kind == Jockey and l.owner == Player(turn.seat))
 						"cash ${p.cash.to_str()} debt ${p.debt.to_str()} shares ${p.shares.to_str()} pot ${w.context.pot.to_str()} companies ${Str.join_with(companies, "/")} bonds ${bonds.to_str()} star ${star.to_str()} horses ${Str.join_with(horses, "/")}"
 					}
-					acc.append("# race ${turn.race.to_str()} seat ${turn.seat.to_str()} ${Str.inspect(how(turn.seat))}: ${holdings(turn.frame.world)} -> ${holdings(world)}")
+					acc.notes.append("# race ${turn.race.to_str()} seat ${turn.seat.to_str()} ${name(turn.seat)}: ${holdings(turn.frame.world)} -> ${holdings(world)}")
 				} else {
-					acc
+					acc.notes
 				}
-				Ok((note, Play(world)))
+				Ok(({ notes: note, shares: world.context.players.map(|p| p.shares) }, Play(world)))
 			}
-			result = ManagementSolver.walk(config(Matchups.mix(g)), [], visit)
-			$out = $out.concat(result.state)
+			result = ManagementSolver.walk(config(Matchups.mix(g)), { notes: [], shares: [0, 0, 0] }, visit)
+			$out = $out.concat(result.state.notes)
 			row = match result.end {
-				Done(Terminal(t)) => "${TournamentSettlement.value_at(t.utility_sixths, 0).to_str()},${TournamentSettlement.value_at(t.utility_sixths, 1).to_str()},${TournamentSettlement.value_at(t.utility_sixths, 2).to_str()},0"
-				Done(Frontier(_)) => "0,0,0,1"
+				Done(Terminal(t)) => "${TournamentSettlement.value_at(t.utility_sixths, 0).to_str()},${TournamentSettlement.value_at(t.utility_sixths, 1).to_str()},${TournamentSettlement.value_at(t.utility_sixths, 2).to_str()},0,${t.toto.to_str()},${Str.join_with(result.state.shares.map(I64.to_str), ",")},${(TournamentSettlement.value_at(t.wealth_sixths, 0) // 6).to_str()},${(TournamentSettlement.value_at(t.wealth_sixths, 1) // 6).to_str()},${(TournamentSettlement.value_at(t.wealth_sixths, 2) // 6).to_str()}"
+				Done(Frontier(_)) => "0,0,0,1,0,0,0,0,0,0,0"
 				Failed(f) => return Err("Game ${g.to_str()} failed in race ${f.race.to_str()}: ${f.reason}")
 			}
 			$out = $out.append("${g.to_str()},${focal.to_str()},${row}")
@@ -492,9 +549,7 @@ Backward := {}.{
 		var $f = frame
 		var $rem = remaining
 		while True {
-			for (k, _) in $rem.iter().with_index() {
-				$f = { ..$f, world: best(models, $f.world, $rem.drop_first(k))?.world }
-			}
+			$f = respond(models, $f, $rem)?
 			$f = { ..$f, seed: Matchups.race_seed(stream, $f.world.context.race.to_u64()) }
 			match step($f, cfg)? {
 				Ended(u) => return Ok(u)
@@ -524,7 +579,7 @@ Backward := {}.{
 				["state", g, .. as rest] => {
 					snap = decode(Str.join_with(rest, " "))?
 					w = snap.frame.world
-					pred = value(models, w, snap.remaining)?
+					pred = value(models, w, Game.turn_order(snap.frame), snap.remaining)?
 					game = U64.from_str(g) ?? return Err("Invalid game")
 					var $sum = [0.F64, 0, 0]
 					for i in (0.U64).until($trials) {
@@ -567,16 +622,12 @@ Backward := {}.{
 		snap = decode(holdings)?
 		w = snap.frame.world
 		seat = snap.remaining.first() ?? return Err("No seat to manage")
-		plans = ranked(models, w, snap.remaining)?
+		plans = ranked(models, w, Game.turn_order(snap.frame), snap.remaining)?
 		var $rows = []
 		for (i, r) in plans.iter().with_index() {
 			sampled = if $look > 0 and i < 12 {
-				var $f = { ..snap.frame, world: r.world }
-				for (k, _) in snap.remaining.drop_first(1).iter().with_index() {
-					reply = best(models, $f.world, snap.remaining.drop_first(k + 1))?
-					$f = { ..$f, world: reply.world }
-				}
-				v = after_race(models, $f, config(0), $look, 0x5EED_AD71)?
+				f = respond(models, { ..snap.frame, world: r.world }, snap.remaining.drop_first(1))?
+				v = after_race(models, f, config(0), $look, 0x5EED_AD71)?
 				",\"lookahead_win\":${fmt(own(v, seat))}"
 			} else {
 				""

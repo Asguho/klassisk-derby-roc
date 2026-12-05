@@ -148,7 +148,8 @@ def fit(args):
             path = work / "labels" / f"{name}-{i:05d}.tsv.gz"
             if path.exists():
                 return path
-            head = ["bi-label", models_line(current if fitted else None), f"cell {race} {rem}", f"sims {args.sims}", f"seed {args.seed}"]
+            sims = args.sims if rem == 0 else args.sims_play
+            head = ["bi-label", models_line(current if fitted else None), f"cell {race} {rem}", f"sims {sims}", f"seed {args.seed}"]
             data = run_bi(args.binary, "\n".join(head + ["state " + r for r in block]))
             tmp = path.with_suffix(".part")
             tmp.write_bytes(gzip.compress(data.encode(), 6))
@@ -232,25 +233,109 @@ def play(args):
     for out in parallel_map(shard, blocks, args.jobs):
         lines = out.strip().splitlines()
         for line in lines[1:]:
-            g, focal, u0, u1, u2, frontier = line.split(",")
-            rows.append((int(g), int(focal), [int(u0), int(u1), int(u2)], int(frontier)))
+            g, focal, u0, u1, u2, frontier, toto, s0, s1, s2, w0, w1, w2 = line.split(",")
+            rows.append((int(g), int(focal), [int(u0), int(u1), int(u2)], int(frontier), int(toto), [int(s0), int(s1), int(s2)], [int(w0), int(w1), int(w2)]))
     summary = summarize(rows, args.seats)
     Path(args.out).write_text(json.dumps({"seats": args.seats, "models": str(args.models), "first": args.first, "count": args.count,
-                                          "summary": summary, "games": [[g, f, u, fr] for g, f, u, fr in rows]}) + "\n")
+                                          "summary": summary, "games": [list(r) for r in rows]}) + "\n")
     print(json.dumps({"seats": args.seats, **summary}))
+
+
+def horse_ages(binary):
+    rows = json.loads(subprocess.run([str(binary), "horses"], capture_output=True, text=True, check=True).stdout)
+    return {h["name"]: h["age"] for h in rows}
+
+
+def turn_parts(before, after, ages):
+    """Readable components of one management turn from the traced holdings."""
+    def field(text, key):
+        m = text.split(f"{key} ", 1)[1].split(" ", 1)[0]
+        return m
+    def items(text, key):
+        v = text.split(" horses", 1)[1] if key == "horses" else field(text, key)
+        return set(filter(None, v.strip().split("/")))
+    parts = []
+    for c in sorted(items(after, "companies") - items(before, "companies")):
+        parts.append(f"buy {c}")
+    for c in sorted(items(before, "companies") - items(after, "companies")):
+        parts.append(f"sell {c}")
+    hb, ha = items(before, "horses"), items(after, "horses")
+    for h in sorted(ha - hb):
+        parts.append(f"buy {ages.get(h, '?')}yo horse")
+    for h in sorted(hb - ha):
+        parts.append(f"sell {ages.get(h, '?')}yo horse")
+    for key, word in (("shares", "share"), ("bonds", "bond"), ("star", "star jockey")):
+        d = int(field(after, key)) - int(field(before, key))
+        if d > 0:
+            parts.append(f"buy {word}")
+        elif d < 0:
+            parts.append(f"sell {word}")
+    d = int(field(after, "debt")) - int(field(before, "debt"))
+    if d > 0:
+        parts.append("borrow")
+    elif d < 0:
+        parts.append("repay")
+    return parts or ["pass"]
+
+
+def traces(args):
+    """What the focal policy does, race by race, from traced games."""
+    end = args.first + args.count
+    blocks = [(g, min(args.chunk, end - g)) for g in range(args.first, end, args.chunk)]
+
+    def shard(block):
+        g, n = block
+        return run_bi(args.binary, "\n".join([f"bi-play {g} {n}", "seats " + " ".join(args.seats), "rotate", "trace", models_line(args.models)]))
+
+    ages = horse_ages(args.binary)
+    focal_name = None
+    by_race = defaultdict(lambda: defaultdict(int))
+    turns = defaultdict(int)
+    for text in parallel_map(shard, blocks, args.jobs):
+        for line in text.splitlines():
+            if not line.startswith("# race"):
+                continue
+            head, rest = line[2:].split(": ", 1)
+            _, race, _, seat, how = head.split(" ", 4)
+            before, after = rest.split(" -> ")
+            focal_name = focal_name or args.focal
+            if how != args.focal:
+                continue
+            turns[int(race)] += 1
+            for part in set(turn_parts(before, after, ages)):
+                by_race[int(race)][part] += 1
+    out = {str(r): {"turns": turns[r], "share_of_turns": {k: round(v / turns[r], 3) for k, v in sorted(by_race[r].items(), key=lambda kv: -kv[1])}} for r in sorted(by_race)}
+    Path(args.out).write_text(json.dumps({"seats": args.seats, "focal": args.focal, "games": args.count, "races": out}, indent=2) + "\n")
+    for r in sorted(out, key=int):
+        top = ", ".join(f"{k} {v:.0%}" for k, v in list(out[r]["share_of_turns"].items())[:6])
+        print(f"race {r}: {top}")
 
 
 def summarize(rows, seats):
     """Win share of each role (focal = role 0) with a normal 95% interval."""
     out = {}
     for role in range(3):
-        vals = [u[(f + role) % 3] / 6 for _, f, u, _ in rows]
+        vals = [r[2][(r[1] + role) % 3] / 6 for r in rows]
         n = len(vals)
         mean = sum(vals) / n
         sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (n - 1)) if n > 1 else 0.0
         out[f"role{role}_{seats[role]}"] = {"win": round(mean, 4), "ci95": [round(mean - 1.96 * sd / math.sqrt(n), 4), round(mean + 1.96 * sd / math.sqrt(n), 4)]}
     out["games"] = len(rows)
-    out["frontier"] = sum(fr for *_, fr in rows)
+    out["frontier"] = sum(r[3] for r in rows)
+    pots = sorted(r[4] for r in rows if not r[3])
+    q = lambda f: pots[min(len(pots) - 1, int(f * len(pots)))]
+    out["final_toto"] = {"mean": round(sum(pots) / len(pots)), "p10": q(0.1), "median": q(0.5), "p90": q(0.9)}
+    done = [r for r in rows if not r[3]]
+    def quantiles(xs):
+        xs = sorted(xs)
+        return {"p10": xs[int(0.1 * len(xs))], "median": xs[len(xs) // 2], "p90": xs[min(len(xs) - 1, int(0.9 * len(xs)))]}
+    # Final wealth in kr. (after Toto payout): each role, and the game's winner.
+    for role in range(3):
+        out[f"role{role}_wealth"] = quantiles([r[6][(r[1] + role) % 3] for r in done])
+    out["winner_wealth"] = quantiles([max(r[6]) for r in done])
+    # Shares held by each role at the end (focal seat = role 0).
+    for role in range(3):
+        out[f"role{role}_shares_mean"] = round(sum(r[5][(r[1] + role) % 3] for r in rows) / len(rows), 2)
     return out
 
 
@@ -273,8 +358,9 @@ def main():
     f = sub.add_parser("fit")
     f.add_argument("--states", required=True)
     f.add_argument("--out", required=True)
-    f.add_argument("--sims", type=int, default=2, help="sampled races per post-management state")
-    f.add_argument("--seed", type=int, default=20261204)
+    f.add_argument("--sims", type=int, default=32, help="sampled races per post-management state (M = 0)")
+    f.add_argument("--sims-play", type=int, default=16, help="sampled races after the remaining managers play (M > 0)")
+    f.add_argument("--seed", type=int, required=True, help="use a new seed every pass")
     f.add_argument("--chunk", type=int, default=500)
     f.add_argument("--max-states", type=int, default=0)
     f.add_argument("--lo", type=int, default=2)
@@ -292,6 +378,16 @@ def main():
     v.add_argument("--chunk", type=int, default=10)
     v.add_argument("--out", required=True)
     v.set_defaults(run=validate)
+
+    t = sub.add_parser("traces")
+    t.add_argument("--models", type=Path)
+    t.add_argument("--seats", nargs=3, required=True)
+    t.add_argument("--focal", default="Greedy", help="traced behaviour name to summarise, e.g. Greedy or Look(6, 32)")
+    t.add_argument("--first", type=int, default=EVALUATION_GAMES[0] + 500_000)
+    t.add_argument("--count", type=int, default=1500)
+    t.add_argument("--chunk", type=int, default=50)
+    t.add_argument("--out", required=True)
+    t.set_defaults(run=traces)
 
     p = sub.add_parser("play")
     p.add_argument("--models", type=Path)

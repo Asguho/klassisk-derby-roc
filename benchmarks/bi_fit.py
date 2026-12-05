@@ -96,8 +96,9 @@ def calibration(y, p, bins=10):
             for i in np.array_split(order, bins) if len(i)]
 
 
-def fit(labels, params, max_iter, random_state=0):
-    """Choose the iteration count on held-out games, then refit on all rows. Returns (estimator, report)."""
+def fit(labels, params, max_iter, random_state=0, refit=True):
+    """Choose the iteration count on held-out games, then refit on all rows (or, with refit=False, keep the
+    probe trained without the held-out games, truncated to that count). Returns (estimator, report)."""
     valid = validation_mask(labels.games)
     if valid.all() or not valid.any():
         raise ValueError("need games both with and without game % 10 == 0 for the validation split")
@@ -109,7 +110,11 @@ def fit(labels, params, max_iter, random_state=0):
         if (m := mse(yv, pred)) < best_mse:
             best_mse, best_iter, best_pred = m, i, pred
     train_pred = next(p for i, p in enumerate(probe.staged_predict(Xt), 1) if i == best_iter)
-    final = regressor(params, best_iter, random_state).fit(labels.X, labels.y)
+    if refit:
+        final = regressor(params, best_iter, random_state).fit(labels.X, labels.y)
+    else:
+        final = probe
+        final._predictors = final._predictors[:best_iter]
     constant_mse = mse(yv, yt.mean())
     report = {
         "n_rows": len(labels.y),
@@ -239,6 +244,7 @@ def main(argv=None):
     p.add_argument("--l2-regularization", type=float, default=1.0)
     p.add_argument("--max-bins", type=int, default=255)
     p.add_argument("--random-state", type=int, default=0)
+    p.add_argument("--no-refit", action="store_true", help="export the probe (trained without the held-out games) instead of refitting")
     p.add_argument("labels", nargs="+")
     p = commands.add_parser("bundle")
     p.add_argument("--out", required=True)
@@ -253,7 +259,7 @@ def main(argv=None):
         params = {"learning_rate": args.learning_rate, "max_leaf_nodes": args.max_leaf_nodes,
                   "min_samples_leaf": args.min_samples_leaf, "l2_regularization": args.l2_regularization,
                   "max_bins": args.max_bins}
-        estimator, report = fit(labels, params, args.max_iter, args.random_state)
+        estimator, report = fit(labels, params, args.max_iter, args.random_state, refit=not args.no_refit)
         Path(args.out).write_text(export_model(estimator, args.cell, labels.names))
         report = {"cell": args.cell, **report}
         if args.report:

@@ -14,7 +14,7 @@ import TournamentSettlement
 # order that still has to manage (empty after the last manager).
 StateFeatures := {}.{
 	seat_names : List(Str)
-	seat_names = ["active", "cash", "debt", "debt_row", "rent", "shares", "wealth", "lead_now", "bond_face", "company_face", "jockeysvc", "stable", "insurer", "trainer", "bank", "agency", "star", "horses", "horse_value", "age2", "age3", "age4", "age5", "winners", "wins", "sick", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "entry_fee", "to_act", "cur_best", "cur_top2", "r10_best", "r10_top2", "race_chance", "r10_chance", "lead_if_win", "expected_lead"]
+	seat_names = ["active", "cash", "debt", "debt_row", "rent", "shares", "wealth", "lead_now", "bond_face", "company_face", "jockeysvc", "stable", "insurer", "trainer", "bank", "agency", "star", "horses", "horse_value", "age2", "age3", "age4", "age5", "winners", "wins", "sick", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "entry_fee", "to_act", "cur_best", "cur_top2", "r10_best", "r10_top2", "race_chance", "r10_chance", "lead_if_win", "expected_lead", "turn_pos"]
 
 	global_names : List(Str)
 	global_names = ["race", "remaining", "active_seats", "pot", "stakes_left", "shares_out", "bank_age3", "bank_age4", "bank_winners", "bank_stars", "gap", "rank"]
@@ -42,8 +42,9 @@ StateFeatures := {}.{
 	Shared : { blocks : List(List(I64)), global : List(I64), wealth : List(I64), active : List(Bool), owners : List(I64), wins : List(I64) }
 
 	# Everything that does not depend on the point of view, computed once per state.
-	shared : Market.World, List(U8) -> Try(Shared, Str)
-	shared = |world, remaining| {
+	# `order` is this race's whole turn order, `remaining` its suffix still to manage.
+	shared : Market.World, List(U8), List(U8) -> Try(Shared, Str)
+	shared = |world, order, remaining| {
 		c = world.context
 		race = c.race.to_i64()
 		mark = FinancialRaceEnd.marked(world, ExcludeJockeys).map_err(|e| Str.inspect(e))?
@@ -106,7 +107,7 @@ StateFeatures := {}.{
 			$wealth = $wealth.append(wealth)
 			$active = $active.append(active)
 		}
-		# Each seat enters its two strongest eligible horses it can pay for.
+		# Each seat enters its lowest-numbered eligible horses it can pay for, at most two, as the engine's default entry does.
 		field = |n, sick_counts| {
 			spec = Programme.race_spec(n) ?? return [0, 0, 0]
 			strengths = Chance.seats.map(
@@ -114,9 +115,9 @@ StateFeatures := {}.{
 					cash = (c.players.get(seat.to_u64()) ?? return []).cash
 					fits = (if spec.fee > 0 { cash // spec.fee } else { 2 }).max(0).min(2).to_u64_wrap()
 					c.horses.keep_if(|h| h.owner == Player(seat) and Programme.eligible(spec, h.age.to_i64(), wins_of(world, h.id), h.sick and sick_counts))
-						.map(|h| RaceRatings.weight(n, h.id, wins_of(world, h.id)))
-						.sort_with(|a, b| if a > b { Before } else if a < b { After } else { Same })
+						.sort_with(|a, b| if a.id < b.id { Before } else if a.id > b.id { After } else { Same })
 						.take_first(fits)
+						.map(|h| RaceRatings.weight(n, h.id, wins_of(world, h.id)))
 				},
 			)
 			total = strengths.map(|xs| xs.sum()).sum()
@@ -151,6 +152,7 @@ StateFeatures := {}.{
 				milli(final.get(i) ?? 0),
 				milli((scenario.get(i) ?? []).get(i) ?? 0),
 				milli(expected.get(i) ?? 0),
+				order.find_first_index(|seat| seat.to_u64() == i).map_ok(|k| k.to_i64_wrap()).ok_or(-1),
 			]),
 		)
 		bank = c.horses.keep_if(|h| h.owner == Bank and !h.sick)
@@ -191,11 +193,11 @@ StateFeatures := {}.{
 expect {
 	opening = Market.opening({ horses: [0, 1, 2], first: 0 }, 0) ?? crash "opening"
 	world = { ..opening, context: { ..opening.context, race: 2 } }
-	match StateFeatures.shared(world, [1, 2]) {
+	match StateFeatures.shared(world, [0, 1, 2], [1, 2]) {
 		Ok(s) => {
 			f = StateFeatures.of(s, 1)
 			at = |name| f.get(StateFeatures.names.find_first_index(|n| n == name) ?? 999) ?? -99
-			f.len() == StateFeatures.names.len() and at("me_to_act") == 0 and at("nx_to_act") == 1 and at("pv_to_act") == -1 and at("remaining") == 2 and at("race") == 2 and at("me_horses") == 1
+			f.len() == StateFeatures.names.len() and at("me_to_act") == 0 and at("nx_to_act") == 1 and at("pv_to_act") == -1 and at("remaining") == 2 and at("race") == 2 and at("me_horses") == 1 and at("me_turn_pos") == 1 and at("pv_turn_pos") == 0
 		}
 		Err(_) => False
 	}
