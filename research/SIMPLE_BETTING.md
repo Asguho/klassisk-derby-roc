@@ -62,7 +62,7 @@ The underlying race kernels start two distinct age-two runners from field zero, 
 These results address the final bet under the stated projection. Earlier races, separate Toto payouts or chance charges correlated with bets, changes of solvency, hidden bets and unobserved subsequent commitments each require an appropriate continuation model.
 
 ```sh
-scripts/roc test src/SimpleBetRules.roc
+scripts/roc test src/ModuleTests.roc
 OPENBLAS_NUM_THREADS=1 python benchmarks/simple_betting.py --write-reference > /tmp/simple-betting.json
 cmp benchmarks/simple-betting.json /tmp/simple-betting.json
 ```

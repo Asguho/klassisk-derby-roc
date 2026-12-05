@@ -1,9 +1,9 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.OsStr
 import pf.Path
 import pf.Stdout
 import FinancialFile
-import FinanceSearch
+import engine.FinanceSearch
 import FinanceProof
 import OpeningGrowth
 

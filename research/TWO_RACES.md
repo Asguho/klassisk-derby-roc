@@ -24,7 +24,7 @@ The final win probability vector is **(2/3, 1/3, 0)**. The expected wealth vecto
 The grouped run visited 6 race-nine nodes, then 106,684 and 29,965 final-management nodes. It evaluated 104,495 and 27,724 terminal states. The proven final-race cancellation reductions removed 504,127 and 52,097 equivalent management plans. No evaluated state encountered a rules frontier or exhausted its node budget. These counts concern this conditional subgame.
 
 ```sh
-scripts/roc test src/TwoRaceStudy.roc
+scripts/roc test src/ModuleTests.roc
 python3 benchmarks/two_race.py
 python3 benchmarks/two_race.py --raw
 ```

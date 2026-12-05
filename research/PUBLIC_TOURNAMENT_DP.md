@@ -5,7 +5,7 @@ The native solver accepts a public training transcript and values every legal ac
 ```sh
 scripts/roc build --opt=speed --output=.build/tournament-bound src/TournamentBoundBench.roc
 .build/tournament-bound data/decision-live-exact.game 48 100000
-scripts/roc test src/TournamentBound.roc
+scripts/roc test src/OvernightTests.roc
 python3 tests/verify_tournament_bound.py .build/tournament-bound
 python3 benchmarks/tournament_bounds.py .build/tournament-bound benchmarks/tournament-bounds.json --deep
 ```

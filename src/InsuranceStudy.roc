@@ -1,17 +1,17 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
-import Chance
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
+import engine.Chance
 import DecisionRollouts
-import Deck
-import FinancialRaceEnd
-import Game
-import GameInput
-import HorseData
+import engine.Deck
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.HorseData
 import LiveTable
-import Market
-import Matchups
-import Race
-import RaceFinance
-import TrainingPlay
+import engine.Market
+import engine.Matchups
+import engine.Race
+import engine.RaceFinance
+import engine.TrainingPlay
 import pf.Path
 import pf.Stdout
 import pf.Stderr

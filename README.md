@@ -10,6 +10,21 @@ Bankrupt stables leave after exhausting credit and permitted sales. The failed b
 
 For decisions at the table, use the [short strategy guide](research/SIMPLE_PLAY.md) and [how its 90% target is tested](research/RULE_VALUE.md).
 
+## Play against the BI model and review your decisions
+
+Build and start the local web server, then open the printed address:
+
+```sh
+scripts/roc build --opt=speed --output=.build/derby-web src/Server.roc
+.build/derby-web 8080        # optional second argument: another model bundle
+```
+
+You play seat 0 against two computer stables. They manage with the backward-induction model and follow the checklist everywhere else, which is the setting the model was trained in. At every decision the page ranks each option by your estimated chance of winning the game.
+- **Management:** read straight from the model.
+- **Everything else** (entries, star jockey, bets, insurance, card choices): each option is replayed over the same simulated rest-of-race, then scored by the model at the next race.
+
+The review panel lists every decision you took and how many percentage points of win chance it cost against the best option. The model file `benchmarks/backward/pass4/bundle.txt` is not in git; [backward induction](research/BACKWARD_INDUCTION.md) explains how to rebuild it.
+
 ## Solve a public position
 
 Run `./derby solve-public data/decision-live-exact.game 100 12000` for a three-seat backward-induction search from the transcript. Each returned action has three lower and upper win-probability numerators with a common denominator. A point value for the actor may establish the value of a move while another move ties it. The solver also distinguishes an exact expected wealth from unresolved wealth. The game seed reconstructs the position and the solver then expands the public deck probabilities through subsequent races. [Search and tie rules](research/PUBLIC_TOURNAMENT_DP.md) · [Overnight research log](research/OVERNIGHT.md)
@@ -98,7 +113,12 @@ Terminal betting kernels are a separate input format. They require joint outcome
 
 ## Repository
 
-The Roc sources are flat type modules under [src](src), consistent with the pinned compiler's module lookup. Market and ledger modules supply ownership and payments to the race simulator, sampling policies and solvers. Python scripts extract evidence, independently verify small games, time native Roc executables, and render JSON. Measurements, raw distributions and reproduction scripts are under [benchmarks](benchmarks). Research experiments record conditional states and failures alongside results. The independent simulator’s license and attributed, uncorrected card text are in [data](data).
+The Roc sources are split into two local packages and the applications that use them:
+- **[engine](engine)** holds the rules, the game state and the step-by-step game (`TrainingPlay`: every decision a player can take, and `apply`). It also holds the built-in rule players such as the checklist, because the game code still calls them directly.
+- **[bi](bi)** holds the backward-induction model at play time (`Advisor`: loading a bundle, win-chance values, plan ranking), with its features and race ratings.
+- **[src](src)** holds the CLI (`Main.roc`), the web server (`Server.roc`, `PlaySession.roc`, page in [web](web)) and the research studies. An app names the packages in its header (`engine: "../engine/main.roc"`); modules use `import engine.Game`. A module that imports a package cannot be tested on its own, so `src/ModuleTests.roc` is the test root for modules no app reaches.
+
+Market and ledger modules supply ownership and payments to the race simulator, sampling policies and solvers. Python scripts extract evidence, independently verify small games, time native Roc executables, and render JSON. Measurements, raw distributions and reproduction scripts are under [benchmarks](benchmarks). Research experiments record conditional states and failures alongside results. The independent simulator’s license and attributed, uncorrected card text are in [data](data).
 
 For tournament play use the `finish-aware` policy in any seat to try certified late-race changes to `adaptive`. The reported 2,016 paired trials place limits on how often this small search changes outcomes. [Policy study](research/FINISH_POLICY.md)
 

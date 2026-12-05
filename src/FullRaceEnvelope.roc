@@ -1,15 +1,15 @@
-import Board
-import Chance
-import Economy
-import FinancialRaceEnd
-import Galop
-import Game
-import GameInput
-import HorseData
-import Market
-import Programme
-import Scoring
-import Setup
+import engine.Board
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.Galop
+import engine.Game
+import engine.GameInput
+import engine.HorseData
+import engine.Market
+import engine.Programme
+import engine.Scoring
+import engine.Setup
 
 FullRaceEnvelope := {}.{
 	# A post-registration family. Age-two entrants Figaro and Rigoletto are

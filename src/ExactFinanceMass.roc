@@ -1,7 +1,7 @@
-import FinanceSearch
-import Chance
-import Race
-import RaceFinance
+import engine.FinanceSearch
+import engine.Chance
+import engine.Race
+import engine.RaceFinance
 import Weight
 
 # Fully exhaustive check for a bounded-size financial race suffix. Each
@@ -226,7 +226,7 @@ expect {
 	all.contains("-5952157555931335157494809233286391441376616481553485765017600000000000") and all.contains("5952157555931335156849475017974715046783470410256540395110400000000000") and failure.contains("unruled finish") and !failure.contains("win_numerators")
 }
 
-import Scoring
+import engine.Scoring
 
 # Settling a closed race can eliminate additional seats after the raw finish
 # callback starts. Both former debtors retain their unpaid cash for audit.
@@ -256,5 +256,5 @@ expect {
 	}
 	run({})
 }
-import GameInput
-import TournamentSettlement
+import engine.GameInput
+import engine.TournamentSettlement

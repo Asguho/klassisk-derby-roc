@@ -1,6 +1,6 @@
 import ExactActionTable
-import Betting
-import Scoring
+import engine.Betting
+import engine.Scoring
 import MixedPlay
 import MixedSupport
 import ThreeMixed

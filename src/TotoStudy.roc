@@ -1,10 +1,10 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 
 import pf.OsStr
 import pf.Stdout
-import Game
-import GameInput
-import Matchups
+import engine.Game
+import engine.GameInput
+import engine.Matchups
 
 # CSV output for the empirical distribution analysis. Choice of a policy
 # and computation of a trajectory both stay inside the ordinary Roc engine.

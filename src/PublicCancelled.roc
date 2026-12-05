@@ -1,9 +1,9 @@
 import Cancelled
-import Chance
-import Game
-import GameInput
-import Programme
-import TrainingPlay
+import engine.Chance
+import engine.Game
+import engine.GameInput
+import engine.Programme
+import engine.TrainingPlay
 
 PublicCancelled :: [].{
 	# Skip means that general search must continue. A truncated special

@@ -1,7 +1,7 @@
-import Deck
-import HorseData
-import Matchups
-import Race
+import engine.Deck
+import engine.HorseData
+import engine.Matchups
+import engine.Race
 import TrackDP
 
 DuelStudy := {}.{

@@ -1,9 +1,9 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 
 import Calibration
 import DecisionRollouts
-import FinancialReplay
-import RaceFinance
+import engine.FinancialReplay
+import engine.RaceFinance
 import pf.Stdout
 
 # Independent exact oracle at a live red-card decision with a conditioned

@@ -21,7 +21,7 @@ At the start of your turn, play the first line that applies. "Rivals' horses" co
 
 If nothing applies, play the `checklist` turn: buy the cheapest cover horse, else a share, then repay down to 2,000 kr. After a purchase, the second action repays down to a 2,000 kr. reserve. The horse rules prefer, from the round-1 fit, Figaro then Caruso (2yo), Rusch then Comet (3yo), Rose Room then Solitude (4yo) and Pollux (5yo). "Buy a winner" takes the first winner in that list, so a younger winner comes first. Round 2 confirmed Figaro, Rusch and Rose Room/Solitude ahead of their age groups but not the second choices or Pollux.
 
-The rules are the `solver` policy in the main engine (`policies solver ...`), defined in [SolverRules.roc](../src/SolverRules.roc) and [Macros.roc](../src/Macros.roc).
+The rules are the `solver` policy in the main engine (`policies solver ...`), defined in [SolverRules.roc](../engine/SolverRules.roc) and [Macros.roc](../engine/Macros.roc).
 
 ## How much it gains
 
@@ -154,4 +154,4 @@ python3 benchmarks/management_solver.py tournament --binary .build/policy-study 
   --field stress shares cash --field stress cash shares --field stress horses horses --field self solver solver --field mixed adaptive checklist
 ```
 
-`calibrate` exits non-zero because its 0.5 pp gate fails at 0.53 pp, but it still writes calibration.json. Round 2 was launched for 900 games and stopped after the first 252. Tests: `scripts/roc test src/ManagementSolver.roc`, `scripts/roc test src/Game.roc`, `python3 -m unittest tests/test_management_solver.py tests/test_management_solver_fit.py`.
+`calibrate` exits non-zero because its 0.5 pp gate fails at 0.53 pp, but it still writes calibration.json. Round 2 was launched for 900 games and stopped after the first 252. Tests: `scripts/roc test src/ModuleTests.roc`, `scripts/roc test engine/Game.roc`, `python3 -m unittest tests/test_management_solver.py tests/test_management_solver_fit.py`.

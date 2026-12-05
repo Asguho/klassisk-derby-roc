@@ -1,9 +1,9 @@
 import Cancelled
-import HorseData
-import Ledger
+import engine.HorseData
+import engine.Ledger
 import ManagementTable
-import Market
-import TrainingPlay
+import engine.Market
+import engine.TrainingPlay
 
 TrainingView := {}.{
 	horse = |id| (HorseData.all.get(id) ?? crash "missing horse in legal menu").name

@@ -1,8 +1,8 @@
-import FinanceSearch
-import Chance
-import Matchups
-import Race
-import RaceFinance
+import engine.FinanceSearch
+import engine.Chance
+import engine.Matchups
+import engine.Race
+import engine.RaceFinance
 import Weight
 
 FinanceProof := {}.{

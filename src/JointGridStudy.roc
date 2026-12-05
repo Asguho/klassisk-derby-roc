@@ -1,8 +1,8 @@
 import DuelStudy
-import HorseData
+import engine.HorseData
 import JointTrackKernel
-import Matchups
-import Race
+import engine.Matchups
+import engine.Race
 import TrackDP
 import TrackFactor
 

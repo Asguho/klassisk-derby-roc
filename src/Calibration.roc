@@ -1,17 +1,17 @@
-import Chance
-import Deck
-import FinanceSearch
-import FinancialRaceEnd
-import FinancialReplay
+import engine.Chance
+import engine.Deck
+import engine.FinanceSearch
+import engine.FinancialRaceEnd
+import engine.FinancialReplay
 import FinalFile
-import Galop
-import HorseData
-import Market
-import Matchups
-import Race
-import RaceFinance
-import Scoring
-import Toto
+import engine.Galop
+import engine.HorseData
+import engine.Market
+import engine.Matchups
+import engine.Race
+import engine.RaceFinance
+import engine.Scoring
+import engine.Toto
 
 Calibration := {}.{
 	# A state is generated before any candidate plan is scored or sampled.

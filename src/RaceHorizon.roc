@@ -1,8 +1,8 @@
-import Board
-import Deck
-import Galop
-import HorseData
-import Race
+import engine.Board
+import engine.Deck
+import engine.Galop
+import engine.HorseData
+import engine.Race
 
 RaceHorizon := {}.{
 	# The unique physical lame card 20 always returns immediately. Resolve

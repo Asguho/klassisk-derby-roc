@@ -18,7 +18,7 @@ parser.add_argument("--public-solver", type=Path, help="Bundle the verified nati
 parser.add_argument("--market-solver", type=Path, help="Bundle the public management solver")
 args = parser.parse_args()
 files = {name: root / name for name in ("README.md", "derby", ".gitignore")}
-for name in ("toolchain", "scripts", "tests", "research", "data", "src", "benchmarks", "practice", "game-web", "ports"):
+for name in ("toolchain", "scripts", "tests", "research", "data", "src", "engine", "bi", "web", "benchmarks", "practice", "game-web", "ports"):
     for path in (root / name).rglob("*"):
         if path.is_file() and "__pycache__" not in path.parts and path.suffix not in {".pyc", ".lock", ".partial", ".log", ".tmp"}:
             files[str(path.relative_to(root))] = path

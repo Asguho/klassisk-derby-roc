@@ -25,7 +25,7 @@ Every candidate is evaluated on the same fresh bank of pseudorandom trial stream
 
 The reported 95% intervals cover all tested actor-plan win means simultaneously under independent sampling. With K tested plans and n trials per plan, the radius is at least sqrt(log(40K)/(2n)), applied to sampled lower and upper means, then clipped to [0,1]. The code rounds the logarithm upward using powers of two. Common random numbers across plans preserve this union bound. The intervals do not quantify edition uncertainty or protect against an improvement among omitted plans. When very few samples are requested they can span the entire range.
 
-A regression checks a final position where no horse can meet the win requirement. A buyer can turn a losing three-way share tie into sole plurality immediately before liquidation. The shared ten-race continuation agrees with the separate cancelled-race exact subgame on the benefit of the share. Other tests check turn order, duplicate action types, the first-race restriction and held sickness. Run `scripts/roc test src/ManagementAdvice.roc`.
+A regression checks a final position where no horse can meet the win requirement. A buyer can turn a losing three-way share tie into sole plurality immediately before liquidation. The shared ten-race continuation agrees with the separate cancelled-race exact subgame on the benefit of the share. Other tests check turn order, duplicate action types, the first-race restriction and held sickness. Run `scripts/roc test src/ModuleTests.roc`.
 
 ## Race-nine comparison
 

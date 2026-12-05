@@ -1,7 +1,7 @@
 """Fit the management decision list and horse order from solve-management shards, and emit SolverRules.roc.
 
 fit:  python3 benchmarks/management_solver_fit.py fit (SHARD | RAW_DIR --run NAME...)... [--out FIT_JSON]
-emit: python3 benchmarks/management_solver_fit.py emit [--fit FIT_JSON] --out src/SolverRules.roc
+emit: python3 benchmarks/management_solver_fit.py emit [--fit FIT_JSON] --out engine/SolverRules.roc
 
 A directory is read only through its `--run` shards (e.g. `--run r1` reads r1-*.jsonl.gz), because label and
 calibrate write every run of one binary into the same raw directory.
@@ -46,7 +46,7 @@ REPAY_RESERVE = 2000  # Macros.repay
 
 
 @functools.lru_cache(maxsize=None)
-def horse_table(path=ROOT / "src/HorseData.roc"):
+def horse_table(path=ROOT / "engine/HorseData.roc"):
     """(name, age, purchase) per horse id, read from HorseData.all."""
     ages = {"Two": 2, "Three": 3, "Four": 4, "Five": 5}
     rows = re.findall(r'name: "([^"]+)", color: \w+, lane: (\w+),.*purchase: Known\((\d+)\)', path.read_text())
@@ -62,7 +62,7 @@ def horse_value(purchase, wins):
 
 
 @functools.lru_cache(maxsize=None)
-def economy_table(path=ROOT / "src/Economy.roc"):
+def economy_table(path=ROOT / "engine/Economy.roc"):
     """(Economy.debts, Economy.company_price by company name)."""
     text = path.read_text()
     debts = [int(d) for d in re.search(r"\bdebts = \[([\d, ]+)\]", text).group(1).split(",")]

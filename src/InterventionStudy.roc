@@ -1,8 +1,8 @@
-import Board
-import Deck
-import HorseData
-import Matchups
-import Race
+import engine.Board
+import engine.Deck
+import engine.HorseData
+import engine.Matchups
+import engine.Race
 
 InterventionStudy := {}.{
 	Summary : { wins : U64, gained : U64, lost : U64, skips : U64, missed : U64, blue : U64, red : U64, lamed : U64, fallen_last : U64, censored : U64 }

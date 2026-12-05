@@ -39,7 +39,7 @@ For a single fee draw on a fixed lineup, making a formerly public company privat
 ## Reproduce
 
 ```sh
-scripts/roc test src/EarlyInvestment.roc
+scripts/roc test src/ModuleTests.roc
 python3 benchmarks/early_investment.py
 ```
 

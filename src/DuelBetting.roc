@@ -1,7 +1,7 @@
-import Betting
+import engine.Betting
 import Endgame
-import HorseData
-import Matchups
+import engine.HorseData
+import engine.Matchups
 
 DuelBetting := {}.{
 	Numbers : { a : I64, b : I64, c : I64 }

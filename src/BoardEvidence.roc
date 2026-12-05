@@ -1,4 +1,4 @@
-import Board
+import engine.Board
 
 BoardEvidence := {}.{
 	# Independent lane-edge ordering and colored-field coordinates, extracted from

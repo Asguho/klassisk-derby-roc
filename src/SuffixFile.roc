@@ -1,7 +1,7 @@
-import Board
-import Deck
-import HorseData
-import Race
+import engine.Board
+import engine.Deck
+import engine.HorseData
+import engine.Race
 import Suffix
 
 SuffixFile := {}.{

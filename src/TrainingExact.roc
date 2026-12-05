@@ -1,13 +1,13 @@
 import ExactActionTable
 import FinanceActionTable
-import FinanceSearch
-import FinancialRaceEnd
-import Game
-import GameInput
-import Market
-import RaceFinance
-import TournamentSettlement
-import TrainingPlay
+import engine.FinanceSearch
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.RaceFinance
+import engine.TournamentSettlement
+import engine.TrainingPlay
 
 TrainingExact := {}.{
 	Certification : [Found(Str), Uncertified]

@@ -1,10 +1,10 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
-import Deck
-import Galop
-import HorseData
-import Matchups
-import Programme
-import Race
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
+import engine.Deck
+import engine.Galop
+import engine.HorseData
+import engine.Matchups
+import engine.Programme
+import engine.Race
 import TrackDP
 import TrackFactor
 import pf.OsStr

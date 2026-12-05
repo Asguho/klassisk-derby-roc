@@ -1,8 +1,8 @@
-import Race
-import Deck
-import HorseData
-import Board
-import Galop
+import engine.Race
+import engine.Deck
+import engine.HorseData
+import engine.Board
+import engine.Galop
 
 RaceEvidence := {}.{
 	make = |name, p| {

@@ -7,7 +7,7 @@ From the project root on x86-64 Linux with Python 3, bash, curl, GNU tar and zst
 ```sh
 scripts/toolchain-install
 scripts/toolchain-smoke
-scripts/roc test src/Board.roc
+scripts/roc test engine/Board.roc
 ```
 
 The SHA-verified installation occupies about 362 MiB. The initial `roc check` failed with `DownloadFailed` when the compiler fetched the platform, and the same error recurred on the HTTP package after replacing the platform. Curl downloaded both artifacts. The wrapper uses the compiler's own `--replace-dep` on both pinned URLs. The unmodified package trees reside under `.toolchain/`. Run the installer once for each checkout, then the wrapper works offline.

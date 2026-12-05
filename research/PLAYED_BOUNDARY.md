@@ -13,7 +13,7 @@ Each of the six prefix permutations has probability 1/6. The engine settles race
 | Figaro | 2/3 | 210,000 kr | Aldebaran (seat 2), Figaro (seat 0) |
 | Rigoletto after Figaro is disqualified | 1/3 | 110,000 kr | Rigoletto (seat 1), Aldebaran (seat 2) |
 
-The race-ten schedule selects blue and black. Neither is in either lineup, and nobody has bought a private bet or a tip. Strict odds can therefore settle every reached finish without supplying an unprinted multiplier. Final financial consequences still depend jointly on the winner, prizes, card effects, horse ownership, appreciation, syndicate distributions and forced borrowing or sales. While racing, PreserveCash declines optional card offers and makes the cheapest mandatory purchase, using menu order for remaining ties. Forced terminal sales choose the first legal sale. Unresolved rules, insolvency without a legal continuation or work-limit exits receive an explicit unresolved mass. Tied winners divide their utility. [Roc search and tests](../src/PlayedBoundary.roc) · [Final settlement](../src/FinancialRaceEnd.roc)
+The race-ten schedule selects blue and black. Neither is in either lineup, and nobody has bought a private bet or a tip. Strict odds can therefore settle every reached finish without supplying an unprinted multiplier. Final financial consequences still depend jointly on the winner, prizes, card effects, horse ownership, appreciation, syndicate distributions and forced borrowing or sales. While racing, PreserveCash declines optional card offers and makes the cheapest mandatory purchase, using menu order for remaining ties. Forced terminal sales choose the first legal sale. Unresolved rules, insolvency without a legal continuation or work-limit exits receive an explicit unresolved mass. Tied winners divide their utility. [Roc search and tests](../src/PlayedBoundary.roc) · [Final settlement](../engine/FinancialRaceEnd.roc)
 
 ## Certificate
 
@@ -54,7 +54,7 @@ A separate replay kept the card identities and returned queues throughout the fi
 The benchmark independently checks probability conservation, each integer endpoint and consistency of the sampled intervals with the deterministic bounds. Roc tests compare the race-nine kernel with all six physical prefix permutations. They also compare a two-draw late-race calculation against exhaustive physical-card expansion with complete queues and width pruning disabled. This checks the reductions independently of simulation. Unilateral deviations in final management, entry, betting or card responses require another calculation. The opening-deal equilibrium remains open. [Replay checkpoint](../benchmarks/played-boundary-mc.json)
 
 ```sh
-scripts/roc test src/PlayedBoundary.roc
+scripts/roc test src/ModuleTests.roc
 ./derby played-boundary 10000 15 512
 python3 benchmarks/played_boundary.py --verify-checkpoints
 python3 benchmarks/played_boundary.py

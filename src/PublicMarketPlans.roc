@@ -1,6 +1,6 @@
-import GameInput
-import Market
-import TrainingPlay
+import engine.GameInput
+import engine.Market
+import engine.TrainingPlay
 
 # A decision-free management turn ends after passing, stopping following one
 # transaction, or completing two transactions. Paths use original public

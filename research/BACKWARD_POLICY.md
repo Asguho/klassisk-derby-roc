@@ -71,7 +71,7 @@ The horses it buys, per game, against two checklist players:
 
 A horse can be counted more than once per game: it is often sold and bought back later.
 
-The choice of horses follows race strength. Each horse has a strength rating per race, fitted from 2.7 million simulated races (`src/RaceRatings.roc`):
+The choice of horses follows race strength. Each horse has a strength rating per race, fitted from 2.7 million simulated races (`bi/RaceRatings.roc`):
 - **Rusch** is the strongest 3yo in races 4 and 6.
 - **Rose Room** is the strongest 4yo in race 8, with Solitude second.
 - **Aldebaran and Rigel** are the two strongest horses in races 2, 3, 5, 7, 9 and 10, at about twice the average weight. Race 4 is the exception: Pollux and Castor are stronger there and Rigel is only average. Among race-7 maidens Rigel is the strongest.

@@ -13,7 +13,12 @@ case "${1-}" in
     check|run|test|build|deps)
         command="$1"
         shift
-        exec "$bin" "$command" "${deps[@]}" "$@"
+        # Modules of a local package (engine/, bi/) use no platform, so they take no replacements.
+        target="${!#}"
+        if head -1 "$(dirname "$target")/main.roc" 2>/dev/null | grep -q '^package'; then
+            deps=()
+        fi
+        exec "$bin" "$command" ${deps[@]+"${deps[@]}"} "$@"
         ;;
     *.roc) exec "$bin" run "${deps[@]}" "$@" ;;
     *) exec "$bin" "$@" ;;

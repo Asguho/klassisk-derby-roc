@@ -3,7 +3,8 @@ set -euo pipefail
 project=$(cd -- "$(dirname "$0")/.." && pwd)
 cd "$project"
 scripts/roc test src/Main.roc
-for path in src/TournamentBound.roc src/PolicyClassFit.roc src/SimplePolicyStudy.roc src/TrainingEvidence.roc src/TrainingExact.roc src/SeatSymmetryStudy.roc src/DecisionTableAudit.roc src/ThreeMixedAudit.roc src/DuelBetting.roc src/EnvelopeAudit.roc src/BoardEvidence.roc src/RaceEvidence.roc src/WinRecords.roc src/OpeningGrowth.roc src/EarlyInvestment.roc src/CalibrationBench.roc src/ExactFinanceMass.roc src/FullRaceEnvelope.roc src/PlayedBoundary.roc src/TrackFactor.roc src/EconomicBeam.roc src/InvestmentStudy.roc src/ReplayStudy.roc benchmarks/DeckGraph.roc benchmarks/Membership.roc; do
+scripts/roc test src/ModuleTests.roc
+for path in src/PolicyClassFit.roc src/SimplePolicyStudy.roc src/DecisionTableAudit.roc src/EnvelopeAudit.roc src/CalibrationBench.roc src/ReplayStudy.roc benchmarks/DeckGraph.roc benchmarks/Membership.roc; do
     scripts/roc test "$path"
 done
 work=$(mktemp -d)

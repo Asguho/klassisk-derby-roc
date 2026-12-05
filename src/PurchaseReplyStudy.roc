@@ -1,18 +1,18 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 
 import pf.OsStr
 import pf.Path
 import pf.Stdout
-import Chance
-import Economy
-import Game
-import GameInput
-import HorseData
+import engine.Chance
+import engine.Economy
+import engine.Game
+import engine.GameInput
+import engine.HorseData
 import LiveTable
-import Market
-import Matchups
-import Scoring
-import TournamentSettlement
+import engine.Market
+import engine.Matchups
+import engine.Scoring
+import engine.TournamentSettlement
 
 Arm : [Pass, Horse(Str), Stable, Trainer, Star, Share]
 

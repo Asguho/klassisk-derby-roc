@@ -39,7 +39,7 @@ The full action enumeration in this experiment considers 39 or 41 pass/transacti
 Run the following from the project root after installing the pinned compiler.
 
 ```sh
-scripts/roc test src/InvestmentStudy.roc
+scripts/roc test src/ModuleTests.roc
 python3 benchmarks/economy.py
 python3 tests/verify_investment.py
 ```

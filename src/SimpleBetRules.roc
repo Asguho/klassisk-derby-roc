@@ -1,4 +1,4 @@
-import Betting
+import engine.Betting
 
 SimpleBetRules := {}.{
 	# Color zero moves first. Each rival's already visible bet can also be copied.

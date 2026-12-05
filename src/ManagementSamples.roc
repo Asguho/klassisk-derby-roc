@@ -1,13 +1,13 @@
 import Cancelled
-import Chance
-import Economy
-import FinancialRaceEnd
-import Game
-import GameInput
-import Market
-import Matchups
-import Programme
-import Setup
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.Matchups
+import engine.Programme
+import engine.Setup
 
 ManagementSamples := {}.{
 	Position : { frame : Game.Frame, config : GameInput.Config, order : List(U8), used : List(Economy.Category), trials : U64, cap : U64 }

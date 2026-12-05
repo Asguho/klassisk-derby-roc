@@ -1,6 +1,6 @@
-import Race
-import Deck
-import Matchups
+import engine.Race
+import engine.Deck
+import engine.Matchups
 
 TrackDP := {}.{
 	Mode : [PhysicalTree, GroupedTree, Queue, Prefix]

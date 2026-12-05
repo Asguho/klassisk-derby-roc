@@ -1,14 +1,14 @@
 import ExactActionTable
-import Chance
-import FinalSearch
-import FinancialRaceEnd
-import HorseData
-import Ledger
-import Market
-import Race
-import Scoring
+import engine.Chance
+import engine.FinalSearch
+import engine.FinancialRaceEnd
+import engine.HorseData
+import engine.Ledger
+import engine.Market
+import engine.Race
+import engine.Scoring
 import SuffixFile
-import TournamentSettlement
+import engine.TournamentSettlement
 import WinReachability
 
 FinalFile := {}.{

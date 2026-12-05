@@ -1,11 +1,11 @@
 import Cancelled
-import Chance
+import engine.Chance
 import ExactActionTable
-import FinanceSearch
-import FinalSearch
-import HorseData
-import Race
-import RaceFinance
+import engine.FinanceSearch
+import engine.FinalSearch
+import engine.HorseData
+import engine.Race
+import engine.RaceFinance
 
 FinanceActionTable := {}.{
 	horse = |id| HorseData.all.get(id.to_u64()).map_ok(|h| h.name) ?? "unknown horse"

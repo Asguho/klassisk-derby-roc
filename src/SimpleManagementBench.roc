@@ -1,13 +1,13 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.OsStr
 import pf.Stdout
-import Economy
-import FinancialRaceEnd
-import Game
-import GameInput
-import Market
-import Matchups
-import Programme
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.Matchups
+import engine.Programme
 
 access : Economy.Phase, U64 -> Try(Economy.Plan, Str)
 access = |p, i| {

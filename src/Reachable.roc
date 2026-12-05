@@ -1,8 +1,8 @@
 import Cancelled
-import FinancialRaceEnd
-import Game
-import GameInput
-import Programme
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Programme
 
 Reachable := {}.{
 	# Replay an explicitly chosen positive-probability path to a public state.

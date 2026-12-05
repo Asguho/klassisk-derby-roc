@@ -27,8 +27,8 @@ For independent, uniformly shuffled unknown red and blue prefixes, physical perm
 Run from the project root:
 
 ```sh
-scripts/roc test src/FinanceSearch.roc
-scripts/roc test src/FinanceProof.roc
+scripts/roc test engine/FinanceSearch.roc
+scripts/roc test src/ModuleTests.roc
 ```
 
 * The decision check enumerates eight realizations of three candidate continuations for each acting seat, with and without one known wealth interval. All 48 outcomes are compared to an independent exact lexicographic choice. Its certificate label and bound for every seat must agree with or enclose that choice.
@@ -42,7 +42,7 @@ scripts/roc test src/FinanceProof.roc
 
 Let M = b!r! for the unknown blue and red prefix lengths. At a draw, a child receives its exact integer number of physical deck-order pairs. Every action at a decision receives the **same** incoming count. The verifier compares integer win sixths for the acting seat first, then integer wealth sixths, then original legal order. Every completed terminal contributes its tally to the parent chance sum. Induction yields the exact expectation over denominator 6M. For wealth, adding 2⁶³ to each terminal's signed I64 amount in sixths makes every limb tally nonnegative. The shift is the same at every action of a given node. The report subtracts the exact weighted shift at the root before printing signed expected-wealth numerators. A rule frontier, callback error, all-wait cycle or work limit returns its reason and no partially evaluated payoff.
 
-`scripts/roc test src/ExactFinanceMass.roc` checks a separate financial tree with 3! × 3! = 36 labelled permutation pairs. Red 16 has probability 1/3. Red 20 has probability 2/3 and offers a tip. On that offer, the payoff fixture makes seat zero win with probability 2/3 by placing the tip and lose with certainty by passing. The optimal unconditional win numerators are (96,120,0) out of 216 and expected wealth numerators are (72,648,216) kr out of 216. The grid solver independently agrees. Two alternative terminal callbacks isolate negative expected-wealth preferences and legal-order selection at complete indifference. A full 20!30! input at the finish checks both signed I64 extremes against independently generated decimal products.
+`scripts/roc test src/ModuleTests.roc` checks a separate financial tree with 3! × 3! = 36 labelled permutation pairs. Red 16 has probability 1/3. Red 20 has probability 2/3 and offers a tip. On that offer, the payoff fixture makes seat zero win with probability 2/3 by placing the tip and lose with certainty by passing. The optimal unconditional win numerators are (96,120,0) out of 216 and expected wealth numerators are (72,648,216) kr out of 216. The grid solver independently agrees. Two alternative terminal callbacks isolate negative expected-wealth preferences and legal-order selection at complete indifference. A full 20!30! input at the finish checks both signed I64 extremes against independently generated decimal products.
 
 The native development and optimized CLI both verified the replay-derived positions in `data/played-exact.game` and `data/played-ninths.game`. For seed 76 at observed event 72 the exhaustive search visited 1,945 nodes, evaluated 1,604 terminal leaves and encountered 80 decision nodes. It returned (0,7457/8580,1123/8580). For seed 57 at event 30 it visited 448 nodes, evaluated 384 leaves and returned (8/9,1/9,0). All six win and wealth coordinates agreed under cross-multiplication with the grid results on both positions. For seed 24 at event 47, the exhaustive verifier stopped after 25 nodes at an unprinted runner-up odds field. The interval search can still compare its root actions without assigning that finish an invented payout. Run `python3 tests/verify_reached.py /path/to/derby` after compiling the CLI.
 

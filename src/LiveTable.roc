@@ -1,9 +1,9 @@
-import Chance
+import engine.Chance
 import DecisionRollouts
-import Game
-import GameInput
-import Matchups
-import TrainingPlay
+import engine.Game
+import engine.GameInput
+import engine.Matchups
+import engine.TrainingPlay
 import TrainingExact
 import TrainingView
 

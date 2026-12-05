@@ -1,12 +1,12 @@
-import Chance
-import Economy
-import FinancialRaceEnd
-import FinanceSearch
-import Galop
-import HorseData
-import Market
-import Race
-import RaceFinance
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.FinanceSearch
+import engine.Galop
+import engine.HorseData
+import engine.Market
+import engine.Race
+import engine.RaceFinance
 
 InvestmentStudy := {}.{
 	Scenario : { pot : I64, own : I64, rival : I64, cash : I64, other_cash : I64 }
@@ -264,7 +264,7 @@ InvestmentStudy := {}.{
 		Ok(Str.join_with($lines, "\n"))
 	}
 }
-import Scoring
+import engine.Scoring
 
 expect {
 	q = { pot: 100000, own: 0, rival: 1, cash: 115000, other_cash: 5000 }

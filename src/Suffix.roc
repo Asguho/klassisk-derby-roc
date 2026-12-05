@@ -1,6 +1,6 @@
-import Board
-import Deck
-import Race
+import engine.Board
+import engine.Deck
+import engine.Race
 import Weight
 
 Suffix := {}.{

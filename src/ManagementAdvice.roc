@@ -1,15 +1,15 @@
 import Cancelled
 import CancelledFile
-import Chance
-import Deck
-import Economy
-import Game
-import GameInput
-import Market
+import engine.Chance
+import engine.Deck
+import engine.Economy
+import engine.Game
+import engine.GameInput
+import engine.Market
 import ManagementSamples
 import ManagementTable
-import Matchups
-import RaceFinance
+import engine.Matchups
+import engine.RaceFinance
 import SuffixFile
 
 ManagementAdvice := {}.{

@@ -1,10 +1,10 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 
 import pf.OsStr
 import pf.Path
 import pf.Stderr
 import pf.Stdout
-import Game
+import engine.Game
 import Backward
 import ManagementAdvice
 import ManagementSolver
@@ -16,7 +16,7 @@ import EntryAdvice
 import DuelStudy
 import DuelBetting
 import TrackFactor
-import RaceTable
+import engine.RaceTable
 import EconomicBeam
 import FullRaceEnvelope
 import TrackDP
@@ -30,11 +30,11 @@ import FinancialFile
 import PreBet
 import FinanceProof
 import SuffixFile
-import Matchups
-import Scoring
-import Setup
-import Programme
-import HorseData
+import engine.Matchups
+import engine.Scoring
+import engine.Setup
+import engine.Programme
+import engine.HorseData
 
 usage = "Use derby [--human] COMMAND [arguments].\nPlay: play FILE, replay FILE, simulate FILE, trials FILE.\nTraining: actions FILE, training-menu FILE. Use ./derby train to play interactively.\nStrategy: advise FILE, solve FILE, financial FILE, finale FILE, prebet FILE, cancelled FILE, management-advice FILE, entry-advice FILE.\nResearch: bound FILE, certify FILE, track-bound FILE, track-factor FILE, race-table FILE, duel FILE, duel-bets FILE, economic-bound DEPTH WIDTH FILE, sample-final FILE, reachable FILE, played-final FILE, two-race POT BUDGET, played-boundary POT DEPTH WIDTH, race-effects COUNT, solve-management FILE.\nData: horses, programme, openings, envelope CASH0 CASH1 CASH2 POT CAP, settle BASE0 BASE1 BASE2 POT SHARES0 SHARES1 SHARES2.\nVerification: validate, benchmark. See README.md for inputs and exactness conditions."
 

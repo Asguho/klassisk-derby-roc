@@ -1,8 +1,8 @@
-import Chance
-import Market
-import Programme
-import Scoring
-import Setup
+import engine.Chance
+import engine.Market
+import engine.Programme
+import engine.Scoring
+import engine.Setup
 
 # Coordinate changes only. Quotienting a continuation by these maps requires
 # equivariance of its payment priorities, policies, and information sets.

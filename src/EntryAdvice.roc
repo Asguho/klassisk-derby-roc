@@ -1,10 +1,10 @@
-import Game
+import engine.Game
 import ExactActionTable
-import FinancialRaceEnd
-import HorseData
-import GameInput
-import Programme
-import TournamentSettlement
+import engine.FinancialRaceEnd
+import engine.HorseData
+import engine.GameInput
+import engine.Programme
+import engine.TournamentSettlement
 
 EntryAdvice := {}.{
 	Position : { income : GameInput.CancelIncome, frame : Game.Frame, seat : U8, prior : List(U64), cap : U64, current : List(List(U64)) }

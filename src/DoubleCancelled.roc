@@ -1,12 +1,12 @@
 import Cancelled
-import Chance
-import Economy
-import FinancialRaceEnd
-import Game
-import GameInput
-import Market
-import Programme
-import TrainingPlay
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.Programme
+import engine.TrainingPlay
 
 # Independent exact backward induction for the last TWO cancelled races.
 # The memo belongs to a single initial world, rules profile and rotation.

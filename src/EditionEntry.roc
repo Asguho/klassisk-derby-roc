@@ -1,12 +1,12 @@
-import Chance
-import Deck
-import Economy
-import Game
-import HorseData
-import GameInput
-import Market
-import Programme
-import Race
+import engine.Chance
+import engine.Deck
+import engine.Economy
+import engine.Game
+import engine.HorseData
+import engine.GameInput
+import engine.Market
+import engine.Programme
+import engine.Race
 
 EditionEntry := {}.{
 	# A particular pair of shuffled prefixes at a reached final entry menu.

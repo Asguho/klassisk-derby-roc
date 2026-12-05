@@ -1,6 +1,6 @@
-import Economy
-import Market
-import TrainingPlay
+import engine.Economy
+import engine.Market
+import engine.TrainingPlay
 
 BuyChallenger := {}.{
 	Strategy : [Three, Four, Both, Star, FundShare]

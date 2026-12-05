@@ -1,8 +1,8 @@
 import Cancelled
-import Economy
-import GameInput
+import engine.Economy
+import engine.GameInput
 import ManagementSamples
-import Market
+import engine.Market
 
 ManagementTable := {}.{
 	Row : { id : U64, origin : U64, actions : List(Economy.Action), profile : ManagementSamples.Profile }

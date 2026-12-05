@@ -1,4 +1,4 @@
-app [handle] { pf: platform "../ports/browser/main.roc" }
+app [handle] { pf: platform "../ports/browser/main.roc", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 
 import LiveTable
 

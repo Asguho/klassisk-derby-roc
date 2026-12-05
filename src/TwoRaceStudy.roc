@@ -1,13 +1,13 @@
 import Cancelled
-import Chance
-import Deck
-import FinancialRaceEnd
-import Galop
-import HorseData
-import Market
-import Race
-import RaceFinance
-import Scoring
+import engine.Chance
+import engine.Deck
+import engine.FinancialRaceEnd
+import engine.Galop
+import engine.HorseData
+import engine.Market
+import engine.Race
+import engine.RaceFinance
+import engine.Scoring
 
 TwoRaceStudy := {}.{
 	Branch : { world : Market.World, mass : I64 }

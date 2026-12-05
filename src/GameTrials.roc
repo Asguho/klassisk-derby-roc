@@ -1,7 +1,7 @@
-import FinancialReplay
-import Game
-import GameInput
-import Matchups
+import engine.FinancialReplay
+import engine.Game
+import engine.GameInput
+import engine.Matchups
 
 GameTrials := {}.{
 	# The first line gives sample count. The rest is an ordinary game profile.

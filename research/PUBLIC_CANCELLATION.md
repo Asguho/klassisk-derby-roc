@@ -26,7 +26,7 @@ The existing standalone class-ranked cancelled-market experiment remains availab
 From the project directory run
 
 ```sh
-scripts/roc test src/PublicCancelled.roc
+scripts/roc test src/ModuleTests.roc
 scripts/roc build --opt=speed --output=.build/public-cancel-audit src/PublicCancelledBench.roc
 python tests/verify_public_cancelled.py .build/public-cancel-audit --output benchmarks/public-cancellation.jsonl
 ```

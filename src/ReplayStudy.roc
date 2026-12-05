@@ -1,18 +1,18 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.Stdout
 import pf.OsStr
-import Chance
-import Deck
-import FinanceSearch
-import FinancialRaceEnd
-import FinancialReplay
-import Galop
-import HorseData
-import Market
-import Matchups
-import Race
-import RaceFinance
-import Scoring
+import engine.Chance
+import engine.Deck
+import engine.FinanceSearch
+import engine.FinancialRaceEnd
+import engine.FinancialReplay
+import engine.Galop
+import engine.HorseData
+import engine.Market
+import engine.Matchups
+import engine.Race
+import engine.RaceFinance
+import engine.Scoring
 
 # Conditional on these mid-race observations, all uncertainty is in one
 # public red draw. Tristan has a known finishing card 10 on the next turn.

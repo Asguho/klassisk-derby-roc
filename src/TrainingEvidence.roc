@@ -1,12 +1,12 @@
-import Chance
-import FinancialRaceEnd
-import Ledger
-import Market
-import RaceFinance
-import Game
-import GameInput
+import engine.Chance
+import engine.FinancialRaceEnd
+import engine.Ledger
+import engine.Market
+import engine.RaceFinance
+import engine.Game
+import engine.GameInput
 import LiveTable
-import TrainingPlay
+import engine.TrainingPlay
 
 TrainingEvidence := {}.{
 	# Playing policy_action_id at every strategic menu must reproduce the

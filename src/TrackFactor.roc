@@ -1,8 +1,8 @@
-import Deck
-import Galop
-import HorseData
-import Matchups
-import Race
+import engine.Deck
+import engine.Galop
+import engine.HorseData
+import engine.Matchups
+import engine.Race
 import TrackDP
 
 TrackFactor := {}.{

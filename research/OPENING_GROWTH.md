@@ -26,7 +26,7 @@ Chance cards 1, 9 and 19 each charge every stable 2,000 kr. under the opening ho
 On card 28, keeping at least 1,000 kr. in cash permits a stable to cover the charge with that same step. At 900 kr., the 2,100 kr. shortfall takes principal from 2,000 directly to 8,000 because 4,000 principal is insufficient. There are 64 uninsured allocations and 16 insured allocations retaining at least 1,000 kr. The remaining 288 insured-or-uninsured alternatives require the higher debt when this card arrives first. The frequency with which players choose these alternatives depends on their strategies. The posted stakes can change the later financing even before a horse has travelled five fields. If debt is unchanged before post-race interest, the two principals owe 400 or 1,000 kr. respectively under the physical loan chart.
 
 ```sh
-scripts/roc test src/OpeningGrowth.roc
+scripts/roc test src/ModuleTests.roc
 scripts/roc run src/FinanceStudy.roc opening
 ```
 

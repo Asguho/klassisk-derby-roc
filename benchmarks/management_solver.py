@@ -69,7 +69,7 @@ def git_state():
             ["git", *words], cwd=ROOT, capture_output=True, check=True
         ).stdout
 
-    untracked = git("ls-files", "--others", "--exclude-standard", "--", "src")
+    untracked = git("ls-files", "--others", "--exclude-standard", "--", "src", "engine", "bi")
     return {
         "head": git("rev-parse", "HEAD").decode().strip(),
         "diff_sha256": hashlib.sha256(git("diff")).hexdigest(),

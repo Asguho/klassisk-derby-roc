@@ -18,7 +18,7 @@ Each seat maximises its own win probability. Ties split 1/k.
 - race-wide values: pot, stakes left, horses in the bank;
 - for each horse: who owns it, relative to this seat, and its wins;
 - derived features:
-  - each seat's chance of winning the coming race and race 10, from multinomial-logit horse strengths fitted to 2.7 million sampled races ([RaceRatings.roc](../src/RaceRatings.roc));
+  - each seat's chance of winning the coming race and race 10, from multinomial-logit horse strengths fitted to 2.7 million sampled races ([RaceRatings.roc](../bi/RaceRatings.roc));
   - who leads after the coming race's first two prizes;
   - each seat's share of the Toto pot if it were paid out now.
 
@@ -48,8 +48,8 @@ Pass 2 was stopped and is not used.
 
 **Code.**
 - [Backward.roc](../src/Backward.roc): the `derby bi FILE` command, with the modes `bi-states`, `bi-label`, `bi-play`, `bi-rollout`, `bi-advice` and `bi-race-samples`.
-- [StateFeatures.roc](../src/StateFeatures.roc): the features.
-- [ValueModel.roc](../src/ValueModel.roc): the tree evaluator.
+- [StateFeatures.roc](../bi/StateFeatures.roc): the features.
+- [ValueModel.roc](../bi/ValueModel.roc): the tree evaluator.
 - [backward_induction.py](../benchmarks/backward_induction.py): the driver.
 - [bi_fit.py](../benchmarks/bi_fit.py): fitting with scikit-learn, with an exact text export.
 - [race_ratings.py](../benchmarks/race_ratings.py): the horse strengths.
@@ -180,7 +180,7 @@ These commands follow the published order (pass 1, pass 3 on p1 and p2, p3 from 
 To regenerate the horse strengths:
 1. For each race R from 2 to 10, write a file whose only line is `bi-race-samples R 300000 R`.
 2. Run `.build/derby bi FILE > DIR/sR.txt` on each file.
-3. Run `.venv/bin/python benchmarks/race_ratings.py DIR`. It rewrites `src/RaceRatings.roc`.
+3. Run `.venv/bin/python benchmarks/race_ratings.py DIR`. It rewrites `bi/RaceRatings.roc`.
 
 ## Limits
 

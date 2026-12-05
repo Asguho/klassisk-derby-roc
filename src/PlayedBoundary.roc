@@ -1,18 +1,18 @@
-import Board
-import Chance
-import FinancialRaceEnd
-import FinancialReplay
-import Game
-import TournamentSettlement
-import GameInput
-import HorseData
-import Matchups
-import Market
+import engine.Board
+import engine.Chance
+import engine.FinancialRaceEnd
+import engine.FinancialReplay
+import engine.Game
+import engine.TournamentSettlement
+import engine.GameInput
+import engine.HorseData
+import engine.Matchups
+import engine.Market
 import PlayedBoundaryKey
-import Programme
-import Race
-import RaceFinance
-import Scoring
+import engine.Programme
+import engine.Race
+import engine.RaceFinance
+import engine.Scoring
 import TwoRaceStudy
 
 PlayedBoundary := {}.{

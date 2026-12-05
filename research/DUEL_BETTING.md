@@ -55,7 +55,7 @@ After merging adjacent ranges with identical equilibrium chips and utilities, th
 
 ## Ownership and correlated wealth
 
-A second experiment gives each runner one previous win and its own owner, Figaro for seat 0 and Tristan for seat 1. Seat 2 has no runner. The adjustment for a winner is 100,000 kr in Derby prize money plus 2,000 kr for moving from its one-win to two-win card value. A surviving runner-up adds 25,000 kr. Lameness subtracts the 4,000-kr pre-race title value, and disqualification leaves that title in the stable. All three players start the betting calculation with 1,800 kr available. The baseline nonbet marks are 100,000, 100,000 and 195,000 kr, before applying these adjustments. [Race ten programme](../src/Programme.roc) · [Horse price table](../src/HorseData.roc)
+A second experiment gives each runner one previous win and its own owner, Figaro for seat 0 and Tristan for seat 1. Seat 2 has no runner. The adjustment for a winner is 100,000 kr in Derby prize money plus 2,000 kr for moving from its one-win to two-win card value. A surviving runner-up adds 25,000 kr. Lameness subtracts the 4,000-kr pre-race title value, and disqualification leaves that title in the stable. All three players start the betting calculation with 1,800 kr available. The baseline nonbet marks are 100,000, 100,000 and 195,000 kr, before applying these adjustments. [Race ten programme](../engine/Programme.roc) · [Horse price table](../engine/HorseData.roc)
 
 With Tristan first, seat 0 bets 1,500 kr on Figaro and 300 kr on Tristan. Both opponents put all markers on Tristan. Seat 0 now wins whenever Figaro wins, for 52.712%. Putting all four markers on Tristan maximizes its expected wealth but gives it only 23.896% against rational subsequent bettors. The winning-probability optimum costs about 1,214 kr of expected wealth. Lifting seat 0's initial mark by 8,000 kr changes its allocation to 1,100 kr Figaro and 700 kr Tristan while preserving the 52.712% win probability. With Figaro first at equal owners' marks, seat 0 instead commits everything to Figaro.
 
@@ -69,7 +69,7 @@ Input files start with the two horses in color-code order, then the starting hor
 
 ```sh
 ./derby duel-bets data/figaro-tristan.bets
-scripts/roc test src/DuelBetting.roc
+scripts/roc test src/ModuleTests.roc
 python3 benchmarks/duel_betting.py --leads --all-pairs
 python3 benchmarks/duel_betting.py --verify --leads --all-pairs
 python3 tests/verify_duel_betting.py --all --leads --all-pairs

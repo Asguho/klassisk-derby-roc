@@ -1,8 +1,8 @@
-import FinanceSearch
-import GameInput
+import engine.FinanceSearch
+import engine.GameInput
 import PublicMarketPlans
 import TournamentBound
-import TrainingPlay
+import engine.TrainingPlay
 
 PublicMarketSolve := {}.{
 	Follow : { id : U64, v : FinanceSearch.Bounds }

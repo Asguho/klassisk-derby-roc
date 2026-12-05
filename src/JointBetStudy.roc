@@ -1,7 +1,7 @@
-import Betting
+import engine.Betting
 import DuelBetting
 import Endgame
-import Matchups
+import engine.Matchups
 
 JointBetStudy := {}.{
 	# Caller supplies one mutually exclusive row per terminal outcome or group

@@ -1,11 +1,11 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.OsStr
 import pf.Stdout
-import FinancialRaceEnd
-import Game
-import GameInput
-import Programme
-import TrainingPlay
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Programme
+import engine.TrainingPlay
 
 Counts : { menus : U64, no_survivors : U64, solvent : U64, playable : U64 }
 zero : Counts

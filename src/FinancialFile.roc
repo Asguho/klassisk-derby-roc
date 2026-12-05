@@ -1,13 +1,13 @@
 import FinanceActionTable
-import Chance
-import Deck
+import engine.Chance
+import engine.Deck
 import FinalFile
-import FinanceSearch
-import FinancialReplay
-import Matchups
-import Race
-import RaceFinance
-import Scoring
+import engine.FinanceSearch
+import engine.FinancialReplay
+import engine.Matchups
+import engine.Race
+import engine.RaceFinance
+import engine.Scoring
 import SuffixFile
 
 FinancialFile := {}.{

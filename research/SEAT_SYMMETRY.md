@@ -56,7 +56,7 @@ All 1,402 comparisons for which both paths reached terminal scoring had equal tr
 ## Reproduction
 
 ```sh
-scripts/roc test src/SeatSymmetryStudy.roc
+scripts/roc test src/ModuleTests.roc
 scripts/roc build --opt=dev --output=/tmp/derby-seat-symmetry src/SeatSymmetryBench.roc
 /tmp/derby-seat-symmetry witness
 /tmp/derby-seat-symmetry detail 107 29 horses horses horses strict absolute

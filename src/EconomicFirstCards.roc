@@ -1,7 +1,7 @@
 import EconomicBounds
 import FinancialFile
-import Race
-import RaceFinance
+import engine.Race
+import engine.RaceFinance
 import Weight
 
 EconomicFirstCards := {}.{

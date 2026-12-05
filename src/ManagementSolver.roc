@@ -1,22 +1,23 @@
-import Economy
-import Features
-import FinancialRaceEnd
-import Game
-import GameInput
-import HorseData
-import Macros
+import engine.Economy
+import engine.Features
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.HorseData
+import engine.Macros
 import ManagementAdvice
 import ManagementSamples
-import Market
-import Matchups
-import Programme
-import SolverRules
+import engine.Market
+import engine.Matchups
+import engine.Plans
+import engine.Programme
+import engine.SolverRules
 
 # `solve-management`: rollout values of every distinct management plan at a
 # state, for an advice file or for each turn of self-played games.
 ManagementSolver := {}.{
 	Schedule : { n_a : U64, r_keep : U64, n_r : U64, b_top : U64, n_b : U64, n_c : U64, sub_den : U64, reseed : Bool }
-	Successor : { actions : List(Economy.Action), key : Economy.Phase, world : Market.World }
+	Successor : Plans.Successor
 	Observation : ManagementSamples.Observation
 	# Sums over trials: utility sixths (a frontier counts 0), their squares, wealth sixths and frontiers.
 	Stat : { u : I64, sq : I64, w : I128, f : U64 }
@@ -30,33 +31,9 @@ ManagementSolver := {}.{
 	pass_id : U64
 	pass_id = 0
 
-	apply_actions : Market.World, U8, List(Economy.Category), List(Economy.Action) -> Try({ world : Market.World, used : List(Economy.Category) }, Str)
-	apply_actions = |world, seat, used, actions| {
-		var $step = { world, used }
-		for a in actions {
-			$step = Market.act($step.world, seat, $step.used, a) ?? return Err("Rejected management action")
-		}
-		Ok($step)
-	}
-
-	## The distinct end-of-turn successors, share and jockey slot copies
-	## collapsed; pass comes first.
-	canonical : Market.World, U8, List(Economy.Category) -> Try(List(Successor), Str)
-	canonical = |world, seat, used| {
-		phase = Market.phase(world, seat, used) ?? return Err("Invalid management inventory")
-		var $out = []
-		for plan in Economy.unique(phase, True) {
-			after = apply_actions(world, seat, used, plan.actions)?
-			$out = $out.append({ actions: plan.actions, key: { ..plan.result, used: [] }, world: after.world })
-		}
-		Ok($out)
-	}
-
-	successor_id : List(Successor), Market.World, U8 -> Try(U64, Str)
-	successor_id = |succ, world, seat| {
-		key = Market.phase(world, seat, []) ?? return Err("Invalid management inventory")
-		succ.find_first_index(|s| s.key == key).map_err(|_| "No successor matches the plan")
-	}
+	apply_actions = Plans.apply_actions
+	canonical = Plans.canonical
+	successor_id = Plans.successor_id
 
 	## The seat's own policy plan, chosen stage by stage from this world.
 	policy_plan : Market.World, U8, U64, List(Economy.Category), GameInput.Policy, List(Successor) -> Try({ id : U64, world : Market.World }, Str)

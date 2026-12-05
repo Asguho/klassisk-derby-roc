@@ -1,10 +1,10 @@
-import Chance
-import Economy
-import FinancialRaceEnd
-import HorseData
-import Market
-import Programme
-import Scoring
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.HorseData
+import engine.Market
+import engine.Programme
+import engine.Scoring
 
 Cancelled :: [].{
 	Terms : { income : [InterestAndCoupons, NoScheduledIncome], jockeys : [CountJockeys, ExcludeJockeys], grouped : Bool }

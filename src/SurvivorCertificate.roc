@@ -1,14 +1,14 @@
-import Board
-import Chance
-import Economy
-import FinancialRaceEnd
-import Game
-import GameInput
-import Market
-import Programme
-import Race
-import RaceFinance
-import TournamentSettlement
+import engine.Board
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.Programme
+import engine.Race
+import engine.RaceFinance
+import engine.TournamentSettlement
 
 SurvivorCertificate := {}.{
 	Plan : [Pass, Repay, SellAndRepay]

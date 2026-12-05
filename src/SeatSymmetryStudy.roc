@@ -1,11 +1,11 @@
-import Chance
-import Game
-import GameInput
-import Market
-import Matchups
-import RaceFinance
+import engine.Chance
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.Matchups
+import engine.RaceFinance
 import SeatSymmetry
-import Setup
+import engine.Setup
 
 SeatSymmetryStudy := {}.{
 	config : GameInput.Config, SeatSymmetry.Turn -> Try(GameInput.Config, Str)
@@ -232,4 +232,4 @@ expect {
 	}
 	run({})
 }
-import FinancialRaceEnd
+import engine.FinancialRaceEnd

@@ -1,6 +1,6 @@
-import Game
-import Matchups
-import Scoring
+import engine.Game
+import engine.Matchups
+import engine.Scoring
 
 DecisionRollouts := {}.{
 	Continue : U64, U64 -> Try(Game.Outcome, Str)

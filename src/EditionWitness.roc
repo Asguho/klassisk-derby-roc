@@ -1,12 +1,12 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.OsStr
 import pf.Stdout
 import pf.Path
-import FinancialRaceEnd
-import Game
-import GameInput
-import Programme
-import Scoring
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Programme
+import engine.Scoring
 
 # Stop once the two rule profiles can no longer share this public history.
 # Both use the ordinary engine and the same public actor policies for all

@@ -1,17 +1,17 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.Stdout
-import Deck
-import Economy
-import FinancialRaceEnd
+import engine.Deck
+import engine.Economy
+import engine.FinancialRaceEnd
 import FullRaceEnvelope
-import Game
-import GameInput
-import HorseData
-import Market
-import Programme
-import Race
-import Setup
-import RaceFinance
+import engine.Game
+import engine.GameInput
+import engine.HorseData
+import engine.Market
+import engine.Programme
+import engine.Race
+import engine.Setup
+import engine.RaceFinance
 
 # Enumerate relative positions rather than rely on random draws to produce
 # simultaneous fall/follower waits. The ordinary engine still applies each card.

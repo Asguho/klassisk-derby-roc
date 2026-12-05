@@ -1,13 +1,13 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 
 import pf.OsStr
 import pf.Stdout
 import Cancelled
-import Deck
-import GameInput
+import engine.Deck
+import engine.GameInput
 import PublicCancelled
-import Scoring
-import TrainingPlay
+import engine.Scoring
+import engine.TrainingPlay
 
 # Build legal public histories from the opening. All stables sit out from
 # race 2 onward in the pulse fixture, or from race 1 in the withdrawal fixture.

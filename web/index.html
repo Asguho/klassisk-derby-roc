@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Klassisk Derby</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Klassisk Derby</h1>
+    <div class="where" id="where" aria-live="polite"></div>
+  </div>
+  <form class="controls" id="new-form" autocomplete="off">
+    <label class="seed">
+      <span>Seed</span>
+      <input id="seed" type="number" min="0" step="1" inputmode="numeric" placeholder="random">
+    </label>
+    <button type="submit" id="new-btn" class="btn">New game</button>
+    <button type="button" id="undo-btn" class="btn">Undo</button>
+  </form>
+</header>
+
+<div id="confirm-new" class="banner confirm" hidden>
+  <span>Abandon the current game and start a new one?</span>
+  <span class="banner-actions">
+    <button type="button" class="btn primary" id="confirm-new-yes">Start new game</button>
+    <button type="button" class="btn" id="confirm-new-no">Keep playing</button>
+  </span>
+</div>
+<div id="error" class="banner error" role="alert" hidden>
+  <span id="error-text"></span>
+  <button type="button" class="btn" id="error-close">Dismiss</button>
+</div>
+
+<main class="layout">
+  <div class="col col-center">
+    <section class="panel decision" id="decision" aria-live="polite"></section>
+    <section class="panel" id="race"></section>
+    <section class="panel" id="horses"></section>
+  </div>
+  <div class="col col-left">
+    <section class="panel" id="stables"></section>
+    <section class="panel" id="companies"></section>
+    <section class="panel" id="results"></section>
+  </div>
+  <div class="col col-right">
+    <section class="panel" id="review"></section>
+    <section class="panel" id="log"></section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

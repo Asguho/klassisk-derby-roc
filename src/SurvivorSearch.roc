@@ -1,11 +1,11 @@
-import Chance
-import Economy
-import FinancialRaceEnd
-import Game
-import GameInput
-import Market
-import Programme
-import TournamentSettlement
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Market
+import engine.Programme
+import engine.TournamentSettlement
 
 SurvivorSearch := {}.{
 	# Search deterministic cancellations, leaving all playable race siblings

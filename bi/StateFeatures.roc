@@ -1,12 +1,12 @@
-import Chance
-import Economy
-import FinancialRaceEnd
-import HorseData
-import Market
-import Programme
+import engine.Chance
+import engine.Economy
+import engine.FinancialRaceEnd
+import engine.HorseData
+import engine.Market
+import engine.Programme
 import RaceRatings
-import Toto
-import TournamentSettlement
+import engine.Toto
+import engine.TournamentSettlement
 
 # Features of a between-turns management state, seen from one seat. The
 # blocks are the seat itself, then the next and the previous seat clockwise,

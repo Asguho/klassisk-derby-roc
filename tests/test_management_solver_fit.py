@@ -17,6 +17,7 @@ import management_solver_fit as fit  # noqa: E402
 
 HORSES = fit.horse_table()
 ROC = ROOT / "scripts" / "roc"
+ROC_BIN = ROOT / ".toolchain" / "roc-bin" / "roc"
 DERBY = ROOT / ".build" / "derby"
 MACRO_FIXTURE = ROOT / "tests" / "management-macros.jsonl"
 
@@ -177,7 +178,7 @@ class RealOutput(unittest.TestCase):
         horse_macros = [(s, m) for s in states for m in fit.HORSE_MACROS if m in s.macros]
         self.assertTrue(any(s.succ[s.macros[m]][2].startswith("R:") for s, m in horse_macros))
         # Remapping with the solver's own horse order must reproduce its macros exactly.
-        rules = (ROOT / "src/SolverRules.roc").read_text()
+        rules = (ROOT / "engine/SolverRules.roc").read_text()
         own = [int(x) for x in re.search(r"horse_order = \[([0-9, ]+)\]", rules).group(1).split(",")]
         for s in states:
             s.apply_order(own)
@@ -191,7 +192,7 @@ class RealOutput(unittest.TestCase):
         self.assertIsInstance(summary["tables"]["owns_3yo_x_macro"], list)
 
     def test_table_features_are_written_by_features_of(self):
-        written = set(re.findall(r'\("(\w+)", ', (ROOT / "src/Features.roc").read_text()))
+        written = set(re.findall(r'\("(\w+)", ', (ROOT / "engine/Features.roc").read_text()))
         for name in (fit.CASH, fit.RANK, fit.OWN_3YO, fit.OWN_4YO):
             self.assertIn(name, written)
 
@@ -370,11 +371,12 @@ class Emit(unittest.TestCase):
                     "gt": {"feature": "gap", "threshold": 2000, "le": {"list": []}, "gt": {"list": ["bond"]}}}
         for rules, order in [(GOLDEN_RULES, GOLDEN_ORDER), (negative, list(range(20))), ({"list": []}, list(range(20)))]:
             with tempfile.TemporaryDirectory() as tmp:
-                src = Path(tmp) / "src"
-                shutil.copytree(ROOT / "src", src)
+                src = Path(tmp) / "engine"
+                shutil.copytree(ROOT / "engine", src)
                 (src / "SolverRules.roc").write_text(fit.emit(rules, order))
+                # Engine modules use no platform, so the bare compiler checks them.
                 for command in (["test", src / "SolverRules.roc"], ["check", src / "SolverPolicy.roc"]):
-                    done = subprocess.run([ROC, *command], cwd=ROOT, capture_output=True, text=True)
+                    done = subprocess.run([ROC_BIN, *command], cwd=ROOT, capture_output=True, text=True)
                     self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
                     self.assertNotIn("warning", (done.stdout + done.stderr).lower().replace("0 warnings", ""))
 

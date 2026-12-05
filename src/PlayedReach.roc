@@ -1,14 +1,14 @@
 import FinanceActionTable
 import ExactFinanceMass
-import FinanceSearch
-import FinancialRaceEnd
-import FinancialReplay
-import Game
-import GameInput
-import Programme
-import Race
-import RaceFinance
-import TournamentSettlement
+import engine.FinanceSearch
+import engine.FinancialRaceEnd
+import engine.FinancialReplay
+import engine.Game
+import engine.GameInput
+import engine.Programme
+import engine.Race
+import engine.RaceFinance
+import engine.TournamentSettlement
 
 # Reconstruct an actual public history, discard the PRNG, and give the game
 # at the observed state to the three rational players. Unknown order is never

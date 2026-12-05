@@ -1,14 +1,14 @@
-app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst", engine: "../engine/main.roc", bi: "../bi/main.roc" }
 import pf.OsStr
 import pf.Stdout
-import FinancialRaceEnd
-import Game
-import GameInput
-import Matchups
-import Programme
-import RaceFinance
+import engine.FinancialRaceEnd
+import engine.Game
+import engine.GameInput
+import engine.Matchups
+import engine.Programme
+import engine.RaceFinance
 import SurvivorCertificate
-import TrainingPlay
+import engine.TrainingPlay
 
 scale : I128
 scale = 1_000_000_000_000_000_000_000_000_000_000_000_000
