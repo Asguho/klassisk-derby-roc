@@ -1,5 +1,7 @@
 # What to spend your two management actions on
 
+> Superseded by [BACKWARD_INDUCTION.md](BACKWARD_INDUCTION.md), which uses the current rules (race-10-all Toto strip, every runner insured, star placed by race-win chance) and models all three seats playing to win. The numbers below were produced under the earlier rules.
+
 This study answers one question for the standard three-player game: at each management turn (races 2–10, at most two actions of different types), which plan gives your seat the best chance of winning? It combines a per-state rollout solver, a large self-play labelling run, a fitted rule list and seat-rotated tournaments. All numbers use the standard profile `game SEED 0 strict`, `toto-strip as-laid`, `cancel-income scheduled`, `invoice-order absolute`. [Summary data](../benchmarks/management-solver.json)
 
 ## The advice

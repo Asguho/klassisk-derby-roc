@@ -13,7 +13,7 @@
 #   illness-card held|auto       held = the illness card is out (auto infers it from sick horses)
 # Horse ids are the order of `derby horses`.
 bi-advice
-models benchmarks/backward/pass2/bundle.txt
+models benchmarks/backward/pass4/bundle.txt
 lookahead 128
 race 9
 starter 1

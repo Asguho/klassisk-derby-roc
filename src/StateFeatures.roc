@@ -14,7 +14,7 @@ import TournamentSettlement
 # order that still has to manage (empty after the last manager).
 StateFeatures := {}.{
 	seat_names : List(Str)
-	seat_names = ["active", "cash", "debt", "debt_row", "rent", "shares", "wealth", "lead_now", "bond_face", "company_face", "jockeysvc", "stable", "insurer", "trainer", "bank", "agency", "star", "horses", "horse_value", "age2", "age3", "age4", "age5", "winners", "wins", "sick", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "entry_fee", "to_act", "cur_best", "cur_top2", "r10_best", "r10_top2", "race_chance", "r10_chance", "lead_if_win", "expected_lead", "turn_pos"]
+	seat_names = ["active", "cash", "debt", "debt_row", "rent", "shares", "wealth", "lead_now", "bond_face", "company_face", "jockeysvc", "stable", "insurer", "trainer", "bank", "agency", "star", "horses", "horse_value", "age2", "age3", "age4", "age5", "winners", "wins", "sick", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "entry_fee", "to_act", "cur_best", "cur_top2", "r10_best", "r10_top2", "race_chance", "r10_chance", "lead_if_win", "expected_lead", "turn_pos", "top_two_lead", "toto_fraction"]
 
 	global_names : List(Str)
 	global_names = ["race", "remaining", "active_seats", "pot", "stakes_left", "shares_out", "bank_age3", "bank_age4", "bank_winners", "bank_stars", "gap", "rank"]
@@ -108,41 +108,71 @@ StateFeatures := {}.{
 			$active = $active.append(active)
 		}
 		# Each seat enters its lowest-numbered eligible horses it can pay for, at most two, as the engine's default entry does.
-		field = |n, sick_counts| {
-			spec = Programme.race_spec(n) ?? return [0, 0, 0]
-			strengths = Chance.seats.map(
+		runners = |n, sick_counts| {
+			spec = Programme.race_spec(n) ?? return []
+			Chance.seats.join_map(
 				|seat| {
 					cash = (c.players.get(seat.to_u64()) ?? return []).cash
 					fits = (if spec.fee > 0 { cash // spec.fee } else { 2 }).max(0).min(2).to_u64_wrap()
 					c.horses.keep_if(|h| h.owner == Player(seat) and Programme.eligible(spec, h.age.to_i64(), wins_of(world, h.id), h.sick and sick_counts))
 						.sort_with(|a, b| if a.id < b.id { Before } else if a.id > b.id { After } else { Same })
 						.take_first(fits)
-						.map(|h| RaceRatings.weight(n, h.id, wins_of(world, h.id)))
+						.map(|h| { seat, w: RaceRatings.weight(n, h.id, wins_of(world, h.id)) })
 				},
 			)
-			total = strengths.map(|xs| xs.sum()).sum()
-			if strengths.map(List.len).sum() < 2 or total <= 0 {
+		}
+		field = |rs| {
+			total = rs.map(|r| r.w).sum()
+			if rs.len() < 2 or total <= 0 {
 				[0, 0, 0]
 			} else {
-				strengths.map(|xs| xs.sum() / total)
+				Chance.seats.map(|seat| rs.keep_if(|r| r.seat == seat).map(|r| r.w).sum() / total)
 			}
 		}
-		chance = field(race, True)
-		final = field(10, False)
+		here = runners(race, True)
+		chance = field(here)
+		final = field(runners(10, False))
 		prize = current.prizes.first() ?? 0
+		second = current.prizes.get(1) ?? 0
 		lead = |wealth| {
 			best = Chance.seats.keep_if(|seat| $active.get(seat.to_u64()) ?? False).map(|seat| wealth.get(seat.to_u64()) ?? 0).max() ?? 0
 			leaders = Chance.seats.count_if(|seat| ($active.get(seat.to_u64()) ?? False) and wealth.get(seat.to_u64()) == Ok(best)).max(1).to_f64()
 			Chance.seats.map(|seat| if ($active.get(seat.to_u64()) ?? False) and wealth.get(seat.to_u64()) == Ok(best) { 1 / leaders } else { 0 })
 		}
 		now = lead($wealth)
-		scenario = Chance.seats.map(|w| lead($wealth.map_with_index(|x, i| if i == w.to_u64() { x + prize } else { x })))
+		paid = |amounts| $wealth.map_with_index(|x, i| x + (amounts.get(i) ?? 0))
+		scenario = Chance.seats.map(|w| lead(paid(Chance.seats.map(|s| if s == w { prize } else { 0 }))))
 		nobody = 1 - chance.sum()
 		expected = Chance.seats.map(
 			|seat| {
 				i = seat.to_u64()
 				base = nobody * (now.get(i) ?? 0)
 				base + Chance.seats.map(|w| (chance.get(w.to_u64()) ?? 0) * ((scenario.get(w.to_u64()) ?? []).get(i) ?? 0)).sum()
+			},
+		)
+		# Who leads after the first two prizes, over Plackett-Luce first and second places.
+		total_w = here.map(|r| r.w).sum()
+		var $placed = [0.F64, 0, 0]
+		var $mass = 0.F64
+		if here.len() >= 2 and total_w > 0 {
+			for (a, first) in here.iter().with_index() {
+				for (b, runner_up) in here.iter().with_index() {
+					if a != b {
+						prob = first.w / total_w * runner_up.w / (total_w - first.w)
+						amounts = Chance.seats.map(|s| (if s == first.seat { prize } else { 0 }) + (if s == runner_up.seat { second } else { 0 }))
+						l = lead(paid(amounts))
+						$placed = $placed.map_with_index(|x, i| x + prob * (l.get(i) ?? 0))
+						$mass = $mass + prob
+					}
+				}
+			}
+		}
+		top_two = $placed.map_with_index(|x, i| x + (1 - $mass) * (now.get(i) ?? 0))
+		toto = Toto.liquidate(c.pot, { p0: (c.players.get(0) ?? return Err("Missing seat")).shares, p1: (c.players.get(1) ?? return Err("Missing seat")).shares, p2: (c.players.get(2) ?? return Err("Missing seat")).shares })
+		toto_fraction = Chance.seats.map(
+			|seat| match toto {
+				Ok(t) if c.pot > 0 => TournamentSettlement.value_at(t.cash_sixths, seat).to_f64() / (6 * c.pot.to_f64())
+				_ => 0
 			},
 		)
 		milli = |x| (x * 1000).to_i64_wrap()
@@ -153,6 +183,8 @@ StateFeatures := {}.{
 				milli((scenario.get(i) ?? []).get(i) ?? 0),
 				milli(expected.get(i) ?? 0),
 				order.find_first_index(|seat| seat.to_u64() == i).map_ok(|k| k.to_i64_wrap()).ok_or(-1),
+				milli(top_two.get(i) ?? 0),
+				milli(toto_fraction.get(i) ?? 0),
 			]),
 		)
 		bank = c.horses.keep_if(|h| h.owner == Bank and !h.sick)
