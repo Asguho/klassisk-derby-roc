@@ -1,0 +1,78 @@
+{
+  "bot": "sprint-v2",
+  "opponents": "incumbent",
+  "rounds": 3,
+  "seed": 309,
+  "test_games_per_round": 120000,
+  "initial_sha256": "28726217cf6f1b80cc0712662dfa2c8fae2472291c0742ae381280edce867472",
+  "training": {
+    "trainer": "evolve",
+    "generations": 800,
+    "pairs": 96,
+    "deals_per_pair": 96,
+    "workers": 4
+  },
+  "evaluations": [
+    {
+      "incumbent": 0.33376666666666666,
+      "challenger": 0.3363333333333333,
+      "change": 0.0025666666666666667,
+      "paired_se": 0.0016738396825898658,
+      "adjusted_ci95": [
+        -0.0014404717215880988,
+        0.006573805054921432
+      ],
+      "better": 20347,
+      "worse": 20036,
+      "unresolved_pairs": 0,
+      "promote": false,
+      "first": 10000030900000000,
+      "round": 1,
+      "candidate_sha256": "a02976b4fbd07de6d09317c5252e5cbe8c43d6edb266da7f3361f2ca7aa8c2b5",
+      "incumbent_sha256": "28726217cf6f1b80cc0712662dfa2c8fae2472291c0742ae381280edce867472",
+      "old_results_sha256": "c7152aee23b9e831905a21c0003511db9a95cd1e8f5ee67a57c5f90599320083",
+      "new_results_sha256": "1111d594fe45584c47ef25920830060a9cdf107a706cf3753c43c2de3389db83"
+    },
+    {
+      "incumbent": 0.33339166666666664,
+      "challenger": 0.3323083333333333,
+      "change": -0.0010833333333333333,
+      "paired_se": 0.0015922373190173028,
+      "adjusted_ci95": [
+        -0.004895117311577937,
+        0.0027284506449112705
+      ],
+      "better": 18208,
+      "worse": 18338,
+      "unresolved_pairs": 0,
+      "promote": false,
+      "first": 10000031000000000,
+      "round": 2,
+      "candidate_sha256": "4f8dd80c6f9cba696734fa5bf1912c38bc4eb4d8bfb783112f8c964143e9bf18",
+      "incumbent_sha256": "28726217cf6f1b80cc0712662dfa2c8fae2472291c0742ae381280edce867472",
+      "old_results_sha256": "f942d4100cc7f42e6efb18fe5faff5cd096d2806d6db44d10032670ca8959699",
+      "new_results_sha256": "286c05d9a4f25e2f00e4b72efffcf3ffd2c5f15b97fc3ea5e716b806f8c28a1d"
+    },
+    {
+      "incumbent": 0.33126666666666665,
+      "challenger": 0.3351,
+      "change": 0.003833333333333333,
+      "paired_se": 0.001680093321488235,
+      "adjusted_ci95": [
+        -0.0001887761401194875,
+        0.007855442806786154
+      ],
+      "better": 20573,
+      "worse": 20113,
+      "unresolved_pairs": 0,
+      "promote": false,
+      "first": 10000031100000000,
+      "round": 3,
+      "candidate_sha256": "a275984c90eaf40c87b7a323f7040d0cc1deb66f3c80c057c4e68aae635e1dd6",
+      "incumbent_sha256": "28726217cf6f1b80cc0712662dfa2c8fae2472291c0742ae381280edce867472",
+      "old_results_sha256": "dea7e03b3e99efec2f90f3e3123229f675c3324a15743b273f62af5aba1b185e",
+      "new_results_sha256": "be6e0ffd66a374c2e9a029be69a1d274caa71133c08a59dbed54c546a0684bf0"
+    }
+  ],
+  "selected_sha256": "28726217cf6f1b80cc0712662dfa2c8fae2472291c0742ae381280edce867472"
+}

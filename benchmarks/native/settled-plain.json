@@ -1,0 +1,242 @@
+{
+  "collector": "sprint",
+  "rival": "self",
+  "first": 17100000000,
+  "games": 60000,
+  "samples": 2,
+  "successor": null,
+  "excluded": 0,
+  "settings": {},
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "value15": "927b6117738ae08243af120fbdbd86f738f194a86206bad407a12d66d4097a9a"
+  },
+  "baseline": 15,
+  "continuation": "settlement",
+  "groups": 60000,
+  "validation": 3000,
+  "test": 3000,
+  "epochs": 48,
+  "seed": 435,
+  "advantage": 0.0,
+  "coupled": true,
+  "mixing": "relative",
+  "stages": [
+    {
+      "race": 2,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0637333393096924,
+        "brier": 0.6429476141929626,
+        "advantage_rmse": 0.23121242225170135,
+        "estimated_regret": 0.16625000536441803
+      },
+      "candidate": {
+        "cross_entropy": 1.0652693510055542,
+        "brier": 0.6439107060432434,
+        "advantage_rmse": 0.23123455047607422,
+        "estimated_regret": 0.16858333349227905
+      },
+      "choice_gain": {
+        "change": -0.0023333333333333335,
+        "ci95": [
+          -0.006198826782709591,
+          0.0015321601160429234
+        ]
+      }
+    },
+    {
+      "race": 3,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0415594577789307,
+        "brier": 0.6279218792915344,
+        "advantage_rmse": 0.26484423875808716,
+        "estimated_regret": 0.24033333361148834
+      },
+      "candidate": {
+        "cross_entropy": 1.044420838356018,
+        "brier": 0.6300615072250366,
+        "advantage_rmse": 0.26516643166542053,
+        "estimated_regret": 0.24108333885669708
+      },
+      "choice_gain": {
+        "change": -0.00075,
+        "ci95": [
+          -0.010514376503466469,
+          0.009014376503466467
+        ]
+      }
+    },
+    {
+      "race": 4,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0207440853118896,
+        "brier": 0.6143025159835815,
+        "advantage_rmse": 0.25734594464302063,
+        "estimated_regret": 0.23516666889190674
+      },
+      "candidate": {
+        "cross_entropy": 1.0210200548171997,
+        "brier": 0.6146116256713867,
+        "advantage_rmse": 0.25776877999305725,
+        "estimated_regret": 0.2408333271741867
+      },
+      "choice_gain": {
+        "change": -0.005666666666666667,
+        "ci95": [
+          -0.015894553083858558,
+          0.004561219750525225
+        ]
+      }
+    },
+    {
+      "race": 5,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0014541149139404,
+        "brier": 0.6015121936798096,
+        "advantage_rmse": 0.23845024406909943,
+        "estimated_regret": 0.1991666704416275
+      },
+      "candidate": {
+        "cross_entropy": 1.0036271810531616,
+        "brier": 0.6030417680740356,
+        "advantage_rmse": 0.23900482058525085,
+        "estimated_regret": 0.19949999451637268
+      },
+      "choice_gain": {
+        "change": -0.0003333333333333333,
+        "ci95": [
+          -0.00874921421787344,
+          0.008082547551206774
+        ]
+      }
+    },
+    {
+      "race": 6,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 0.9866923689842224,
+        "brier": 0.5919356942176819,
+        "advantage_rmse": 0.23390480875968933,
+        "estimated_regret": 0.1940000057220459
+      },
+      "candidate": {
+        "cross_entropy": 0.9893284440040588,
+        "brier": 0.5935313105583191,
+        "advantage_rmse": 0.23443721234798431,
+        "estimated_regret": 0.19983333349227905
+      },
+      "choice_gain": {
+        "change": -0.005833333333333334,
+        "ci95": [
+          -0.014707578917531359,
+          0.0030409122508646925
+        ]
+      }
+    },
+    {
+      "race": 7,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 0.9596186280250549,
+        "brier": 0.5750614404678345,
+        "advantage_rmse": 0.22776930034160614,
+        "estimated_regret": 0.18333333730697632
+      },
+      "candidate": {
+        "cross_entropy": 0.9614280462265015,
+        "brier": 0.5762929916381836,
+        "advantage_rmse": 0.22830332815647125,
+        "estimated_regret": 0.18333333730697632
+      },
+      "choice_gain": {
+        "change": 0.0,
+        "ci95": [
+          -0.008794536835988338,
+          0.008794536835988338
+        ]
+      }
+    },
+    {
+      "race": 8,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 0.919823408126831,
+        "brier": 0.5504216551780701,
+        "advantage_rmse": 0.22851653397083282,
+        "estimated_regret": 0.16750000417232513
+      },
+      "candidate": {
+        "cross_entropy": 0.9240484833717346,
+        "brier": 0.552846372127533,
+        "advantage_rmse": 0.22941122949123383,
+        "estimated_regret": 0.16866666078567505
+      },
+      "choice_gain": {
+        "change": -0.0011666666666666668,
+        "ci95": [
+          -0.009467325201267897,
+          0.007133991867934564
+        ]
+      }
+    },
+    {
+      "race": 9,
+      "actions_per_group": 3.9999,
+      "baseline": {
+        "cross_entropy": 0.882716953754425,
+        "brier": 0.5298668146133423,
+        "advantage_rmse": 0.21145236492156982,
+        "estimated_regret": 0.15191666781902313
+      },
+      "candidate": {
+        "cross_entropy": 0.8886795043945312,
+        "brier": 0.5328475832939148,
+        "advantage_rmse": 0.2119540572166443,
+        "estimated_regret": 0.1483333259820938
+      },
+      "choice_gain": {
+        "change": 0.0035833333333333333,
+        "ci95": [
+          -0.004221330211333519,
+          0.011387996878000186
+        ]
+      }
+    },
+    {
+      "race": 10,
+      "actions_per_group": 3.9993,
+      "baseline": {
+        "cross_entropy": 0.7851452827453613,
+        "brier": 0.4737807512283325,
+        "advantage_rmse": 0.19281893968582153,
+        "estimated_regret": 0.10258333384990692
+      },
+      "candidate": {
+        "cross_entropy": 0.7899771928787231,
+        "brier": 0.4771569073200226,
+        "advantage_rmse": 0.19373205304145813,
+        "estimated_regret": 0.1054166629910469
+      },
+      "choice_gain": {
+        "change": -0.0028333333333333335,
+        "ci95": [
+          -0.00997780461204349,
+          0.004311137945376823
+        ]
+      }
+    }
+  ],
+  "conditioning": "center",
+  "mean_choice_gain": {
+    "change": -0.0017037037037037036,
+    "ci95": [
+      -0.0036819549829772164,
+      0.00027454757556980946
+    ]
+  },
+  "model_sha256": "fd82d50cdf670ad36a220900ec4068e7f1667663ef0b5b15c5eec042b834901f"
+}

@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# Keep trained files separate from the playable distribution.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dest=.build/trained
+train_self=0
+train_reference=0
+train_checklist=0
+resume=0
+usage() {
+    echo 'Usage  ./derby ml train [directory] [--self-play] [--checklist] [--reference] [--all] [--resume]'
+    echo 'Train the base policies and opening book in .build/trained or the named directory.'
+    echo 'Add symmetric self-play, a Checklist fit, or BI training with the local pass-4 bundle.'
+    echo 'Use --all for the complete distribution. Use --resume on an unchanged, interrupted run.'
+}
+if [[ $# -gt 0 && $1 != --* && $1 != -h ]]; then dest=$1; shift; fi
+for option in "$@"; do
+    case "$option" in
+        -h|--help) usage; exit ;;
+        --self-play) train_self=1 ;;
+        --checklist) train_checklist=1 ;;
+        --reference) train_reference=1 ;;
+        --all) train_self=1; train_reference=1; train_checklist=1 ;;
+        --resume) resume=1 ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
+if [[ $train_reference == 1 && ! -f benchmarks/backward/pass4/bundle.txt ]]; then
+    echo "The reference fit needs the pass-4 BI bundle. See research/BACKWARD_INDUCTION.md." >&2
+    exit 2
+fi
+workers=${WORKERS:-10}
+mkdir -p "$dest"
+python_bin=python3
+if [[ -x .venv/bin/python ]]; then python_bin=.venv/bin/python; fi
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export DERBY_MODELS="$dest"
+scripts/native
+stage() {
+    local name=$1 module=$2
+    shift 2
+    local output="$dest/$name.npy"
+    local log="$dest/$name.log"
+    if [[ $module == teacher || $module == improve ]]; then log="$dest/$module.log"; fi
+    # A checkpoint can exist before the first epoch finishes. Only skip
+    # an entire stage if the trainer and the log writer both succeeded.
+    if [[ $resume == 1 && -s $output && -s $log && $(tail -n 1 "$log") == "Completed $name" ]] &&
+        "$python_bin" -m derby_ml.manifest --reusable "$output" "$@"; then
+        echo "Reusing $output"
+        return
+    fi
+    if [[ $module == evolve ]]; then
+        set -- "$@" --average "$output"
+    else
+        set -- "$@" --out "$output"
+    fi
+    "$python_bin" -u -m "derby_ml.$module" --workers "$workers" "$@" | tee "$log"
+    echo "Completed $name" >>"$log"
+}
+stage sprint evolve --out "$dest/evolution"
+stage sprint2 evolve --start "$dest/sprint.npy" --generations 800 --games 64 \
+    --pairs 96 --seed 308 --out "$dest/evolution2"
+stage sprint3 evolve --start "$dest/sprint2.npy" --generations 800 --games 96 \
+    --pairs 96 --seed 311 --out "$dest/evolution3"
+stage value value --policy "$dest"/evolution/gen{100,250,400,500}.npy
+stage manager teacher --policy "$dest/sprint.npy" --value "$dest/value.npy"
+stage second improve --policy "$dest/sprint.npy" --manager "$dest/manager.npy" --base "$dest/value.npy"
+stage payout forecast --policy "$dest/sprint.npy"
+for model in registration movement; do
+    stage "$model" "$model" --policy "$dest/sprint.npy" --value "$dest/second.npy" --payout "$dest/payout.npy"
+done
+train_races() {
+    local name=$1 base=$2
+    shift 2
+    stage "$name" backward --policy "$dest/sprint.npy" --manager "$dest/manager.npy" \
+      --base "$dest/$base.npy" "$@"
+}
+calibrate_response() {
+    local rival=$1 model=$2 games=$3 first=$4 name=${5:-$1}
+    "$python_bin" -u -m derby_ml.calibrate --workers "$workers" --seats sprint "$rival" "$rival" \
+      --fit "$model" --estimators second --first "$first" --test-first "$((first + 10000000))" --games "$games" \
+      --save-profile "$dest/advisor-$name.json" --out "$dest/calibration-$name.json"
+}
+# Keep each original set of continuation targets so the new architecture
+# changes only how the predictions are fitted.
+advisor() {
+    local base=$1 rival=$2 seed=$3 result=$4 games=$5 samples=$6 epochs=$7
+    shift 7
+    local collection="$dest/collections/$rival.npz"
+    if [[ $rival != bi ]]; then set -- "$@" --save-projection; fi
+    train_races "sprint-$rival" "$base" --collector sprint --exploration 0 \
+      --seed "$seed" --games "$games" --samples "$samples" --trace .08 --epochs "$epochs" \
+      --save "$collection" "$@"
+    stage "$result" backward --data "$collection" --relative --seed "$seed" --epochs "$epochs"
+    stage "$result-center" backward --data "$collection" --relative --seed "$seed" \
+      --epochs "$epochs" --condition center
+    if [[ $rival != bi ]]; then
+        stage "${result/relative/projected}" backward --data "$collection" --relative --seed "$seed" \
+          --epochs "$epochs" --condition center --project
+    fi
+}
+if [[ $train_self == 1 ]]; then
+    train_races self second --self-play --seed 902
+    advisor self self 962 sprint-relative 165000 96 48 --self-play
+fi
+if [[ $train_checklist == 1 ]]; then
+    train_races checklist second --checklist --games 120000 --samples 64 --seed 904 --trace 0.1 --epochs 48
+    calibrate_response checklist checklist 30000 12220000000
+    advisor checklist checklist 963 sprint-relative-checklist 165000 96 48 --checklist
+fi
+if [[ $train_reference == 1 ]]; then
+    train_races backward second --seed 846
+    stage mentor mentor --policy "$dest/sprint.npy" --value "$dest/backward.npy" \
+        --manager "$dest/manager.npy" --payout "$dest/payout.npy"
+    stage planner distill --games 60000 --seed 1188 --epochs 36
+    train_races backward2 backward --collector specialist --seed 847 --games 120000 --samples 96 --epochs 56 --trace 0.1
+    stage replies distill --teacher bi --games 150000 --seed 1189 --epochs 48 --per-race --hard
+    calibrate_response bi backward2 9000 12240000000
+    advisor backward2 bi 961 sprint-relative-bi 200000 128 56
+    calibrate_response bi sprint-bi 12000 15600000000 sprint-bi
+    calibrate_response bi sprint-relative-bi-center 15000 17020000000 sprint-relative-bi-center
+fi
+# The published book keeps its original estimator for each opponent.
+stage opening opening
+if [[ $train_self == 1 ]]; then
+    stage response opening --respond-to "$dest/opening.npy" --policy sprint-v3 \
+      --estimator sprint-relative --samples 32768 --audit 8192 --seed 571118
+    stage rally-self backward --self-play --base "$dest/sprint-relative.npy" --collector rally-v3 \
+      --exploration 0 --base-relative --relative --match-policy --seed 965 --games 180000 \
+      --samples 96 --trace .08 --epochs 52
+fi
+"$python_bin" -m derby_ml.manifest "$dest"
+printf 'Trained policies are in %s\n' "$dest"

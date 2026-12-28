@@ -1,0 +1,532 @@
+{
+  "seed": 42,
+  "race": 9,
+  "phase": "manage",
+  "seat": 0,
+  "moves": [],
+  "public": {
+    "pot": 60000,
+    "seats": [
+      {
+        "seat": 0,
+        "cash": 12000,
+        "debt": 4000,
+        "shares": 1,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Caruso",
+          "Avalon",
+          "Toto share"
+        ]
+      },
+      {
+        "seat": 1,
+        "cash": 28000,
+        "debt": 0,
+        "shares": 2,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Tristan",
+          "Comet",
+          "Toto share",
+          "Toto share"
+        ]
+      },
+      {
+        "seat": 2,
+        "cash": 16000,
+        "debt": 2000,
+        "shares": 0,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Figaro",
+          "Sweet Sue",
+          "Stable"
+        ]
+      }
+    ],
+    "horses": [
+      {
+        "name": "Caruso",
+        "owner": "Player(0)",
+        "age": 2,
+        "wins": 1,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 4000
+      },
+      {
+        "name": "Tristan",
+        "owner": "Player(1)",
+        "age": 2,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Figaro",
+        "owner": "Player(2)",
+        "age": 2,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Rigoletto",
+        "owner": "Bank",
+        "age": 2,
+        "wins": 0,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Isolde",
+        "owner": "Bank",
+        "age": 2,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Orkan",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Rapid",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Vitesse",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Comet",
+        "owner": "Player(1)",
+        "age": 3,
+        "wins": 1,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 8000
+      },
+      {
+        "name": "Rusch",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 4000
+      },
+      {
+        "name": "Avalon",
+        "owner": "Player(0)",
+        "age": 4,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Whispering",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Solitude",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Sweet Sue",
+        "owner": "Player(2)",
+        "age": 4,
+        "wins": 1,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Rose Room",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Cassiopeja",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Castor",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Aldebaran",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 15000
+      },
+      {
+        "name": "Rigel",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 15000
+      },
+      {
+        "name": "Pollux",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 10000
+      }
+    ],
+    "positions": [],
+    "bets": [],
+    "entries": [],
+    "entry_fee_kr": 1000,
+    "seat_order": [
+      1,
+      2,
+      0
+    ],
+    "event": "manage",
+    "race_state": {},
+    "galop": {
+      "unknown": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        12,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "returns": []
+    },
+    "chance": {
+      "unknown": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        26,
+        28,
+        29,
+        29
+      ],
+      "returns": []
+    },
+    "race": 9,
+    "phase": "manage",
+    "actor": 0,
+    "management_categories_used": [],
+    "illness_card_held": false,
+    "live_horses": [],
+    "stretch": false,
+    "trade_accepted": false,
+    "tips": {},
+    "pending_sale": null,
+    "invoices": [],
+    "settling": false,
+    "race_steps": 0
+  },
+  "method": "confidence_sequence",
+  "playoff": null,
+  "certificate": {
+    "confidence": 0.95,
+    "tolerance": 0.01,
+    "within_tolerance": true,
+    "regret_upper": 0.009994275867938995,
+    "action": 11521,
+    "budget": 2500000,
+    "spent": 560640,
+    "unresolved": 0,
+    "contenders": 5,
+    "rounds": [
+      {
+        "samples_each": 64,
+        "actions": 138,
+        "leader": 8449,
+        "eliminated": 0,
+        "regret_upper": 0.6354619786143303
+      },
+      {
+        "samples_each": 128,
+        "actions": 138,
+        "leader": 11521,
+        "eliminated": 0,
+        "regret_upper": 0.3420831710100174
+      },
+      {
+        "samples_each": 256,
+        "actions": 138,
+        "leader": 11522,
+        "eliminated": 28,
+        "regret_upper": 0.20704258978366852
+      },
+      {
+        "samples_each": 512,
+        "actions": 110,
+        "leader": 11521,
+        "eliminated": 49,
+        "regret_upper": 0.15649422258138657
+      },
+      {
+        "samples_each": 1024,
+        "actions": 61,
+        "leader": 7937,
+        "eliminated": 12,
+        "regret_upper": 0.10925254970788956
+      },
+      {
+        "samples_each": 2048,
+        "actions": 49,
+        "leader": 8010,
+        "eliminated": 20,
+        "regret_upper": 0.07468550652265549
+      },
+      {
+        "samples_each": 4096,
+        "actions": 29,
+        "leader": 7937,
+        "eliminated": 18,
+        "regret_upper": 0.053789250552654266
+      },
+      {
+        "samples_each": 8192,
+        "actions": 11,
+        "leader": 11521,
+        "eliminated": 5,
+        "regret_upper": 0.037384405732154846
+      },
+      {
+        "samples_each": 16384,
+        "actions": 6,
+        "leader": 11521,
+        "eliminated": 0,
+        "regret_upper": 0.022105060517787933
+      },
+      {
+        "samples_each": 32768,
+        "actions": 6,
+        "leader": 11521,
+        "eliminated": 1,
+        "regret_upper": 0.019253574311733246
+      },
+      {
+        "samples_each": 65536,
+        "actions": 5,
+        "leader": 11521,
+        "eliminated": 0,
+        "regret_upper": 0.009994275867938995
+      }
+    ],
+    "policy": "sprint for all seats",
+    "interpretation": "The regret bound covers every legal move under this continuation. It assumes independent draws, allows stopping early and treats unresolved games conservatively."
+  },
+  "exact_search": null,
+  "estimator": "second",
+  "calibration": null,
+  "samples": 128,
+  "depth": 1,
+  "confirmation_samples": 0,
+  "confirmation_comparison": null,
+  "confirmation_policy": null,
+  "continuation": "sprint for all seats",
+  "count": 138,
+  "ranking": [
+    {
+      "action": 11521,
+      "win": 0.2747802734375,
+      "upper": 0.2747802734375,
+      "samples": 65536,
+      "unresolved": 0,
+      "screening": {
+        "action": 11521,
+        "win": 0.32120392651995644,
+        "se": 0.01058192254691357,
+        "unresolved": 0,
+        "upper": 0.32120392651995644
+      },
+      "compared_to": 11521,
+      "difference_upper": 0.0,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Toto share for 6,000 kr"
+    },
+    {
+      "action": 8705,
+      "win": 0.27112579345703125,
+      "upper": 0.27112579345703125,
+      "samples": 65536,
+      "unresolved": 0,
+      "screening": {
+        "action": 8705,
+        "win": 0.33627855475879187,
+        "se": 0.02254407117956002,
+        "unresolved": 0,
+        "upper": 0.33627855475879187
+      },
+      "compared_to": 11521,
+      "difference_upper": 0.009994275867938995,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Rigel for 15,000 kr"
+    },
+    {
+      "action": 7937,
+      "win": 0.26856231689453125,
+      "upper": 0.26856231689453125,
+      "samples": 65536,
+      "unresolved": 0,
+      "screening": {
+        "action": 7937,
+        "win": 0.22560826660264865,
+        "se": 0.01854608441610422,
+        "unresolved": 0,
+        "upper": 0.22560826660264865
+      },
+      "compared_to": 11521,
+      "difference_upper": 0.007325112819671631,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Cassiopeja for 10,000 kr"
+    },
+    {
+      "action": 8449,
+      "win": 0.2635040283203125,
+      "upper": 0.2635040283203125,
+      "samples": 65536,
+      "unresolved": 0,
+      "screening": {
+        "action": 8449,
+        "win": 0.30780137192778056,
+        "se": 0.021266208122230477,
+        "unresolved": 0,
+        "upper": 0.30780137192778056
+      },
+      "compared_to": 11521,
+      "difference_upper": 0.0022984668612480164,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Aldebaran for 15,000 kr"
+    },
+    {
+      "action": 8010,
+      "win": 0.26323699951171875,
+      "upper": 0.26323699951171875,
+      "samples": 65536,
+      "unresolved": 0,
+      "screening": {
+        "action": 8010,
+        "win": 0.2842058043097495,
+        "se": 0.019941385140092294,
+        "unresolved": 0,
+        "upper": 0.2842058043097495
+      },
+      "compared_to": 11521,
+      "difference_upper": 0.001912243664264679,
+      "eliminated": false,
+      "label": "Sell Avalon for 5,000 kr \u2192 Buy Cassiopeja for 10,000 kr"
+    },
+    {
+      "action": 8778,
+      "win": 0.2486114501953125,
+      "upper": 0.2486114501953125,
+      "samples": 32768,
+      "unresolved": 0,
+      "screening": {
+        "action": 8778,
+        "win": 0.27700199886385235,
+        "se": 0.022199786109536254,
+        "unresolved": 0,
+        "upper": 0.27700199886385235
+      },
+      "compared_to": 11521,
+      "difference_upper": -0.005466029047966003,
+      "eliminated": true,
+      "label": "Sell Avalon for 5,000 kr \u2192 Buy Rigel for 15,000 kr"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "seats": [
+    "pioneer",
+    "bi",
+    "bi"
+  ],
+  "first": 12900000000,
+  "games": 18000,
+  "batch": 900,
+  "workers": 4,
+  "seconds": 322.38638204091694,
+  "outcomes": {
+    "ok": 18000
+  },
+  "wins": [
+    {
+      "mean": 0.5102777777777778,
+      "ci95": [
+        0.5029754413812969,
+        0.5175801141742588
+      ]
+    },
+    {
+      "mean": 0.2433611111111111,
+      "ci95": [
+        0.2370932423757994,
+        0.24962897984642282
+      ]
+    },
+    {
+      "mean": 0.24636111111111111,
+      "ci95": [
+        0.2400667613264897,
+        0.2526554608957325
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.5073333333333333,
+      "ci95": [
+        0.4946818942439127,
+        0.519984772422754
+      ]
+    },
+    {
+      "mean": 0.5118333333333334,
+      "ci95": [
+        0.4991840772750526,
+        0.5244825893916142
+      ]
+    },
+    {
+      "mean": 0.5116666666666667,
+      "ci95": [
+        0.499021530919755,
+        0.5243118024135784
+      ]
+    }
+  ],
+  "sole_wins": [
+    9183,
+    4378,
+    4433
+  ],
+  "ties": 6,
+  "mean_wealth": [
+    263411.9462962963,
+    195561.06296296295,
+    197537.32407407407
+  ],
+  "data_sha256": "0970e34334675ec4eb6f7511692c563c6ea3f58daaf96a1be3a79beb1e2c3f55",
+  "settings": {
+    "pioneer": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "bi",
+      "split_until": 0
+    },
+    "cruise-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    }
+  },
+  "sha256": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd",
+    "planner": "8eb3bc80ef933844b741be5f4f0e8379a3a4541447e07364d9afbc8d1cc005f9",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  },
+  "comparison": {
+    "baseline": "cruise-v2",
+    "baseline_seconds": 337.6503061639378,
+    "baseline_sha256": "561bdee19092026ece3fdb9b23ee6dd0245b7f9bec33de582fcb85814a3c40ff",
+    "incumbent": 0.5047777777777778,
+    "challenger": 0.5102777777777778,
+    "change": 0.0055,
+    "paired_se": 0.004653037377044127,
+    "adjusted_ci95": [
+      -0.003619785677725206,
+      0.014619785677725206
+    ],
+    "better": 3558,
+    "worse": 3460,
+    "unresolved_pairs": 0,
+    "promote": false
+  }
+}

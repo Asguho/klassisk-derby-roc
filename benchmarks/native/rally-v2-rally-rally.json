@@ -1,0 +1,192 @@
+{
+  "seats": [
+    "rally-v2",
+    "rally",
+    "rally"
+  ],
+  "first": 15910000000,
+  "games": 180000,
+  "batch": 12000,
+  "workers": 5,
+  "seconds": 41.92684029287193,
+  "outcomes": {
+    "ok": 180000
+  },
+  "wins": [
+    {
+      "mean": 0.3596388888888889,
+      "ci95": [
+        0.35742221740210106,
+        0.36185556037567673
+      ]
+    },
+    {
+      "mean": 0.32235555555555556,
+      "ci95": [
+        0.32019670159631297,
+        0.32451440951479815
+      ]
+    },
+    {
+      "mean": 0.31800555555555554,
+      "ci95": [
+        0.3158544070972293,
+        0.3201567040138818
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.3596666666666667,
+      "ci95": [
+        0.35582710004016493,
+        0.36350623329316845
+      ]
+    },
+    {
+      "mean": 0.3599333333333333,
+      "ci95": [
+        0.3560934906771576,
+        0.36377317598950903
+      ]
+    },
+    {
+      "mean": 0.3593166666666667,
+      "ci95": [
+        0.35547785071084376,
+        0.3631554826224896
+      ]
+    }
+  ],
+  "sole_wins": [
+    64710,
+    58000,
+    57220
+  ],
+  "ties": 70,
+  "mean_wealth": [
+    245048.5637037037,
+    236892.61814814815,
+    235885.94814814813
+  ],
+  "data_sha256": "0b85a900f7fb481161bd878d3bef26b52cfc4b3d91838efebbe382f39aab236f",
+  "settings": {
+    "rally-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint3",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": true
+    },
+    "rally": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint3",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": true
+    }
+  },
+  "sha256": {
+    "sprint3": "7afac431701509238093704e5bf94c83d0b012f390fb6c593f41e10daf71b8a1",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd"
+  },
+  "comparison": {
+    "baseline": "rally",
+    "baseline_seconds": 41.93369262618944,
+    "baseline_sha256": "ff9758a4204d442a24573f7b349a56111ccea6fbf39a01beb474c69f97a9c203",
+    "incumbent": 0.3338833333333333,
+    "challenger": 0.3596388888888889,
+    "change": 0.025755555555555556,
+    "paired_se": 0.0013744632767428754,
+    "adjusted_ci95": [
+      0.023061657035066612,
+      0.0284494540760445
+    ],
+    "better": 33013,
+    "worse": 28373,
+    "unresolved_pairs": 0,
+    "promote": true,
+    "baseline_cpu_seconds": 23.399850000000015
+  },
+  "cpu_seconds": 23.863626000000004
+}

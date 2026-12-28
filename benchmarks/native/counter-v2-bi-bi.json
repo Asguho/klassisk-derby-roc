@@ -1,0 +1,123 @@
+{
+  "seats": [
+    "counter-v2",
+    "bi",
+    "bi"
+  ],
+  "first": 8400000000,
+  "games": 6000,
+  "workers": 5,
+  "seconds": 613.4728366249474,
+  "outcomes": {
+    "ok": 6000
+  },
+  "wins": [
+    {
+      "mean": 0.5651666666666667,
+      "ci95": [
+        0.5526217920658522,
+        0.5777115412674813
+      ]
+    },
+    {
+      "mean": 0.21583333333333332,
+      "ci95": [
+        0.2054226295869103,
+        0.22624403707975635
+      ]
+    },
+    {
+      "mean": 0.219,
+      "ci95": [
+        0.20853439800086968,
+        0.22946560199913033
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.563,
+      "ci95": [
+        0.5412557421102584,
+        0.5847442578897415
+      ]
+    },
+    {
+      "mean": 0.562,
+      "ci95": [
+        0.5402502190520079,
+        0.5837497809479922
+      ]
+    },
+    {
+      "mean": 0.5705,
+      "ci95": [
+        0.5488000325324196,
+        0.5921999674675804
+      ]
+    }
+  ],
+  "sole_wins": [
+    3391,
+    1295,
+    1314
+  ],
+  "ties": 0,
+  "mean_wealth": [
+    263955.9861111111,
+    193992.2277777778,
+    194729.36944444443
+  ],
+  "settings": {
+    "counter-v2": {
+      "sims": [
+        128,
+        256,
+        64,
+        384,
+        48,
+        64,
+        96,
+        160,
+        64
+      ],
+      "width": 48,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.1,
+      "neural": 0.4,
+      "refine": 448,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 8
+    }
+  },
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value3": "6f3a03aff1f73ba230bd96c6d54cf61e3639f0ce03e97de3a90d21e81d67ef8c",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  },
+  "data_sha256": "480a1777bf705d486b85e0f5af99f33a9d7580d92078b4770bb8a4ea4d98bdbb",
+  "comparison": {
+    "baseline": "counter",
+    "baseline_sha256": "b2a1569b7bb11ec8ef4e3f480cb1e72a0469f458dc3cf25515957dfb98de1de8",
+    "incumbent": 0.5378333333333334,
+    "challenger": 0.5651666666666667,
+    "change": 0.027333333333333334,
+    "paired_se": 0.00883173779755038,
+    "adjusted_ci95": [
+      0.010023445329233494,
+      0.044643221337433175
+    ],
+    "better": 1488,
+    "worse": 1324,
+    "unresolved_pairs": 0,
+    "promote": true
+  }
+}

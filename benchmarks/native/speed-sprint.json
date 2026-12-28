@@ -1,0 +1,15 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "workers": 10,
+  "bytes_per_game": 400,
+  "games": 1000000,
+  "policy": "sprint",
+  "initialization": 0.049442708026617765,
+  "state_bytes": 400000000,
+  "live_after_50": 1000000,
+  "seconds": 20.687642458011396,
+  "games_per_second": 48338.03571526561,
+  "outcomes": {
+    "ok": 1000000
+  }
+}

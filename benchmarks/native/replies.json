@@ -1,0 +1,164 @@
+{
+  "teacher": "bi",
+  "games": 150000,
+  "validation": 7500,
+  "test_games": 7500,
+  "epochs": 48,
+  "seed": 1189,
+  "temperature": null,
+  "train_decisions": 1215000,
+  "loss": "imitation",
+  "stages": [
+    {
+      "race": 2,
+      "epoch": 44,
+      "selected": {
+        "agreement": 0.8349333333333333,
+        "top_six": 0.9988,
+        "mean_score_loss": 0.26912464192708335,
+        "cross_entropy": 0.4636955929637791
+      },
+      "test": {
+        "agreement": 0.8304,
+        "top_six": 0.9989333333333333,
+        "mean_score_loss": 0.26515872497558596,
+        "cross_entropy": 0.45322178316344763
+      }
+    },
+    {
+      "race": 3,
+      "epoch": 39,
+      "selected": {
+        "agreement": 0.7605333333333333,
+        "top_six": 0.9917333333333334,
+        "mean_score_loss": 0.4614871866861979,
+        "cross_entropy": 0.6873917486957963
+      },
+      "test": {
+        "agreement": 0.7642666666666666,
+        "top_six": 0.9929333333333333,
+        "mean_score_loss": 0.4579135930379232,
+        "cross_entropy": 0.6596461304057111
+      }
+    },
+    {
+      "race": 4,
+      "epoch": 29,
+      "selected": {
+        "agreement": 0.6204,
+        "top_six": 0.9725333333333334,
+        "mean_score_loss": 0.7453105422973633,
+        "cross_entropy": 1.080967893712599
+      },
+      "test": {
+        "agreement": 0.6189333333333333,
+        "top_six": 0.9761333333333333,
+        "mean_score_loss": 0.7451928680419921,
+        "cross_entropy": 1.052765309672665
+      }
+    },
+    {
+      "race": 5,
+      "epoch": 32,
+      "selected": {
+        "agreement": 0.5230666666666667,
+        "top_six": 0.9553333333333334,
+        "mean_score_loss": 1.1016093526204427,
+        "cross_entropy": 1.3480168826741399
+      },
+      "test": {
+        "agreement": 0.5209333333333334,
+        "top_six": 0.9566666666666667,
+        "mean_score_loss": 1.0472017642974853,
+        "cross_entropy": 1.3285516867995106
+      }
+    },
+    {
+      "race": 6,
+      "epoch": 48,
+      "selected": {
+        "agreement": 0.528,
+        "top_six": 0.9544,
+        "mean_score_loss": 1.1211901356220246,
+        "cross_entropy": 1.3420122695850207
+      },
+      "test": {
+        "agreement": 0.5365333333333333,
+        "top_six": 0.9536,
+        "mean_score_loss": 1.1309506926218669,
+        "cross_entropy": 1.3156170647028214
+      }
+    },
+    {
+      "race": 7,
+      "epoch": 26,
+      "selected": {
+        "agreement": 0.5033333333333333,
+        "top_six": 0.9374666666666667,
+        "mean_score_loss": 1.5236096679210662,
+        "cross_entropy": 1.4370082311083408
+      },
+      "test": {
+        "agreement": 0.5044,
+        "top_six": 0.9345333333333333,
+        "mean_score_loss": 1.50817286901474,
+        "cross_entropy": 1.4287328244596487
+      }
+    },
+    {
+      "race": 8,
+      "epoch": 46,
+      "selected": {
+        "agreement": 0.42146666666666666,
+        "top_six": 0.9221333333333334,
+        "mean_score_loss": 1.4295627212762834,
+        "cross_entropy": 1.646935480766433
+      },
+      "test": {
+        "agreement": 0.4324,
+        "top_six": 0.9189333333333334,
+        "mean_score_loss": 1.4053224884144961,
+        "cross_entropy": 1.6277932019623618
+      }
+    },
+    {
+      "race": 9,
+      "epoch": 42,
+      "selected": {
+        "agreement": 0.41386666666666666,
+        "top_six": 0.9078666666666667,
+        "mean_score_loss": 1.985900556438168,
+        "cross_entropy": 1.7548034004729318
+      },
+      "test": {
+        "agreement": 0.4182666666666667,
+        "top_six": 0.9036,
+        "mean_score_loss": 1.9489450604006648,
+        "cross_entropy": 1.7635380570942847
+      }
+    },
+    {
+      "race": 10,
+      "epoch": 32,
+      "selected": {
+        "agreement": 0.35746666666666665,
+        "top_six": 0.83,
+        "mean_score_loss": 3.3545826287536573,
+        "cross_entropy": 2.042626002088391
+      },
+      "test": {
+        "agreement": 0.36346666666666666,
+        "top_six": 0.8404,
+        "mean_score_loss": 3.5808276636615397,
+        "cross_entropy": 2.017332021505083
+      }
+    }
+  ],
+  "test": {
+    "agreement": 0.5544,
+    "top_six": 0.9417481481481482,
+    "mean_score_loss": 1.3432984138295883,
+    "cross_entropy": 1.2941331199739483
+  },
+  "model_sha256": "6face1070bf8cc6ebf431dfe58f03cde77fb5fc23e48eefa27922a2ab0b9f353"
+}

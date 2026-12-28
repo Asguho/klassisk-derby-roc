@@ -1,0 +1,26 @@
+{
+  "first": 9850000000,
+  "games": 1200,
+  "bots": [
+    "random",
+    "sprint",
+    "search"
+  ],
+  "decisions": {
+    "entry": 35995,
+    "jockey": 29882,
+    "bet": 29882,
+    "insurance": 29882,
+    "card": 37162,
+    "manage": 32395,
+    "fall": 24,
+    "order": 112946,
+    "sale": 350
+  },
+  "outcomes": {
+    "complete": 1199,
+    "unresolved": 1
+  },
+  "mismatches": 0,
+  "failures": []
+}

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode=${MODE:-ReleaseFast}
+mkdir -p .build
+target=()
+library=(--name derby)
+if [[ $mode == ReleaseFast ]]; then
+    # The debug symbols include a fresh object path and timestamp per link.
+    library+=(-fstrip)
+fi
+if [[ "$(uname -s)" == Darwin ]]; then
+    # Explicit SDK location also works with newer Command Line Tools.
+    target=(-target "$(uname -m | sed s/arm64/aarch64/)-macos.15.0" "-L$(xcrun --show-sdk-path)/usr/lib")
+    # Keep the temporary path and process ID out of the library identity.
+    # Tournament checkpoints fingerprint the compiled engine itself.
+    library+=(-install_name @rpath/libderby.so)
+else
+    library+=(-fsoname=libderby.so)
+fi
+case "${1:-build}" in
+  test) exec scripts/zig test native/lib.zig -lc "${target[@]}" ;;
+  build)
+    # A running tournament may still have the previous library mapped.
+    # macOS signs with the output basename. A unique staging directory
+    # permits simultaneous builds without a different identifier each time.
+    staging=$(mktemp -d .build/derby-build.XXXXXXXX)
+    tmp="$staging/libderby.so"
+    trap 'rm -f "$tmp"; rmdir "$staging"' EXIT
+    scripts/zig build-lib native/lib.zig -dynamic -lc "${target[@]}" "${library[@]}" -O "$mode" "-femit-bin=$tmp"
+    mv "$tmp" .build/libderby.so ;;
+  *) echo "usage: scripts/native [build|test]" >&2; exit 2 ;;
+esac

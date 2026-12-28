@@ -1,0 +1,211 @@
+{
+  "seats": [
+    "rally-v3",
+    "rally-v2",
+    "rally-v2"
+  ],
+  "first": 15930000000,
+  "games": 180000,
+  "batch": 12000,
+  "workers": 5,
+  "seconds": 50.51608645718079,
+  "outcomes": {
+    "ok": 180000
+  },
+  "wins": [
+    {
+      "mean": 0.35205277777777777,
+      "ci95": [
+        0.34984657308165906,
+        0.3542589824738965
+      ]
+    },
+    {
+      "mean": 0.32505833333333334,
+      "ci95": [
+        0.32289473977959154,
+        0.32722192688707513
+      ]
+    },
+    {
+      "mean": 0.3228888888888889,
+      "ci95": [
+        0.32072905873253593,
+        0.32504871904524185
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.3529583333333333,
+      "ci95": [
+        0.3491348394429903,
+        0.35678182722367635
+      ]
+    },
+    {
+      "mean": 0.35075,
+      "ci95": [
+        0.3469318837313732,
+        0.35456811626862683
+      ]
+    },
+    {
+      "mean": 0.35245,
+      "ci95": [
+        0.34862779506760555,
+        0.3562722049323944
+      ]
+    }
+  ],
+  "sole_wins": [
+    63351,
+    58489,
+    58099
+  ],
+  "ties": 61,
+  "mean_wealth": [
+    244845.3625,
+    239744.79222222223,
+    239344.44416666665
+  ],
+  "data_sha256": "f0c7460166b5963595902b055a418cdf836ba2053de409956af755deea325d6a",
+  "settings": {
+    "rally-v3": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint3",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": true
+    },
+    "rally-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint3",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": true
+    }
+  },
+  "sha256": {
+    "sprint3": "7afac431701509238093704e5bf94c83d0b012f390fb6c593f41e10daf71b8a1",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c"
+  },
+  "comparison": {
+    "baseline": "rally-v2",
+    "baseline_seconds": 44.34377099585254,
+    "baseline_sha256": "a02620e18635aa5bf41d8faccb11fb7d293476fb34bd0d6e1ac76bc22c0de6da",
+    "incumbent": 0.3328055555555556,
+    "challenger": 0.35205277777777777,
+    "change": 0.01924722222222222,
+    "paired_se": 0.0012008912274805077,
+    "adjusted_ci95": [
+      0.01689351866701033,
+      0.021600925777434114
+    ],
+    "better": 25158,
+    "worse": 21690,
+    "unresolved_pairs": 0,
+    "promote": true,
+    "baseline_cpu_seconds": 23.568854
+  },
+  "cpu_seconds": 26.659957
+}

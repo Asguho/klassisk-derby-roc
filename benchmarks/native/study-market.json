@@ -1,0 +1,1307 @@
+{
+  "seats": [
+    "express",
+    "bi",
+    "bi"
+  ],
+  "first": 13200000000,
+  "games": 2700,
+  "samples": 4096,
+  "phase": "manage",
+  "races": null,
+  "continuation": "next_market_or_terminal",
+  "baseline": "bi",
+  "missing": 0,
+  "forced": 0,
+  "unresolved": 0,
+  "overall": {
+    "positions": 2700,
+    "policies": {
+      "bi": {
+        "mean": 0.49848610945333904,
+        "different": 0,
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sprint": {
+        "mean": 0.5003320612506753,
+        "different": 1831,
+        "change": 0.0018459517973362463,
+        "ci95": [
+          0.000699818238861319,
+          0.0029920853558111733
+        ]
+      },
+      "sprint-v2": {
+        "mean": 0.5010529209049326,
+        "different": 1842,
+        "change": 0.002566811451593562,
+        "ci95": [
+          0.001378357955551577,
+          0.0037552649476355468
+        ]
+      },
+      "cruise-v2": {
+        "mean": 0.5041652803521779,
+        "different": 1744,
+        "change": 0.005679170898838845,
+        "ci95": [
+          0.0045897426478011755,
+          0.006768599149876515
+        ]
+      },
+      "dash": {
+        "mean": 0.5080290560844783,
+        "different": 1847,
+        "change": 0.009542946631139335,
+        "ci95": [
+          0.008471746061859933,
+          0.010614147200418738
+        ]
+      },
+      "specialist": {
+        "mean": 0.5054048953012193,
+        "different": 1872,
+        "change": 0.006918785847880292,
+        "ci95": [
+          0.005804946728079083,
+          0.008032624967681501
+        ]
+      },
+      "grand-v2": {
+        "mean": 0.5080812888106208,
+        "different": 1796,
+        "change": 0.009595179357281826,
+        "ci95": [
+          0.008521201522741623,
+          0.010669157191822029
+        ]
+      },
+      "ultra": {
+        "mean": 0.5088916765554118,
+        "different": 1813,
+        "change": 0.010405567102072844,
+        "ci95": [
+          0.00933595598241703,
+          0.011475178221728659
+        ]
+      },
+      "apex": {
+        "mean": 0.5095477968598867,
+        "different": 1823,
+        "change": 0.011061687406547702,
+        "ci95": [
+          0.009850206306094327,
+          0.012273168507001078
+        ]
+      }
+    }
+  },
+  "by_race": {
+    "2": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.5113879011962429,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.5158149528543375,
+          "different": 152,
+          "change": 0.00442705165809457,
+          "ci95": [
+            0.00024418300202169296,
+            0.008609920314167446
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.5173606457827494,
+          "different": 163,
+          "change": 0.005972744586506451,
+          "ci95": [
+            0.0012579545844664895,
+            0.010687534588546413
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.5224823422486286,
+          "different": 160,
+          "change": 0.011094441052385566,
+          "ci95": [
+            0.0062101758038934605,
+            0.015978706300877672
+          ]
+        },
+        "dash": {
+          "mean": 0.5284373178668466,
+          "different": 172,
+          "change": 0.01704941667060363,
+          "ci95": [
+            0.012239358545973298,
+            0.02185947479523396
+          ]
+        },
+        "specialist": {
+          "mean": 0.5257698756860797,
+          "different": 158,
+          "change": 0.014381974489836769,
+          "ci95": [
+            0.009526740651612159,
+            0.01923720832806138
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5271479153091908,
+          "different": 169,
+          "change": 0.015760014112947827,
+          "ci95": [
+            0.010819024053857935,
+            0.02070100417203772
+          ]
+        },
+        "ultra": {
+          "mean": 0.527195454880366,
+          "different": 173,
+          "change": 0.015807553684123073,
+          "ci95": [
+            0.01085761420012017,
+            0.020757493168125973
+          ]
+        },
+        "apex": {
+          "mean": 0.5270984920331042,
+          "different": 179,
+          "change": 0.01571059083686123,
+          "ci95": [
+            0.010726847518462014,
+            0.020694334155260445
+          ]
+        }
+      }
+    },
+    "3": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.49936534252351217,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.5009956155733744,
+          "different": 169,
+          "change": 0.0016302730498622016,
+          "ci95": [
+            -0.0014473888588749635,
+            0.004707934958599367
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.5011528966703311,
+          "different": 173,
+          "change": 0.001787554146818972,
+          "ci95": [
+            -0.0012532558269650687,
+            0.004828364120603013
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.5021532798386094,
+          "different": 166,
+          "change": 0.0027879373150972242,
+          "ci95": [
+            -0.00017790148920103326,
+            0.005753776119395482
+          ]
+        },
+        "dash": {
+          "mean": 0.5087609051692198,
+          "different": 176,
+          "change": 0.00939556264570759,
+          "ci95": [
+            0.006688894282119266,
+            0.012102231009295913
+          ]
+        },
+        "specialist": {
+          "mean": 0.5066527168030067,
+          "different": 183,
+          "change": 0.007287374279494543,
+          "ci95": [
+            0.0043853127624416425,
+            0.010189435796547443
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5087143935991723,
+          "different": 173,
+          "change": 0.0093490510756601,
+          "ci95": [
+            0.0066692814747218,
+            0.012028820676598401
+          ]
+        },
+        "ultra": {
+          "mean": 0.5087462328183453,
+          "different": 172,
+          "change": 0.00938089029483308,
+          "ci95": [
+            0.00670464988420051,
+            0.012057130705465649
+          ]
+        },
+        "apex": {
+          "mean": 0.5088162608321363,
+          "different": 173,
+          "change": 0.009450918308624144,
+          "ci95": [
+            0.006787534955215162,
+            0.012114301662033127
+          ]
+        }
+      }
+    },
+    "4": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.49453843003342174,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.49755565743988883,
+          "different": 228,
+          "change": 0.0030172274064671,
+          "ci95": [
+            0.00021694269300332695,
+            0.005817512119930873
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.4959078500076703,
+          "different": 226,
+          "change": 0.0013694199742485579,
+          "ci95": [
+            -0.0013527347766496283,
+            0.004091574725146744
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.5003929710255428,
+          "different": 207,
+          "change": 0.0058545409921210495,
+          "ci95": [
+            0.0032840502737927556,
+            0.008425031710449343
+          ]
+        },
+        "dash": {
+          "mean": 0.5040561615379602,
+          "different": 197,
+          "change": 0.009517731504538461,
+          "ci95": [
+            0.007137899616028367,
+            0.011897563393048555
+          ]
+        },
+        "specialist": {
+          "mean": 0.499755484093918,
+          "different": 207,
+          "change": 0.005217054060496291,
+          "ci95": [
+            0.0026580286441457426,
+            0.007776079476846839
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5037714713813481,
+          "different": 194,
+          "change": 0.009233041347926397,
+          "ci95": [
+            0.006722889344299649,
+            0.011743193351553145
+          ]
+        },
+        "ultra": {
+          "mean": 0.5049002965666219,
+          "different": 195,
+          "change": 0.010361866533200252,
+          "ci95": [
+            0.007934835699112202,
+            0.012788897367288303
+          ]
+        },
+        "apex": {
+          "mean": 0.5053490120472847,
+          "different": 198,
+          "change": 0.01081058201386289,
+          "ci95": [
+            0.008376797872032434,
+            0.013244366155693344
+          ]
+        }
+      }
+    },
+    "5": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.5035967143764541,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.5103075862872326,
+          "different": 196,
+          "change": 0.006710871910778451,
+          "ci95": [
+            0.003336278947021629,
+            0.010085464874535273
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.5106258276274457,
+          "different": 200,
+          "change": 0.007029113250991562,
+          "ci95": [
+            0.003822101850813026,
+            0.010236124651170098
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.5124117726264316,
+          "different": 191,
+          "change": 0.008815058249977407,
+          "ci95": [
+            0.005589765715574586,
+            0.01204035078438023
+          ]
+        },
+        "dash": {
+          "mean": 0.5152577864447381,
+          "different": 221,
+          "change": 0.011661072068283904,
+          "ci95": [
+            0.008527150009173234,
+            0.014794994127394575
+          ]
+        },
+        "specialist": {
+          "mean": 0.5114181889606546,
+          "different": 226,
+          "change": 0.007821474584200511,
+          "ci95": [
+            0.004309959845143693,
+            0.011332989323257329
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5160942288316653,
+          "different": 202,
+          "change": 0.012497514455211179,
+          "ci95": [
+            0.009309200185803598,
+            0.01568582872461876
+          ]
+        },
+        "ultra": {
+          "mean": 0.516217204590614,
+          "different": 205,
+          "change": 0.012620490214159948,
+          "ci95": [
+            0.009413966413089218,
+            0.015827014015230678
+          ]
+        },
+        "apex": {
+          "mean": 0.5163120834953157,
+          "different": 202,
+          "change": 0.012715369118861493,
+          "ci95": [
+            0.009509659652640895,
+            0.015921078585082092
+          ]
+        }
+      }
+    },
+    "6": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.49712385349973603,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.5007365537253755,
+          "different": 198,
+          "change": 0.0036127002256394767,
+          "ci95": [
+            0.0002808826591943598,
+            0.006944517792084593
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.5000813761049513,
+          "different": 195,
+          "change": 0.0029575226052152934,
+          "ci95": [
+            -0.0003995125865163011,
+            0.006314557796946888
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.5021761595607075,
+          "different": 187,
+          "change": 0.005052306060971432,
+          "ci95": [
+            0.0021185520726639756,
+            0.00798606004927889
+          ]
+        },
+        "dash": {
+          "mean": 0.5059436525632809,
+          "different": 187,
+          "change": 0.00881979906354483,
+          "ci95": [
+            0.0062613699976888475,
+            0.011378228129400814
+          ]
+        },
+        "specialist": {
+          "mean": 0.5036606913593611,
+          "different": 193,
+          "change": 0.00653683785962509,
+          "ci95": [
+            0.003818870002822538,
+            0.009254805716427643
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5053383215799427,
+          "different": 174,
+          "change": 0.008214468080206719,
+          "ci95": [
+            0.005690834785749941,
+            0.010738101374663496
+          ]
+        },
+        "ultra": {
+          "mean": 0.5054474016272323,
+          "different": 175,
+          "change": 0.008323548127496376,
+          "ci95": [
+            0.0058218945598252775,
+            0.010825201695167475
+          ]
+        },
+        "apex": {
+          "mean": 0.5059752089638971,
+          "different": 175,
+          "change": 0.008851355464161088,
+          "ci95": [
+            0.00635990405940076,
+            0.011342806868921416
+          ]
+        }
+      }
+    },
+    "7": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.49027786315863814,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.486005653723372,
+          "different": 233,
+          "change": -0.004272209435266152,
+          "ci95": [
+            -0.007748242373953643,
+            -0.000796176496578661
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.4903699521204228,
+          "different": 221,
+          "change": 9.208896178452145e-05,
+          "ci95": [
+            -0.002773292290903257,
+            0.0029574702144723
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.494994077470746,
+          "different": 200,
+          "change": 0.0047162143121077926,
+          "ci95": [
+            0.002245974421385018,
+            0.007186454202830567
+          ]
+        },
+        "dash": {
+          "mean": 0.4986135839630171,
+          "different": 219,
+          "change": 0.00833572080437893,
+          "ci95": [
+            0.005847278372697029,
+            0.01082416323606083
+          ]
+        },
+        "specialist": {
+          "mean": 0.49618715596824187,
+          "different": 224,
+          "change": 0.005909292809603705,
+          "ci95": [
+            0.0034034842414246824,
+            0.008415101377782728
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.49796258437494356,
+          "different": 222,
+          "change": 0.007684721216305318,
+          "ci95": [
+            0.005279458253342219,
+            0.010089984179268416
+          ]
+        },
+        "ultra": {
+          "mean": 0.4987853869836052,
+          "different": 221,
+          "change": 0.008507523824966974,
+          "ci95": [
+            0.006100857063895503,
+            0.010914190586038446
+          ]
+        },
+        "apex": {
+          "mean": 0.49894103082936303,
+          "different": 220,
+          "change": 0.008663167670724796,
+          "ci95": [
+            0.006251860786736163,
+            0.011074474554713429
+          ]
+        }
+      }
+    },
+    "8": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.5026419775672427,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.5021788125221921,
+          "different": 230,
+          "change": -0.00046316504505066597,
+          "ci95": [
+            -0.004248547547893508,
+            0.0033222174577921767
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.5022215196408866,
+          "different": 235,
+          "change": -0.00042045792635623803,
+          "ci95": [
+            -0.004363301756426551,
+            0.0035223859037140743
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.5050343519511394,
+          "different": 216,
+          "change": 0.0023923743838966476,
+          "ci95": [
+            -0.0010608587477499896,
+            0.005845607515543284
+          ]
+        },
+        "dash": {
+          "mean": 0.5109945550706064,
+          "different": 207,
+          "change": 0.008352577503363635,
+          "ci95": [
+            0.005206201755493399,
+            0.011498953251233872
+          ]
+        },
+        "specialist": {
+          "mean": 0.5091183662557389,
+          "different": 214,
+          "change": 0.006476388688496064,
+          "ci95": [
+            0.003119866338883644,
+            0.009832911038108483
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5116259572396916,
+          "different": 207,
+          "change": 0.008983979672448844,
+          "ci95": [
+            0.005913594506918452,
+            0.012054364837979236
+          ]
+        },
+        "ultra": {
+          "mean": 0.5120255825800851,
+          "different": 206,
+          "change": 0.009383605012842315,
+          "ci95": [
+            0.00631693541730779,
+            0.012450274608376841
+          ]
+        },
+        "apex": {
+          "mean": 0.512486433225551,
+          "different": 205,
+          "change": 0.00984445565830815,
+          "ci95": [
+            0.0068334517009753445,
+            0.012855459615640955
+          ]
+        }
+      }
+    },
+    "9": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.4904503083237613,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.4901546240782209,
+          "different": 210,
+          "change": -0.0002956842455404323,
+          "ci95": [
+            -0.003205399988212976,
+            0.0026140314971321117
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.4927535346430609,
+          "different": 210,
+          "change": 0.0023032263192996043,
+          "ci95": [
+            -0.000685776531159627,
+            0.005292229169758836
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.49578812508842046,
+          "different": 205,
+          "change": 0.0053378167646591515,
+          "ci95": [
+            0.002676347802599959,
+            0.007999285726718344
+          ]
+        },
+        "dash": {
+          "mean": 0.49838452673664185,
+          "different": 228,
+          "change": 0.007934218412880502,
+          "ci95": [
+            0.004910857589429357,
+            0.010957579236331647
+          ]
+        },
+        "specialist": {
+          "mean": 0.4957407311447284,
+          "different": 229,
+          "change": 0.0052904228209671176,
+          "ci95": [
+            0.0022750876808779645,
+            0.00830575796105627
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.4997017812330972,
+          "different": 228,
+          "change": 0.009251472909335846,
+          "ci95": [
+            0.006258286027142469,
+            0.012244659791529224
+          ]
+        },
+        "ultra": {
+          "mean": 0.5010350571636341,
+          "different": 237,
+          "change": 0.010584748839872721,
+          "ci95": [
+            0.0077437508956454916,
+            0.01342574678409995
+          ]
+        },
+        "apex": {
+          "mean": 0.5018976952342036,
+          "different": 234,
+          "change": 0.0114473869104422,
+          "ci95": [
+            0.008650163756917656,
+            0.014244610063966743
+          ]
+        }
+      }
+    },
+    "10": {
+      "positions": 300,
+      "policies": {
+        "bi": {
+          "mean": 0.49699259440104165,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sprint": {
+          "mean": 0.49923909505208336,
+          "different": 215,
+          "change": 0.0022465006510416666,
+          "ci95": [
+            -0.001286554127681186,
+            0.00577955542976452
+          ]
+        },
+        "sprint-v2": {
+          "mean": 0.499002685546875,
+          "different": 219,
+          "change": 0.002010091145833333,
+          "ci95": [
+            -0.002505058132188802,
+            0.006525240423855468
+          ]
+        },
+        "cruise-v2": {
+          "mean": 0.502054443359375,
+          "different": 212,
+          "change": 0.0050618489583333336,
+          "ci95": [
+            0.0016652407018808487,
+            0.008458457214785818
+          ]
+        },
+        "dash": {
+          "mean": 0.5018130154079942,
+          "different": 240,
+          "change": 0.004820421006952529,
+          "ci95": [
+            0.0011781351965599938,
+            0.008462706817345064
+          ]
+        },
+        "specialist": {
+          "mean": 0.5003408474392442,
+          "different": 238,
+          "change": 0.0033482530382025286,
+          "ci95": [
+            -0.00039109917866118286,
+            0.00708760525506624
+          ]
+        },
+        "grand-v2": {
+          "mean": 0.5023749457465359,
+          "different": 227,
+          "change": 0.005382351345494195,
+          "ci95": [
+            0.0017294871504069005,
+            0.00903521554058149
+          ]
+        },
+        "ultra": {
+          "mean": 0.5056724717882025,
+          "different": 229,
+          "change": 0.008679877387160861,
+          "ci95": [
+            0.004884622859593534,
+            0.01247513191472819
+          ]
+        },
+        "apex": {
+          "mean": 0.509053955078125,
+          "different": 237,
+          "change": 0.012061360677083334,
+          "ci95": [
+            0.005643771842462217,
+            0.01847894951170445
+          ]
+        }
+      }
+    }
+  },
+  "settings": {
+    "express": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "sprint-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "cruise-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "dash": {
+      "sims": [
+        24,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        64,
+        32
+      ],
+      "width": 20,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.3,
+      "neural": 0.65,
+      "refine": 160,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 6,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "specialist": {
+      "sims": [
+        48,
+        128,
+        64,
+        160,
+        48,
+        32,
+        64,
+        80,
+        48
+      ],
+      "width": 32,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.15,
+      "neural": 0.4,
+      "refine": 256,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 2,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "grand-v2": {
+      "sims": [
+        128,
+        256,
+        64,
+        384,
+        48,
+        64,
+        96,
+        160,
+        64
+      ],
+      "width": 48,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.1,
+      "neural": 0.4,
+      "refine": 448,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 8,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "ultra": {
+      "sims": [
+        256,
+        512,
+        128,
+        768,
+        128,
+        96,
+        192,
+        320,
+        96
+      ],
+      "width": 72,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.06,
+      "neural": 0.4,
+      "refine": 1024,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 16,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "apex": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "review": {
+      "sims": [
+        24,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        64,
+        32
+      ],
+      "width": 20,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.3,
+      "neural": 0.65,
+      "refine": 160,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 5,
+      "plan": 192,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 6,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    }
+  },
+  "sha256": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "planner": "8eb3bc80ef933844b741be5f4f0e8379a3a4541447e07364d9afbc8d1cc005f9",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "value5": "87d9b148a1912d8598700fcc6d4ea89cecdb39eafbe47a91f67e39f600822336",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value2": "55eeff66b59e183787194300179183dcb1c2b31c3896397b6956dfc175d4e627",
+    "value3": "6f3a03aff1f73ba230bd96c6d54cf61e3639f0ce03e97de3a90d21e81d67ef8c",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  }
+}

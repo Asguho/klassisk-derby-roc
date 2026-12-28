@@ -1,0 +1,23 @@
+{
+  "seed": 571118,
+  "samples": 32768,
+  "audit": 8192,
+  "openings": 180,
+  "models": {
+    "sprint": {
+      "estimator": "sprint-relative",
+      "value_sha256": "e380090f5199ac2f31d523297d9637e6f1a7762a198b467c79e24c456b9e45b5",
+      "calibrated": false,
+      "split": 180,
+      "estimated_win": 0.3365125571131961,
+      "single_colour_or_pass": 0.32574497749440323,
+      "sprint": 0.32468270875352423,
+      "incumbent": 0.3333175377773993,
+      "changed": 144
+    }
+  },
+  "responds_to_sha256": "fd945a285e1e79eaf6fe5892a777cafcb9a58bac2081307edb10c3ae43dadc7c",
+  "policy": "sprint-v3",
+  "policy_sha256": "7afac431701509238093704e5bf94c83d0b012f390fb6c593f41e10daf71b8a1",
+  "model_sha256": "de268f391e41390971943d972e4023cc59ad1000d76311a9384a26482a0c1a93"
+}

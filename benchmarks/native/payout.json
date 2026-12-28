@@ -1,0 +1,35 @@
+{
+  "games": 64000,
+  "races": 634991,
+  "draws_per_race": 192,
+  "distinct_fields": 237366,
+  "training_fields": 213630,
+  "seed": 703,
+  "epochs": 40,
+  "batch": 1024,
+  "policy_sha256": "c8a88b79114dc5b9afba261b42a9616ef724c367f27faeaff18b50bf31a1c8e2",
+  "validation": {
+    "fields": 11868,
+    "objective": 6.568366527557373,
+    "winner_cross_entropy": 1.4517899751663208,
+    "gross_rmse": 0.369939719987207,
+    "sprint_return": 4.37686307023662,
+    "forecast_return": 4.467287352581718,
+    "paired_gain": 0.0904242823450984,
+    "paired_se": 0.0037680523197223875,
+    "sample_best_return": 4.524395264275837
+  },
+  "selected_epoch": 38,
+  "test": {
+    "fields": 11868,
+    "objective": 6.574235916137695,
+    "winner_cross_entropy": 1.4523824453353882,
+    "gross_rmse": 0.3710012863716078,
+    "sprint_return": 4.385126800339432,
+    "forecast_return": 4.472030497889025,
+    "paired_gain": 0.08690369754959366,
+    "paired_se": 0.0037555776837527315,
+    "sample_best_return": 4.531030239623365
+  },
+  "model_sha256": "512deaf220d8cb2317e9a9e62cdc8bdf7fecb2837081fdd46832d91be6cf8679"
+}

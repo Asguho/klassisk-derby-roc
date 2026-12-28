@@ -1,0 +1,194 @@
+{
+  "games": 180000,
+  "excluded": 0,
+  "validation": 9000,
+  "samples": 96,
+  "trace": 0.08,
+  "seed": 965,
+  "self_play": true,
+  "opponents": "self",
+  "epochs": 52,
+  "collector": "rally-v3",
+  "exploration_percent": 0,
+  "search": {
+    "sims": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "width": 6,
+    "first": 1,
+    "checklist": false,
+    "prior": 1.0,
+    "neural": 0.0,
+    "refine": 0,
+    "hedge": 0,
+    "replies": 0,
+    "generation": 4,
+    "plan": 0,
+    "screen": 0,
+    "features": "relative_self",
+    "balanced": false,
+    "finalists": 4,
+    "joint": 0,
+    "forecast": true,
+    "registration": false,
+    "mentor": false,
+    "halving": false,
+    "full_checklist": false,
+    "movement": 0,
+    "order_schedule": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "calibration": [],
+    "actor": "sprint3",
+    "planner": false,
+    "preselect": 0,
+    "plan_from": 1,
+    "opening": "sprint",
+    "split_until": 0,
+    "proxy": false,
+    "reply_width": 0,
+    "complete_plan": false,
+    "endgame_nodes": 0,
+    "trailing": true
+  },
+  "base_sha256": "83120f343145315a767725bfb28dc913b61681f232e69dc1b893730e76ebff82",
+  "focal_win": null,
+  "stages": [
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.7781275510787964,
+        "brier": 0.4704180359840393
+      },
+      "race": 10,
+      "backward": {
+        "cross_entropy": 0.7736710906028748,
+        "brier": 0.4683802127838135
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.8802499771118164,
+        "brier": 0.5289895534515381
+      },
+      "race": 9,
+      "backward": {
+        "cross_entropy": 0.8771651387214661,
+        "brier": 0.5271956324577332
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9276012182235718,
+        "brier": 0.5557985901832581
+      },
+      "race": 8,
+      "backward": {
+        "cross_entropy": 0.9234956502914429,
+        "brier": 0.5532382726669312
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9618811011314392,
+        "brier": 0.5768411755561829
+      },
+      "race": 7,
+      "backward": {
+        "cross_entropy": 0.9590008854866028,
+        "brier": 0.5751932263374329
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9935868978500366,
+        "brier": 0.598020613193512
+      },
+      "race": 6,
+      "backward": {
+        "cross_entropy": 0.9909757971763611,
+        "brier": 0.5961652398109436
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 1.0098164081573486,
+        "brier": 0.6084051132202148
+      },
+      "race": 5,
+      "backward": {
+        "cross_entropy": 1.0091464519500732,
+        "brier": 0.6080113649368286
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 1.0328656435012817,
+        "brier": 0.6233923435211182
+      },
+      "race": 4,
+      "backward": {
+        "cross_entropy": 1.0303393602371216,
+        "brier": 0.6218445897102356
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 1.0527069568634033,
+        "brier": 0.6359663009643555
+      },
+      "race": 3,
+      "backward": {
+        "cross_entropy": 1.0512077808380127,
+        "brier": 0.635071873664856
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 1.0768539905548096,
+        "brier": 0.6520401239395142
+      },
+      "race": 2,
+      "backward": {
+        "cross_entropy": 1.076102375984192,
+        "brier": 0.6516508460044861
+      }
+    }
+  ],
+  "policy_sha256": "a275984c90eaf40c87b7a323f7040d0cc1deb66f3c80c057c4e68aae635e1dd6",
+  "match_policy": true,
+  "coupled": true,
+  "mixing": "relative",
+  "model_sha256": "43b35a672de0120f606c145dcaddabc245468acbc963a6916e8e3d81f4f84761"
+}

@@ -1,0 +1,173 @@
+{
+  "seats": [
+    "cruise-v2",
+    "cruise",
+    "cruise"
+  ],
+  "first": 11000000000,
+  "games": 45000,
+  "batch": 3000,
+  "workers": 4,
+  "seconds": 153.92742033407558,
+  "outcomes": {
+    "ok": 45000
+  },
+  "wins": [
+    {
+      "mean": 0.3420666666666667,
+      "ci95": [
+        0.33768391005931925,
+        0.3464494232740141
+      ]
+    },
+    {
+      "mean": 0.33134444444444444,
+      "ci95": [
+        0.3269959811170845,
+        0.3356929077718044
+      ]
+    },
+    {
+      "mean": 0.3265888888888889,
+      "ci95": [
+        0.32225642317092706,
+        0.3309213546068507
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.3421666666666667,
+      "ci95": [
+        0.3345741522181477,
+        0.34975918111518567
+      ]
+    },
+    {
+      "mean": 0.3439,
+      "ci95": [
+        0.3362994361555587,
+        0.3515005638444413
+      ]
+    },
+    {
+      "mean": 0.34013333333333334,
+      "ci95": [
+        0.3325525671393352,
+        0.3477140995273315
+      ]
+    }
+  ],
+  "sole_wins": [
+    15388,
+    14905,
+    14691
+  ],
+  "ties": 16,
+  "mean_wealth": [
+    241575.7662962963,
+    239508.35962962962,
+    238567.2140740741
+  ],
+  "data_sha256": "7250fcd5a16e7910f957597f3b253a327707dc7e9244e857ecf6481fb5539268",
+  "settings": {
+    "cruise-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "calibration": [],
+      "actor": "sprint2"
+    },
+    "cruise": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.6,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "calibration": [],
+      "actor": "sprint"
+    }
+  },
+  "sha256": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8"
+  },
+  "comparison": {
+    "baseline": "cruise",
+    "baseline_seconds": 150.5033342090901,
+    "baseline_sha256": "1c3927c7eb351602512ca5915c5809a7d93efb8363f77273439fd86f74518618",
+    "incumbent": 0.33266666666666667,
+    "challenger": 0.3420666666666667,
+    "change": 0.0094,
+    "paired_se": 0.002860966954809462,
+    "adjusted_ci95": [
+      0.0037926078076142246,
+      0.015007392192385775
+    ],
+    "better": 8510,
+    "worse": 8088,
+    "unresolved_pairs": 0,
+    "promote": true
+  }
+}

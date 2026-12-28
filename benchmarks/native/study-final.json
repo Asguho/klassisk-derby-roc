@@ -1,0 +1,568 @@
+{
+  "seats": [
+    "express-v2",
+    "bi",
+    "bi"
+  ],
+  "first": 13900000000,
+  "games": 1800,
+  "samples": 8192,
+  "phase": "manage",
+  "races": [
+    10
+  ],
+  "continuation": "next_market_or_terminal",
+  "baseline": "apex",
+  "missing": 0,
+  "forced": 0,
+  "unresolved": 0,
+  "overall": {
+    "positions": 1800,
+    "policies": {
+      "apex": {
+        "mean": 0.5157129697446483,
+        "different": 0,
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dash": {
+        "mean": 0.5087029690212673,
+        "different": 1145,
+        "change": -0.007010000723380977,
+        "ci95": [
+          -0.008428978001219061,
+          -0.005591023445542893
+        ]
+      },
+      "ultra": {
+        "mean": 0.5134019865813085,
+        "different": 677,
+        "change": -0.002310983163339794,
+        "ci95": [
+          -0.0034151491484427365,
+          -0.001206817178236851
+        ]
+      },
+      "resolve": {
+        "mean": 0.5166789867259851,
+        "different": 420,
+        "change": 0.0009660169813368055,
+        "ci95": [
+          -0.0001901835963964637,
+          0.002122217559070075
+        ]
+      },
+      "nested": {
+        "mean": 0.514797125922309,
+        "different": 712,
+        "change": -0.0009158438223393103,
+        "ci95": [
+          -0.001955496048208766,
+          0.0001238084035301455
+        ]
+      },
+      "breadth": {
+        "mean": 0.5110059611002604,
+        "different": 985,
+        "change": -0.004707008644387922,
+        "ci95": [
+          -0.006146200441730969,
+          -0.003267816847044875
+        ]
+      },
+      "resolve-nested": {
+        "mean": 0.5164575421368641,
+        "different": 845,
+        "change": 0.0007445723922157615,
+        "ci95": [
+          -0.0006366084392739998,
+          0.0021257532237055226
+        ]
+      }
+    }
+  },
+  "by_race": {
+    "10": {
+      "positions": 1800,
+      "policies": {
+        "apex": {
+          "mean": 0.5157129697446483,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "dash": {
+          "mean": 0.5087029690212673,
+          "different": 1145,
+          "change": -0.007010000723380977,
+          "ci95": [
+            -0.008428978001219061,
+            -0.005591023445542893
+          ]
+        },
+        "ultra": {
+          "mean": 0.5134019865813085,
+          "different": 677,
+          "change": -0.002310983163339794,
+          "ci95": [
+            -0.0034151491484427365,
+            -0.001206817178236851
+          ]
+        },
+        "resolve": {
+          "mean": 0.5166789867259851,
+          "different": 420,
+          "change": 0.0009660169813368055,
+          "ci95": [
+            -0.0001901835963964637,
+            0.002122217559070075
+          ]
+        },
+        "nested": {
+          "mean": 0.514797125922309,
+          "different": 712,
+          "change": -0.0009158438223393103,
+          "ci95": [
+            -0.001955496048208766,
+            0.0001238084035301455
+          ]
+        },
+        "breadth": {
+          "mean": 0.5110059611002604,
+          "different": 985,
+          "change": -0.004707008644387922,
+          "ci95": [
+            -0.006146200441730969,
+            -0.003267816847044875
+          ]
+        },
+        "resolve-nested": {
+          "mean": 0.5164575421368641,
+          "different": 845,
+          "change": 0.0007445723922157615,
+          "ci95": [
+            -0.0006366084392739998,
+            0.0021257532237055226
+          ]
+        }
+      }
+    }
+  },
+  "settings": {
+    "express-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 0
+    },
+    "apex": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "dash": {
+      "sims": [
+        24,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        64,
+        32
+      ],
+      "width": 20,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.3,
+      "neural": 0.65,
+      "refine": 160,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 6,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "ultra": {
+      "sims": [
+        256,
+        512,
+        128,
+        768,
+        128,
+        96,
+        192,
+        320,
+        96
+      ],
+      "width": 72,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.06,
+      "neural": 0.4,
+      "refine": 1024,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 16,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "resolve": {
+      "sims": [
+        224,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 112,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.01,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 2,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 16,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "nested": {
+      "sims": [
+        256,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.01,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 192,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 16,
+      "joint": 10,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "breadth": {
+      "sims": [
+        80,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 2048,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.025,
+      "neural": 0.65,
+      "refine": 1536,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 96,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 10,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "resolve-nested": {
+      "sims": [
+        160,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 128,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.025,
+      "neural": 0.65,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 2,
+      "generation": 3,
+      "plan": 96,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 16,
+      "joint": 10,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    },
+    "review": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 2,
+      "generation": 3,
+      "plan": 640,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 10,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0
+    }
+  },
+  "sha256": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd",
+    "planner": "8eb3bc80ef933844b741be5f4f0e8379a3a4541447e07364d9afbc8d1cc005f9",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value3": "6f3a03aff1f73ba230bd96c6d54cf61e3639f0ce03e97de3a90d21e81d67ef8c",
+    "value5": "87d9b148a1912d8598700fcc6d4ea89cecdb39eafbe47a91f67e39f600822336",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  }
+}

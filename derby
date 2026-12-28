@@ -1,6 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+case "${1:-}" in
+  ""|help|-h|--help)
+    cat <<'HELP'
+Klassisk Derby
+
+  ./derby bots                        List installed players and styles
+  ./derby serve                       Play against two bots on this computer
+  ./derby play --seed 42              Watch a ten-race game in the terminal
+  ./derby advise --seed 42 --forecast Compare wagers and see the race forecast
+  ./derby advise --position FILE      Evaluate a saved decision
+  ./derby benchmark --seats cruise-v2 sprint sprint --games 3000
+  ./derby ml --help                   Explore training and evaluation commands
+  ./derby ml train .build/trained     Rebuild the base models
+  ./derby ml test                      Run the Zig and Python tests
+
+The native engine needs Python, NumPy and Zig. See native/requirements.txt.
+Original Roc commands still accept their input files. Use ./derby roc help
+for the original command list and ./derby train FILE for interactive training.
+HELP
+    exit ;;
+  serve|bots) set -- ml "$@" ;;
+  play|advise)
+    # Preserve the original single-file Roc commands.
+    if [[ $# == 1 || "${2:-}" == --* ]]; then set -- ml "$@"; fi ;;
+  benchmark)
+    if [[ "${2:-}" == --* ]]; then set -- ml "$@"; fi ;;
+  roc) shift ;;
+esac
 if [[ "${1:-}" == "--human" ]]; then
     shift
     "$project/derby" "$@" | "$project/scripts/display"
@@ -16,6 +44,28 @@ if [[ "${1:-}" == "--csv" ]]; then
     exit
 fi
 case "${1:-}" in
+  ml)
+    shift
+    cd "$project"
+    case "${1:-}" in
+      train) shift; exec scripts/train-native "$@" ;;
+      test) shift; exec scripts/test-native "$@" ;;
+    esac
+    for source in native/*.zig scripts/native; do
+        if [[ ! -f .build/libderby.so || "$source" -nt .build/libderby.so ]]; then
+            scripts/native
+            break
+        fi
+    done
+    python_bin=python3
+    if [[ -x .venv/bin/python ]]; then python_bin=.venv/bin/python; fi
+    case "${1:-}" in
+      benchmark|attribute|calibrate|verify|evolve|value|teacher|improve|versus|heads|backward|siblings|forecast|registration|movement|allocation|study|endings|mentor|distill|opening|opening_returns|wager_tree|league)
+        command=$1
+        shift
+        exec "$python_bin" -m "derby_ml.$command" "$@" ;;
+      *) exec "$python_bin" -m derby_ml "$@" ;;
+    esac ;;
   solve-market)
     shift
     if [[ ! -x "$project/.toolchain/roc-bin/roc" && -x "$project/bin/public-market-linux-x64" ]]; then

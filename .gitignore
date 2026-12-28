@@ -13,3 +13,6 @@ benchmarks/backward/*/models/
 benchmarks/backward/*/bundle*.txt
 benchmarks/backward/*.log
 .venv/
+
+.zig-cache/
+zig-out/

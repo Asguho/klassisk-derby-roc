@@ -15,11 +15,16 @@
     <div class="where" id="where" aria-live="polite"></div>
   </div>
   <form class="controls" id="new-form" autocomplete="off">
+    <label class="seed" id="opponent-label" hidden>
+      <span>Next opponents</span>
+      <select id="opponent"></select>
+    </label>
     <label class="seed">
       <span>Seed</span>
       <input id="seed" type="number" min="0" step="1" inputmode="numeric" placeholder="random">
     </label>
     <button type="submit" id="new-btn" class="btn">New game</button>
+    <a id="save-game" class="btn" hidden download="klassisk-derby.game">Save game</a>
     <button type="button" id="undo-btn" class="btn">Undo</button>
   </form>
 </header>

@@ -1,0 +1,747 @@
+{
+  "seats": [
+    "sprint",
+    "checklist",
+    "checklist"
+  ],
+  "first": 17070000000,
+  "games": 4800,
+  "samples": 512,
+  "phase": "manage",
+  "races": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "continuation": [
+    "sprint",
+    "checklist",
+    "checklist"
+  ],
+  "baseline": "value-sprint-relative-checklist",
+  "missing": 1,
+  "forced": 0,
+  "unresolved": 0,
+  "overall": {
+    "positions": 4799,
+    "policies": {
+      "value-sprint-relative-checklist": {
+        "mean": 0.8748410720332361,
+        "different": 0,
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "cpu_ms": {
+          "mean": 6.246387319024797,
+          "median": 5.919875,
+          "p95": 13.381425
+        }
+      },
+      "value-sprint-relative-checklist-center": {
+        "mean": 0.8748380196395082,
+        "different": 1583,
+        "change": -3.052393727859971e-06,
+        "ci95": [
+          -0.0006015984736150363,
+          0.0005954936861593162
+        ],
+        "cpu_ms": {
+          "mean": 6.320836931444051,
+          "median": 6.00575,
+          "p95": 13.571991699999996
+        }
+      },
+      "value-sprint-projected-checklist": {
+        "mean": 0.8762624700458429,
+        "different": 1924,
+        "change": 0.0014213980126067931,
+        "ci95": [
+          0.0008877350907174404,
+          0.001955060934496146
+        ],
+        "cpu_ms": {
+          "mean": 22.041604118149614,
+          "median": 18.527584,
+          "p95": 57.03057079999994
+        }
+      }
+    }
+  },
+  "by_race": {
+    "2": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8773600260416666,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 2.7725961949999998,
+            "median": 1.9854370000000001,
+            "p95": 7.136962799999998
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8755875651041667,
+          "different": 176,
+          "change": -0.0017724609375,
+          "ci95": [
+            -0.003141078623021435,
+            -0.00040384325197856483
+          ],
+          "cpu_ms": {
+            "mean": 2.84347688,
+            "median": 2.045146,
+            "p95": 7.443012499999998
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8750797526041667,
+          "different": 207,
+          "change": -0.0022802734375,
+          "ci95": [
+            -0.003574163804897083,
+            -0.0009863830701029171
+          ],
+          "cpu_ms": {
+            "mean": 6.050630823333333,
+            "median": 3.9830835,
+            "p95": 17.415120549999997
+          }
+        }
+      }
+    },
+    "3": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8833772786458334,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 4.538505626666667,
+            "median": 3.948646,
+            "p95": 9.783287799999997
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8843619791666667,
+          "different": 176,
+          "change": 0.0009847005208333333,
+          "ci95": [
+            -0.00030029503985269873,
+            0.0022696960815193653
+          ],
+          "cpu_ms": {
+            "mean": 4.567799671666666,
+            "median": 3.9504580000000002,
+            "p95": 9.870593749999996
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8863232421875,
+          "different": 210,
+          "change": 0.0029459635416666666,
+          "ci95": [
+            0.0014522692877784883,
+            0.004439657795554845
+          ],
+          "cpu_ms": {
+            "mean": 12.158551941666667,
+            "median": 10.220416499999999,
+            "p95": 29.3432979
+          }
+        }
+      }
+    },
+    "4": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8715218098958334,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 5.076491998333333,
+            "median": 4.6222285,
+            "p95": 10.903874999999992
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8721565755208334,
+          "different": 234,
+          "change": 0.000634765625,
+          "ci95": [
+            -0.002063445557761388,
+            0.003332976807761388
+          ],
+          "cpu_ms": {
+            "mean": 5.25109398,
+            "median": 4.775458,
+            "p95": 11.286839249999986
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8740413411458333,
+          "different": 274,
+          "change": 0.00251953125,
+          "ci95": [
+            0.0009196389582468007,
+            0.004119423541753199
+          ],
+          "cpu_ms": {
+            "mean": 16.576608699999998,
+            "median": 14.488792,
+            "p95": 38.62486394999997
+          }
+        }
+      }
+    },
+    "5": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8674544270833333,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 7.034462213333333,
+            "median": 6.704188,
+            "p95": 12.576954149999997
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8690673828125,
+          "different": 204,
+          "change": 0.0016129557291666666,
+          "ci95": [
+            9.300177004318666e-05,
+            0.003132909688290147
+          ],
+          "cpu_ms": {
+            "mean": 7.187319103333333,
+            "median": 6.837166,
+            "p95": 12.758445849999994
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8722477213541666,
+          "different": 288,
+          "change": 0.004793294270833333,
+          "ci95": [
+            0.0029876784360014673,
+            0.006598910105665199
+          ],
+          "cpu_ms": {
+            "mean": 23.630768755000002,
+            "median": 21.942228999999998,
+            "p95": 45.58882085
+          }
+        }
+      }
+    },
+    "6": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8859391276041667,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 7.170450155,
+            "median": 6.603083,
+            "p95": 13.279133649999999
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8849186197916666,
+          "different": 202,
+          "change": -0.0010205078125,
+          "ci95": [
+            -0.0022039332202494675,
+            0.0001629175952494676
+          ],
+          "cpu_ms": {
+            "mean": 7.272625715000001,
+            "median": 6.7185835,
+            "p95": 13.296158999999994
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8865299479166666,
+          "different": 233,
+          "change": 0.0005908203125,
+          "ci95": [
+            -0.000281213947456258,
+            0.001462854572456258
+          ],
+          "cpu_ms": {
+            "mean": 28.497712691666663,
+            "median": 24.4194795,
+            "p95": 59.1392684
+          }
+        }
+      }
+    },
+    "7": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8753238932291667,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 10.024901920000001,
+            "median": 9.1087495,
+            "p95": 17.760027700000002
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8752408854166667,
+          "different": 167,
+          "change": -8.30078125e-05,
+          "ci95": [
+            -0.0009964159345045552,
+            0.0008304003095045552
+          ],
+          "cpu_ms": {
+            "mean": 10.079665341666665,
+            "median": 9.240729,
+            "p95": 17.561417000000002
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8746256510416667,
+          "different": 215,
+          "change": -0.0006982421875,
+          "ci95": [
+            -0.0021199566884777823,
+            0.0007234723134777824
+          ],
+          "cpu_ms": {
+            "mean": 35.27791173666667,
+            "median": 29.3340835,
+            "p95": 71.91300894999996
+          }
+        }
+      }
+    },
+    "8": {
+      "positions": 600,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8713151041666667,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 5.627482176666667,
+            "median": 5.1723955,
+            "p95": 11.571075299999997
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8698942057291666,
+          "different": 210,
+          "change": -0.0014208984375,
+          "ci95": [
+            -0.0038261258569783347,
+            0.0009843289819783346
+          ],
+          "cpu_ms": {
+            "mean": 5.648867266666667,
+            "median": 5.181625,
+            "p95": 11.451155949999995
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8732389322916667,
+          "different": 240,
+          "change": 0.001923828125,
+          "ci95": [
+            0.00016075444698136483,
+            0.0036869018030186353
+          ],
+          "cpu_ms": {
+            "mean": 24.487118549999998,
+            "median": 19.2775835,
+            "p95": 59.92859199999993
+          }
+        }
+      }
+    },
+    "9": {
+      "positions": 599,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8664228792779632,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 7.728678752921535,
+            "median": 7.089958,
+            "p95": 14.643666900000003
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8674646546327212,
+          "different": 214,
+          "change": 0.0010417753547579298,
+          "ci95": [
+            -0.00027306627114968016,
+            0.00235661698066554
+          ],
+          "cpu_ms": {
+            "mean": 7.718176392320536,
+            "median": 7.054541,
+            "p95": 14.356541100000001
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8679994000417363,
+          "different": 257,
+          "change": 0.001576520763772955,
+          "ci95": [
+            4.263261893954059e-05,
+            0.0031104089086063692
+          ],
+          "cpu_ms": {
+            "mean": 29.6662374691152,
+            "median": 24.242625,
+            "p95": 70.87094200000003
+          }
+        }
+      }
+    }
+  },
+  "by_managers_left": {
+    "0": {
+      "positions": 1586,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8782480247083859,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 6.186954803909206,
+            "median": 5.8218335,
+            "p95": 13.592219
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.877999881778058,
+          "different": 521,
+          "change": -0.00024814293032786886,
+          "ci95": [
+            -0.001217955650238466,
+            0.0007216697895827285
+          ],
+          "cpu_ms": {
+            "mean": 6.258448957755359,
+            "median": 5.8898744999999995,
+            "p95": 13.77898925
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.879496743970681,
+          "different": 626,
+          "change": 0.001248719262295082,
+          "ci95": [
+            0.00040041250574390905,
+            0.002097026018846255
+          ],
+          "cpu_ms": {
+            "mean": 21.971447177175282,
+            "median": 18.0673125,
+            "p95": 58.883458
+          }
+        }
+      }
+    },
+    "1": {
+      "positions": 1607,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.8749222153080274,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 6.224549191661481,
+            "median": 5.907125,
+            "p95": 13.252145599999993
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8751944617299315,
+          "different": 527,
+          "change": 0.0002722464219041693,
+          "ci95": [
+            -0.0007144271931803813,
+            0.0012589200369887198
+          ],
+          "cpu_ms": {
+            "mean": 6.296209296204107,
+            "median": 6.030958,
+            "p95": 13.379504299999983
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8769652788581207,
+          "different": 662,
+          "change": 0.0020430635500933414,
+          "ci95": [
+            0.0010066410316487708,
+            0.003079486068537912
+          ],
+          "cpu_ms": {
+            "mean": 21.9598260248911,
+            "median": 18.532875,
+            "p95": 54.67613739999999
+          }
+        }
+      }
+    },
+    "2": {
+      "positions": 1606,
+      "policies": {
+        "value-sprint-relative-checklist": {
+          "mean": 0.871395353362391,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 6.326931428393523,
+            "median": 6.020937,
+            "p95": 13.5881875
+          }
+        },
+        "value-sprint-relative-checklist-center": {
+          "mean": 0.8713588690846824,
+          "different": 535,
+          "change": -3.6484277708592774e-05,
+          "ci95": [
+            -0.0011800961724669579,
+            0.0011071276170497725
+          ],
+          "cpu_ms": {
+            "mean": 6.40709093897883,
+            "median": 6.0958545,
+            "p95": 13.82354175
+          }
+        },
+        "value-sprint-projected-checklist": {
+          "mean": 0.8723652270781445,
+          "different": 636,
+          "change": 0.0009698737157534246,
+          "ci95": [
+            9.535375329964972e-05,
+            0.0018443936782071995
+          ],
+          "cpu_ms": {
+            "mean": 22.192716387297633,
+            "median": 18.877667000000002,
+            "p95": 58.084593999999996
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "value-sprint-relative-checklist": {
+      "sims": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "width": 2048,
+      "first": 1,
+      "checklist": false,
+      "prior": 0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 1,
+      "replies": 0,
+      "generation": 12,
+      "plan": 0,
+      "screen": 0,
+      "features": "relative",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": true,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": false
+    },
+    "value-sprint-relative-checklist-center": {
+      "sims": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "width": 2048,
+      "first": 1,
+      "checklist": false,
+      "prior": 0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 1,
+      "replies": 0,
+      "generation": 18,
+      "plan": 0,
+      "screen": 0,
+      "features": "relative",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": true,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": false
+    },
+    "value-sprint-projected-checklist": {
+      "sims": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "width": 2048,
+      "first": 1,
+      "checklist": false,
+      "prior": 0,
+      "neural": 0.0,
+      "refine": 0,
+      "hedge": 1,
+      "replies": 0,
+      "generation": 17,
+      "plan": 0,
+      "screen": 0,
+      "features": "projected",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": true,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": false
+    }
+  },
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "value12": "b7183701028715994c43d07e21f8a3a186ca6396bca6faaa129781ed02f2b88e",
+    "value18": "d3fd5de7e7d680be0e2dd9219a1c5286fb733bd73acd3ae81f0e4ae39181afe4",
+    "value17": "48e56d8187ed137b4fcf920b6b4450f98fc2143f59268562a777bc36625e1926"
+  }
+}

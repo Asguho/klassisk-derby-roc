@@ -1,0 +1,900 @@
+{
+  "seed": 42,
+  "race": 9,
+  "phase": "manage",
+  "seat": 0,
+  "moves": [],
+  "public": {
+    "pot": 60000,
+    "seats": [
+      {
+        "seat": 0,
+        "cash": 12000,
+        "debt": 4000,
+        "shares": 1,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Caruso",
+          "Avalon",
+          "Toto share"
+        ]
+      },
+      {
+        "seat": 1,
+        "cash": 28000,
+        "debt": 0,
+        "shares": 2,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Tristan",
+          "Comet",
+          "Toto share",
+          "Toto share"
+        ]
+      },
+      {
+        "seat": 2,
+        "cash": 16000,
+        "debt": 2000,
+        "shares": 0,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Figaro",
+          "Sweet Sue",
+          "Stable"
+        ]
+      }
+    ],
+    "horses": [
+      {
+        "name": "Caruso",
+        "owner": "Player(0)",
+        "age": 2,
+        "wins": 1,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 4000
+      },
+      {
+        "name": "Tristan",
+        "owner": "Player(1)",
+        "age": 2,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Figaro",
+        "owner": "Player(2)",
+        "age": 2,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Rigoletto",
+        "owner": "Bank",
+        "age": 2,
+        "wins": 0,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Isolde",
+        "owner": "Bank",
+        "age": 2,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Orkan",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Rapid",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Vitesse",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Comet",
+        "owner": "Player(1)",
+        "age": 3,
+        "wins": 1,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 8000
+      },
+      {
+        "name": "Rusch",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 4000
+      },
+      {
+        "name": "Avalon",
+        "owner": "Player(0)",
+        "age": 4,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Whispering",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Solitude",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Sweet Sue",
+        "owner": "Player(2)",
+        "age": 4,
+        "wins": 1,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Rose Room",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Cassiopeja",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Castor",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Aldebaran",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 15000
+      },
+      {
+        "name": "Rigel",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 15000
+      },
+      {
+        "name": "Pollux",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 10000
+      }
+    ],
+    "positions": [],
+    "bets": [],
+    "entries": [],
+    "entry_fee_kr": 1000,
+    "seat_order": [
+      1,
+      2,
+      0
+    ],
+    "event": "manage",
+    "race_state": {},
+    "galop": {
+      "unknown": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        12,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "returns": []
+    },
+    "chance": {
+      "unknown": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        26,
+        28,
+        29,
+        29
+      ],
+      "returns": []
+    },
+    "race": 9,
+    "phase": "manage",
+    "actor": 0,
+    "management_categories_used": [],
+    "illness_card_held": false,
+    "live_horses": [],
+    "stretch": false,
+    "trade_accepted": false,
+    "tips": {},
+    "pending_sale": null,
+    "invoices": [],
+    "settling": false,
+    "race_steps": 0
+  },
+  "method": "minimax_regret",
+  "playoff": null,
+  "certificate": {
+    "objective": "minimize worst-case regret among single actions",
+    "scenarios": [
+      [
+        "sprint",
+        "sprint",
+        "sprint"
+      ],
+      [
+        "sprint",
+        "checklist",
+        "checklist"
+      ],
+      [
+        "sprint",
+        "gallop",
+        "gallop"
+      ]
+    ],
+    "confidence": 0.95,
+    "tolerance": 0.01,
+    "within_tolerance": true,
+    "regret_upper": 0.030092939734458923,
+    "minimax_gap_upper": 0.009917929768562317,
+    "action": 8705,
+    "budget": 24000000,
+    "spent": 7211841,
+    "unresolved": 0,
+    "contenders": 7,
+    "rounds": [
+      {
+        "samples_each": 64,
+        "actions": 138,
+        "leader": 8449,
+        "eliminated": 0,
+        "regret_upper": 0.6778098717331886,
+        "minimax_gap_upper": 0.6778098717331886
+      },
+      {
+        "samples_each": 128,
+        "actions": 138,
+        "leader": 7937,
+        "eliminated": 0,
+        "regret_upper": 0.39751531183719635,
+        "minimax_gap_upper": 0.39751531183719635
+      },
+      {
+        "samples_each": 256,
+        "actions": 138,
+        "leader": 11521,
+        "eliminated": 20,
+        "regret_upper": 0.2626335099339485,
+        "minimax_gap_upper": 0.2626335099339485
+      },
+      {
+        "samples_each": 512,
+        "actions": 118,
+        "leader": 8705,
+        "eliminated": 24,
+        "regret_upper": 0.19480109214782715,
+        "minimax_gap_upper": 0.19480109214782715
+      },
+      {
+        "samples_each": 1024,
+        "actions": 94,
+        "leader": 8449,
+        "eliminated": 38,
+        "regret_upper": 0.13363560289144516,
+        "minimax_gap_upper": 0.13363560289144516
+      },
+      {
+        "samples_each": 2048,
+        "actions": 56,
+        "leader": 8449,
+        "eliminated": 21,
+        "regret_upper": 0.09761762619018555,
+        "minimax_gap_upper": 0.09761762619018555
+      },
+      {
+        "samples_each": 4096,
+        "actions": 35,
+        "leader": 8705,
+        "eliminated": 18,
+        "regret_upper": 0.0705152377486229,
+        "minimax_gap_upper": 0.0705152377486229
+      },
+      {
+        "samples_each": 8192,
+        "actions": 17,
+        "leader": 7937,
+        "eliminated": 7,
+        "regret_upper": 0.058366358280181885,
+        "minimax_gap_upper": 0.058366358280181885
+      },
+      {
+        "samples_each": 16384,
+        "actions": 10,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.04761403053998947,
+        "minimax_gap_upper": 0.04761403053998947
+      },
+      {
+        "samples_each": 25122,
+        "actions": 10,
+        "leader": 8705,
+        "eliminated": 1,
+        "regret_upper": 0.03931479901075363,
+        "minimax_gap_upper": 0.03931479901075363
+      },
+      {
+        "samples_each": 34831,
+        "actions": 9,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03963504731655121,
+        "minimax_gap_upper": 0.03760845959186554
+      },
+      {
+        "samples_each": 44540,
+        "actions": 9,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03992363065481186,
+        "minimax_gap_upper": 0.034206822514534
+      },
+      {
+        "samples_each": 54249,
+        "actions": 9,
+        "leader": 8705,
+        "eliminated": 1,
+        "regret_upper": 0.03683203458786011,
+        "minimax_gap_upper": 0.03096608817577362
+      },
+      {
+        "samples_each": 65171,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03574986010789871,
+        "minimax_gap_upper": 0.026721961796283722
+      },
+      {
+        "samples_each": 76093,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.034010209143161774,
+        "minimax_gap_upper": 0.02280614525079727
+      },
+      {
+        "samples_each": 87015,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.034185588359832764,
+        "minimax_gap_upper": 0.020389549434185028
+      },
+      {
+        "samples_each": 97937,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.033776603639125824,
+        "minimax_gap_upper": 0.01952367275953293
+      },
+      {
+        "samples_each": 108859,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.033916182816028595,
+        "minimax_gap_upper": 0.01803378015756607
+      },
+      {
+        "samples_each": 119781,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03267786651849747,
+        "minimax_gap_upper": 0.01645013689994812
+      },
+      {
+        "samples_each": 130703,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03178059309720993,
+        "minimax_gap_upper": 0.01614740490913391
+      },
+      {
+        "samples_each": 141625,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03158380091190338,
+        "minimax_gap_upper": 0.01588662713766098
+      },
+      {
+        "samples_each": 152547,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.031802304089069366,
+        "minimax_gap_upper": 0.015561580657958984
+      },
+      {
+        "samples_each": 163469,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03175072371959686,
+        "minimax_gap_upper": 0.014968976378440857
+      },
+      {
+        "samples_each": 174391,
+        "actions": 8,
+        "leader": 8705,
+        "eliminated": 1,
+        "regret_upper": 0.03149639070034027,
+        "minimax_gap_upper": 0.014063224196434021
+      },
+      {
+        "samples_each": 186874,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03132688254117966,
+        "minimax_gap_upper": 0.01361440122127533
+      },
+      {
+        "samples_each": 199357,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.031017638742923737,
+        "minimax_gap_upper": 0.012254789471626282
+      },
+      {
+        "samples_each": 211840,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03114805370569229,
+        "minimax_gap_upper": 0.012347958981990814
+      },
+      {
+        "samples_each": 224323,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.030733980238437653,
+        "minimax_gap_upper": 0.011718802154064178
+      },
+      {
+        "samples_each": 236806,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.030595362186431885,
+        "minimax_gap_upper": 0.011408783495426178
+      },
+      {
+        "samples_each": 249289,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.03026352822780609,
+        "minimax_gap_upper": 0.010892830789089203
+      },
+      {
+        "samples_each": 261772,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.029779106378555298,
+        "minimax_gap_upper": 0.010031893849372864
+      },
+      {
+        "samples_each": 274255,
+        "actions": 7,
+        "leader": 8705,
+        "eliminated": 0,
+        "regret_upper": 0.030092939734458923,
+        "minimax_gap_upper": 0.009917929768562317
+      }
+    ],
+    "by_scenario": [
+      {
+        "policies": [
+          "sprint",
+          "sprint",
+          "sprint"
+        ],
+        "sample_leader": 11521,
+        "regret_upper": 0.012010760605335236
+      },
+      {
+        "policies": [
+          "sprint",
+          "checklist",
+          "checklist"
+        ],
+        "sample_leader": 7937,
+        "regret_upper": 0.01893506944179535
+      },
+      {
+        "policies": [
+          "sprint",
+          "gallop",
+          "gallop"
+        ],
+        "sample_leader": 11521,
+        "regret_upper": 0.030092939734458923
+      }
+    ],
+    "interpretation": "regret_upper bounds the largest loss to any scenario's best action. minimax_gap_upper bounds the excess loss over the best single action chosen before knowing the scenario. The tolerance applies to the latter."
+  },
+  "exact_search": null,
+  "estimator": "second",
+  "calibration": null,
+  "samples": 128,
+  "depth": 1,
+  "confirmation_samples": 0,
+  "confirmation_comparison": null,
+  "confirmation_policy": null,
+  "continuation": [
+    [
+      "sprint",
+      "sprint",
+      "sprint"
+    ],
+    [
+      "sprint",
+      "checklist",
+      "checklist"
+    ],
+    [
+      "sprint",
+      "gallop",
+      "gallop"
+    ]
+  ],
+  "count": 138,
+  "ranking": [
+    {
+      "action": 8705,
+      "estimated_max_regret": 0.023078278730864876,
+      "regret_lower": 0.016062773764133453,
+      "samples_per_scenario": 274255,
+      "estimates": [
+        {
+          "win": 0.2721572988641957,
+          "upper": 0.2721572988641957,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.005091976445279034,
+          "difference_upper": 0.0
+        },
+        {
+          "win": 0.31128694098557913,
+          "upper": 0.31128694098557913,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.011773714244042943,
+          "difference_upper": 0.0
+        },
+        {
+          "win": 0.2792948168675138,
+          "upper": 0.2792948168675138,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.023078278730864876,
+          "difference_upper": 0.0
+        }
+      ],
+      "screening": {
+        "action": 8705,
+        "win": 0.33627855475879187,
+        "se": 0.02254407117956002,
+        "unresolved": 0,
+        "upper": 0.33627855475879187
+      },
+      "compared_to": 8705,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Rigel for 15,000 kr"
+    },
+    {
+      "action": 7937,
+      "estimated_max_regret": 0.02714201503466973,
+      "regret_lower": 0.020183026790618896,
+      "samples_per_scenario": 274255,
+      "estimates": [
+        {
+          "win": 0.2701245191518842,
+          "upper": 0.2701245191518842,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.007124756157590562,
+          "difference_upper": 0.004847340285778046
+        },
+        {
+          "win": 0.3230606552296221,
+          "upper": 0.3230606552296221,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.0,
+          "difference_upper": 0.01893506944179535
+        },
+        {
+          "win": 0.27523108056370893,
+          "upper": 0.27523108056370893,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.02714201503466973,
+          "difference_upper": 0.0028558075428009033
+        }
+      ],
+      "screening": {
+        "action": 7937,
+        "win": 0.22560826660264865,
+        "se": 0.01854608441610422,
+        "unresolved": 0,
+        "upper": 0.22560826660264865
+      },
+      "compared_to": 8705,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Cassiopeja for 10,000 kr"
+    },
+    {
+      "action": 8449,
+      "estimated_max_regret": 0.027177262037155203,
+      "regret_lower": 0.020175009965896606,
+      "samples_per_scenario": 274255,
+      "estimates": [
+        {
+          "win": 0.26306539534374945,
+          "upper": 0.26306539534374945,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.014183879965725288,
+          "difference_upper": -0.0024362951517105103
+        },
+        {
+          "win": 0.31556945178756995,
+          "upper": 0.31556945178756995,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.007491203442052119,
+          "difference_upper": 0.011201180517673492
+        },
+        {
+          "win": 0.27519583356122346,
+          "upper": 0.27519583356122346,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.027177262037155203,
+          "difference_upper": 0.0026169121265411377
+        }
+      ],
+      "screening": {
+        "action": 8449,
+        "win": 0.30780137192778056,
+        "se": 0.021266208122230477,
+        "unresolved": 0,
+        "upper": 0.30780137192778056
+      },
+      "compared_to": 8705,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Aldebaran for 15,000 kr"
+    },
+    {
+      "action": 11521,
+      "estimated_max_regret": 0.04392809611492954,
+      "regret_lower": 0.03690964728593826,
+      "samples_per_scenario": 274255,
+      "estimates": [
+        {
+          "win": 0.27724927530947474,
+          "upper": 0.27724927530947474,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.0,
+          "difference_upper": 0.012010760605335236
+        },
+        {
+          "win": 0.27913255911469254,
+          "upper": 0.27913255911469254,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.04392809611492954,
+          "difference_upper": -0.025105588138103485
+        },
+        {
+          "win": 0.30237309559837866,
+          "upper": 0.30237309559837866,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.0,
+          "difference_upper": 0.030092939734458923
+        }
+      ],
+      "screening": {
+        "action": 11521,
+        "win": 0.32120392651995644,
+        "se": 0.01058192254691357,
+        "unresolved": 0,
+        "upper": 0.32120392651995644
+      },
+      "compared_to": 8705,
+      "eliminated": false,
+      "label": "Borrow 4,000 kr \u2192 Buy Toto share for 6,000 kr"
+    },
+    {
+      "action": 45,
+      "estimated_max_regret": 0.05048768481887295,
+      "regret_lower": 0.04349140077829361,
+      "samples_per_scenario": 274255,
+      "estimates": [
+        {
+          "win": 0.27000601629870014,
+          "upper": 0.27000601629870014,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.007243259010774605,
+          "difference_upper": 0.004740916192531586
+        },
+        {
+          "win": 0.2725729704107491,
+          "upper": 0.2725729704107491,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.05048768481887295,
+          "difference_upper": -0.03168825805187225
+        },
+        {
+          "win": 0.2956567185040686,
+          "upper": 0.2956567185040686,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.006716377094310055,
+          "difference_upper": 0.023354828357696533
+        }
+      ],
+      "screening": {
+        "action": 45,
+        "win": 0.31561589159537107,
+        "se": 0.009918906963783159,
+        "unresolved": 0,
+        "upper": 0.31561589159537107
+      },
+      "compared_to": 8705,
+      "eliminated": false,
+      "label": "Buy Toto share for 6,000 kr"
+    },
+    {
+      "action": 11523,
+      "estimated_max_regret": 0.05183679422435328,
+      "regret_lower": 0.04484626650810242,
+      "samples_per_scenario": 274255,
+      "estimates": [
+        {
+          "win": 0.26834697635412297,
+          "upper": 0.26834697635412297,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.008902298955351773,
+          "difference_upper": 0.0030747652053833008
+        },
+        {
+          "win": 0.2712238610052688,
+          "upper": 0.2712238610052688,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.05183679422435328,
+          "difference_upper": -0.0330420657992363
+        },
+        {
+          "win": 0.29438053393131697,
+          "upper": 0.29438053393131697,
+          "unresolved": 0,
+          "loss_to_sample_leader": 0.007992561667061693,
+          "difference_upper": 0.02207399159669876
+        }
+      ],
+      "screening": {
+        "action": 11523,
+        "win": 0.31436167762149125,
+        "se": 0.009904262731975876,
+        "unresolved": 0,
+        "upper": 0.31436167762149125
+      },
+      "compared_to": 8705,
+      "eliminated": false,
+      "label": "Repay to 2,000 kr debt \u2192 Buy Toto share for 6,000 kr"
+    }
+  ]
+}

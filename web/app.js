@@ -2,6 +2,7 @@
 
 const SEAT_NAMES = ['You', 'Computer 1', 'Computer 2'];
 const PHASE_NAMES = {
+  manage: 'Management plan', fall: 'Star jockey fall',
   manage1: 'Management, first action',
   manage2: 'Management, second action',
   entry: 'Entries',
@@ -100,8 +101,16 @@ function holdingName(holding) {
   return COMPANY_HOLDINGS[name] ?? name;
 }
 
-function methodNote(method, samples, count, refinedCount = 0, refinedSamples = 0) {
+function methodNote(method, samples, count, refinedCount = 0, refinedSamples = 0, exactPolicy = null) {
   const opts = count === undefined ? '' : `${nf.format(count)} option${count === 1 ? '' : 's'} · `;
+  if (method === 'exact') {
+    if (exactPolicy === 'best-vs-sprint' || exactPolicy === 'best-vs-checklist') {
+      const rival = exactPolicy === 'best-vs-sprint' ? 'Sprint' : 'Checklist';
+      return `${opts}exact final-race search. You maximize your win share at each later choice. Both rivals follow ${rival} for the rest of the race.`;
+    }
+    return `${opts}exact final-race search. Each seat maximizes its own win share and takes the first listed action on a tie.`;
+  }
+  if (method === 'native') return `${opts}${nf.format(samples)} shared race simulations per option. The neural model estimates win share after the race. The final race uses actual payouts.`;
   if (method === 'model') return `${opts}valued directly by the fitted model`;
   const replay = `each option replayed over the same ${nf.format(samples)} simulated rest-of-race streams, then valued by the model at the next race`;
   if (refinedCount > 0) {
@@ -173,7 +182,13 @@ function startNewGame() {
     render();
     return;
   }
-  send('POST', raw === '' ? '/api/new' : `/api/new?seed=${raw}`, 'Dealing a new game…', { fresh: true });
+  const params = new URLSearchParams();
+  if (raw) params.set('seed', raw);
+  if (ui.game?.bots) {
+    params.set('bot', $('opponent').value);
+    params.set('v', ui.game.version);
+  }
+  send('POST', params.size ? `/api/new?${params}` : '/api/new', 'Dealing a new game…', { fresh: true });
 }
 
 function requestNewGame() {
@@ -210,9 +225,25 @@ function renderHeader() {
   $('where').innerHTML = parts.join('');
 
   const reviews = g?.reviews ?? [];
+  const save = $('save-game');
+  if (save) {
+    save.hidden = !g?.can_save || Boolean(ui.busy);
+    if (!save.hidden) save.href = `/api/save?v=${g.version}`;
+  }
   $('undo-btn').disabled = Boolean(ui.busy) || reviews.length === 0;
   $('new-btn').disabled = Boolean(ui.busy);
   $('seed').disabled = Boolean(ui.busy);
+  const opponent = $('opponent');
+  $('opponent-label').hidden = !g?.bots;
+  if (g?.bots && !opponent.innerHTML) {
+    const options = bots => bots.map(bot => `<option value="${esc(bot)}">${esc(bot)}</option>`).join('');
+    opponent.innerHTML = g.bot_groups
+      ? Object.entries(g.bot_groups).map(([label, bots]) =>
+          `<optgroup label="${esc(label)}">${options(bots)}</optgroup>`).join('')
+      : options(g.bots);
+    opponent.value = g.bot;
+  }
+  opponent.disabled = Boolean(ui.busy);
 
   $('confirm-new').hidden = !ui.confirmNew;
   $('error').hidden = !ui.error;
@@ -245,9 +276,11 @@ function renderDecisionPanel() {
 function startScreen() {
   return `<div class="start">
     <div class="panel-head"><h2 class="title">Play Klassisk Derby against two computer stables</h2></div>
-    <p>You play the first stable over ten races. At every decision the backward-induction model estimates your chance
-    to win the game for each option, so you can see where your choices cost you. Everything you decide is reviewed afterwards.</p>
-    <p class="muted">Each answer from the server can take a couple of seconds while it computes advice for your next decision.</p>
+    <p>You play the first stable over ten races. At every decision the advisor estimates your chance
+    to win the game for each option. You can review each decision afterwards.</p>
+    ${ui.game.bot_groups ? `<p class="muted">Choose Quick play for short turns or General search for tougher opponents.
+      The trained specialists expect to face the named rival. Changing the selection takes effect in the next game.</p>`
+      : '<p class="muted">The server can take a few seconds to compute advice for your next decision.</p>'}
     <div class="start-form">
       <button type="button" class="btn primary" data-action="new" ${ui.busy ? 'disabled' : ''}>Start a game</button>
       <span class="muted">Set a seed in the header to replay a specific deal.</span>
@@ -263,6 +296,193 @@ function frontierScreen(g) {
       <button type="button" class="btn" data-action="undo" ${ui.busy || !(g.reviews ?? []).length ? 'disabled' : ''}>Undo last decision</button>
       <button type="button" class="btn primary" data-action="new" ${ui.busy ? 'disabled' : ''}>New game</button>
     </div>`;
+}
+
+function raceForecast({ runners, expected_gross_per_krone: payouts, assumption }) {
+  const rows = Object.entries(payouts).sort((a, b) => b[1] - a[1]);
+  return `<details class="explain">
+    <summary>Race forecast and expected payouts</summary>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>Colour</th><th>Runner and win chance</th><th class="r">Gross per kr</th></tr></thead>
+        <tbody>${rows.map(([colour, gross]) => {
+          const field = runners.filter(r => r.color === colour);
+          return `<tr><td>${swatch(colour)}${esc(colour)}</td>
+            <td class="wrap">${field.map(r => `${esc(r.horse)} ${pct(r.first)}`).join('<br>')}</td>
+            <td class="r">${gross.toFixed(2)} kr</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    <p>These estimates cover this race. A colour pays if any of its runners wins. The choice rankings below use the whole game's winning chances.</p>
+    <p class="muted">${esc(assumption)}</p>
+  </details>`;
+}
+
+function comparisonPanel(g) {
+  const samples = g.advice.compare_samples;
+  if (!samples) return '';
+  const rivals = esc(g.advice.audit_rival ?? 'sprint');
+  const continuation = `Sprint plays your remaining moves against two ${rivals} opponents.`;
+  if (!g.comparison) {
+    const count = Math.min(4, g.labels.length);
+    return `<p><button class="btn small" type="button" data-action="compare" ${ui.busy ? 'disabled' : ''}>
+      Check the top ${count} in full games</button> <small class="muted">${nf.format(samples)} fresh draws per choice. ${continuation}</small></p>`;
+  }
+  const rows = g.comparison.map((row, i) => {
+    const [low, high] = row.simultaneous_ci95.map(v => ppText(v * 100));
+    const interval = i === 0 ? 'Reference' : `${low} to ${high}`;
+    const score = row.unresolved ? `${pct(row.win)}–${pct(row.upper)}` : pct(row.win);
+    return `<tr><td class="wrap">${esc(g.labels[row.id])}</td><td class="r">${score}</td><td class="wrap">${interval}</td></tr>`;
+  });
+  return `<details class="explain" open>
+    <summary>Full-game comparison</summary>
+    <div class="table-wrap">
+      <table class="compact"><thead><tr><th>Choice</th><th class="r">Win share</th><th>Gap vs first</th></tr></thead>
+      <tbody>${rows.join('')}</tbody></table>
+    </div>
+    <p>Each choice used the same ${nf.format(samples)} fresh draws. ${continuation}
+       The 95% intervals cover all comparisons here. A gap that spans zero leaves the order uncertain.</p>
+    ${g.comparison.some(r => r.unresolved) ? '<p class="noise">Ranges in win share include games that reached unresolved rules.</p>' : ''}
+  </details>`;
+}
+
+function confidencePanel(g) {
+  const budget = g.advice.check_budget;
+  if (!budget) return '';
+  const result = g.certificate;
+  if (!result) {
+    return `<p><button class="btn small" type="button" data-action="check-all" ${ui.busy ? 'disabled' : ''}>
+      Check all ${nf.format(g.labels.length)} choices</button>
+      <small class="muted">Use up to ${nf.format(budget)} full games to bound the gap to the best choice.</small></p>`;
+  }
+  // Round the reported upper bound outwards.
+  const gap = (Math.ceil(result.regret_upper * 10000) / 100).toFixed(2);
+  const conclusion = result.regret_upper === 0
+    ? 'No other choice has a higher expected win share at 95% confidence.'
+    : `At 95% confidence, another choice could improve expected win share by at most ${gap} percentage points.`;
+  return `<details class="explain" open>
+    <summary>Full-menu result · ${nf.format(result.spent)} games</summary>
+    <p><b>${esc(g.labels[result.id])}</b></p>
+    <p>${conclusion} ${result.within_tolerance ? '' : 'The budget ran out before the gap reached one point.'}</p>
+    <p>Sprint plays your remaining moves against two ${esc(g.advice.audit_rival)} opponents.
+      The list below keeps the original quick estimates.</p>
+    ${result.unresolved ? `<p class="noise">The bound allows for ${nf.format(result.unresolved)} unresolved games.</p>` : ''}
+    <button class="btn small" type="button" data-take="${result.id}" ${ui.busy ? 'disabled' : ''}>Play this choice</button>
+  </details>`;
+}
+
+function scenarioPanel(g) {
+  const budget = g.advice.scenario_budget;
+  if (!budget) return '';
+  const result = g.robust;
+  if (!result) {
+    return `<details class="explain">
+      <summary>Would different opponents change the choice?</summary>
+      <p>Find one move that holds up across several matchups. Sprint plays your remaining turns.
+        Both opponents use the same style in each test (${g.advice.styles.map(esc).join(', ')}).</p>
+      <button class="btn small" type="button" data-action="scenarios" ${ui.busy ? 'disabled' : ''}>
+        Compare opponent styles</button>
+      <small class="muted">Up to ${nf.format(budget)} full games</small>
+    </details>`;
+  }
+  const rows = result.by_scenario.map((scenario, i) => {
+    const r = result.estimates[i];
+    const score = r.unresolved ? `${pct(r.win)}–${pct(r.upper)}` : pct(r.win);
+    return `<tr><td>${esc(scenario.policies[1])}</td><td class="r">${score}</td>
+      <td class="wrap">${esc(g.labels[scenario.id])}</td></tr>`;
+  });
+  const points = bound => (Math.ceil(bound * 10000) / 100).toFixed(2);
+  return `<details class="explain" open>
+    <summary>Opponent styles · ${nf.format(result.spent)} games</summary>
+    <p>Suggested compromise <b>${esc(g.labels[result.id])}</b></p>
+    <div class="table-wrap">
+      <table class="compact"><thead><tr><th>Opponents</th><th class="r">Compromise win share</th>
+      <th>Leader in this sample</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+    </div>
+    <p>The estimate uses Sprint for your later turns. Choose one move before knowing the matchup.
+      The aim is to keep the largest drop from any matchup’s best move as small as possible.</p>
+    <p>At 95% confidence the largest drop is at most ${points(result.regret_upper)} percentage points.
+      A different compromise could reduce it by at most ${points(result.minimax_gap_upper)} points.</p>
+    ${!result.within_tolerance ? '<p class="noise">The test ran out of games before it could narrow the choice to one point.</p>' : ''}
+    ${result.unresolved ? `<p class="noise">Bounds include ${nf.format(result.unresolved)} games with unresolved rules.</p>` : ''}
+    <button class="btn small" type="button" data-take="${result.id}" ${ui.busy ? 'disabled' : ''}>Play this choice</button>
+  </details>`;
+}
+
+function planPanel(g) {
+  const pilot = g.advice.plan_draws;
+  if (!pilot) return '';
+  if (!g.plans) {
+    const goal = {
+      manage: 'entries, jockey, bets and insurance',
+      entry: 'jockey, bets and insurance',
+      jockey: 'bets and insurance',
+      bet: 'insurance after each bet',
+    }[g.phase];
+    return `<p><button class="btn small" type="button" data-action="plan" ${ui.busy ? 'disabled' : ''}>
+      Plan ahead</button> <small class="muted">Try all legal combinations of ${goal}.</small></p>`;
+  }
+  const { count, samples, shortlist, check_samples: checkSamples, confirmation, all_lines_bound: bound } = g.plans;
+  const options = shortlist.map((choice, i) => {
+    const own = choice.line.filter(m => m.policy === 'planned');
+    const rivals = choice.line.filter(m => m.policy !== 'planned');
+    const sequence = own.length ? own.map(m => esc(m.label)).join(' → ') : 'No later pre-race choice';
+    const responses = rivals.map(m => `${seatName(m.seat)} · ${esc(m.label)}`).join('<br>');
+    const audit = confirmation?.[i];
+    let comparison = '';
+    if (audit) {
+      const [low, high] = audit.simultaneous_ci95;
+      const verdict = !i ? 'Reference plan' : low > 0 ? 'Ahead of plan 1' : high < 0 ? 'Behind plan 1' : 'Gap uncertain';
+      const gap = i ? ` · ${ppText(low * 100)} to ${ppText(high * 100)}` : '';
+      comparison = `<p><b>${verdict}</b> · ${pct(audit.win)}${audit.unresolved ? `–${pct(audit.upper)}` : ''} through settlement${gap}</p>`;
+    }
+    return `<section class="plan-row">
+      <div><b>${i + 1}. ${esc(g.labels[choice.id])}</b> · <span class="num">${pct(choice.win)}</span></div>
+      <p>${sequence}</p>
+      ${responses ? `<details><summary>Expected replies</summary><p>${responses}</p></details>` : ''}
+      <small class="muted">Sampling error ±${ppText(choice.se * 100)}${choice.unresolved ? ` · ${choice.unresolved} unresolved` : ''}</small>
+      ${comparison}
+      <button class="btn small" type="button" data-take="${choice.id}" ${ui.busy ? 'disabled' : ''}>Play first move</button>
+    </section>`;
+  });
+  const extra = options.slice(3);
+  const showExtra = confirmation?.slice(3).some(r => r.simultaneous_ci95[0] > 0);
+  return `<details class="explain" open>
+    <summary>Pre-race plans · ${nf.format(count)} combinations</summary>
+    <p>Each choice uses ${nf.format(pilot)} pilot draws to plan your later moves against two ${esc(g.advice.rollout_rival)} players.
+      The scores use ${nf.format(samples)} fresh simulations per selected plan. Only the first move is played.
+      Reconsider if a rival responds differently.</p>
+    ${bound ? `<p><b>All ${nf.format(bound.lines)} combinations checked.</b> At 95% confidence,
+      the most plan 1 could lose to a better pre-race plan is ${ppText(Math.ceil(bound.regret_upper * 1000) / 10)}
+      with these opponents and Sprint playing your remaining turns.</p>` : ''}
+    ${options.slice(0, 3).join('')}
+    ${extra.length ? `<details ${showExtra ? 'open' : ''}>
+      <summary>${extra.length} more ${extra.length === 1 ? 'plan' : 'plans'}</summary>
+      ${extra.join('')}
+    </details>` : ''}
+    ${confirmation
+      ? `<p>The settlement check used ${nf.format(checkSamples)} fresh games per plan and kept each line fixed through your last planned decision.
+        The 95% intervals compare every other plan with plan 1. Sprint plays your later turns.</p>`
+      : `<button class="btn small" type="button" data-action="check-plans" ${ui.busy ? 'disabled' : ''}>
+        Check these plans in ${nf.format(checkSamples)} full games each</button>`}
+    <p>The main list below keeps the original estimates with Sprint choosing your later moves.</p>
+  </details>`;
+}
+
+function endgameProof(g) {
+  const { proof, exact_policy: policy } = g.advice;
+  if (!proof) return '';
+  const assumption = policy === 'maxn'
+    ? 'Each player maximizes their own win share and breaks ties in legal order.'
+    : `You optimize your later choices against two ${policy === 'best-vs-sprint' ? 'Sprint' : 'Checklist'} players.`;
+  return `<details class="explain" open>
+    <summary>Proven endgame choice</summary>
+    <p><b>${esc(g.labels[proof.id])}</b> is optimal under this assumption. ${assumption}</p>
+    <p>After ${nf.format(proof.nodes)} nodes the lower bound is ${pct(proof.lower)}.
+      The highest upper bound for any alternative is ${pct(proof.other_upper)}.
+      The full tree is unfinished. The table below estimates a separate policy.</p>
+    <button class="btn small" type="button" data-take="${proof.id}" ${ui.busy ? 'disabled' : ''}>Play this choice</button>
+  </details>`;
 }
 
 function decisionScreen(g) {
@@ -282,15 +502,28 @@ function decisionScreen(g) {
       <span class="sub">Race ${g.race} of 10</span>
     </div>
     ${facts ? `<p class="event">${facts}</p>` : ''}
-    <p class="method-note">${methodNote(g.advice.method, g.advice.samples, count, g.advice.refined?.length ?? 0, refinedSamplesFor(g.race))}</p>
+    ${endgameProof(g)}
+    <p class="method-note">${methodNote(g.advice.method, g.advice.samples, count, g.advice.refined?.length ?? 0, refinedSamplesFor(g.race), g.advice.exact_policy)}</p>
+    ${g.bot ? `<p class="muted">Playing against two <b>${esc(g.bot)}</b> opponents.
+      ${g.advice.method === 'exact' ? 'Hover over a choice for its exact fraction.' : `
+        The ranking simulates Sprint against two ${esc(g.advice.rollout_rival ?? 'sprint')} players.
+        ${g.advice.estimator ? `It uses the ${g.advice.calibrated ? 'calibrated ' : ''}${esc(g.advice.estimator)} model at the next market.` : ''}
+        Hover over a choice for its sampling error.`}
+    </p>` : ''}
+    ${g.advice.unresolved ? `<p class="noise">${nf.format(g.advice.unresolved)} option simulations reached an unresolved rule. Each counts as zero in the estimate.</p>` : ''}
+    ${g.race_forecast ? raceForecast(g.race_forecast) : ''}
+    ${planPanel(g)}
+    ${comparisonPanel(g)}
+    ${confidencePanel(g)}
+    ${scenarioPanel(g)}
     ${filter}
     <ol class="options" id="optlist"></ol>
     <div class="list-foot" id="optfoot"></div>
     <details class="explain">
       <summary>What do these numbers mean?</summary>
       <p><b>Win chance</b> is the model's estimate of your chance to win the whole game if you take that option and everyone plays on as the model expects. Higher is better.</p>
-      <p><b>Δ</b> is how many percentage points (pp) the option is behind the best one. That gap is what the decision costs you; your review adds it up.</p>
-      <p><b>Best</b> marks the model's top option; <b>Checklist</b> marks what the simple rule-of-thumb checklist would pick.</p>
+      <p><b>Δ</b> is the estimated gap from the highest prediction in percentage points (pp). Small gaps may come from sampling noise. Adding gaps across turns does not give a game's lost win probability.</p>
+      <p><b>Best</b> marks the model's top option. <b>Checklist</b> marks the simple rule-of-thumb choice.</p>
       <p>“Valued by the model” means the fitted model scores the position directly. “Replayed over N streams” means the rest of the race was simulated N times for every option (the same random streams for each) and the model scored the position at the next race. With few streams, differences of a point or two can be luck.</p>
       <p>The bar shows how far behind the best an option is: the best fills it, and it empties towards the option furthest behind among those shown (the scale always covers at least ${MIN_BAR_SPAN_PP} pp, so near-ties stay visibly long). Bar colour: green within 0.5 pp of the best, amber within 2 pp, red more than 2 pp behind.</p>
     </details>`;
@@ -342,10 +575,14 @@ function optionRow(o, g, bestValue, span) {
   const barWidth = 4 + 96 * Math.min(1, Math.max(0, 1 - delta / span));
   const cls = lossClass(delta);
   const isBest = o.id === g.advice.best;
+  const se = g.advice.errors?.[o.id];
+  const missing = g.advice.missing?.[o.id] ?? 0;
+  const fraction = g.advice.fractions?.[o.id];
+  const hint = fraction ? `Exact win share ${fraction}` : se == null ? 'Take this option' : `Sampling standard error ${ppText(100 * se)}. Excludes model error.${missing ? ' Unresolved draws ' + missing + '.' : ''}`;
   const badges = (isBest ? '<span class="badge best">BEST</span>' : '')
     + (o.id === g.advice.checklist ? '<span class="badge cl">CHECKLIST</span>' : '');
   return `<li><button type="button" class="opt${isBest ? ' is-best' : ''}" data-take="${o.id}" ${ui.busy ? 'disabled' : ''}
-      title="Take this option">
+      title="${esc(hint)}">
     <span class="opt-rank num">${o.rank}</span>
     <span class="opt-label">${esc(o.label)}${badges}</span>
     <span class="opt-bar ${cls}" aria-hidden="true"><span style="width:${barWidth.toFixed(1)}%"></span></span>
@@ -381,9 +618,9 @@ function overScreen(g) {
     ? `<ol class="mistakes">${worst.map(({ r, i, loss }) => `<li><button type="button" class="mistake" data-review="${i}">
         <span class="loss ${lossClass(loss)}" style="width:4.4em">−${loss.toFixed(1)}</span>
         <span><span class="rv-where">Race ${r.race} · ${esc(phaseName(r.phase))}</span><br>
-        You chose <b>${esc(r.chosen.label)}</b> (${pct(r.chosen.value)}); best was <b>${esc(r.best.label)}</b> (${pct(r.best.value)}).</span>
+        You chose <b>${esc(r.chosen.label)}</b> (${pct(r.chosen.value)}). The advisor preferred <b>${esc(r.best.label)}</b> (${pct(r.best.value)}).</span>
       </button></li>`).join('')}</ol>`
-    : '<p class="empty">No decision cost more than 0.5 pp. A clean game by the model\'s measure.</p>';
+    : '<p class="empty">No estimated gap exceeded 0.5 percentage points.</p>';
 
   return `<div class="panel-head"><h2 class="title">Game over</h2><span class="sub">after race ${g.race}</span></div>
     <p class="verdict ${cls}">${esc(verdict)}</p>
@@ -392,7 +629,7 @@ function overScreen(g) {
       <tbody>${rows}</tbody>
     </table></div>
     <p class="muted">Final Toto pot: ${kr(g.toto ?? 0)}</p>
-    <h3>Your biggest mistakes</h3>
+    <h3>Largest estimated gaps</h3>
     ${reviewStats(reviews)}
     ${mistakes}
     <div class="actions">
@@ -411,8 +648,8 @@ function reviewStats(reviews) {
   const bad = losses.filter((l) => l > 2).length;
   return `<div class="stats">
     <div class="stat"><b>${reviews.length}</b><span>decisions</span></div>
-    <div class="stat"><b>${total.toFixed(1)} pp</b><span>total loss</span></div>
-    <div class="stat"><b>${(total / reviews.length).toFixed(2)} pp</b><span>average loss</span></div>
+    <div class="stat"><b>${Math.max(...losses).toFixed(1)} pp</b><span>largest estimated gap</span></div>
+    <div class="stat"><b>${(total / reviews.length).toFixed(2)} pp</b><span>average estimated gap</span></div>
     <div class="stat"><b>${Math.round((matched / reviews.length) * 100)}%</b><span>matched best</span></div>
     <div class="stat"><b>${bad}</b><span>over 2 pp</span></div>
   </div>`;
@@ -433,16 +670,30 @@ function renderReview() {
     ? '<p class="empty">Your decisions will be scored here as you play.</p>'
     : items.length
       ? `<ol class="reviews">${items.map(reviewItem).join('')}</ol>`
-      : '<p class="empty">No mistakes over 0.5 pp so far.</p>';
+      : '<p class="empty">No estimated gaps over 0.5 pp so far.</p>';
 
-  el.innerHTML = `<div class="panel-head"><h2>Your decisions</h2><span class="sub">loss = best − chosen win chance</span></div>
+  el.innerHTML = `<div class="panel-head"><h2>Your decisions</h2><span class="sub">estimated gap = best − chosen win share</span></div>
     ${reviewStats(reviews)}
     ${reviews.length ? `<div class="review-controls" role="group" aria-label="Sort and filter">
       <button type="button" class="btn small toggle" data-sort="time" aria-pressed="${sort === 'time'}">Newest first</button>
-      <button type="button" class="btn small toggle" data-sort="loss" aria-pressed="${sort === 'loss'}">Biggest loss</button>
-      <label><input type="checkbox" id="mistakes-only" ${ui.mistakesOnly ? 'checked' : ''}> Mistakes only</label>
+      <button type="button" class="btn small toggle" data-sort="loss" aria-pressed="${sort === 'loss'}">Largest gap</button>
+      <label><input type="checkbox" id="mistakes-only" ${ui.mistakesOnly ? 'checked' : ''}> Gaps over 0.5 pp</label>
     </div>` : ''}
     ${body}`;
+}
+
+function auditNote(r) {
+  const a = r.audit;
+  if (!a || r.best.id === r.chosen.id) return '';
+  if (a.missing) return '<p class="noise">Some audit games reached an unresolved rule. No reliable paired comparison is available.</p>';
+  const gap = a.difference * 100;
+  const radius = 1.96 * a.paired_se * 100;
+  const [low, high] = a.simultaneous_ci95?.map((v) => 100 * v) ?? [gap - radius, gap + radius];
+  const interpretation = low <= 0 && high >= 0
+    ? 'The follow-up could not separate the two choices.'
+    : gap > 0 ? 'The follow-up favored your choice.' : 'The follow-up favored the recommendation.';
+  const counts = a.better === undefined ? '' : ` Your choice scored higher in ${nf.format(a.better)} pairs, lower in ${nf.format(a.worse)} and the same in ${nf.format(a.equal)}.`;
+  return `<p class="muted"><b>${interpretation}</b> On ${nf.format(a.samples)} fresh simulations to the end of the game with Sprint against two ${esc(a.rival ?? 'sprint')} opponents, your choice scored ${pct(a.win)} and the recommendation scored ${pct(a.baseline)}.${counts} Your estimated difference was ${gap > 0 ? '+' : ''}${ppText(gap)} (95% sampling interval ${ppText(low)} to ${ppText(high)}).</p>`;
 }
 
 function reviewItem({ r, i, loss }) {
@@ -460,8 +711,10 @@ function reviewItem({ r, i, loss }) {
     </summary>
     <div class="rv-body">
       <dl class="rv-picks">${pick('YOU', r.chosen)}${pick('BEST', r.best)}${pick('CHECKLIST', r.checklist)}</dl>
+      ${auditNote(r)}
+      ${ui.game?.can_save ? `<a class="btn small" href="/api/save?v=${ui.game.version}&amp;decision=${i}" download="derby-race-${r.race}-decision-${i+1}.game">Save position before this move</a>` : ''}
       ${top ? `<h4 class="muted" style="margin-top:8px;font-size:.8rem">Top options</h4><ol>${top}</ol>` : ''}
-      <p class="muted" style="margin:6px 0 0">${r.refined_samples ? `${nf.format(r.count)} options · your choice, the best and the checklist pick compared on the same ${nf.format(r.refined_samples)} fresh simulated races` : methodNote(r.method, r.samples, r.count)}</p>
+      <p class="muted" style="margin:6px 0 0">${r.refined_samples ? `${nf.format(r.count)} options · your choice, the best and the checklist pick compared on the same ${nf.format(r.refined_samples)} fresh simulated races` : methodNote(r.method, r.samples, r.count, 0, 0, r.exact_policy)}</p>
     </div>
   </details></li>`;
 }
@@ -528,7 +781,7 @@ function renderResults() {
   const horses = horseIndex(displayState(g));
   const rows = results.map((r) => {
     const horse = horses.get(r.winner);
-    const mine = horse && ownerName(horse.owner) === 'You';
+    const mine = r.winner_seat != null ? r.winner_seat === 0 : horse && ownerName(horse.owner) === 'You';
     return `<tr class="${mine ? 'mine' : ''}">
       <td class="num">${r.race}</td>
       <td class="wrap">${r.status === 'played' ? `${horse ? swatch(horse.color) : ''}${esc(r.winner ?? '—')}` : `<span class="muted">${esc(r.status)}</span>`}</td>
@@ -539,7 +792,7 @@ function renderResults() {
   }).join('');
   el.innerHTML = `<div class="panel-head"><h2>Race results</h2></div>
     ${results.length ? `<div class="table-wrap"><table class="compact">
-      <thead><tr><th title="Race">#</th><th>Winner</th><th class="r" title="Rounds">Rd</th><th class="r">Odds</th><th class="r" title="Toto payout (kr)">Toto</th></tr></thead>
+      <thead><tr><th title="Race">#</th><th>Winner</th><th class="r" title="Rounds">Rd</th><th class="r">Odds</th><th class="r" title="Toto balance (kr)">Toto</th></tr></thead>
       <tbody>${rows}</tbody></table></div>` : '<p class="empty">No races run yet.</p>'}`;
 }
 
@@ -580,6 +833,9 @@ function renderRace() {
     : '<p class="empty">No bets placed yet.</p>';
 
   const positions = s.positions ?? [];
+  const decks = s.galop && s.chance ? `<details class="explain"><summary>Remaining cards</summary>
+    ${[['Galop', s.galop], ['Chance', s.chance]].map(([name, d]) => `<p><b>${name}</b> · ${d.unknown.length} unseen<br>
+      ${d.unknown.join(' · ') || 'None'}<br>Known returns in order · ${d.returns.join(' · ') || 'None'}</p>`).join('')}</details>` : '';
   const posTable = positions.length
     ? `<div class="table-wrap"><table>
         <thead><tr><th>Horse</th><th>Owner</th><th class="r">Field</th><th class="r">Last move</th><th>Status</th><th>Notes</th></tr></thead>
@@ -596,7 +852,7 @@ function renderRace() {
     <div class="race-facts">${facts}</div>
     <h3>Entries</h3>${entries}
     <h3>Bets</h3>${bets}
-    ${posTable ? `<h3>On the track</h3>${posTable}` : ''}`;
+    ${posTable ? `<h3>On the track</h3>${posTable}` : ''}${decks}`;
 }
 
 function renderHorses() {
@@ -680,6 +936,21 @@ document.addEventListener('click', (e) => {
   if (action && !action.disabled) {
     if (action.dataset.action === 'new') requestNewGame();
     else if (action.dataset.action === 'undo') undo();
+    else if (action.dataset.action === 'plan') {
+      send('POST', `/api/plan?v=${ui.game.version}`, 'Comparing plans through insurance…');
+    }
+    else if (action.dataset.action === 'check-plans') {
+      send('POST', `/api/check-plans?v=${ui.game.version}`, 'Playing each plan through final settlement…');
+    }
+    else if (action.dataset.action === 'compare') {
+      send('POST', `/api/compare?v=${ui.game.version}`, 'Testing the leading choices through the finish…');
+    }
+    else if (action.dataset.action === 'check-all') {
+      send('POST', `/api/check-all?v=${ui.game.version}`, 'Checking all choices in full games…');
+    }
+    else if (action.dataset.action === 'scenarios') {
+      send('POST', `/api/scenarios?v=${ui.game.version}`, 'Comparing opponent styles in full games…');
+    }
     else if (action.dataset.action === 'show-all') {
       ui.showAll = !ui.showAll;
       action.setAttribute('aria-pressed', String(ui.showAll));

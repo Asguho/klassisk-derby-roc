@@ -1,4 +1,54 @@
-# Klassisk Derby in Roc
+# Klassisk Derby
+
+## Play, train and evaluate with Zig and Python
+
+The Zig engine runs the three-player, ten-race game in memory. The Python package includes trained players, a move advisor, a browser game, a tournament runner and the NumPy training code. The default installation works without Roc or the original backward-induction (BI) model.
+
+On an Apple M4 Pro, the engine kept [ten million games live](benchmarks/native/stress-ten-million.json) in a single batch using 320 bytes per position. A [paired decision test](benchmarks/native/ten-million-pairs.json) held twenty million continuations of a saved final race and checked every outcome against direct play. Ten workers ran [530,138 checklist games/s](benchmarks/native/speed-checklist.json) or [48,338 Sprint games/s](benchmarks/native/speed-sprint.json) in separate one-million-game runs. Search players spend more time on each move.
+
+Against **two original pass-4 BI players**, [Ultra scored 59.98%](benchmarks/native/ultra-bi-bi.json) over 15,000 games. Its two rivals each scored about 20%. Three equal players average 33.33%. Ultra gained 1.82 percentage points over Grand-v2 on the same deals. [Counter-v2 scored 56.52%](benchmarks/native/counter-v2-bi-bi.json) in its own 6,000-game test and can play without the original model. Against **two simpler checklist players**, [Sweep won 5,771 of 6,000 games (96.18%)](benchmarks/native/sweep-checklist-checklist.json). Ties split the point.
+
+Run these commands from the repository root on macOS or Linux. The launcher compiles Zig on first use.
+
+```sh
+uv venv
+uv pip install -r native/requirements.txt
+./derby serve
+```
+
+Open the printed local address to play seat 0. The distributed browser defaults to Champion-v2. Choose the next opponents in the header. At a sampled decision, use the full-game comparison to check the four leading moves on 2,048 fresh draws each. **Check all choices** tests the whole menu and reports a 95% upper bound on the possible loss under the displayed policies. A large bound means the simulations could not separate the options. Save the game or download a position from the review panel, then resume with `./derby serve --resume saved.game`. For a terminal-only tour, try these commands.
+
+```sh
+./derby play --seed 42 --seats champion sprint sprint
+./derby advise --seed 42 --forecast --top 3
+./derby advise --position data/bi-advice.txt --samples 512 --top 4 --confirm 4096
+./derby advise --position data/bi-advice.txt --certify 2500000 --tolerance 0.01 --top 6
+./derby advise --position data/decision-live-exact.game --exact 10000
+./derby benchmark --seats search sprint sprint --games 3000
+./derby ml calibrate --seats stride stride stride --games 6000
+./derby ml attribute --seats pace sprint sprint --baseline sprint --games 600
+./derby benchmark --speed checklist --games 1000000 --workers 10
+./derby ml test
+```
+
+Run `./derby bots` to see the installed players, or `./derby bots --all` to see which files other players need. For fast play try `rally-v4` or `express-v2`. Both learn how to bet and which stablemate should move first. Express-v2 also learns management and registration. For quick search try `focus-v3`. It [gained 2.55 percentage points](benchmarks/native/focus-v3-focus-v2-focus-v2.json) against two Focus-v2 players on 36,000 matched deals. Use `champion-v2` for deeper general play or `sweep` against two Checklist players. To run BI or search its actual responses with `grand-v2` or `ultra`, supply the original [pass-4 bundle](research/BACKWARD_INDUCTION.md). It is excluded from Git.
+
+To train a new set of bots, run `./derby ml train .build/trained`. Add `--self-play` for symmetric race models and Rally-v4, `--checklist` for Checklist training or `--reference` for BI. Use `--all` for the whole distribution and `--resume` to skip completed stages of an unchanged run. To test successive generations on independent paired deals, run `./derby ml league --out .build/league --rounds 3`. For successive generations of the fast policy, use `./derby ml league --bot rally-v4 --rounds 3 --matches 120000 --out .build/sprint-league`. Training and promotion use separate output directories and preserve the distributed players.
+
+To compare challengers, use the same deals and seat rotations for both players. This example tests one new player against two copies of its predecessor, then switches the new player back to its predecessor for the control games. Rerunning the command reuses completed batches.
+
+```sh
+./derby benchmark --seats rally-v4 rally-v3 rally-v3 --compare rally-v3 \
+  --games 60000 --first 19000000000 --batch 1500 --checkpoint .build/blocks
+```
+
+For larger runs, [split a tournament across workers and merge the results](research/NATIVE.md#resuming-or-splitting-a-long-tournament). For fast, low-memory streaming, omit `--checkpoint`. Each saved batch uses disk space proportional to its game count.
+
+The last advisor example replays a saved final race. Moving Tristan first gives the acting player an exact win share of 14111/14560. Moving Caruso first gives 4291/18720. In larger positions the advisor estimates the win share of every legal alternative, then optionally tests the finalists on fresh full games. With `--certify`, it compares the entire menu and reports a 95% upper bound on the win share the suggested move could cost under the chosen continuation.
+
+[Engine, training and experiments](research/NATIVE.md) · [Measured tournaments and checks](benchmarks/native/) · [Rebuild the original BI opponent](research/BACKWARD_INDUCTION.md)
+
+## Original Roc game and exact solvers
 
 This project implements three-player racing, ownership, debt, betting and settlement across the ten-race programme and searches for strategies that maximize the probability of finishing richest. It can play a complete ten-race trajectory under named rules profiles, solve specific endgames exactly, and return bounds when the search encounters an unresolved rule, decision or computation. **The equilibrium from the 2023 Danish opening deal remains open.**
 

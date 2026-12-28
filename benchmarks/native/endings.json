@@ -1,0 +1,1425 @@
+{
+  "seats": [
+    "express-v2",
+    "bi",
+    "bi"
+  ],
+  "first": 15510000000,
+  "games": 30000,
+  "round": 9,
+  "nodes_per_position": 300000,
+  "continuation": "best-vs-checklist",
+  "policies": [
+    "checklist",
+    "sprint",
+    "focus-v2",
+    "dash",
+    "ultra",
+    "apex"
+  ],
+  "settings": {
+    "express-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "focus-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        24,
+        16
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 0.32,
+      "neural": 0.65,
+      "refine": 32,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 4,
+      "plan": 0,
+      "screen": 0,
+      "features": "self",
+      "balanced": false,
+      "finalists": 3,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 3,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "dash": {
+      "sims": [
+        24,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        64,
+        32
+      ],
+      "width": 20,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.3,
+      "neural": 0.65,
+      "refine": 160,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 6,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "ultra": {
+      "sims": [
+        256,
+        512,
+        128,
+        768,
+        128,
+        96,
+        192,
+        320,
+        96
+      ],
+      "width": 72,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.06,
+      "neural": 0.4,
+      "refine": 1024,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 16,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "apex": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    }
+  },
+  "models": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd",
+    "planner": "8eb3bc80ef933844b741be5f4f0e8379a3a4541447e07364d9afbc8d1cc005f9",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "value4": "a9ce56e4cb9aa13714180af1025444cd8256b8868f9c9faea0f3272c31822eda",
+    "value5": "87d9b148a1912d8598700fcc6d4ea89cecdb39eafbe47a91f67e39f600822336",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value3": "6f3a03aff1f73ba230bd96c6d54cf61e3639f0ce03e97de3a90d21e81d67ef8c",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  },
+  "sha256": "1ba258d8fc637157d065021e463c0424fa5104b51bf7b03f7584c777ad30efe7",
+  "overall": {
+    "positions": 10806,
+    "nodes": 1630117316,
+    "complete": 6207,
+    "proved": 6352,
+    "at_least_one_inferior": 558,
+    "policies": {
+      "checklist": {
+        "proved_optimal": 6046,
+        "proved_inferior": 286,
+        "mean_regret_range": [
+          0.002427324516015727,
+          0.30716434260014086
+        ],
+        "mean_regret_solved_only": 0.004203938387172443
+      },
+      "sprint": {
+        "proved_optimal": 5945,
+        "proved_inferior": 355,
+        "mean_regret_range": [
+          0.003409762312280958,
+          0.32656116411916564
+        ],
+        "mean_regret_solved_only": 0.005859771568924804
+      },
+      "focus-v2": {
+        "proved_optimal": 6191,
+        "proved_inferior": 101,
+        "mean_regret_range": [
+          0.00020362075340522973,
+          0.338891050157761
+        ],
+        "mean_regret_solved_only": 0.0002690438048365727
+      },
+      "dash": {
+        "proved_optimal": 6197,
+        "proved_inferior": 96,
+        "mean_regret_range": [
+          7.644402403874322e-05,
+          0.3379280763556439
+        ],
+        "mean_regret_solved_only": 0.0001138086913956559
+      },
+      "ultra": {
+        "proved_optimal": 6159,
+        "proved_inferior": 139,
+        "mean_regret_range": [
+          7.712255974849258e-05,
+          0.32811511195123666
+        ],
+        "mean_regret_solved_only": 0.00013413179851257058
+      },
+      "apex": {
+        "proved_optimal": 6177,
+        "proved_inferior": 120,
+        "mean_regret_range": [
+          6.327970894306006e-05,
+          0.3279325173081267
+        ],
+        "mean_regret_solved_only": 0.00011003225834767548
+      }
+    }
+  },
+  "by_phase": {
+    "order": {
+      "positions": 10473,
+      "nodes": 1597469428,
+      "complete": 5951,
+      "proved": 6090,
+      "at_least_one_inferior": 457,
+      "policies": {
+        "checklist": {
+          "proved_optimal": 5842,
+          "proved_inferior": 228,
+          "mean_regret_range": [
+            0.0019651912051685616,
+            0.31132583810990255
+          ],
+          "mean_regret_solved_only": 0.003435672490722536
+        },
+        "sprint": {
+          "proved_optimal": 5701,
+          "proved_inferior": 338,
+          "mean_regret_range": [
+            0.003364887509231177,
+            0.3305102270137402
+          ],
+          "mean_regret_solved_only": 0.00584365869047946
+        },
+        "focus-v2": {
+          "proved_optimal": 5946,
+          "proved_inferior": 87,
+          "mean_regret_range": [
+            0.00011509815066028111,
+            0.3432991414518911
+          ],
+          "mean_regret_solved_only": 0.00011344227929322153
+        },
+        "dash": {
+          "proved_optimal": 5947,
+          "proved_inferior": 87,
+          "mean_regret_range": [
+            7.708624940095686e-05,
+            0.3423518524002972
+          ],
+          "mean_regret_solved_only": 0.00011556440104042008
+        },
+        "ultra": {
+          "proved_optimal": 5907,
+          "proved_inferior": 132,
+          "mean_regret_range": [
+            7.932746974834219e-05,
+            0.3322977016394492
+          ],
+          "mean_regret_solved_only": 0.00013947392375816578
+        },
+        "apex": {
+          "proved_optimal": 5924,
+          "proved_inferior": 114,
+          "mean_regret_range": [
+            6.516513001566181e-05,
+            0.33227572153347373
+          ],
+          "mean_regret_solved_only": 0.00011455001449579618
+        }
+      }
+    },
+    "fall": {
+      "positions": 3,
+      "nodes": 32743,
+      "complete": 3,
+      "proved": 3,
+      "at_least_one_inferior": 2,
+      "policies": {
+        "checklist": {
+          "proved_optimal": 3,
+          "proved_inferior": 0,
+          "mean_regret_range": [
+            0.0,
+            0.0
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "sprint": {
+          "proved_optimal": 3,
+          "proved_inferior": 0,
+          "mean_regret_range": [
+            0.0,
+            0.0
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "focus-v2": {
+          "proved_optimal": 3,
+          "proved_inferior": 0,
+          "mean_regret_range": [
+            0.0,
+            0.0
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "dash": {
+          "proved_optimal": 3,
+          "proved_inferior": 0,
+          "mean_regret_range": [
+            0.0,
+            0.0
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "ultra": {
+          "proved_optimal": 3,
+          "proved_inferior": 0,
+          "mean_regret_range": [
+            0.0,
+            0.0
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "apex": {
+          "proved_optimal": 3,
+          "proved_inferior": 0,
+          "mean_regret_range": [
+            0.0,
+            0.0
+          ],
+          "mean_regret_solved_only": 0.0
+        }
+      }
+    },
+    "card": {
+      "positions": 309,
+      "nodes": 29790163,
+      "complete": 239,
+      "proved": 245,
+      "at_least_one_inferior": 93,
+      "policies": {
+        "checklist": {
+          "proved_optimal": 189,
+          "proved_inferior": 56,
+          "mean_regret_range": [
+            0.016228584449019312,
+            0.17379882409797182
+          ],
+          "mean_regret_solved_only": 0.02098146419791178
+        },
+        "sprint": {
+          "proved_optimal": 230,
+          "proved_inferior": 12,
+          "mean_regret_range": [
+            0.003108623249632695,
+            0.19804376064655835
+          ],
+          "mean_regret_solved_only": 0.00401504096880834
+        },
+        "focus-v2": {
+          "proved_optimal": 229,
+          "proved_inferior": 12,
+          "mean_regret_range": [
+            0.0031608027264301004,
+            0.19790965535174318
+          ],
+          "mean_regret_solved_only": 0.004086519139601789
+        },
+        "dash": {
+          "proved_optimal": 233,
+          "proved_inferior": 8,
+          "mean_regret_range": [
+            6.050733010799218e-05,
+            0.19485115200627495
+          ],
+          "mean_regret_solved_only": 7.8187434733457e-05
+        },
+        "ultra": {
+          "proved_optimal": 235,
+          "proved_inferior": 6,
+          "mean_regret_range": [
+            8.27417859143798e-06,
+            0.19245059396205413
+          ],
+          "mean_regret_solved_only": 1.0655870638832513e-05
+        },
+        "apex": {
+          "proved_optimal": 236,
+          "proved_inferior": 5,
+          "mean_regret_range": [
+            4.184658257644121e-06,
+            0.18681007595699223
+          ],
+          "mean_regret_solved_only": 5.368582843258024e-06
+        }
+      }
+    },
+    "sale": {
+      "positions": 21,
+      "nodes": 2824982,
+      "complete": 14,
+      "proved": 14,
+      "at_least_one_inferior": 6,
+      "policies": {
+        "checklist": {
+          "proved_optimal": 12,
+          "proved_inferior": 2,
+          "mean_regret_range": [
+            0.030170887313744458,
+            0.23802604599234475
+          ],
+          "mean_regret_solved_only": 0.04525633097061669
+        },
+        "sprint": {
+          "proved_optimal": 11,
+          "proved_inferior": 5,
+          "mean_regret_range": [
+            0.030707622771114836,
+            0.29480047223885986
+          ],
+          "mean_regret_solved_only": 0.04545674783770022
+        },
+        "focus-v2": {
+          "proved_optimal": 13,
+          "proved_inferior": 2,
+          "mean_regret_range": [
+            0.0008673755697565221,
+            0.2633664797819833
+          ],
+          "mean_regret_solved_only": 0.0012987012987012987
+        },
+        "dash": {
+          "proved_optimal": 14,
+          "proved_inferior": 1,
+          "mean_regret_range": [
+            1.5747039556563368e-06,
+            0.2852779495636638
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "ultra": {
+          "proved_optimal": 14,
+          "proved_inferior": 1,
+          "mean_regret_range": [
+            1.5747039556563368e-06,
+            0.2852779495636638
+          ],
+          "mean_regret_solved_only": 0.0
+        },
+        "apex": {
+          "proved_optimal": 14,
+          "proved_inferior": 1,
+          "mean_regret_range": [
+            1.5747039556563368e-06,
+            0.2852779495636638
+          ],
+          "mean_regret_solved_only": 0.0
+        }
+      }
+    }
+  },
+  "largest_proved_losses": {
+    "checklist": [
+      {
+        "deal": 15510025926,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 47,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "regret": [
+          [
+            0.8888888888888888,
+            0.8888888888888888
+          ],
+          [
+            0.8888888888888888,
+            0.8888888888888888
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510029580,
+        "round": 9,
+        "phase": "card",
+        "decisions": 21,
+        "complete": true,
+        "nodes": 5041,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          28,
+          81,
+          36,
+          36,
+          36
+        ],
+        "regret": [
+          [
+            0.8181818181818182,
+            0.8181818181818182
+          ],
+          [
+            0.8171897546897547,
+            0.8171897546897547
+          ],
+          [
+            0.8181818181818182,
+            0.8181818181818182
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510007428,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 241784,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "regret": [
+          [
+            0.8,
+            0.8
+          ],
+          [
+            0.8,
+            0.8
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "sprint": [
+      {
+        "deal": 15510025926,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 47,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "regret": [
+          [
+            0.8888888888888888,
+            0.8888888888888888
+          ],
+          [
+            0.8888888888888888,
+            0.8888888888888888
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510011611,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 21,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.8333333333333334,
+            0.8333333333333334
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510029580,
+        "round": 9,
+        "phase": "card",
+        "decisions": 21,
+        "complete": true,
+        "nodes": 5041,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          28,
+          81,
+          36,
+          36,
+          36
+        ],
+        "regret": [
+          [
+            0.8181818181818182,
+            0.8181818181818182
+          ],
+          [
+            0.8171897546897547,
+            0.8171897546897547
+          ],
+          [
+            0.8181818181818182,
+            0.8181818181818182
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "focus-v2": [
+      {
+        "deal": 15510029580,
+        "round": 9,
+        "phase": "card",
+        "decisions": 21,
+        "complete": true,
+        "nodes": 5041,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          28,
+          81,
+          36,
+          36,
+          36
+        ],
+        "regret": [
+          [
+            0.8181818181818182,
+            0.8181818181818182
+          ],
+          [
+            0.8171897546897547,
+            0.8171897546897547
+          ],
+          [
+            0.8181818181818182,
+            0.8181818181818182
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510008921,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": false,
+        "nodes": 300000,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.44581018518518517,
+            0.8323366836716022
+          ],
+          [
+            0.44581018518518517,
+            0.8323366836716022
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510009272,
+        "round": 9,
+        "phase": "card",
+        "decisions": 6,
+        "complete": true,
+        "nodes": 196831,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          81,
+          0,
+          92,
+          92,
+          92
+        ],
+        "regret": [
+          [
+            0.11360218728639782,
+            0.11360218728639782
+          ],
+          [
+            0.08367129946077315,
+            0.08367129946077315
+          ],
+          [
+            0.11360218728639782,
+            0.11360218728639782
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "dash": [
+      {
+        "deal": 15510029445,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 144367,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510026427,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": false,
+        "nodes": 300000,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08436916433239963,
+            0.3206434309835045
+          ],
+          [
+            0.08436916433239963,
+            0.3206434309835045
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510021317,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 260923,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ]
+        ]
+      }
+    ],
+    "ultra": [
+      {
+        "deal": 15510024570,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 97303,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "regret": [
+          [
+            0.08409090909090909,
+            0.08409090909090909
+          ],
+          [
+            0.08409090909090909,
+            0.08409090909090909
+          ],
+          [
+            0.08409090909090909,
+            0.08409090909090909
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08409090909090909,
+            0.08409090909090909
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "deal": 15510021317,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 260923,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ]
+        ]
+      },
+      {
+        "deal": 15510017547,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 38575,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regret": [
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ]
+        ]
+      }
+    ],
+    "apex": [
+      {
+        "deal": 15510021317,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 260923,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ],
+          [
+            0.07185990338164251,
+            0.07185990338164251
+          ]
+        ]
+      },
+      {
+        "deal": 15510028901,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 18100,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "regret": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.06838624338624338,
+            0.06838624338624338
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.06838624338624338,
+            0.06838624338624338
+          ]
+        ]
+      },
+      {
+        "deal": 15510017547,
+        "round": 9,
+        "phase": "order",
+        "decisions": 2,
+        "complete": true,
+        "nodes": 38575,
+        "action_matters": true,
+        "proved": true,
+        "actions": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regret": [
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ],
+          [
+            0.06140350877192982,
+            0.06140350877192982
+          ]
+        ]
+      }
+    ]
+  }
+}

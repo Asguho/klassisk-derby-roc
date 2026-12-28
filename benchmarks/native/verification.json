@@ -1,0 +1,43 @@
+{
+  "bi_bundle_sha256": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b",
+  "columns": [
+    "utility_sixths_0",
+    "utility_sixths_1",
+    "utility_sixths_2",
+    "wealth_kr_0",
+    "wealth_kr_1",
+    "wealth_kr_2",
+    "pot",
+    "status"
+  ],
+  "workers": 6,
+  "results": [
+    {
+      "cohort": "bi-checklist-checklist",
+      "games": 3000,
+      "seconds": 36.63227870792616,
+      "source_sha256": "dca2d4ae878d91726fd11e69ebd414c68348df41811dabe828e15776165e4dbc",
+      "compared_sha256": "a85d6e859f37c4779392e95db721c8f69c1bb4528a92d7bb38352068ee927829",
+      "mismatches": 0,
+      "examples": []
+    },
+    {
+      "cohort": "bi-bi-bi",
+      "games": 3000,
+      "seconds": 104.75052450003568,
+      "source_sha256": "3818d19936cb1483d35401230c990eb44610865dd6f817609535006a2d6e6da1",
+      "compared_sha256": "7e8f0001a805d12d69c47b1b388348fcf210ef9929a361473feff89c61816381",
+      "mismatches": 0,
+      "examples": []
+    },
+    {
+      "cohort": "checklist-bi-bi",
+      "games": 3000,
+      "seconds": 69.36619895906188,
+      "source_sha256": "3d68df1d7132b1dac427a18fcd71704eb04b33c75ae21af24efdccb0b454d0c2",
+      "compared_sha256": "d1da6e152d3b13075f5c44a219c63b37c05d618af73231d81368731788d76f83",
+      "mismatches": 0,
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,629 @@
+{
+  "games": 24000,
+  "samples": 256,
+  "seed": 1096,
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "second": "55eeff66b59e183787194300179183dcb1c2b31c3896397b6956dfc175d4e627",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c"
+  },
+  "groups": [
+    "quiet",
+    "early",
+    "late",
+    "finish"
+  ],
+  "test_games": 12000,
+  "test_positions": 93367,
+  "test_opportunities": 1549427,
+  "frequency": [
+    0.31100529421521633,
+    0.48367686893283773,
+    0.1486033223895027,
+    0.056714514462443216
+  ],
+  "network_vs_leader": {
+    "gain": 0.0005123499091354844,
+    "clustered_se": 4.493756284921504e-05,
+    "different": 45173
+  },
+  "budgets": [
+    {
+      "limit": 0,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "test_draws_per_action": 0.0,
+      "fixed_vs_leader": {
+        "gain": 0.0,
+        "clustered_se": 0.0,
+        "different": 0
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0005123499091354844,
+        "clustered_se": 4.493756284921504e-05,
+        "different": 32773
+      },
+      "allocated_vs_fixed": {
+        "gain": 0.0005123499091354844,
+        "clustered_se": 4.493756284921504e-05,
+        "different": 32773
+      }
+    },
+    {
+      "limit": 1,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          32
+        ]
+      ],
+      "test_draws_per_action": 0.8212713474077836,
+      "fixed_vs_leader": {
+        "gain": 0.00032685593775013414,
+        "clustered_se": 3.730757721173743e-05,
+        "different": 6548
+      },
+      "allocated_vs_leader": {
+        "gain": 0.000525831216977182,
+        "clustered_se": 4.4848048739775706e-05,
+        "different": 32807
+      },
+      "allocated_vs_fixed": {
+        "gain": 0.00019897527922704784,
+        "clustered_se": 2.6661531289786858e-05,
+        "different": 30437
+      }
+    },
+    {
+      "limit": 2,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "test_draws_per_action": 1.9634677851876856,
+      "fixed_vs_leader": {
+        "gain": 0.0003893133927641903,
+        "clustered_se": 3.872176996631436e-05,
+        "different": 7481
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0005560154118405105,
+        "clustered_se": 4.4234172433297e-05,
+        "different": 31001
+      },
+      "allocated_vs_fixed": {
+        "gain": 0.0001667020190763202,
+        "clustered_se": 2.4349007824144487e-05,
+        "different": 28364
+      }
+    },
+    {
+      "limit": 4,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "test_draws_per_action": 3.926935570375371,
+      "fixed_vs_leader": {
+        "gain": 0.00046453134035536695,
+        "clustered_se": 4.141583946207226e-05,
+        "different": 8395
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0005729085045313983,
+        "clustered_se": 4.430564365242479e-05,
+        "different": 31066
+      },
+      "allocated_vs_fixed": {
+        "gain": 0.00010837716417603138,
+        "clustered_se": 1.982967994261289e-05,
+        "different": 28091
+      }
+    },
+    {
+      "limit": 8,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "test_draws_per_action": 6.007382083828409,
+      "fixed_vs_leader": {
+        "gain": 0.0005403124700590806,
+        "clustered_se": 4.316761031888716e-05,
+        "different": 9344
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0005933495892813947,
+        "clustered_se": 4.434081566083799e-05,
+        "different": 31174
+      },
+      "allocated_vs_fixed": {
+        "gain": 5.303711922231414e-05,
+        "clustered_se": 1.5700446431856965e-05,
+        "different": 27658
+      }
+    },
+    {
+      "limit": 16,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "test_draws_per_action": 12.014764167656818,
+      "fixed_vs_leader": {
+        "gain": 0.0005637147336025305,
+        "clustered_se": 4.378735211106613e-05,
+        "different": 10361
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0006078019565168584,
+        "clustered_se": 4.4483031236444374e-05,
+        "different": 32637
+      },
+      "allocated_vs_fixed": {
+        "gain": 4.408722291432786e-05,
+        "clustered_se": 1.4838227467045402e-05,
+        "different": 28740
+      }
+    },
+    {
+      "limit": 32,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          64,
+          32
+        ],
+        [
+          256,
+          2
+        ]
+      ],
+      "test_draws_per_action": 24.029528335313636,
+      "fixed_vs_leader": {
+        "gain": 0.0005934039813219775,
+        "clustered_se": 4.4111585418511524e-05,
+        "different": 11356
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0006115429758494973,
+        "clustered_se": 4.445321469220856e-05,
+        "different": 32639
+      },
+      "allocated_vs_fixed": {
+        "gain": 1.8138994527519835e-05,
+        "clustered_se": 1.3983515040059183e-05,
+        "different": 28507
+      }
+    },
+    {
+      "limit": 64,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          2
+        ]
+      ],
+      "test_draws_per_action": 52.56136623409815,
+      "fixed_vs_leader": {
+        "gain": 0.0006164864482028305,
+        "clustered_se": 4.436177515338823e-05,
+        "different": 12109
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0006176162830597755,
+        "clustered_se": 4.4423998887309514e-05,
+        "different": 32627
+      },
+      "allocated_vs_fixed": {
+        "gain": 1.1298348569450232e-06,
+        "clustered_se": 1.3809085857879811e-05,
+        "different": 28420
+      }
+    },
+    {
+      "limit": 128,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          2
+        ]
+      ],
+      "test_draws_per_action": 83.51668584579977,
+      "fixed_vs_leader": {
+        "gain": 0.0006390336720708931,
+        "clustered_se": 4.4406473480493834e-05,
+        "different": 12456
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0006331668641905925,
+        "clustered_se": 4.450767617711358e-05,
+        "different": 31999
+      },
+      "allocated_vs_fixed": {
+        "gain": -5.866807880300605e-06,
+        "clustered_se": 1.0191433205384348e-05,
+        "different": 25089
+      }
+    },
+    {
+      "limit": 256,
+      "allocation": [
+        [
+          0,
+          0
+        ],
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          2
+        ]
+      ],
+      "test_draws_per_action": 176.3826446809046,
+      "fixed_vs_leader": {
+        "gain": 0.0006517178106623895,
+        "clustered_se": 4.446029073628359e-05,
+        "different": 12689
+      },
+      "allocated_vs_leader": {
+        "gain": 0.0006519252211829257,
+        "clustered_se": 4.4524498035291816e-05,
+        "different": 31843
+      },
+      "allocated_vs_fixed": {
+        "gain": 2.074105205361729e-07,
+        "clustered_se": 2.543355527719551e-06,
+        "different": 21158
+      }
+    }
+  ],
+  "matches": {
+    "seats": [
+      "Search(sims=(0, 0, 0, 0, 0, 0, 0, 0, 0), width=6, first=1, checklist=False, prior=1.0, neural=0.0, refine=0, hedge=0, replies=0, generation=2, plan=0, screen=0, features='standard', balanced=False, finalists=4, joint=0, forecast=True, registration=False, mentor=False, halving=False, full_checklist=False, movement=0, order_schedule=((0, 0), (0, 1), (32, 2), (128, 8)), calibration=(), actor='sprint')",
+      "pace",
+      "pace"
+    ],
+    "first": 11200000000,
+    "games": 90000,
+    "batch": 3000,
+    "workers": 4,
+    "seconds": 76.80104174918961,
+    "outcomes": {
+      "ok": 90000
+    },
+    "wins": [
+      {
+        "mean": 0.3587888888888889,
+        "ci95": [
+          0.3556555307083702,
+          0.36192224706940757
+        ]
+      },
+      {
+        "mean": 0.31977222222222224,
+        "ci95": [
+          0.3167257000364384,
+          0.32281874440800606
+        ]
+      },
+      {
+        "mean": 0.3214388888888889,
+        "ci95": [
+          0.3183880638144674,
+          0.3244897139633104
+        ]
+      }
+    ],
+    "focal_by_seat": [
+      {
+        "mean": 0.35728333333333334,
+        "ci95": [
+          0.3518612813964983,
+          0.3627053852701684
+        ]
+      },
+      {
+        "mean": 0.35951666666666665,
+        "ci95": [
+          0.3540867578585439,
+          0.3649465754747894
+        ]
+      },
+      {
+        "mean": 0.35956666666666665,
+        "ci95": [
+          0.35413708356970147,
+          0.3649962497636318
+        ]
+      }
+    ],
+    "sole_wins": [
+      32282,
+      28765,
+      28918
+    ],
+    "ties": 35,
+    "mean_wealth": [
+      232318.91185185185,
+      224407.52407407408,
+      224882.0862962963
+    ],
+    "data_sha256": "559b577b3099e82aca8d74a7c16759d2d77e548f064c28f87faabf54246eb92d",
+    "settings": {
+      "Search(sims=(0, 0, 0, 0, 0, 0, 0, 0, 0), width=6, first=1, checklist=False, prior=1.0, neural=0.0, refine=0, hedge=0, replies=0, generation=2, plan=0, screen=0, features='standard', balanced=False, finalists=4, joint=0, forecast=True, registration=False, mentor=False, halving=False, full_checklist=False, movement=0, order_schedule=((0, 0), (0, 1), (32, 2), (128, 8)), calibration=(), actor='sprint')": {
+        "sims": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 6,
+        "first": 1,
+        "checklist": false,
+        "prior": 1.0,
+        "neural": 0.0,
+        "refine": 0,
+        "hedge": 0,
+        "replies": 0,
+        "generation": 2,
+        "plan": 0,
+        "screen": 0,
+        "features": "standard",
+        "balanced": false,
+        "finalists": 4,
+        "joint": 0,
+        "forecast": true,
+        "registration": false,
+        "mentor": false,
+        "halving": false,
+        "full_checklist": false,
+        "movement": 0,
+        "order_schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            128,
+            8
+          ]
+        ],
+        "calibration": [],
+        "actor": "sprint"
+      },
+      "pace": {
+        "sims": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 6,
+        "first": 1,
+        "checklist": false,
+        "prior": 1.0,
+        "neural": 0.0,
+        "refine": 0,
+        "hedge": 0,
+        "replies": 0,
+        "generation": 1,
+        "plan": 0,
+        "screen": 0,
+        "features": "standard",
+        "balanced": false,
+        "finalists": 4,
+        "joint": 0,
+        "forecast": true,
+        "registration": false,
+        "mentor": false,
+        "halving": false,
+        "full_checklist": false,
+        "movement": 0,
+        "order_schedule": [],
+        "calibration": [],
+        "actor": "sprint"
+      },
+      "Search(sims=(0, 0, 0, 0, 0, 16, 0, 0, 0), width=6, first=1, checklist=False, prior=1.0, neural=0.0, refine=0, hedge=0, replies=0, generation=2, plan=0, screen=0, features='standard', balanced=False, finalists=4, joint=0, forecast=True, registration=False, mentor=False, halving=False, full_checklist=False, movement=0, order_schedule=(), calibration=(), actor='sprint')": {
+        "sims": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        "width": 6,
+        "first": 1,
+        "checklist": false,
+        "prior": 1.0,
+        "neural": 0.0,
+        "refine": 0,
+        "hedge": 0,
+        "replies": 0,
+        "generation": 2,
+        "plan": 0,
+        "screen": 0,
+        "features": "standard",
+        "balanced": false,
+        "finalists": 4,
+        "joint": 0,
+        "forecast": true,
+        "registration": false,
+        "mentor": false,
+        "halving": false,
+        "full_checklist": false,
+        "movement": 0,
+        "order_schedule": [],
+        "calibration": [],
+        "actor": "sprint"
+      }
+    },
+    "sha256": {
+      "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+      "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+      "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+      "value2": "55eeff66b59e183787194300179183dcb1c2b31c3896397b6956dfc175d4e627"
+    },
+    "comparison": {
+      "baseline": "Search(sims=(0, 0, 0, 0, 0, 16, 0, 0, 0), width=6, first=1, checklist=False, prior=1.0, neural=0.0, refine=0, hedge=0, replies=0, generation=2, plan=0, screen=0, features='standard', balanced=False, finalists=4, joint=0, forecast=True, registration=False, mentor=False, halving=False, full_checklist=False, movement=0, order_schedule=(), calibration=(), actor='sprint')",
+      "baseline_seconds": 257.4201236227527,
+      "baseline_sha256": "4e7e0592d0e035e14d99f26f444a17c1bc4261147a1b167ddcd008d589afdd9a",
+      "incumbent": 0.3554,
+      "challenger": 0.3587888888888889,
+      "change": 0.0033888888888888888,
+      "paired_se": 0.0019139609269160718,
+      "adjusted_ci95": [
+        -0.00036240559568350914,
+        0.007140183373461287
+      ],
+      "better": 15006,
+      "worse": 14700,
+      "unresolved_pairs": 0,
+      "promote": false
+    }
+  }
+}

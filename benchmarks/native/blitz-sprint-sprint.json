@@ -1,0 +1,209 @@
+{
+  "seats": [
+    "blitz",
+    "sprint",
+    "sprint"
+  ],
+  "first": 11400000000,
+  "games": 18000,
+  "batch": 600,
+  "workers": 4,
+  "seconds": 170.67518199863844,
+  "outcomes": {
+    "ok": 18000
+  },
+  "wins": [
+    {
+      "mean": 0.4210277777777778,
+      "ci95": [
+        0.413815391119142,
+        0.42824016443641355
+      ]
+    },
+    {
+      "mean": 0.2831666666666667,
+      "ci95": [
+        0.27658505392468535,
+        0.289748279408648
+      ]
+    },
+    {
+      "mean": 0.29580555555555554,
+      "ci95": [
+        0.2891384412123867,
+        0.3024726698987244
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.4211666666666667,
+      "ci95": [
+        0.40867212290117894,
+        0.43366121043215444
+      ]
+    },
+    {
+      "mean": 0.4175833333333333,
+      "ci95": [
+        0.40510467451396304,
+        0.4300619921527036
+      ]
+    },
+    {
+      "mean": 0.42433333333333334,
+      "ci95": [
+        0.41182839182440023,
+        0.43683827484226645
+      ]
+    }
+  ],
+  "sole_wins": [
+    7577,
+    5096,
+    5323
+  ],
+  "ties": 4,
+  "mean_wealth": [
+    236364.27592592593,
+    220281.29537037038,
+    222991.7287037037
+  ],
+  "data_sha256": "9f6e83fe6fc296528296f49ec1a44a710cbcac53e00b52673bfb51fc2cf398cc",
+  "settings": {
+    "blitz": {
+      "sims": [
+        12,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        24,
+        16
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 0.32,
+      "neural": 0.65,
+      "refine": 32,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 4,
+      "plan": 0,
+      "screen": 0,
+      "features": "self",
+      "balanced": false,
+      "finalists": 3,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2"
+    },
+    "focus": {
+      "sims": [
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        16,
+        16
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 0.32,
+      "neural": 0.65,
+      "refine": 32,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 4,
+      "plan": 0,
+      "screen": 0,
+      "features": "self",
+      "balanced": false,
+      "finalists": 3,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2"
+    }
+  },
+  "sha256": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "value4": "a9ce56e4cb9aa13714180af1025444cd8256b8868f9c9faea0f3272c31822eda",
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978"
+  },
+  "comparison": {
+    "baseline": "focus",
+    "baseline_seconds": 82.8100074128015,
+    "baseline_sha256": "8409c3891411615c9f64226eecb84825035374cf01e26f868561c605bac1160b",
+    "incumbent": 0.4285277777777778,
+    "challenger": 0.4210277777777778,
+    "change": -0.0075,
+    "paired_se": 0.004848128879983539,
+    "adjusted_ci95": [
+      -0.01700215799717624,
+      0.0020021579971762436
+    ],
+    "better": 3744,
+    "worse": 3878,
+    "unresolved_pairs": 0,
+    "promote": false
+  }
+}

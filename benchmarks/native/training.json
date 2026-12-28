@@ -1,0 +1,35 @@
+{
+  "python": "3.14.10",
+  "numpy": "2.5.5",
+  "architecture": "arm64",
+  "command": "scripts/train-native",
+  "sha256": {
+    "sprint": "c8a88b79114dc5b9afba261b42a9616ef724c367f27faeaff18b50bf31a1c8e2",
+    "value": "80ef35d4fa65f6a44248eb942b894c99870553e25f7c0387ece516601f484ce8",
+    "manager": "1aa404aee6fdf60fddb6e36cce44757c5f6a801535486901b57fbc2dbf5d31a6",
+    "second": "a788aacd2dbe6428b3d9992ba171316440fadbf6c04c95b36951e54457646e74",
+    "payout": "512deaf220d8cb2317e9a9e62cdc8bdf7fecb2837081fdd46832d91be6cf8679",
+    "registration": "aeaf313ec5ad22f70ea993252580407fa7830fd828c0a4a9e7ddd63d955edd88"
+  },
+  "validation": {
+    "value": {
+      "epoch": 12,
+      "cross_entropy": 0.941787,
+      "objective": 0.941787,
+      "brier": 0.567796
+    },
+    "teacher": {
+      "epoch": 16,
+      "cross_entropy": 0.959536,
+      "objective": 0.978996,
+      "brier": 0.006109
+    },
+    "improve": {
+      "epoch": 17,
+      "cross_entropy": 0.955976,
+      "objective": 0.955976,
+      "brier": 0.574351,
+      "previous_cross_entropy": 0.9581697583198547
+    }
+  }
+}

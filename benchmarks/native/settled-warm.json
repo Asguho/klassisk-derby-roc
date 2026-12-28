@@ -1,0 +1,244 @@
+{
+  "collector": "sprint",
+  "rival": "self",
+  "first": 17100000000,
+  "games": 60000,
+  "samples": 2,
+  "successor": null,
+  "excluded": 0,
+  "settings": {},
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "value15": "927b6117738ae08243af120fbdbd86f738f194a86206bad407a12d66d4097a9a"
+  },
+  "baseline": 15,
+  "continuation": "settlement",
+  "groups": 60000,
+  "validation": 3000,
+  "test": 3000,
+  "epochs": 48,
+  "seed": 435,
+  "advantage": 8.0,
+  "coupled": true,
+  "mixing": "relative",
+  "stages": [
+    {
+      "race": 2,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0637333393096924,
+        "brier": 0.6429476141929626,
+        "advantage_rmse": 0.23121242225170135,
+        "estimated_regret": 0.16625000536441803
+      },
+      "candidate": {
+        "cross_entropy": 1.064660668373108,
+        "brier": 0.643551766872406,
+        "advantage_rmse": 0.23112310469150543,
+        "estimated_regret": 0.1667499989271164
+      },
+      "choice_gain": {
+        "change": -0.0005,
+        "ci95": [
+          -0.002716635476200737,
+          0.001716635476200737
+        ]
+      }
+    },
+    {
+      "race": 3,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0415594577789307,
+        "brier": 0.6279218792915344,
+        "advantage_rmse": 0.26484423875808716,
+        "estimated_regret": 0.24033333361148834
+      },
+      "candidate": {
+        "cross_entropy": 1.0425342321395874,
+        "brier": 0.6286967396736145,
+        "advantage_rmse": 0.2647550404071808,
+        "estimated_regret": 0.2409999966621399
+      },
+      "choice_gain": {
+        "change": -0.0006666666666666666,
+        "ci95": [
+          -0.007676659430751786,
+          0.0063433260974184525
+        ]
+      }
+    },
+    {
+      "race": 4,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0207440853118896,
+        "brier": 0.6143025159835815,
+        "advantage_rmse": 0.25734594464302063,
+        "estimated_regret": 0.23516666889190674
+      },
+      "candidate": {
+        "cross_entropy": 1.0204176902770996,
+        "brier": 0.6140576004981995,
+        "advantage_rmse": 0.25746455788612366,
+        "estimated_regret": 0.23633334040641785
+      },
+      "choice_gain": {
+        "change": -0.0011666666666666668,
+        "ci95": [
+          -0.006079890155540366,
+          0.003746556822207033
+        ]
+      }
+    },
+    {
+      "race": 5,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 1.0014541149139404,
+        "brier": 0.6015121936798096,
+        "advantage_rmse": 0.23845024406909943,
+        "estimated_regret": 0.1991666704416275
+      },
+      "candidate": {
+        "cross_entropy": 1.0026311874389648,
+        "brier": 0.6022412180900574,
+        "advantage_rmse": 0.23855455219745636,
+        "estimated_regret": 0.19616666436195374
+      },
+      "choice_gain": {
+        "change": 0.003,
+        "ci95": [
+          -0.0027341190968565247,
+          0.008734119096856525
+        ]
+      }
+    },
+    {
+      "race": 6,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 0.9866923689842224,
+        "brier": 0.5919356942176819,
+        "advantage_rmse": 0.23390480875968933,
+        "estimated_regret": 0.1940000057220459
+      },
+      "candidate": {
+        "cross_entropy": 0.9866923689842224,
+        "brier": 0.5919356942176819,
+        "advantage_rmse": 0.23390480875968933,
+        "estimated_regret": 0.1940000057220459
+      },
+      "choice_gain": {
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "race": 7,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 0.9596186280250549,
+        "brier": 0.5750614404678345,
+        "advantage_rmse": 0.22776930034160614,
+        "estimated_regret": 0.18333333730697632
+      },
+      "candidate": {
+        "cross_entropy": 0.9596186280250549,
+        "brier": 0.5750614404678345,
+        "advantage_rmse": 0.22776930034160614,
+        "estimated_regret": 0.18333333730697632
+      },
+      "choice_gain": {
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "race": 8,
+      "actions_per_group": 4.0,
+      "baseline": {
+        "cross_entropy": 0.919823408126831,
+        "brier": 0.5504216551780701,
+        "advantage_rmse": 0.22851653397083282,
+        "estimated_regret": 0.16750000417232513
+      },
+      "candidate": {
+        "cross_entropy": 0.9198234677314758,
+        "brier": 0.5504217147827148,
+        "advantage_rmse": 0.22851653397083282,
+        "estimated_regret": 0.16750000417232513
+      },
+      "choice_gain": {
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "race": 9,
+      "actions_per_group": 3.9999,
+      "baseline": {
+        "cross_entropy": 0.882716953754425,
+        "brier": 0.5298668146133423,
+        "advantage_rmse": 0.21145236492156982,
+        "estimated_regret": 0.15191666781902313
+      },
+      "candidate": {
+        "cross_entropy": 0.882716953754425,
+        "brier": 0.5298668146133423,
+        "advantage_rmse": 0.21145236492156982,
+        "estimated_regret": 0.15191666781902313
+      },
+      "choice_gain": {
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "race": 10,
+      "actions_per_group": 3.9993,
+      "baseline": {
+        "cross_entropy": 0.7851452827453613,
+        "brier": 0.4737807512283325,
+        "advantage_rmse": 0.19281893968582153,
+        "estimated_regret": 0.10258333384990692
+      },
+      "candidate": {
+        "cross_entropy": 0.7872991561889648,
+        "brier": 0.47477245330810547,
+        "advantage_rmse": 0.193064346909523,
+        "estimated_regret": 0.10191666334867477
+      },
+      "choice_gain": {
+        "change": 0.0006666666666666666,
+        "ci95": [
+          -0.004354329339097601,
+          0.005687662672430935
+        ]
+      }
+    }
+  ],
+  "conditioning": "center",
+  "warm_start": true,
+  "rate": 0.0004,
+  "mean_choice_gain": {
+    "change": 0.00014814814814814817,
+    "ci95": [
+      -0.000777351540525727,
+      0.0010736478368220234
+    ]
+  },
+  "model_sha256": "65a9b34d8b58dac7fdf591ca4092d1178d33ee047d0f23aa6ab26f37cd70e923"
+}

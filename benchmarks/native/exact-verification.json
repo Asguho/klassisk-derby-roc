@@ -1,0 +1,38 @@
+{
+  "games": 600,
+  "first": 14700000000,
+  "node_limit": 2048,
+  "additional_position": "data/decision-live-exact.game",
+  "additional_limit": 10000,
+  "positions": 599,
+  "phases": {
+    "order": 4,
+    "card": 567,
+    "sale": 28
+  },
+  "calls": {
+    "maxn": 599,
+    "sprint": 599,
+    "best-vs-sprint": 599,
+    "best-vs-checklist": 599
+  },
+  "complete": {
+    "maxn": 16,
+    "sprint": 41,
+    "best-vs-sprint": 27,
+    "best-vs-checklist": 26
+  },
+  "incomplete": {
+    "node budget": 2286
+  },
+  "nodes": 4751965,
+  "actions_compared": 779,
+  "interrupted_trees_checked": 534,
+  "correct_proofs_before_completion": 60,
+  "mismatches": 0,
+  "sha256": "3b6be7bf9893c8a0a8245174936bfd8ea09d92107575af489c41c24d898797e6",
+  "cpu_seconds": {
+    "zig_with_python_interface": 0.6614739999999582,
+    "python_fractions": 63.72143799999999
+  }
+}

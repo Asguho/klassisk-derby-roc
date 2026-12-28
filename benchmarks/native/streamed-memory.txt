@@ -1,0 +1,19 @@
+100000002/100000002 games
+     3688.56 real      1584.30 user         9.13 sys
+           106692608  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               78540  page reclaims
+                  49  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             1579749  involuntary context switches
+      15175635566970  instructions retired
+       5577947037969  cycles elapsed
+            89768584  peak memory footprint

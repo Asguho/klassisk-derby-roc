@@ -1,0 +1,23 @@
+{
+  "games": 60000,
+  "validation": 3000,
+  "test_games": 3000,
+  "epochs": 36,
+  "seed": 1188,
+  "temperature": 2,
+  "train_decisions": 486000,
+  "epoch": 34,
+  "selected": {
+    "agreement": 0.7591481481481481,
+    "top_six": 0.9874444444444445,
+    "mean_score_loss": 0.5208073849589736,
+    "cross_entropy": 0.8832373638313726
+  },
+  "model_sha256": "3edd2b0bce5e46f75ab664a38f33c2b0b506cbea42cdc03eb1c61bfb0e7913e1",
+  "test": {
+    "agreement": 0.7527777777777778,
+    "top_six": 0.9873333333333333,
+    "mean_score_loss": 0.5247112147057498,
+    "cross_entropy": 0.897779441086507
+  }
+}

@@ -1,0 +1,1169 @@
+{
+  "seed": 42,
+  "race": 9,
+  "phase": "manage",
+  "seat": 0,
+  "moves": [],
+  "public": {
+    "pot": 60000,
+    "seats": [
+      {
+        "seat": 0,
+        "cash": 12000,
+        "debt": 4000,
+        "shares": 1,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Caruso",
+          "Avalon",
+          "Toto share"
+        ]
+      },
+      {
+        "seat": 1,
+        "cash": 28000,
+        "debt": 0,
+        "shares": 2,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Tristan",
+          "Comet",
+          "Toto share",
+          "Toto share"
+        ]
+      },
+      {
+        "seat": 2,
+        "cash": 16000,
+        "debt": 2000,
+        "shares": 0,
+        "eliminated": false,
+        "insured": false,
+        "holdings": [
+          "Figaro",
+          "Sweet Sue",
+          "Stable"
+        ]
+      }
+    ],
+    "horses": [
+      {
+        "name": "Caruso",
+        "owner": "Player(0)",
+        "age": 2,
+        "wins": 1,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 4000
+      },
+      {
+        "name": "Tristan",
+        "owner": "Player(1)",
+        "age": 2,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Figaro",
+        "owner": "Player(2)",
+        "age": 2,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Rigoletto",
+        "owner": "Bank",
+        "age": 2,
+        "wins": 0,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Isolde",
+        "owner": "Bank",
+        "age": 2,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 2000
+      },
+      {
+        "name": "Orkan",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Rapid",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Vitesse",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 3000
+      },
+      {
+        "name": "Comet",
+        "owner": "Player(1)",
+        "age": 3,
+        "wins": 1,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 8000
+      },
+      {
+        "name": "Rusch",
+        "owner": "Bank",
+        "age": 3,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 4000
+      },
+      {
+        "name": "Avalon",
+        "owner": "Player(0)",
+        "age": 4,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Whispering",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Solitude",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Sweet Sue",
+        "owner": "Player(2)",
+        "age": 4,
+        "wins": 1,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Rose Room",
+        "owner": "Bank",
+        "age": 4,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 5000
+      },
+      {
+        "name": "Cassiopeja",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Blue",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Castor",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Black",
+        "sick": false,
+        "value_kr": 10000
+      },
+      {
+        "name": "Aldebaran",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "White",
+        "sick": false,
+        "value_kr": 15000
+      },
+      {
+        "name": "Rigel",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Yellow",
+        "sick": false,
+        "value_kr": 15000
+      },
+      {
+        "name": "Pollux",
+        "owner": "Bank",
+        "age": 5,
+        "wins": 0,
+        "color": "Red",
+        "sick": false,
+        "value_kr": 10000
+      }
+    ],
+    "positions": [],
+    "bets": [],
+    "entries": [],
+    "entry_fee_kr": 1000,
+    "seat_order": [
+      1,
+      2,
+      0
+    ],
+    "event": "manage",
+    "race_state": {},
+    "galop": {
+      "unknown": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        12,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "returns": []
+    },
+    "chance": {
+      "unknown": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        26,
+        28,
+        29,
+        29
+      ],
+      "returns": []
+    },
+    "race": 9,
+    "phase": "manage",
+    "actor": 0,
+    "management_categories_used": [],
+    "illness_card_held": false,
+    "live_horses": [],
+    "stretch": false,
+    "trade_accepted": false,
+    "tips": {},
+    "pending_sale": null,
+    "invoices": [],
+    "settling": false,
+    "race_steps": 0
+  },
+  "method": "confidence_sequence",
+  "playoff": null,
+  "certificate": {
+    "confidence": 0.95,
+    "tolerance": 0.01,
+    "within_tolerance": true,
+    "regret_upper": 0.009019792079925537,
+    "action": 8449,
+    "budget": 1800000,
+    "spent": 737536,
+    "unresolved": 0,
+    "contenders": 3,
+    "rounds": [
+      {
+        "samples_each": 64,
+        "actions": 138,
+        "leader": 8449,
+        "eliminated": 0,
+        "regret_upper": 0.6171619519591331
+      },
+      {
+        "samples_each": 128,
+        "actions": 138,
+        "leader": 11521,
+        "eliminated": 0,
+        "regret_upper": 0.35203147679567337
+      },
+      {
+        "samples_each": 256,
+        "actions": 138,
+        "leader": 11521,
+        "eliminated": 33,
+        "regret_upper": 0.21848929673433304
+      },
+      {
+        "samples_each": 512,
+        "actions": 105,
+        "leader": 7937,
+        "eliminated": 32,
+        "regret_upper": 0.15281351655721664
+      },
+      {
+        "samples_each": 1024,
+        "actions": 73,
+        "leader": 8449,
+        "eliminated": 34,
+        "regret_upper": 0.10785351693630219
+      },
+      {
+        "samples_each": 2048,
+        "actions": 39,
+        "leader": 7937,
+        "eliminated": 21,
+        "regret_upper": 0.07759398967027664
+      },
+      {
+        "samples_each": 4096,
+        "actions": 18,
+        "leader": 7937,
+        "eliminated": 7,
+        "regret_upper": 0.05375725030899048
+      },
+      {
+        "samples_each": 8192,
+        "actions": 11,
+        "leader": 7937,
+        "eliminated": 2,
+        "regret_upper": 0.03466065227985382
+      },
+      {
+        "samples_each": 16384,
+        "actions": 9,
+        "leader": 7937,
+        "eliminated": 2,
+        "regret_upper": 0.02670171856880188
+      },
+      {
+        "samples_each": 32768,
+        "actions": 7,
+        "leader": 8449,
+        "eliminated": 3,
+        "regret_upper": 0.01612069457769394
+      },
+      {
+        "samples_each": 65536,
+        "actions": 4,
+        "leader": 8449,
+        "eliminated": 1,
+        "regret_upper": 0.01191718876361847
+      },
+      {
+        "samples_each": 131072,
+        "actions": 3,
+        "leader": 8449,
+        "eliminated": 0,
+        "regret_upper": 0.009019792079925537
+      }
+    ],
+    "policy": "sprint for the actor, pass-4 BI for both opponents",
+    "interpretation": "The regret bound covers every legal move under this continuation. It assumes independent draws, allows stopping early and treats unresolved games conservatively. The bound compares one frozen plan per root action. Other follow-ups could do better."
+  },
+  "exact_search": null,
+  "planning": {
+    "pilot_draws": 4096,
+    "lines": 156903,
+    "objective": "Next market win share, or the actual result if the game ends.",
+    "evaluation": "Freeze the selected pre-race choices, then evaluate on independent draws. Replan if the opponents diverge.",
+    "opponents": "bi",
+    "jockey_stream": 0,
+    "confirmation": "Keep each selected line through the actor's last planned action. The confirmation policies take over after that move."
+  },
+  "estimator": "backward2",
+  "calibration": {
+    "first": 12240000000,
+    "games": 9000,
+    "resolved": 9000,
+    "estimator": "backward2",
+    "seats": [
+      "sprint",
+      "bi",
+      "bi"
+    ],
+    "sha256": "87d9b148a1912d8598700fcc6d4ea89cecdb39eafbe47a91f67e39f600822336",
+    "sprint_sha256": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "parameters": [
+      [
+        0.9400857223823831,
+        -0.3016685697565712
+      ],
+      [
+        0.9729038863416705,
+        -0.2688452681466185
+      ],
+      [
+        0.9895118443330889,
+        -0.25083071765574644
+      ],
+      [
+        0.9776207435647479,
+        -0.2168875540747367
+      ],
+      [
+        0.9842340104642726,
+        -0.2022361656197484
+      ],
+      [
+        1.0077122323053613,
+        -0.15716077214513732
+      ],
+      [
+        1.018692067084256,
+        -0.09311112375396614
+      ],
+      [
+        1.0137075128263504,
+        -0.04059606153757263
+      ],
+      [
+        0.9955885627410965,
+        -0.007115273986569581
+      ]
+    ]
+  },
+  "samples": 1024,
+  "depth": 1,
+  "confirmation_samples": 32768,
+  "confirmed_improvements": [],
+  "confirmation_comparison": "Each difference is relative to the preselected first action. Simultaneous 95% Hoeffding intervals cover all displayed differences under the stated continuation, including unresolved ranges.",
+  "confirmation_policy": "sprint for the actor, pass-4 BI for both opponents",
+  "continuation": "Selected line through insurance, then sprint for the actor, pass-4 BI for both opponents",
+  "count": 138,
+  "ranking": [
+    {
+      "action": 8449,
+      "win": 0.2968330383300781,
+      "upper": 0.2968330383300781,
+      "samples": 131072,
+      "unresolved": 0,
+      "screening": {
+        "action": 8449,
+        "win": 0.2850345555481244,
+        "se": 0.007102245501303946,
+        "unresolved": 0,
+        "upper": 0.2850345555481244,
+        "alternatives": 554,
+        "followup": {
+          "entry": 4619,
+          "jockey": 0,
+          "bet": 1755,
+          "insurance": 1
+        }
+      },
+      "compared_to": 8449,
+      "difference_upper": 0.0,
+      "eliminated": false,
+      "confirmation": {
+        "action": 8449,
+        "win": 0.2979736328125,
+        "upper": 0.2979736328125,
+        "unresolved": 0,
+        "difference": 0.0,
+        "simultaneous_ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "equal": 32768,
+        "unresolved_pairs": 0,
+        "paired_se": 0.0
+      },
+      "line": [
+        {
+          "seat": 1,
+          "phase": "entry",
+          "action": 2,
+          "policy": "bi",
+          "label": "Enter Tristan"
+        },
+        {
+          "seat": 2,
+          "phase": "entry",
+          "action": 3,
+          "policy": "bi",
+          "label": "Enter Figaro"
+        },
+        {
+          "seat": 0,
+          "phase": "entry",
+          "action": 4619,
+          "policy": "planned",
+          "label": "Enter Avalon, Aldebaran"
+        },
+        {
+          "seat": 0,
+          "phase": "jockey",
+          "action": 0,
+          "policy": "planned",
+          "label": "No star"
+        },
+        {
+          "seat": 1,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 2,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 0,
+          "phase": "bet",
+          "action": 1755,
+          "policy": "planned",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on White"
+        },
+        {
+          "seat": 1,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 2,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 0,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "planned",
+          "label": "Buy insurance"
+        }
+      ],
+      "label": "Borrow 4,000 kr \u2192 Buy Aldebaran for 15,000 kr"
+    },
+    {
+      "action": 8705,
+      "win": 0.29613494873046875,
+      "upper": 0.29613494873046875,
+      "samples": 131072,
+      "unresolved": 0,
+      "screening": {
+        "action": 8705,
+        "win": 0.3028585286438563,
+        "se": 0.007895633404697176,
+        "unresolved": 0,
+        "upper": 0.3028585286438563,
+        "alternatives": 1292,
+        "followup": {
+          "entry": 4875,
+          "jockey": 0,
+          "bet": 2340,
+          "insurance": 1
+        }
+      },
+      "compared_to": 8449,
+      "difference_upper": 0.009019792079925537,
+      "eliminated": false,
+      "confirmation": {
+        "action": 8705,
+        "win": 0.2932586669921875,
+        "upper": 0.2932586669921875,
+        "unresolved": 0,
+        "difference": -0.0047149658203125,
+        "simultaneous_ci95": [
+          -0.022697836234385663,
+          0.013267904593760663
+        ],
+        "better": 6259,
+        "worse": 6415,
+        "equal": 20094,
+        "unresolved_pairs": 0,
+        "paired_se": 0.0034338592515108517
+      },
+      "line": [
+        {
+          "seat": 1,
+          "phase": "entry",
+          "action": 2,
+          "policy": "bi",
+          "label": "Enter Tristan"
+        },
+        {
+          "seat": 2,
+          "phase": "entry",
+          "action": 3,
+          "policy": "bi",
+          "label": "Enter Figaro"
+        },
+        {
+          "seat": 0,
+          "phase": "entry",
+          "action": 4875,
+          "policy": "planned",
+          "label": "Enter Avalon, Rigel"
+        },
+        {
+          "seat": 0,
+          "phase": "jockey",
+          "action": 0,
+          "policy": "planned",
+          "label": "No star"
+        },
+        {
+          "seat": 1,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 2,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 0,
+          "phase": "bet",
+          "action": 2340,
+          "policy": "planned",
+          "label": "100 on Yellow + 200 on Yellow + 500 on Yellow + 1000 on Yellow"
+        },
+        {
+          "seat": 1,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 2,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 0,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "planned",
+          "label": "Buy insurance"
+        }
+      ],
+      "label": "Borrow 4,000 kr \u2192 Buy Rigel for 15,000 kr"
+    },
+    {
+      "action": 7937,
+      "win": 0.28949737548828125,
+      "upper": 0.28949737548828125,
+      "samples": 131072,
+      "unresolved": 0,
+      "screening": {
+        "action": 7937,
+        "win": 0.2743691035879845,
+        "se": 0.007910310813316336,
+        "unresolved": 0,
+        "upper": 0.2743691035879845,
+        "alternatives": 1698,
+        "followup": {
+          "entry": 4107,
+          "jockey": 0,
+          "bet": 585,
+          "insurance": 1
+        }
+      },
+      "compared_to": 8449,
+      "difference_upper": 0.002713017165660858,
+      "eliminated": false,
+      "confirmation": {
+        "action": 7937,
+        "win": 0.2908935546875,
+        "upper": 0.2908935546875,
+        "unresolved": 0,
+        "difference": -0.007080078125,
+        "simultaneous_ci95": [
+          -0.025062948539073163,
+          0.010902792289073163
+        ],
+        "better": 6553,
+        "worse": 6785,
+        "equal": 19430,
+        "unresolved_pairs": 0,
+        "paired_se": 0.003522733820743467
+      },
+      "line": [
+        {
+          "seat": 1,
+          "phase": "entry",
+          "action": 2,
+          "policy": "bi",
+          "label": "Enter Tristan"
+        },
+        {
+          "seat": 2,
+          "phase": "entry",
+          "action": 3,
+          "policy": "bi",
+          "label": "Enter Figaro"
+        },
+        {
+          "seat": 0,
+          "phase": "entry",
+          "action": 4107,
+          "policy": "planned",
+          "label": "Enter Avalon, Cassiopeja"
+        },
+        {
+          "seat": 0,
+          "phase": "jockey",
+          "action": 0,
+          "policy": "planned",
+          "label": "No star"
+        },
+        {
+          "seat": 1,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 2,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 0,
+          "phase": "bet",
+          "action": 585,
+          "policy": "planned",
+          "label": "100 on Blue + 200 on Blue + 500 on Blue + 1000 on Blue"
+        },
+        {
+          "seat": 1,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 2,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 0,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "planned",
+          "label": "Buy insurance"
+        }
+      ],
+      "label": "Borrow 4,000 kr \u2192 Buy Cassiopeja for 10,000 kr"
+    },
+    {
+      "action": 8778,
+      "win": 0.2790985107421875,
+      "upper": 0.2790985107421875,
+      "samples": 65536,
+      "unresolved": 0,
+      "screening": {
+        "action": 8778,
+        "win": 0.26971997211647647,
+        "se": 0.007967518725467639,
+        "unresolved": 0,
+        "upper": 0.26971997211647647,
+        "alternatives": 216,
+        "followup": {
+          "entry": 19,
+          "jockey": 0,
+          "bet": 2048,
+          "insurance": 0
+        }
+      },
+      "compared_to": 8449,
+      "difference_upper": -0.004028968513011932,
+      "eliminated": true,
+      "confirmation": {
+        "action": 8778,
+        "win": 0.2801513671875,
+        "upper": 0.2801513671875,
+        "unresolved": 0,
+        "difference": -0.017822265625,
+        "simultaneous_ci95": [
+          -0.03580513603907316,
+          0.00016060478907316267
+        ],
+        "better": 6306,
+        "worse": 6889,
+        "equal": 19573,
+        "unresolved_pairs": 0,
+        "paired_se": 0.00350241480683411
+      },
+      "line": [
+        {
+          "seat": 1,
+          "phase": "entry",
+          "action": 2,
+          "policy": "bi",
+          "label": "Enter Tristan"
+        },
+        {
+          "seat": 2,
+          "phase": "entry",
+          "action": 3,
+          "policy": "bi",
+          "label": "Enter Figaro"
+        },
+        {
+          "seat": 0,
+          "phase": "entry",
+          "action": 19,
+          "policy": "planned",
+          "label": "Enter Rigel"
+        },
+        {
+          "seat": 0,
+          "phase": "jockey",
+          "action": 0,
+          "policy": "planned",
+          "label": "No star"
+        },
+        {
+          "seat": 1,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 2,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 0,
+          "phase": "bet",
+          "action": 2048,
+          "policy": "planned",
+          "label": "1000 on Yellow"
+        },
+        {
+          "seat": 1,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 2,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 0,
+          "phase": "insurance",
+          "action": 0,
+          "policy": "planned",
+          "label": "Skip insurance"
+        }
+      ],
+      "label": "Sell Avalon for 5,000 kr \u2192 Buy Rigel for 15,000 kr"
+    },
+    {
+      "action": 8522,
+      "win": 0.2740020751953125,
+      "upper": 0.2740020751953125,
+      "samples": 32768,
+      "unresolved": 0,
+      "screening": {
+        "action": 8522,
+        "win": 0.2562156459891298,
+        "se": 0.0070866172787715535,
+        "unresolved": 0,
+        "upper": 0.2562156459891298,
+        "alternatives": 170,
+        "followup": {
+          "entry": 18,
+          "jockey": 0,
+          "bet": 1536,
+          "insurance": 0
+        }
+      },
+      "compared_to": 8449,
+      "difference_upper": -0.003578983247280121,
+      "eliminated": true,
+      "confirmation": {
+        "action": 8522,
+        "win": 0.2749786376953125,
+        "upper": 0.2749786376953125,
+        "unresolved": 0,
+        "difference": -0.0229949951171875,
+        "simultaneous_ci95": [
+          -0.04097786553126066,
+          -0.005012124703114337
+        ],
+        "better": 6158,
+        "worse": 6911,
+        "equal": 19699,
+        "unresolved_pairs": 0,
+        "paired_se": 0.0034843966677080575
+      },
+      "line": [
+        {
+          "seat": 1,
+          "phase": "entry",
+          "action": 2,
+          "policy": "bi",
+          "label": "Enter Tristan"
+        },
+        {
+          "seat": 2,
+          "phase": "entry",
+          "action": 3,
+          "policy": "bi",
+          "label": "Enter Figaro"
+        },
+        {
+          "seat": 0,
+          "phase": "entry",
+          "action": 18,
+          "policy": "planned",
+          "label": "Enter Aldebaran"
+        },
+        {
+          "seat": 0,
+          "phase": "jockey",
+          "action": 0,
+          "policy": "planned",
+          "label": "No star"
+        },
+        {
+          "seat": 1,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 2,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 0,
+          "phase": "bet",
+          "action": 1536,
+          "policy": "planned",
+          "label": "1000 on White"
+        },
+        {
+          "seat": 1,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 2,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 0,
+          "phase": "insurance",
+          "action": 0,
+          "policy": "planned",
+          "label": "Skip insurance"
+        }
+      ],
+      "label": "Sell Avalon for 5,000 kr \u2192 Buy Aldebaran for 15,000 kr"
+    },
+    {
+      "action": 8010,
+      "win": 0.27325439453125,
+      "upper": 0.27325439453125,
+      "samples": 32768,
+      "unresolved": 0,
+      "screening": {
+        "action": 8010,
+        "win": 0.2838599823744712,
+        "se": 0.008199520592769096,
+        "unresolved": 0,
+        "upper": 0.2838599823744712,
+        "alternatives": 674,
+        "followup": {
+          "entry": 16,
+          "jockey": 0,
+          "bet": 585,
+          "insurance": 1
+        }
+      },
+      "compared_to": 8449,
+      "difference_upper": -0.0040534138679504395,
+      "eliminated": true,
+      "confirmation": {
+        "action": 8010,
+        "win": 0.2721405029296875,
+        "upper": 0.2721405029296875,
+        "unresolved": 0,
+        "difference": -0.0258331298828125,
+        "simultaneous_ci95": [
+          -0.04381600029688566,
+          -0.007850259468739337
+        ],
+        "better": 6216,
+        "worse": 7065,
+        "equal": 19487,
+        "unresolved_pairs": 0,
+        "paired_se": 0.0035128087587986243
+      },
+      "line": [
+        {
+          "seat": 1,
+          "phase": "entry",
+          "action": 2,
+          "policy": "bi",
+          "label": "Enter Tristan"
+        },
+        {
+          "seat": 2,
+          "phase": "entry",
+          "action": 3,
+          "policy": "bi",
+          "label": "Enter Figaro"
+        },
+        {
+          "seat": 0,
+          "phase": "entry",
+          "action": 16,
+          "policy": "planned",
+          "label": "Enter Cassiopeja"
+        },
+        {
+          "seat": 0,
+          "phase": "jockey",
+          "action": 0,
+          "policy": "planned",
+          "label": "No star"
+        },
+        {
+          "seat": 1,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 2,
+          "phase": "bet",
+          "action": 1243,
+          "policy": "bi",
+          "label": "100 on White + 200 on White + 500 on White + 1000 on Black"
+        },
+        {
+          "seat": 0,
+          "phase": "bet",
+          "action": 585,
+          "policy": "planned",
+          "label": "100 on Blue + 200 on Blue + 500 on Blue + 1000 on Blue"
+        },
+        {
+          "seat": 1,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 2,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "bi",
+          "label": "Buy insurance"
+        },
+        {
+          "seat": 0,
+          "phase": "insurance",
+          "action": 1,
+          "policy": "planned",
+          "label": "Buy insurance"
+        }
+      ],
+      "label": "Sell Avalon for 5,000 kr \u2192 Buy Cassiopeja for 10,000 kr"
+    }
+  ]
+}

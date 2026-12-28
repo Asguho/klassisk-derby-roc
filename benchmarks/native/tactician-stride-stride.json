@@ -1,0 +1,169 @@
+{
+  "seats": [
+    "tactician",
+    "stride",
+    "stride"
+  ],
+  "first": 9800000000,
+  "games": 60000,
+  "workers": 4,
+  "seconds": 182.76643820793834,
+  "outcomes": {
+    "ok": 60000
+  },
+  "wins": [
+    {
+      "mean": 0.3430166666666667,
+      "ci95": [
+        0.33921866977571674,
+        0.34681466355761664
+      ]
+    },
+    {
+      "mean": 0.33015833333333333,
+      "ci95": [
+        0.3263957487749573,
+        0.33392091789170936
+      ]
+    },
+    {
+      "mean": 0.326825,
+      "ci95": [
+        0.323072440912959,
+        0.33057755908704095
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.346475,
+      "ci95": [
+        0.3398808466935594,
+        0.35306915330644056
+      ]
+    },
+    {
+      "mean": 0.345475,
+      "ci95": [
+        0.33888533501411633,
+        0.3520646649858836
+      ]
+    },
+    {
+      "mean": 0.3371,
+      "ci95": [
+        0.3305493797317739,
+        0.3436506202682261
+      ]
+    }
+  ],
+  "sole_wins": [
+    20573,
+    19804,
+    19600
+  ],
+  "ties": 23,
+  "mean_wealth": [
+    225582.94333333333,
+    223899.38916666666,
+    223175.23583333334
+  ],
+  "settings": {
+    "tactician": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "calibration": [],
+      "actor": "sprint"
+    },
+    "stride": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.6,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "calibration": [],
+      "actor": "sprint"
+    }
+  },
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8"
+  },
+  "data_sha256": "8321ef1a5b01973912d32fa9bc370ae22f6ea3e504f9efcf1791951bd909ba7d",
+  "comparison": {
+    "baseline": "stride",
+    "baseline_seconds": 170.19277204200625,
+    "baseline_sha256": "b0268428169a9dc1045e0c5d0b77062182f2e23cf595f634c5795d2c496d7353",
+    "incumbent": 0.334675,
+    "challenger": 0.3430166666666667,
+    "change": 0.008341666666666667,
+    "paired_se": 0.0023964046890405165,
+    "adjusted_ci95": [
+      0.003644799783764349,
+      0.013038533549568986
+    ],
+    "better": 10600,
+    "worse": 10101,
+    "unresolved_pairs": 0,
+    "promote": true
+  }
+}

@@ -1,0 +1,221 @@
+#!/usr/bin/env bash
+# Reproduce tournaments without overwriting the checked-in measurements.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dest=${OUT:-.build/results}
+workers=${WORKERS:-10}
+games=${GAMES:-6000}
+mkdir -p "$dest"
+scripts/native
+python_bin=python3
+if [[ -x .venv/bin/python ]]; then python_bin=.venv/bin/python; fi
+run_match() {
+    local challenger=$1 rival=$2
+    shift 2
+    ./derby ml benchmark --workers "$workers" --games "$games" \
+      --seats "$challenger" "$rival" "$rival" \
+      --out "$dest/$challenger-$rival-$rival.json" "$@"
+}
+case "${1:-}" in
+  --reference)
+    ./derby ml verify 3000 --workers "$workers" --out "$dest/verification.json"
+    run_match sprint bi
+    games=${GAMES:-30000} run_match rally-v3 bi --compare sprint-v3 --first 16600000000 --timings
+    games=${GAMES:-9000} run_match pace bi --compare sprint --first 8800000000
+    games=${GAMES:-9000} run_match tempo bi --compare pace --first 10800000000
+    games=${GAMES:-9000} run_match stride bi --compare pace --first 9000000000
+    games=${GAMES:-9000} run_match tactician bi --compare stride --first 9900000000
+    games=${GAMES:-12000} run_match cruise-v2 bi --compare tactician --first 11100000000
+    games=${GAMES:-18000} run_match pioneer bi --compare cruise-v2 --first 12900000000
+    run_match counter bi
+    run_match specialist bi
+    run_match elite bi --compare specialist --first 8100000000
+    run_match grand bi --compare specialist --first 8200000000
+    games=${GAMES:-12000} run_match dash bi --compare specialist --first 11500000000
+    games=${GAMES:-15000} run_match dash-v2 bi --compare dash --first 16000000000 --timings
+    games=${GAMES:-18000} run_match flash bi --compare dash --first 15400000000 --timings
+    run_match counter-v2 bi --compare counter --first 8400000000
+    games=${GAMES:-12000} run_match wave bi --compare counter-v2 --first 14500000000
+    games=${GAMES:-9000} run_match grand-v2 bi --compare grand --first 8300000000
+    ./derby ml benchmark --workers "$workers" --games "${GAMES:-9000}" \
+      --seats grand-v2 bi bi --compare grand-v2 --candidate derby_ml/models/backward2.npy \
+      --first 9200000000 --out "$dest/backward2-bi-bi.json"
+    games=${GAMES:-15000} run_match ultra bi --compare grand-v2 --first 8500000000
+    games=${GAMES:-15000} run_match surge bi --compare grand-v2 --first 14300000000
+    games=${GAMES:-12000} run_match apex bi --compare ultra --first 10600000000 ;;
+  --speed)
+    ./derby ml benchmark --speed checklist --games 16384 --steps 100 --workers "$workers" \
+      --out "$dest/steps-checklist.json"
+    for policy in checklist sprint sprint-v2 sprint-v3 gambit gallop pace tempo; do
+        small=200000
+        if [[ $policy != checklist ]]; then small=20000; fi
+        ./derby ml benchmark --speed "$policy" --games "$small" --workers 1 --out "$dest/single-$policy.json"
+        ./derby ml benchmark --speed "$policy" --games 1000000 --workers "$workers" --out "$dest/speed-$policy.json"
+    done
+    ./derby ml benchmark --speed stride --games 60000 --workers "$workers" --out "$dest/speed-stride.json"
+    ./derby ml benchmark --speed cruise --games 60000 --workers "$workers" --out "$dest/speed-cruise.json"
+    ./derby ml benchmark --speed cruise-v2 --games 60000 --workers "$workers" --out "$dest/speed-cruise-v2.json"
+    ./derby ml benchmark --speed express --games 60000 --workers "$workers" --out "$dest/speed-express.json"
+    ./derby ml benchmark --speed focus --games 6000 --workers "$workers" --out "$dest/speed-focus.json"
+    ./derby ml benchmark --speed blitz --games 3000 --workers "$workers" --out "$dest/speed-blitz.json"
+    ./derby ml benchmark --speed search --games 3000 --workers "$workers" --out "$dest/speed-search.json"
+    ./derby ml benchmark --speed champion-v2 --games 120 --workers "$workers" --out "$dest/speed-champion-v2.json" ;;
+  --pairs)
+    PYTHONPATH=. "$python_bin" tests/verify_native_batch.py --workers "$workers" --out "$dest/million-pairs.json"
+    PYTHONPATH=. "$python_bin" tests/verify_native_batch.py --workers "$workers" --pairs 10000000 --first 1000000 --out "$dest/ten-million-pairs.json" ;;
+  --stress)
+    ./derby ml benchmark --speed checklist --games 10000000 --workers "$workers" --out "$dest/stress-ten-million.json"
+    ./derby ml benchmark --seats checklist checklist checklist --games "${GAMES:-100000002}" --workers "$workers" \
+      --first 15000000000 --batch 250000 --progress --out "$dest/streamed-hundred-million.json" ;;
+  --billion)
+    ./derby ml benchmark --seats checklist checklist checklist --games "${GAMES:-1000000002}" \
+      --workers "$workers" --first 20000000000 --batch 250000 --progress --timings \
+      --out "$dest/streamed-billion.json" ;;
+  --attribute)
+    ./derby ml attribute --seats champion-v2 sprint sprint --baseline sprint --first 10200000000 \
+      --games "${GAMES:-2400}" --samples 80 --workers "$workers" --out "$dest/credit-champion-v2.json"
+    ./derby ml attribute --seats grand-v2 bi bi --baseline bi --first 10300000000 \
+      --games "${GAMES:-1500}" --samples 16 --workers "$workers" --out "$dest/credit-grand-v2.json" ;;
+  --advice)
+    ./derby advise --position data/decision-live-exact.game --samples 8 --certify 3000 \
+      --scenario sprint sprint sprint --scenario sprint checklist checklist \
+      --scenario sprint bi bi --workers "$workers" >"$dest/robust-order.json"
+    ./derby advise --position data/bi-advice.txt --samples 128 \
+      --scenario sprint sprint sprint --scenario sprint checklist checklist \
+      --scenario sprint gallop gallop --certify 24000000 --tolerance .01 --top 6 \
+      --workers "$workers" >"$dest/robust-market.json" ;;
+  --plans)
+    # Pin the original forecast so revisions can be checked against the
+    # same pre-race choices, including the case where the model was wrong.
+    plans=(./derby advise --position data/bi-advice.txt --opponents bi
+           --plan "${PILOT:-4096}" --confirm "${GAMES:-32768}" --workers "$workers" --top 6)
+    "${plans[@]}" --calibration benchmarks/native/advisor-bi.json \
+      --samples "${SAMPLES:-131072}" --control 4 >"$dest/plan-market.json"
+    "${plans[@]}" --calibration benchmarks/native/sprint-bi-calibration.json \
+      --samples "${SAMPLES:-131072}" --control 4 >"$dest/updated-plan.json"
+    "${plans[@]}" --calibration benchmarks/native/sprint-relative-bi-center-calibration.json \
+      --samples "${SAMPLES:-131072}" --control 4 >"$dest/centered-plan.json"
+    ./derby advise --seats sprint sprint sprint --race 8 --phase manage --estimator sprint-relative \
+      --samples "${SAMPLES:-4096}" --top 6 --confirm "${GAMES:-32768}" --control 4 \
+      --workers "$workers" >"$dest/control-sprint.json"
+    "${plans[@]}" --calibration benchmarks/native/advisor-bi.json \
+      --samples "${SAMPLES:-1024}" --certify "${BUDGET:-1800000}" \
+      --tolerance .01 >"$dest/plan-certificate.json"
+    ./derby advise --position data/decision-final-plans.game --opponents checklist \
+      --plan "${PILOT:-262144}" --samples "${SAMPLES:-524288}" --top 4 \
+      --confirm "${GAMES:-32768}" --workers "$workers" >"$dest/final-plans.json" ;;
+  --study)
+    ./derby ml study --phase manage --seats express bi bi \
+      --policies bi sprint sprint-v2 cruise-v2 dash specialist grand-v2 ultra apex \
+      --judge dash --plan 192 --first 13200000000 --games "${GAMES:-2700}" --samples "${SAMPLES:-4096}" \
+      --workers "$workers" --progress --out "$dest/study-market.json"
+    ./derby ml study --phase bet --seats cruise-v2 bi bi \
+      --wager-budgets 1536 384 64 --policies sprint pace pioneer --judge grand-v2 \
+      --first 13300000000 --games "${GAMES:-6000}" --samples "${SAMPLES:-2048}" \
+      --workers "$workers" --progress --out "$dest/study-wagers.json"
+    for rival in sprint checklist; do
+        suffix= first=17060000000
+        if [[ $rival == checklist ]]; then suffix=-checklist first=17070000000; fi
+        ./derby ml study --phase manage --seats sprint "$rival" "$rival" \
+          --estimators "sprint-relative$suffix" "sprint-relative$suffix-center" "sprint-projected$suffix" \
+          --draws 32 --full sprint "$rival" "$rival" --races 2 3 4 5 6 7 8 9 \
+          --games "${GAMES:-4800}" --samples "${SAMPLES:-512}" --first "$first" \
+          --timings --workers "$workers" --progress --out "$dest/study-value-$rival.json"
+    done
+    for study in early final planning; do
+        overrides=(--workers "$workers" --progress --timings)
+        if [[ -n ${GAMES:-} ]]; then overrides+=(--games "$GAMES"); fi
+        if [[ -n ${SAMPLES:-} ]]; then overrides+=(--samples "$SAMPLES"); fi
+        ./derby ml study --from-report "benchmarks/native/study-$study.json" \
+          "${overrides[@]}" --out "$dest/study-$study.json"
+    done
+    ./derby ml endings --seats express-v2 bi bi --policies checklist sprint focus-v2 dash ultra apex \
+      --first 15510000000 --games "${GAMES:-30000}" --round 9 --nodes 300000 --workers "$workers" \
+      --progress --out "$dest/endings.json" ;;
+  --calibrate)
+    ./derby ml calibrate --seats sprint bi bi --fit sprint-bi --against benchmarks/native/advisor-bi.json \
+      --estimators backward2 backward second --first 15600000000 --test-first 15610000000 \
+      --games "${GAMES:-12000}" --workers "$workers" --save-profile "$dest/models/advisor-sprint-bi.json" \
+      --out "$dest/sprint-bi-calibration.json"
+    ./derby ml calibrate --seats sprint sprint sprint --fit sprint-self --against second \
+      --estimators self second first --first 15700000000 --test-first 15710000000 \
+      --games "${GAMES:-60000}" --workers "$workers" --out "$dest/sprint-sprint-calibration.json"
+    ./derby ml calibrate --seats sprint bi bi --fit sprint-relative-bi \
+      --against benchmarks/native/sprint-bi-calibration.json --estimators sprint-bi backward2 backward second \
+      --first 15620000000 --test-first 15630000000 --games "${GAMES:-12000}" --workers "$workers" \
+      --out "$dest/sprint-relative-bi-calibration.json"
+    ./derby ml calibrate --seats sprint bi bi --fit sprint-relative-bi-center \
+      --against benchmarks/native/sprint-bi-calibration.json --estimators sprint-relative-bi sprint-bi backward2 backward \
+      --first 17020000000 --test-first 17030000000 --games "${GAMES:-15000}" --workers "$workers" \
+      --save-profile "$dest/models/advisor-sprint-relative-bi-center.json" \
+      --out "$dest/sprint-relative-bi-center-calibration.json"
+    ./derby ml calibrate --seats sprint checklist checklist --fit sprint-checklist \
+      --against benchmarks/native/advisor-checklist.json --estimators checklist self second \
+      --first 15800000000 --test-first 15810000000 --games "${GAMES:-60000}" --workers "$workers" \
+      --out "$dest/sprint-checklist-calibration.json"
+    ./derby ml calibrate --seats sprint sprint sprint --fit sprint-relative --against sprint-self \
+      --estimators second self --first 15720000000 --test-first 15730000000 \
+      --games "${GAMES:-60000}" --workers "$workers" --out "$dest/sprint-relative-calibration.json"
+    ./derby ml calibrate --seats sprint checklist checklist --fit sprint-relative-checklist \
+      --against sprint-checklist --estimators checklist self second \
+      --first 15820000000 --test-first 15830000000 --games "${GAMES:-60000}" --workers "$workers" \
+      --out "$dest/sprint-relative-checklist-calibration.json"
+    ./derby ml calibrate --seats sprint sprint sprint --against sprint-relative \
+      --estimators sprint-projected sprint-relative-center --first 16900000000 \
+      --games "${GAMES:-96000}" --workers "$workers" --out "$dest/sprint-projected-calibration.json"
+    ./derby ml calibrate --seats sprint checklist checklist --against sprint-relative-checklist \
+      --estimators sprint-projected-checklist sprint-relative-checklist-center --first 16920000000 \
+      --games "${GAMES:-96000}" --workers "$workers" --out "$dest/sprint-projected-checklist-calibration.json"
+    ./derby ml calibrate --seats rally-v3 rally-v3 rally-v3 --fit rally-self --against sprint-relative \
+      --estimators second self sprint-self --first 16100000000 --test-first 16110000000 \
+      --games "${GAMES:-90000}" --workers "$workers" --out "$dest/rally-calibration.json"
+    ./derby ml calibrate --seats stride stride stride --first 9500000000 --games "${GAMES:-18000}" --workers "$workers" \
+      --estimators first second self --out "$dest/calibration-stride.json"
+    ./derby ml calibrate --seats specialist bi bi --first 9600000000 --games "${GAMES:-9000}" --workers "$workers" \
+      --estimators second self backward --out "$dest/calibration-specialist.json"
+    ./derby ml calibrate --seats specialist bi bi --first 9600000000 --games "${GAMES:-9000}" --workers "$workers" \
+      --fit backward --test-first 9700000000 --estimators backward second self --out "$dest/adjusted-specialist.json"
+    ./derby ml calibrate --seats sprint sprint sprint --fit self --estimators second first \
+      --first 12200000000 --test-first 12210000000 --games "${GAMES:-30000}" --workers "$workers" \
+      --out "$dest/advisor-sprint.json"
+    ./derby ml calibrate --seats sprint checklist checklist --fit checklist --estimators second self \
+      --first 12220000000 --test-first 12230000000 --games "${GAMES:-30000}" --workers "$workers" \
+      --save-profile "$dest/models/advisor-checklist.json" --out "$dest/advisor-checklist.json"
+    ./derby ml calibrate --seats sprint bi bi --fit backward2 --estimators second backward self \
+      --first 12240000000 --test-first 12250000000 --games "${GAMES:-9000}" --workers "$workers" \
+      --save-profile "$dest/models/advisor-bi.json" --out "$dest/advisor-bi.json" ;;
+  "")
+    run_match sprint prior
+    games=${GAMES:-120000} run_match sprint-v2 sprint --compare sprint --first 10700000000
+    games=${GAMES:-1200000} run_match sprint-v3 sprint-v2 --compare sprint-v2 --first 15100000000
+    games=${GAMES:-180000} run_match rally sprint-v3 --compare sprint-v3 --first 15900000000 --timings
+    games=${GAMES:-180000} run_match rally-v2 rally --compare rally --first 15910000000 --timings
+    games=${GAMES:-180000} run_match rally-v3 rally-v2 --compare rally-v2 --first 15930000000 --timings
+    games=${GAMES:-900000} run_match rally-v4 rally-v3 --compare rally-v3 --first 16300000000 --timings
+    games=${GAMES:-120000} run_match gambit sprint-v2 --compare sprint-v2 --first 12800000000
+    games=${GAMES:-150000} run_match gallop gambit --compare gambit --first 13600000000
+    games=${GAMES:-120000} run_match express-v2 gallop --compare gallop --first 13700000000
+    games=${GAMES:-60000} run_match focus-v2 express-v2 --compare express-v2 --first 13800000000
+    games=${GAMES:-36000} run_match focus-v3 focus-v2 --compare focus-v2 --first 17140000000 --timings
+    games=${GAMES:-9000} run_match champion-v2 focus-v2 --compare focus-v2 --first 14000000000
+    games=${GAMES:-90000} run_match pace sprint --compare sprint --first 8700000000
+    games=${GAMES:-600000} run_match relay pace --compare pace --first 9400000000
+    games=${GAMES:-36000} run_match stride pace --compare pace --first 8900000000
+    games=${GAMES:-150000} run_match tempo pace --compare pace --first 10400000000
+    games=${GAMES:-60000} run_match cruise stride --compare stride --first 10900000000
+    games=${GAMES:-60000} run_match tactician stride --compare stride --first 9800000000
+    games=${GAMES:-45000} run_match cruise-v2 cruise --compare cruise --first 11000000000
+    games=${GAMES:-120000} run_match express cruise --compare cruise-v2 --first 11600000000
+    games=${GAMES:-18000} run_match focus sprint --compare search --first 11300000000
+    games=${GAMES:-18000} run_match blitz sprint --compare focus --first 11400000000
+    run_match search sprint
+    run_match deep search
+    run_match champion deep
+    run_match champion checklist
+    run_match champion-v2 champion --compare champion --first 8600000000
+    games=${GAMES:-9000} run_match summit champion-v2 --compare champion-v2 --first 11800000000
+    run_match champion-v2 checklist --compare champion --first 9100000000
+    run_match sweep checklist --compare champion-v2 --first 10500000000
+    games=${GAMES:-12000} run_match sweep-v2 checklist --compare sweep --first 14200000000 ;;
+  *) echo "usage: [GAMES=6000] [WORKERS=10] [OUT=.build/results] scripts/evaluate-native [--reference|--speed|--stress|--billion|--pairs|--calibrate|--attribute|--advice|--plans|--study]" >&2; exit 2 ;;
+esac

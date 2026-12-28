@@ -1,0 +1,26 @@
+{
+  "games": 120000,
+  "samples": 112,
+  "seed": 919,
+  "sha256": {
+    "value": "a788aacd2dbe6428b3d9992ba171316440fadbf6c04c95b36951e54457646e74",
+    "payout": "512deaf220d8cb2317e9a9e62cdc8bdf7fecb2837081fdd46832d91be6cf8679",
+    "policy": "c8a88b79114dc5b9afba261b42a9616ef724c367f27faeaff18b50bf31a1c8e2"
+  },
+  "epochs": 68,
+  "batch": 2048,
+  "training": 842062,
+  "validation": 46700,
+  "model_sha256": "a9f671220db49c34482a4a80cbf79c168ccdbc083d822c58f28b668ef8fc0220",
+  "test": {
+    "games": 6000,
+    "situations": 46689,
+    "different": 22490,
+    "paired_gain": 0.00044836747110821307,
+    "clustered_se": 4.551237890630892e-05,
+    "prior": 0.35880935192108154,
+    "chosen": 0.35925769805908203,
+    "sample_best": 0.3600402772426605,
+    "gap_rmse": 0.011551262810826302
+  }
+}

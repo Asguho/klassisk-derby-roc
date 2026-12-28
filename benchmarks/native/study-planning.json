@@ -1,0 +1,1436 @@
+{
+  "seats": [
+    "express-v2",
+    "bi",
+    "bi"
+  ],
+  "first": 15300000000,
+  "games": 1800,
+  "samples": 8192,
+  "phase": "manage",
+  "races": [
+    10
+  ],
+  "continuation": "next_market_or_terminal",
+  "baseline": "apex",
+  "missing": 2,
+  "forced": 0,
+  "unresolved": 0,
+  "overall": {
+    "positions": 1798,
+    "policies": {
+      "apex": {
+        "mean": 0.5334391751287606,
+        "different": 0,
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "cpu_ms": {
+          "mean": 106.12874817741937,
+          "median": 106.744958,
+          "p95": 143.9723376
+        }
+      },
+      "dash": {
+        "mean": 0.5268991800604556,
+        "different": 1151,
+        "change": -0.006539995068305061,
+        "ci95": [
+          -0.008002673802883569,
+          -0.0050773163337265535
+        ],
+        "cpu_ms": {
+          "mean": 4.935782203003337,
+          "median": 4.5152085,
+          "p95": 10.667987499999992
+        }
+      },
+      "mid": {
+        "mean": 0.5313074821271333,
+        "different": 821,
+        "change": -0.0021316930016272917,
+        "ci95": [
+          -0.003237008953196772,
+          -0.0010263770500578112
+        ],
+        "cpu_ms": {
+          "mean": 23.72673927474972,
+          "median": 23.13425,
+          "p95": 37.6340125
+        }
+      },
+      "mid-64": {
+        "mean": 0.5289322142694726,
+        "different": 1130,
+        "change": -0.004506960859288098,
+        "ci95": [
+          -0.0057847230441383235,
+          -0.003229198674437873
+        ],
+        "cpu_ms": {
+          "mean": 113.48797749276974,
+          "median": 108.1395,
+          "p95": 192.72608379999983
+        }
+      },
+      "mid-256": {
+        "mean": 0.5311468829479238,
+        "different": 1028,
+        "change": -0.0022922921808368303,
+        "ci95": [
+          -0.003422329712554473,
+          -0.001162254649119188
+        ],
+        "cpu_ms": {
+          "mean": 384.066553467742,
+          "median": 362.185958,
+          "p95": 685.2398561499997
+        }
+      },
+      "apex-64": {
+        "mean": 0.5315363583053805,
+        "different": 941,
+        "change": -0.0019028168233801445,
+        "ci95": [
+          -0.0026784074964501083,
+          -0.0011272261503101808
+        ],
+        "cpu_ms": {
+          "mean": 277.1018214477197,
+          "median": 271.8881875,
+          "p95": 449.5753463999998
+        }
+      },
+      "apex-256": {
+        "mean": 0.5337626139322923,
+        "different": 770,
+        "change": 0.0003234388035317019,
+        "ci95": [
+          -0.00026517230038530955,
+          0.0009120499074487133
+        ],
+        "cpu_ms": {
+          "mean": 800.0604850350388,
+          "median": 779.6499375,
+          "p95": 1432.0592044999999
+        }
+      },
+      "mid-predict": {
+        "mean": 0.5297473176214326,
+        "different": 909,
+        "change": -0.0036918575073280704,
+        "ci95": [
+          -0.004988705514300463,
+          -0.002395009500355678
+        ],
+        "cpu_ms": {
+          "mean": 19.192172340934373,
+          "median": 18.718353999999998,
+          "p95": 27.91293124999999
+        }
+      },
+      "mid-all": {
+        "mean": 0.5326586402607366,
+        "different": 827,
+        "change": -0.0007805348680239826,
+        "ci95": [
+          -0.001883665660075028,
+          0.0003225959240270627
+        ],
+        "cpu_ms": {
+          "mean": 48.45085420634038,
+          "median": 45.303229,
+          "p95": 100.27527499999998
+        }
+      },
+      "mid-predict-64": {
+        "mean": 0.5272348734198306,
+        "different": 1188,
+        "change": -0.006204301708930061,
+        "ci95": [
+          -0.007690565206485212,
+          -0.0047180382113749105
+        ],
+        "cpu_ms": {
+          "mean": 108.35551368464962,
+          "median": 103.734479,
+          "p95": 184.32959369999998
+        }
+      }
+    }
+  },
+  "by_race": {
+    "10": {
+      "positions": 1798,
+      "policies": {
+        "apex": {
+          "mean": 0.5334391751287606,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 106.12874817741937,
+            "median": 106.744958,
+            "p95": 143.9723376
+          }
+        },
+        "dash": {
+          "mean": 0.5268991800604556,
+          "different": 1151,
+          "change": -0.006539995068305061,
+          "ci95": [
+            -0.008002673802883569,
+            -0.0050773163337265535
+          ],
+          "cpu_ms": {
+            "mean": 4.935782203003337,
+            "median": 4.5152085,
+            "p95": 10.667987499999992
+          }
+        },
+        "mid": {
+          "mean": 0.5313074821271333,
+          "different": 821,
+          "change": -0.0021316930016272917,
+          "ci95": [
+            -0.003237008953196772,
+            -0.0010263770500578112
+          ],
+          "cpu_ms": {
+            "mean": 23.72673927474972,
+            "median": 23.13425,
+            "p95": 37.6340125
+          }
+        },
+        "mid-64": {
+          "mean": 0.5289322142694726,
+          "different": 1130,
+          "change": -0.004506960859288098,
+          "ci95": [
+            -0.0057847230441383235,
+            -0.003229198674437873
+          ],
+          "cpu_ms": {
+            "mean": 113.48797749276974,
+            "median": 108.1395,
+            "p95": 192.72608379999983
+          }
+        },
+        "mid-256": {
+          "mean": 0.5311468829479238,
+          "different": 1028,
+          "change": -0.0022922921808368303,
+          "ci95": [
+            -0.003422329712554473,
+            -0.001162254649119188
+          ],
+          "cpu_ms": {
+            "mean": 384.066553467742,
+            "median": 362.185958,
+            "p95": 685.2398561499997
+          }
+        },
+        "apex-64": {
+          "mean": 0.5315363583053805,
+          "different": 941,
+          "change": -0.0019028168233801445,
+          "ci95": [
+            -0.0026784074964501083,
+            -0.0011272261503101808
+          ],
+          "cpu_ms": {
+            "mean": 277.1018214477197,
+            "median": 271.8881875,
+            "p95": 449.5753463999998
+          }
+        },
+        "apex-256": {
+          "mean": 0.5337626139322923,
+          "different": 770,
+          "change": 0.0003234388035317019,
+          "ci95": [
+            -0.00026517230038530955,
+            0.0009120499074487133
+          ],
+          "cpu_ms": {
+            "mean": 800.0604850350388,
+            "median": 779.6499375,
+            "p95": 1432.0592044999999
+          }
+        },
+        "mid-predict": {
+          "mean": 0.5297473176214326,
+          "different": 909,
+          "change": -0.0036918575073280704,
+          "ci95": [
+            -0.004988705514300463,
+            -0.002395009500355678
+          ],
+          "cpu_ms": {
+            "mean": 19.192172340934373,
+            "median": 18.718353999999998,
+            "p95": 27.91293124999999
+          }
+        },
+        "mid-all": {
+          "mean": 0.5326586402607366,
+          "different": 827,
+          "change": -0.0007805348680239826,
+          "ci95": [
+            -0.001883665660075028,
+            0.0003225959240270627
+          ],
+          "cpu_ms": {
+            "mean": 48.45085420634038,
+            "median": 45.303229,
+            "p95": 100.27527499999998
+          }
+        },
+        "mid-predict-64": {
+          "mean": 0.5272348734198306,
+          "different": 1188,
+          "change": -0.006204301708930061,
+          "ci95": [
+            -0.007690565206485212,
+            -0.0047180382113749105
+          ],
+          "cpu_ms": {
+            "mean": 108.35551368464962,
+            "median": 103.734479,
+            "p95": 184.32959369999998
+          }
+        }
+      }
+    }
+  },
+  "by_managers_left": {
+    "0": {
+      "positions": 634,
+      "policies": {
+        "apex": {
+          "mean": 0.5059671652680585,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 93.3287964621451,
+            "median": 93.964146,
+            "p95": 125.13519145000001
+          }
+        },
+        "dash": {
+          "mean": 0.5009945328930093,
+          "different": 388,
+          "change": -0.0049726323750492905,
+          "ci95": [
+            -0.00664969260119585,
+            -0.0032955721489027314
+          ],
+          "cpu_ms": {
+            "mean": 1.923889449526814,
+            "median": 1.7454375,
+            "p95": 3.5154481500000005
+          }
+        },
+        "mid": {
+          "mean": 0.5045855950356551,
+          "different": 269,
+          "change": -0.0013815702324033912,
+          "ci95": [
+            -0.002549961591867884,
+            -0.00021317887293889832
+          ],
+          "cpu_ms": {
+            "mean": 17.090749179810725,
+            "median": 16.560979,
+            "p95": 25.3351353
+          }
+        },
+        "mid-64": {
+          "mean": 0.5024768015062289,
+          "different": 390,
+          "change": -0.003490363761829653,
+          "ci95": [
+            -0.0050183761872790115,
+            -0.0019623513363802945
+          ],
+          "cpu_ms": {
+            "mean": 103.38152385804416,
+            "median": 99.778812,
+            "p95": 172.47141260000004
+          }
+        },
+        "mid-256": {
+          "mean": 0.5038211152631296,
+          "different": 362,
+          "change": -0.002146050004929022,
+          "ci95": [
+            -0.0035258006347712086,
+            -0.0007662993750868357
+          ],
+          "cpu_ms": {
+            "mean": 366.6778398911672,
+            "median": 350.72610399999996,
+            "p95": 622.1859021000002
+          }
+        },
+        "apex-64": {
+          "mean": 0.5032972141269899,
+          "different": 342,
+          "change": -0.002669951141068612,
+          "ci95": [
+            -0.003957115182044212,
+            -0.0013827871000930123
+          ],
+          "cpu_ms": {
+            "mean": 256.35187197003154,
+            "median": 251.28175,
+            "p95": 402.829767
+          }
+        },
+        "apex-256": {
+          "mean": 0.5054067136361395,
+          "different": 322,
+          "change": -0.0005604516319189737,
+          "ci95": [
+            -0.0014229373212026435,
+            0.00030203405736469607
+          ],
+          "cpu_ms": {
+            "mean": 768.0673544984228,
+            "median": 751.6938545,
+            "p95": 1268.21419725
+          }
+        },
+        "mid-predict": {
+          "mean": 0.5045855950356551,
+          "different": 269,
+          "change": -0.0013815702324033912,
+          "ci95": [
+            -0.002549961591867884,
+            -0.00021317887293889832
+          ],
+          "cpu_ms": {
+            "mean": 17.22804199053628,
+            "median": 16.8296875,
+            "p95": 25.353360100000003
+          }
+        },
+        "mid-all": {
+          "mean": 0.5045855950356551,
+          "different": 269,
+          "change": -0.0013815702324033912,
+          "ci95": [
+            -0.002549961591867884,
+            -0.00021317887293889832
+          ],
+          "cpu_ms": {
+            "mean": 17.13187011514196,
+            "median": 16.960354000000002,
+            "p95": 24.6884875
+          }
+        },
+        "mid-predict-64": {
+          "mean": 0.5024768015062289,
+          "different": 390,
+          "change": -0.003490363761829653,
+          "ci95": [
+            -0.0050183761872790115,
+            -0.0019623513363802945
+          ],
+          "cpu_ms": {
+            "mean": 103.56781912618298,
+            "median": 100.482896,
+            "p95": 175.97112040000002
+          }
+        }
+      }
+    },
+    "1": {
+      "positions": 575,
+      "policies": {
+        "apex": {
+          "mean": 0.5299537194293479,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 105.77835820521739,
+            "median": 106.7445,
+            "p95": 137.8157126
+          }
+        },
+        "dash": {
+          "mean": 0.5241153617527174,
+          "different": 375,
+          "change": -0.005838357676630435,
+          "ci95": [
+            -0.007847887329978358,
+            -0.0038288280232825103
+          ],
+          "cpu_ms": {
+            "mean": 5.016804419130434,
+            "median": 4.657291,
+            "p95": 8.544958299999998
+          }
+        },
+        "mid": {
+          "mean": 0.5281919794497283,
+          "different": 263,
+          "change": -0.0017617399796195652,
+          "ci95": [
+            -0.003060560624001971,
+            -0.000462919335237159
+          ],
+          "cpu_ms": {
+            "mean": 23.959792866086957,
+            "median": 23.408834,
+            "p95": 34.1314499
+          }
+        },
+        "mid-64": {
+          "mean": 0.5250856615149456,
+          "different": 374,
+          "change": -0.004868057914402174,
+          "ci95": [
+            -0.006751908762425953,
+            -0.002984207066378395
+          ],
+          "cpu_ms": {
+            "mean": 112.84876876695652,
+            "median": 107.649208,
+            "p95": 190.6160288
+          }
+        },
+        "mid-256": {
+          "mean": 0.5283203125,
+          "different": 318,
+          "change": -0.0016334069293478261,
+          "ci95": [
+            -0.0029990950259809078,
+            -0.0002677188327147447
+          ],
+          "cpu_ms": {
+            "mean": 380.2346028086957,
+            "median": 355.82625,
+            "p95": 692.2512456999999
+          }
+        },
+        "apex-64": {
+          "mean": 0.5277052904211956,
+          "different": 310,
+          "change": -0.002248429008152174,
+          "ci95": [
+            -0.0036123413512882943,
+            -0.0008845166650160534
+          ],
+          "cpu_ms": {
+            "mean": 277.0986324626087,
+            "median": 269.716417,
+            "p95": 452.51463749999976
+          }
+        },
+        "apex-256": {
+          "mean": 0.5305332880434782,
+          "different": 217,
+          "change": 0.0005795686141304348,
+          "ci95": [
+            -0.00044858170819964626,
+            0.0016077189364605159
+          ],
+          "cpu_ms": {
+            "mean": 799.7012073147826,
+            "median": 772.923917,
+            "p95": 1465.2725536999994
+          }
+        },
+        "mid-predict": {
+          "mean": 0.5269994055706522,
+          "different": 291,
+          "change": -0.002954313858695652,
+          "ci95": [
+            -0.004509594890667681,
+            -0.0013990328267236237
+          ],
+          "cpu_ms": {
+            "mean": 19.134813690434783,
+            "median": 18.651042,
+            "p95": 27.33893739999998
+          }
+        },
+        "mid-all": {
+          "mean": 0.5293690557065217,
+          "different": 269,
+          "change": -0.000584663722826087,
+          "ci95": [
+            -0.0027475432749935217,
+            0.001578215829341348
+          ],
+          "cpu_ms": {
+            "mean": 48.324943553043475,
+            "median": 47.109458,
+            "p95": 72.23415419999999
+          }
+        },
+        "mid-predict-64": {
+          "mean": 0.5232615064538043,
+          "different": 392,
+          "change": -0.006692212975543478,
+          "ci95": [
+            -0.009118662572763087,
+            -0.004265763378323869
+          ],
+          "cpu_ms": {
+            "mean": 108.0415695426087,
+            "median": 103.493375,
+            "p95": 190.8020998
+          }
+        }
+      }
+    },
+    "2": {
+      "positions": 589,
+      "policies": {
+        "apex": {
+          "mean": 0.5664126747532895,
+          "different": 0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cpu_ms": {
+            "mean": 120.24868641426147,
+            "median": 120.018625,
+            "p95": 152.74625
+          }
+        },
+        "dash": {
+          "mean": 0.557500609315312,
+          "different": 388,
+          "change": -0.008912065437977503,
+          "ci95": [
+            -0.012480999641256357,
+            -0.005343131234698651
+          ],
+          "cpu_ms": {
+            "mean": 8.098689217317487,
+            "median": 7.488083,
+            "p95": 13.365183200000004
+          }
+        },
+        "mid": {
+          "mean": 0.5631123895218788,
+          "different": 289,
+          "change": -0.0033002852314106463,
+          "ci95": [
+            -0.006160473247838703,
+            -0.0004400972149825894
+          ],
+          "cpu_ms": {
+            "mean": 30.64220940237691,
+            "median": 30.013208,
+            "p95": 41.1684338
+          }
+        },
+        "mid-64": {
+          "mean": 0.5611639621909487,
+          "different": 366,
+          "change": -0.005248712562340832,
+          "ci95": [
+            -0.008268744129178834,
+            -0.0022286809955028293
+          ],
+          "cpu_ms": {
+            "mean": 124.9905863582343,
+            "median": 118.986042,
+            "p95": 205.62985800000007
+          }
+        },
+        "mid-256": {
+          "mean": 0.5633197432530439,
+          "different": 348,
+          "change": -0.003092931500245536,
+          "ci95": [
+            -0.005906406445118196,
+            -0.00027945655537287614
+          ],
+          "cpu_ms": {
+            "mean": 406.52464521052633,
+            "median": 376.159083,
+            "p95": 726.6395664000001
+          }
+        },
+        "apex-64": {
+          "mean": 0.5656729991245756,
+          "different": 289,
+          "change": -0.0007396756287139219,
+          "ci95": [
+            -0.0021150847078350477,
+            0.0006357334504072037
+          ],
+          "cpu_ms": {
+            "mean": 299.44019434295416,
+            "median": 299.242625,
+            "p95": 490.1787582
+          }
+        },
+        "apex-256": {
+          "mean": 0.5674374919863313,
+          "different": 231,
+          "change": 0.0010248172330418156,
+          "ci95": [
+            -0.0001347392173730766,
+            0.0021843736834567078
+          ],
+          "cpu_ms": {
+            "mean": 834.848650483871,
+            "median": 820.169917,
+            "p95": 1494.4908662000003
+          }
+        },
+        "mid-predict": {
+          "mean": 0.5595140095545083,
+          "different": 349,
+          "change": -0.006898665198781189,
+          "ci95": [
+            -0.010302544147518806,
+            -0.0034947862500435724
+          ],
+          "cpu_ms": {
+            "mean": 21.362358870967743,
+            "median": 20.803459,
+            "p95": 29.4915332
+          }
+        },
+        "mid-all": {
+          "mean": 0.5660878792953296,
+          "different": 289,
+          "change": -0.0003247954579598823,
+          "ci95": [
+            -0.0026279229719375287,
+            0.001978332056017764
+          ],
+          "cpu_ms": {
+            "mean": 82.28554782173175,
+            "median": 78.746084,
+            "p95": 120.7255918
+          }
+        },
+        "mid-predict-64": {
+          "mean": 0.557763402449862,
+          "different": 406,
+          "change": -0.00864927230342742,
+          "ci95": [
+            -0.012128748617423654,
+            -0.005169795989431186
+          ],
+          "cpu_ms": {
+            "mean": 113.81547333106961,
+            "median": 109.27775,
+            "p95": 192.3808246
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "express-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 1.0,
+      "neural": 0.65,
+      "refine": 0,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 1,
+      "plan": 0,
+      "screen": 0,
+      "features": "standard",
+      "balanced": false,
+      "finalists": 4,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 1,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "apex": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 0,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "dash": {
+      "sims": [
+        24,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        64,
+        32
+      ],
+      "width": 20,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.3,
+      "neural": 0.65,
+      "refine": 160,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 6,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "mid": {
+      "sims": [
+        96,
+        192,
+        64,
+        768,
+        64,
+        0,
+        96,
+        208,
+        64
+      ],
+      "width": 56,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.65,
+      "refine": 960,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "mid-64": {
+      "sims": [
+        96,
+        192,
+        64,
+        768,
+        64,
+        0,
+        96,
+        208,
+        64
+      ],
+      "width": 56,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.65,
+      "refine": 960,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 5,
+      "plan": 64,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 10,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": true,
+      "endgame_nodes": 0
+    },
+    "mid-256": {
+      "sims": [
+        96,
+        192,
+        64,
+        768,
+        64,
+        0,
+        96,
+        208,
+        64
+      ],
+      "width": 56,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.65,
+      "refine": 960,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 5,
+      "plan": 256,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 10,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": true,
+      "endgame_nodes": 0
+    },
+    "apex-64": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 64,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 10,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": true,
+      "endgame_nodes": 0
+    },
+    "apex-256": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 3,
+      "plan": 256,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 10,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": true,
+      "endgame_nodes": 0
+    },
+    "mid-predict": {
+      "sims": [
+        96,
+        192,
+        64,
+        768,
+        64,
+        0,
+        96,
+        208,
+        64
+      ],
+      "width": 56,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.65,
+      "refine": 960,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": true,
+      "reply_width": 12,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "mid-all": {
+      "sims": [
+        96,
+        192,
+        64,
+        768,
+        64,
+        0,
+        96,
+        208,
+        64
+      ],
+      "width": 56,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.65,
+      "refine": 960,
+      "hedge": 10,
+      "replies": 2,
+      "generation": 5,
+      "plan": 0,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0
+    },
+    "mid-predict-64": {
+      "sims": [
+        96,
+        192,
+        64,
+        768,
+        64,
+        0,
+        96,
+        208,
+        64
+      ],
+      "width": 56,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.65,
+      "refine": 960,
+      "hedge": 10,
+      "replies": 1,
+      "generation": 5,
+      "plan": 64,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 12,
+      "joint": 10,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": true,
+      "reply_width": 12,
+      "complete_plan": true,
+      "endgame_nodes": 0
+    },
+    "review": {
+      "sims": [
+        512,
+        1024,
+        256,
+        1536,
+        256,
+        192,
+        384,
+        640,
+        192
+      ],
+      "width": 96,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.045,
+      "neural": 0.4,
+      "refine": 2048,
+      "hedge": 10,
+      "replies": 3,
+      "generation": 3,
+      "plan": 768,
+      "screen": 0,
+      "features": "field",
+      "balanced": false,
+      "finalists": 24,
+      "joint": 10,
+      "forecast": true,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [],
+      "calibration": [],
+      "actor": "sprint",
+      "planner": false,
+      "preselect": 0,
+      "plan_from": 1,
+      "opening": "",
+      "split_until": 0,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": true,
+      "endgame_nodes": 0
+    }
+  },
+  "sha256": {
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd",
+    "planner": "8eb3bc80ef933844b741be5f4f0e8379a3a4541447e07364d9afbc8d1cc005f9",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value3": "6f3a03aff1f73ba230bd96c6d54cf61e3639f0ce03e97de3a90d21e81d67ef8c",
+    "value5": "87d9b148a1912d8598700fcc6d4ea89cecdb39eafbe47a91f67e39f600822336",
+    "replies": "3300a8b3bdedb7486b1ab6985c07efaf1ab11f8b6a0a8740358bc4b5f8219176",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "opponents": "bi",
+  "self_play": false,
+  "validation": 10000,
+  "games": 200000,
+  "seed": 961,
+  "epochs": 56,
+  "stages": [
+    {
+      "base": {
+        "cross_entropy": 0.7370726466178894,
+        "brier": 0.44724199175834656
+      },
+      "race": 10,
+      "backward": {
+        "cross_entropy": 0.733224630355835,
+        "brier": 0.44459375739097595
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 0.8212665915489197,
+        "brier": 0.4928925633430481
+      },
+      "race": 9,
+      "backward": {
+        "cross_entropy": 0.820263683795929,
+        "brier": 0.4923955202102661
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 0.8727664947509766,
+        "brier": 0.5218393206596375
+      },
+      "race": 8,
+      "backward": {
+        "cross_entropy": 0.8719994425773621,
+        "brier": 0.5215131044387817
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 0.9092986583709717,
+        "brier": 0.5437836647033691
+      },
+      "race": 7,
+      "backward": {
+        "cross_entropy": 0.908729076385498,
+        "brier": 0.5433604121208191
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 0.9432374835014343,
+        "brier": 0.5645509362220764
+      },
+      "race": 6,
+      "backward": {
+        "cross_entropy": 0.9433245062828064,
+        "brier": 0.564522922039032
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 0.9669687747955322,
+        "brier": 0.5790119767189026
+      },
+      "race": 5,
+      "backward": {
+        "cross_entropy": 0.9668985605239868,
+        "brier": 0.5790330767631531
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 0.997459352016449,
+        "brier": 0.5985637903213501
+      },
+      "race": 4,
+      "backward": {
+        "cross_entropy": 0.9976370930671692,
+        "brier": 0.5986742973327637
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 1.0186119079589844,
+        "brier": 0.6119350790977478
+      },
+      "race": 3,
+      "backward": {
+        "cross_entropy": 1.0178942680358887,
+        "brier": 0.6115235090255737
+      }
+    },
+    {
+      "base": {
+        "cross_entropy": 1.0450513362884521,
+        "brier": 0.6295438408851624
+      },
+      "race": 2,
+      "backward": {
+        "cross_entropy": 1.0445202589035034,
+        "brier": 0.6291707754135132
+      }
+    }
+  ],
+  "source_model_sha256": "1957e64b466eacceb2435c6b329ffc14629a9175db2f6b88b25b9a068b8dbe82",
+  "source_seed": 961,
+  "conditioning": "center",
+  "coupled": true,
+  "mixing": "relative",
+  "model_sha256": "6e4a4b38760530fc07120aa6bdea95e4312138a3cbe1903cf1e58dc84264a526"
+}

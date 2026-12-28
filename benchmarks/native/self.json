@@ -1,0 +1,123 @@
+{
+  "games": 100000,
+  "excluded": 0,
+  "validation": 5000,
+  "samples": 48,
+  "trace": 0.2,
+  "seed": 902,
+  "self_play": true,
+  "epochs": 44,
+  "base_sha256": "a788aacd2dbe6428b3d9992ba171316440fadbf6c04c95b36951e54457646e74",
+  "focal_win": null,
+  "stages": [
+    {
+      "race": 10,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.7246465682983398,
+        "brier": 0.43759995698928833
+      },
+      "backward": {
+        "cross_entropy": 0.7205287218093872,
+        "brier": 0.43661245703697205
+      }
+    },
+    {
+      "race": 9,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.8154535293579102,
+        "brier": 0.4864140748977661
+      },
+      "backward": {
+        "cross_entropy": 0.8101558685302734,
+        "brier": 0.48434510827064514
+      }
+    },
+    {
+      "race": 8,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.8630542755126953,
+        "brier": 0.5145018696784973
+      },
+      "backward": {
+        "cross_entropy": 0.8581839799880981,
+        "brier": 0.5120187997817993
+      }
+    },
+    {
+      "race": 7,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9005115032196045,
+        "brier": 0.5366265177726746
+      },
+      "backward": {
+        "cross_entropy": 0.8949205279350281,
+        "brier": 0.5344709753990173
+      }
+    },
+    {
+      "race": 6,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9340335726737976,
+        "brier": 0.5583523511886597
+      },
+      "backward": {
+        "cross_entropy": 0.9313406348228455,
+        "brier": 0.5566423535346985
+      }
+    },
+    {
+      "race": 5,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9633923768997192,
+        "brier": 0.5763646364212036
+      },
+      "backward": {
+        "cross_entropy": 0.9600713849067688,
+        "brier": 0.574515700340271
+      }
+    },
+    {
+      "race": 4,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.9978792071342468,
+        "brier": 0.5988449454307556
+      },
+      "backward": {
+        "cross_entropy": 0.9947019815444946,
+        "brier": 0.5971468687057495
+      }
+    },
+    {
+      "race": 3,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 1.023851752281189,
+        "brier": 0.6158734560012817
+      },
+      "backward": {
+        "cross_entropy": 1.0214160680770874,
+        "brier": 0.6146515607833862
+      }
+    },
+    {
+      "race": 2,
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 1.049940586090088,
+        "brier": 0.633266806602478
+      },
+      "backward": {
+        "cross_entropy": 1.0478031635284424,
+        "brier": 0.631765604019165
+      }
+    }
+  ],
+  "model_sha256": "55533ebc5aab504783e8d4b11a9d205f8a40f8c4fb4bd69e4869e6232900c436"
+}

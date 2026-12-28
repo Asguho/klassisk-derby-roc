@@ -1,0 +1,237 @@
+{
+  "seats": [
+    "focus-v3",
+    "focus-v2",
+    "focus-v2"
+  ],
+  "first": 17140000000,
+  "games": 36000,
+  "batch": 600,
+  "workers": 4,
+  "seconds": 232.2372935806634,
+  "outcomes": {
+    "ok": 36000
+  },
+  "wins": [
+    {
+      "mean": 0.3574583333333333,
+      "ci95": [
+        0.3525080705878168,
+        0.36240859607884984
+      ]
+    },
+    {
+      "mean": 0.32116666666666666,
+      "ci95": [
+        0.3163436788948368,
+        0.32598965443849653
+      ]
+    },
+    {
+      "mean": 0.321375,
+      "ci95": [
+        0.31655141887324517,
+        0.32619858112675487
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.3584583333333333,
+      "ci95": [
+        0.3498789456086876,
+        0.36703772105797905
+      ]
+    },
+    {
+      "mean": 0.355875,
+      "ci95": [
+        0.34730861426657367,
+        0.3644413857334263
+      ]
+    },
+    {
+      "mean": 0.35804166666666665,
+      "ci95": [
+        0.34946448328118246,
+        0.36661885005215084
+      ]
+    }
+  ],
+  "sole_wins": [
+    12865,
+    11559,
+    11565
+  ],
+  "ties": 11,
+  "mean_wealth": [
+    240759.42175925925,
+    236163.4287037037,
+    237328.98842592593
+  ],
+  "data_sha256": "59650f7d5c0bc09a2d74343f2d051dc1049aef04ad56c49fd058f278e02f4404",
+  "settings": {
+    "focus-v3": {
+      "sims": [
+        8,
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        40,
+        16
+      ],
+      "width": 8,
+      "first": 1,
+      "checklist": false,
+      "prior": 0.28,
+      "neural": 0.65,
+      "refine": 48,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 14,
+      "plan": 0,
+      "screen": 0,
+      "features": "relative_self",
+      "balanced": false,
+      "finalists": 3,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          4
+        ],
+        [
+          160,
+          4
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint3",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "response",
+      "split_until": 3,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": true
+    },
+    "focus-v2": {
+      "sims": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        24,
+        16
+      ],
+      "width": 6,
+      "first": 1,
+      "checklist": false,
+      "prior": 0.32,
+      "neural": 0.65,
+      "refine": 32,
+      "hedge": 0,
+      "replies": 0,
+      "generation": 4,
+      "plan": 0,
+      "screen": 0,
+      "features": "self",
+      "balanced": false,
+      "finalists": 3,
+      "joint": 0,
+      "forecast": true,
+      "registration": true,
+      "mentor": true,
+      "halving": false,
+      "full_checklist": false,
+      "movement": 0,
+      "order_schedule": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "calibration": [],
+      "actor": "sprint2",
+      "planner": true,
+      "preselect": 24,
+      "plan_from": 1,
+      "opening": "sprint",
+      "split_until": 3,
+      "proxy": false,
+      "reply_width": 0,
+      "complete_plan": false,
+      "endgame_nodes": 0,
+      "trailing": false
+    }
+  },
+  "sha256": {
+    "sprint3": "7afac431701509238093704e5bf94c83d0b012f390fb6c593f41e10daf71b8a1",
+    "mentor": "44aea21d6b9222753442f8cb74af3aab1a207c00005eda7d351f62736c91aea7",
+    "opening": "a6bd78fb55dbb826a34efdddb96c9055cb1eb0d21d742027c604607369a108fd",
+    "response": "e00406a9a82ac7113ccbdc3e3e33c38bf20cde33f50d346bfd8b6b60d2fe2c30",
+    "planner": "8eb3bc80ef933844b741be5f4f0e8379a3a4541447e07364d9afbc8d1cc005f9",
+    "payout": "556e3cf6379455b4e1d5e4cdb8309a1b45a69c0c868620fa33f9f2b9965c43f0",
+    "movement": "971181c2a85deee6b90a7d0283608d1bae99f0a99a3b37e6d21872a0b305a91c",
+    "registration": "3fb309fc5e819607d5e2909d1ea9abdb48e08f2c7e64b67b4137b1dcea618978",
+    "value14": "9f30aab37584396bbc27b0faedabae1fc8ec123754fa0e7527fd1dbce73f82ba",
+    "sprint2": "d03f53e67d4d4bef10ec203fdc681abf687a4ad7647f99647ae56c7e9fc6af0a",
+    "value4": "a9ce56e4cb9aa13714180af1025444cd8256b8868f9c9faea0f3272c31822eda"
+  },
+  "comparison": {
+    "baseline": "focus-v2",
+    "baseline_seconds": 133.13378108269535,
+    "baseline_sha256": "04c6d6bb85c235fdb67586e42d4ceb6ee1694d4062421b39132394edb8593b6a",
+    "incumbent": 0.332,
+    "challenger": 0.3574583333333333,
+    "change": 0.025458333333333333,
+    "paired_se": 0.0034408968815912346,
+    "adjusted_ci95": [
+      0.018714299370898333,
+      0.032202367295768336
+    ],
+    "better": 8147,
+    "worse": 7233,
+    "unresolved_pairs": 0,
+    "promote": true,
+    "baseline_cpu_seconds": 522.4111980000001,
+    "reused_games": 0
+  },
+  "cpu_seconds": 911.733835,
+  "reused_games": 0
+}

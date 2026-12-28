@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+    --help|-h) echo "Usage  ./derby ml test [--reference]"; exit ;;
+    ""|--reference) ;;
+    *) echo "Usage  ./derby ml test [--reference]" >&2; exit 2 ;;
+esac
+python_bin=python3
+if [[ -x .venv/bin/python ]]; then python_bin=.venv/bin/python; fi
+scripts/native test
+scripts/native
+"$python_bin" -m unittest discover -s tests -p test_native.py
+PYTHONPATH=. "$python_bin" tests/verify_native_batch.py --pairs 2048 --workers 2 >/dev/null
+echo "Verified 4,096 live forks against direct play"
+if [[ "${1:-}" == --reference ]]; then
+    ./derby ml verify 3000
+fi

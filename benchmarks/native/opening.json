@@ -1,0 +1,36 @@
+{
+  "seed": 310073,
+  "samples": 8192,
+  "audit": 2048,
+  "openings": 180,
+  "models": {
+    "sprint": {
+      "estimator": "second",
+      "value_sha256": "55eeff66b59e183787194300179183dcb1c2b31c3896397b6956dfc175d4e627",
+      "calibrated": false,
+      "split": 180,
+      "estimated_win": 0.3593624660583373,
+      "single_colour_or_pass": 0.34507478120266466,
+      "sprint": 0.3333365677798712
+    },
+    "checklist": {
+      "estimator": "checklist",
+      "value_sha256": "743fbff2196f2fb8adcb6f25456024d7ae06bd5f60faa168a555adb53a76fda5",
+      "calibrated": true,
+      "split": 180,
+      "estimated_win": 0.8752929447406333,
+      "single_colour_or_pass": 0.8718457672057816,
+      "sprint": 0.8700011158321609
+    },
+    "bi": {
+      "estimator": "backward2",
+      "value_sha256": "87d9b148a1912d8598700fcc6d4ea89cecdb39eafbe47a91f67e39f600822336",
+      "calibrated": true,
+      "split": 180,
+      "estimated_win": 0.448580552807026,
+      "single_colour_or_pass": 0.4396959422984057,
+      "sprint": 0.43758994108643995
+    }
+  },
+  "model_sha256": "fd945a285e1e79eaf6fe5892a777cafcb9a58bac2081307edb10c3ae43dadc7c"
+}

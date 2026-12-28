@@ -1,0 +1,412 @@
+{
+  "seats": [
+    "champion-v2",
+    "sprint",
+    "sprint"
+  ],
+  "baseline": "sprint",
+  "games": 2400,
+  "first": 10200000000,
+  "samples": 80,
+  "settings": {
+    "champion-v2": {
+      "sims": [
+        128,
+        256,
+        64,
+        384,
+        48,
+        64,
+        96,
+        160,
+        64
+      ],
+      "width": 48,
+      "first": 1,
+      "checklist": false,
+      "prior": 0.1,
+      "neural": 0.4,
+      "refine": 448,
+      "hedge": 10,
+      "replies": 0,
+      "generation": 4,
+      "plan": 0,
+      "screen": 0,
+      "features": "self",
+      "balanced": false,
+      "finalists": 8,
+      "joint": 0,
+      "forecast": false,
+      "registration": false,
+      "mentor": false,
+      "halving": false,
+      "full_checklist": false,
+      "calibration": []
+    }
+  },
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value4": "a9ce56e4cb9aa13714180af1025444cd8256b8868f9c9faea0f3272c31822eda"
+  },
+  "interpretation": "Sum of paired whole-game effects per deal, following the baseline after each tested move. Phase and race intervals use a 19-way Bonferroni correction. Unresolved games score zero. Bounds vary their payoffs over [0,1].",
+  "matches": {
+    "challenger": 0.4895833333333333,
+    "baseline": 0.34041666666666665,
+    "change": 0.14916666666666667,
+    "ci95": [
+      0.1225402998113412,
+      0.17579303352199216
+    ],
+    "unresolved": [
+      0,
+      0
+    ]
+  },
+  "continuations": 7825600,
+  "total": {
+    "decisions": 268231,
+    "disagreements": 48910,
+    "change": 0.13986197916666668,
+    "ci95": [
+      0.13014223859179685,
+      0.1495817197415365
+    ],
+    "unresolved": [
+      0,
+      0
+    ],
+    "unresolved_bounds": [
+      0.13986197916666668,
+      0.13986197916666668
+    ]
+  },
+  "phases": {
+    "manage": {
+      "decisions": 21600,
+      "disagreements": 12159,
+      "change": 0.056322916666666674,
+      "ci95": [
+        0.04798276267283987,
+        0.06466307066049348
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.056322916666666674,
+        0.056322916666666674
+      ]
+    },
+    "entry": {
+      "decisions": 24000,
+      "disagreements": 1903,
+      "change": 0.000609375,
+      "ci95": [
+        -0.0029637960453298643,
+        0.0041825460453298645
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.000609375,
+        0.000609375
+      ]
+    },
+    "jockey": {
+      "decisions": 23794,
+      "disagreements": 116,
+      "change": -0.0005703125,
+      "ci95": [
+        -0.001050518766515541,
+        -9.010623348445888e-05
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        -0.0005703125,
+        -0.0005703125
+      ]
+    },
+    "bet": {
+      "decisions": 23794,
+      "disagreements": 12227,
+      "change": 0.03734895833333333,
+      "ci95": [
+        0.031844859719153684,
+        0.04285305694751297
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.03734895833333333,
+        0.03734895833333333
+      ]
+    },
+    "insurance": {
+      "decisions": 23794,
+      "disagreements": 1725,
+      "change": -0.0007864583333333335,
+      "ci95": [
+        -0.002432393041396765,
+        0.0008594763747300982
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        -0.0007864583333333335,
+        -0.0007864583333333335
+      ]
+    },
+    "order": {
+      "decisions": 116751,
+      "disagreements": 14907,
+      "change": 0.03442708333333333,
+      "ci95": [
+        0.02537858134651485,
+        0.04347558532015181
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.03442708333333333,
+        0.03442708333333333
+      ]
+    },
+    "fall": {
+      "decisions": 46,
+      "disagreements": 2,
+      "change": 2.604166666666667e-05,
+      "ci95": [
+        -5.2286108241491244e-05,
+        0.00010436944157482459
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        2.604166666666667e-05,
+        2.604166666666667e-05
+      ]
+    },
+    "card": {
+      "decisions": 34145,
+      "disagreements": 5773,
+      "change": 0.0116640625,
+      "ci95": [
+        0.006760572628051829,
+        0.016567552371948173
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.0116640625,
+        0.0116640625
+      ]
+    },
+    "sale": {
+      "decisions": 307,
+      "disagreements": 98,
+      "change": 0.0008203125000000001,
+      "ci95": [
+        1.410428759334554e-05,
+        0.0016265207124066547
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.0008203125000000001,
+        0.0008203125000000001
+      ]
+    }
+  },
+  "races": {
+    "1": {
+      "decisions": 12469,
+      "disagreements": 2162,
+      "change": 0.013752604166666666,
+      "ci95": [
+        0.01010987655037568,
+        0.017395331782957654
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.013752604166666666,
+        0.013752604166666666
+      ]
+    },
+    "2": {
+      "decisions": 24268,
+      "disagreements": 3983,
+      "change": 0.010744791666666668,
+      "ci95": [
+        0.006176123359513585,
+        0.015313459973819752
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.010744791666666668,
+        0.010744791666666668
+      ]
+    },
+    "3": {
+      "decisions": 25668,
+      "disagreements": 4306,
+      "change": 0.0117421875,
+      "ci95": [
+        0.0071445988431920356,
+        0.016339776156807963
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.0117421875,
+        0.0117421875
+      ]
+    },
+    "4": {
+      "decisions": 31228,
+      "disagreements": 5623,
+      "change": 0.008096354166666667,
+      "ci95": [
+        0.002970197682787683,
+        0.01322251065054565
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.008096354166666667,
+        0.008096354166666667
+      ]
+    },
+    "5": {
+      "decisions": 28479,
+      "disagreements": 4494,
+      "change": 0.008656249999999999,
+      "ci95": [
+        0.004205572456363017,
+        0.01310692754363698
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.008656249999999999,
+        0.008656249999999999
+      ]
+    },
+    "6": {
+      "decisions": 24053,
+      "disagreements": 5792,
+      "change": 0.019161458333333332,
+      "ci95": [
+        0.01443743524476437,
+        0.023885481421902294
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.019161458333333332,
+        0.019161458333333332
+      ]
+    },
+    "7": {
+      "decisions": 34114,
+      "disagreements": 5903,
+      "change": 0.0174140625,
+      "ci95": [
+        0.012176706227960382,
+        0.02265141877203962
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.0174140625,
+        0.0174140625
+      ]
+    },
+    "8": {
+      "decisions": 28913,
+      "disagreements": 5808,
+      "change": 0.0094921875,
+      "ci95": [
+        0.005135923415956043,
+        0.013848451584043958
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.0094921875,
+        0.0094921875
+      ]
+    },
+    "9": {
+      "decisions": 25736,
+      "disagreements": 5208,
+      "change": 0.0151484375,
+      "ci95": [
+        0.010743185383019941,
+        0.01955368961698006
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.0151484375,
+        0.0151484375
+      ]
+    },
+    "10": {
+      "decisions": 33303,
+      "disagreements": 5631,
+      "change": 0.025653645833333336,
+      "ci95": [
+        0.01984245287067032,
+        0.03146483879599635
+      ],
+      "unresolved": [
+        0,
+        0
+      ],
+      "unresolved_bounds": [
+        0.025653645833333336,
+        0.025653645833333336
+      ]
+    }
+  },
+  "data_sha256": "521fda2233b289ea7874dc7d7d32b27e5dc5eb0a33b7565737da5211db572614"
+}

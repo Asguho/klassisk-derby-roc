@@ -1,0 +1,42 @@
+{
+  "position": "data/decision-live-exact.game",
+  "first": 1000000,
+  "pairs": 10000000,
+  "simultaneous_forks": 20000000,
+  "raw_state_bytes": 6400000000,
+  "recycled": 10000000,
+  "outcome_mismatches": 0,
+  "continuation": "sprint",
+  "exact_nodes": 5546,
+  "scores_sha256": "53bb5381e34ad62b80ccd8887ec0a79d3e4534d47f9091f076eefd5f581ea5c6",
+  "choices": [
+    {
+      "label": "Move Caruso first",
+      "action": 0,
+      "maxn_exact": "4291/18720",
+      "maxn_share": 0.22922008547008546,
+      "sprint_exact": "4291/18720",
+      "sprint_share": {
+        "mean": 0.2292642,
+        "ci95": [
+          0.2290036584567824,
+          0.22952474154321761
+        ]
+      }
+    },
+    {
+      "label": "Move Tristan first",
+      "action": 1,
+      "maxn_exact": "14111/14560",
+      "maxn_share": 0.9691620879120879,
+      "sprint_exact": "14111/14560",
+      "sprint_share": {
+        "mean": 0.9691765,
+        "ci95": [
+          0.9690693731077504,
+          0.9692836268922496
+        ]
+      }
+    }
+  ]
+}

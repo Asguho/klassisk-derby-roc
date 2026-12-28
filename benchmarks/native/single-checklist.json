@@ -1,0 +1,16 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "workers": 1,
+  "bytes_per_game": 400,
+  "games": 200000,
+  "policy": "checklist",
+  "initialization": 0.0092692089965567,
+  "state_bytes": 80000000,
+  "live_after_50": 200000,
+  "seconds": 3.4485389170004055,
+  "games_per_second": 57995.57575356094,
+  "outcomes": {
+    "ok": 199995,
+    "no_survivors": 5
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "games": 165000,
+  "excluded": 0,
+  "validation": 8250,
+  "samples": 96,
+  "trace": 0.08,
+  "seed": 963,
+  "self_play": false,
+  "opponents": "checklist",
+  "epochs": 48,
+  "collector": "sprint",
+  "exploration_percent": 0,
+  "search": {
+    "sims": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "width": 6,
+    "first": 1,
+    "checklist": false,
+    "prior": 1.0,
+    "neural": 0.0,
+    "refine": 0,
+    "hedge": 0,
+    "replies": 0,
+    "generation": 3,
+    "plan": 0,
+    "screen": 0,
+    "features": "field",
+    "balanced": false,
+    "finalists": 4,
+    "joint": 0,
+    "forecast": false,
+    "registration": false,
+    "mentor": false,
+    "halving": false,
+    "full_checklist": true,
+    "movement": 0,
+    "order_schedule": [],
+    "calibration": [],
+    "actor": "sprint",
+    "planner": false,
+    "preselect": 0,
+    "plan_from": 1,
+    "opening": "",
+    "split_until": 0,
+    "proxy": false,
+    "reply_width": 0,
+    "complete_plan": false,
+    "endgame_nodes": 0
+  },
+  "base_sha256": "a20de4523fcfd048099fa5842a08f7be1c02d087e84654da7cf72dcff8cc8023",
+  "focal_win": 0.8695909380912781,
+  "stages": [
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.28168612718582153,
+        "brier": 0.16536423563957214
+      },
+      "race": 10,
+      "backward": {
+        "cross_entropy": 0.2782379984855652,
+        "brier": 0.16353604197502136
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.32665929198265076,
+        "brier": 0.18386872112751007
+      },
+      "race": 9,
+      "backward": {
+        "cross_entropy": 0.3257972300052643,
+        "brier": 0.18308033049106598
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.362483412027359,
+        "brier": 0.19842557609081268
+      },
+      "race": 8,
+      "backward": {
+        "cross_entropy": 0.36027777194976807,
+        "brier": 0.19747363030910492
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.3834212124347687,
+        "brier": 0.20527972280979156
+      },
+      "race": 7,
+      "backward": {
+        "cross_entropy": 0.3815383017063141,
+        "brier": 0.20463795959949493
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.4102005064487457,
+        "brier": 0.21458566188812256
+      },
+      "race": 6,
+      "backward": {
+        "cross_entropy": 0.40615737438201904,
+        "brier": 0.2127804160118103
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.4285448491573334,
+        "brier": 0.22139383852481842
+      },
+      "race": 5,
+      "backward": {
+        "cross_entropy": 0.4241124093532562,
+        "brier": 0.21976760029792786
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.4465393126010895,
+        "brier": 0.22654038667678833
+      },
+      "race": 4,
+      "backward": {
+        "cross_entropy": 0.4401243031024933,
+        "brier": 0.22454991936683655
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.45991629362106323,
+        "brier": 0.23050950467586517
+      },
+      "race": 3,
+      "backward": {
+        "cross_entropy": 0.4513179063796997,
+        "brier": 0.22818095982074738
+      }
+    },
+    {
+      "unsampled": 0,
+      "base": {
+        "cross_entropy": 0.47297775745391846,
+        "brier": 0.2341679483652115
+      },
+      "race": 2,
+      "backward": {
+        "cross_entropy": 0.46434471011161804,
+        "brier": 0.23174996674060822
+      }
+    }
+  ],
+  "policy_sha256": "c8a88b79114dc5b9afba261b42a9616ef724c367f27faeaff18b50bf31a1c8e2",
+  "model_sha256": "7e1093a8b70822f45cda9c625b6004372987f421958688e029b082307c699412"
+}

@@ -1,0 +1,123 @@
+{
+  "seats": [
+    "elite",
+    "bi",
+    "bi"
+  ],
+  "first": 8100000000,
+  "games": 6000,
+  "workers": 5,
+  "seconds": 269.2071154169971,
+  "outcomes": {
+    "ok": 6000
+  },
+  "wins": [
+    {
+      "mean": 0.554,
+      "ci95": [
+        0.5414233289134056,
+        0.5665766710865945
+      ]
+    },
+    {
+      "mean": 0.22691666666666666,
+      "ci95": [
+        0.2163189718025937,
+        0.2375143615307396
+      ]
+    },
+    {
+      "mean": 0.21908333333333332,
+      "ci95": [
+        0.20861757347783116,
+        0.22954909318883548
+      ]
+    }
+  ],
+  "focal_by_seat": [
+    {
+      "mean": 0.5565,
+      "ci95": [
+        0.5347214445166932,
+        0.5782785554833068
+      ]
+    },
+    {
+      "mean": 0.56025,
+      "ci95": [
+        0.538496290249846,
+        0.582003709750154
+      ]
+    },
+    {
+      "mean": 0.54525,
+      "ci95": [
+        0.523426501781629,
+        0.567073498218371
+      ]
+    }
+  ],
+  "sole_wins": [
+    3323,
+    1361,
+    1314
+  ],
+  "ties": 2,
+  "mean_wealth": [
+    264886.27222222224,
+    194000.5222222222,
+    195822.12222222224
+  ],
+  "settings": {
+    "elite": {
+      "sims": [
+        48,
+        128,
+        64,
+        160,
+        48,
+        32,
+        64,
+        80,
+        48
+      ],
+      "width": 32,
+      "first": 1,
+      "checklist": true,
+      "prior": 0.15,
+      "neural": 0.4,
+      "refine": 192,
+      "hedge": 0,
+      "replies": 1,
+      "generation": 2,
+      "plan": 0,
+      "screen": 0,
+      "versus": false,
+      "balanced": true,
+      "finalists": 10
+    }
+  },
+  "sha256": {
+    "sprint": "385d1cc075f6624bc0ff97e4575b2a793dbd27b13f9eae207f87c40598ade784",
+    "manager": "52c6ebd46f77d4a8c65a33ab586b27900bea59dd1e0ee47afd79b69fc999c3e8",
+    "value2": "55eeff66b59e183787194300179183dcb1c2b31c3896397b6956dfc175d4e627",
+    "bi_bundle": "da91064f216815e7bdf41a130fdef1bb1c02da2dc1e41a20b8d194aaf4ba5e0b"
+  },
+  "data_sha256": "8bea38feb6876c429e6cf30f56981ea5c77df6d423bb6767aa9e6a47395da945",
+  "comparison": {
+    "baseline": "specialist",
+    "baseline_sha256": "aaafd55100c0abff8d9c125648df43e19c6afe91faeb876697280b27d563e9c4",
+    "incumbent": 0.5483333333333333,
+    "challenger": 0.554,
+    "change": 0.005666666666666667,
+    "paired_se": 0.008810147314803765,
+    "adjusted_ci95": [
+      -0.011600904768840972,
+      0.022934238102174306
+    ],
+    "better": 1416,
+    "worse": 1381,
+    "unresolved_pairs": 0,
+    "promote": false
+  }
+}
